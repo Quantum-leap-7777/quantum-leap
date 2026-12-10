@@ -334,6 +334,11 @@ code {
 
 /* ---------- Path cards ---------- */
 
+/* Wider minimum so five cards settle into a balanced 3 + 2 layout on desktop. */
+.path-grid {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
 .path-card {
   display: flex;
   flex-direction: column;

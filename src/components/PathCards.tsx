@@ -3,7 +3,7 @@ import { PATHS } from "@/lib/paths";
 
 export function PathCards() {
   return (
-    <div className="card-grid">
+    <div className="card-grid path-grid">
       {PATHS.map((path) => (
         <Link
           key={path.slug}
