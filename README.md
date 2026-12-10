@@ -1,3 +1,112 @@
-# New repo
+# Quantum-Safe Switch
 
-This repo was created by a Cursor cloud agent.
+A free, open-source, nonprofit web app that helps ordinary people and small
+organizations get ready for the move to post-quantum (quantum-safe)
+cryptography on **Base** and **Ethereum** — in plain language, with no panic.
+
+> **We will never ask for your seed phrase or private key, and we never hold
+> your funds.** Every check on this site is read-only.
+
+## What it does (phase 1)
+
+- **Quick check** — paste any public EVM address or ENS name and find out, on
+  Ethereum mainnet and Base:
+  - whether the address has ever sent a transaction (a nonce above zero means
+    its public key is exposed onchain);
+  - whether it is a smart contract account (e.g. a Safe), whose
+    quantum-readiness depends on its signers;
+  - EIP-7702 delegated EOAs are recognized and treated as exposed EOAs, not
+    contract wallets.
+
+  Results come in three plain-language kinds: *key not exposed yet*, *key
+  exposed (an EOA that has sent transactions)*, and *smart contract wallet*.
+  Every result states clearly that **exposed does not mean broken** and that
+  **no action is needed today**.
+
+- **Path chooser** — five ways to prepare, shown as cards:
+  1. *Do it myself* (migration wizard) — coming soon
+  2. *Walk me through it* (AI-guided) — coming soon
+  3. *Not yet — keep me safe meanwhile* — **live today** (guidance plus a
+     clearly-labeled, UI-only alert sign-up placeholder)
+  4. *Bring someone I trust* (co-signer / recovery) — coming soon
+  5. *I run an organization* (contract & admin-key scanner) — coming soon
+
+  Coming-soon pages describe what each path will do and the planned timeline
+  (testnet wizard targeted Q1 2027, mainnet targeted mid-2027 after an audit;
+  Base/Safe dates are targets, not commitments).
+
+- **Safety guide** — how to tell a real migration from a scam: real
+  migrations never ask for a seed phrase; check official sources only; the red
+  flags of fake "migrate now" schemes; what a genuine migration looks like.
+
+- **About** — mission (free, open source, nonprofit), links to official
+  sources (Base, Ethereum Foundation, Safe, NIST FIPS 203/204/205), and a
+  disclaimer that nothing here is financial or legal advice.
+
+A persistent banner on every page repeats the safety promise.
+
+## How the check works
+
+The check is pure read-only JSON-RPC, straight from your browser:
+
+| Lookup | RPC call | Meaning |
+| --- | --- | --- |
+| Transactions sent | `eth_getTransactionCount` | nonce > 0 ⇒ the public key has been revealed onchain |
+| Code at address | `eth_getCode` | code present ⇒ smart contract account (special case: a 23-byte `0xef0100…` EIP-7702 designator ⇒ still an EOA, key counts as exposed) |
+
+No wallet connection, no signing, no tracking, no backend — the app is a
+fully static site.
+
+## Running locally
+
+Requires Node.js 20+.
+
+```bash
+npm install
+npm run dev        # http://localhost:3000
+```
+
+Other scripts:
+
+```bash
+npm test           # unit tests for the check logic (mocked RPC, no network)
+npm run typecheck  # TypeScript
+npm run build      # static export to ./out — deployable to any static host
+```
+
+## Configuration
+
+Public, keyless RPC endpoints are used by default and can be overridden at
+build time (see `.env.example`):
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `NEXT_PUBLIC_ETH_RPC_URL` | `https://ethereum-rpc.publicnode.com` | Ethereum mainnet reads + ENS resolution |
+| `NEXT_PUBLIC_BASE_RPC_URL` | `https://mainnet.base.org` | Base mainnet reads |
+
+Because the site is static, these values are baked in at build time and
+visible to visitors — never put a secret API key in them.
+
+## Tech stack
+
+- [Next.js](https://nextjs.org/) 15 (App Router, `output: "export"` — pure
+  static site, deployable to any static/edge host)
+- TypeScript, React 19
+- [viem](https://viem.sh/) for JSON-RPC and ENS
+- Vitest for tests
+- Hand-written CSS (no UI framework) — neutral, original, accessible,
+  mobile-friendly design
+
+## Project principles
+
+- **Free and open source** (MIT) — see [LICENSE](./LICENSE).
+- **Nonprofit**: no token, no fees, no data collection.
+- **Read-only**: never connects to a wallet, never signs, never asks for
+  secrets, never holds funds.
+- **Calm**: exposed does not mean broken; nothing needs to happen today.
+
+## Disclaimer
+
+Educational information only — not financial, investment, legal, tax, or
+security advice. Timelines for Base, Safe, Ethereum, or this project are
+targets, not commitments. Software provided "as is" under the MIT license.
