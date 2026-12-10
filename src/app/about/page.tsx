@@ -7,7 +7,7 @@ export const metadata: Metadata = {
     "Quantum-Safe Switch is a free, open-source, nonprofit project helping people prepare for post-quantum cryptography on Base and Ethereum.",
 };
 
-const REPO_URL = "https://origin.cursor.com/git/chad-karl/tmp-f4ec5780d8ce0706";
+const REPO_URL = "https://origin.cursor.com/git/chad-karl/quantum-leap";
 
 export default function AboutPage() {
   return (

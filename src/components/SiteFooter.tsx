@@ -1,4 +1,4 @@
-const REPO_URL = "https://origin.cursor.com/git/chad-karl/tmp-f4ec5780d8ce0706";
+const REPO_URL = "https://origin.cursor.com/git/chad-karl/quantum-leap";
 
 export function SiteFooter() {
   return (
