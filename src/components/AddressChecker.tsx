@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { Explainer } from "@/components/Explainer";
 import { makeChainReaders, resolveEnsName } from "@/lib/chains";
 import {
   CHAIN_LABELS,
@@ -10,6 +11,7 @@ import {
   type CheckResult,
   type ChainStatus,
 } from "@/lib/check";
+import { SAMPLE_CHECKS, type SampleCheck } from "@/lib/samples";
 
 type CheckerState =
   | { phase: "idle" }
@@ -17,17 +19,10 @@ type CheckerState =
   | { phase: "error"; message: string }
   | { phase: "done"; result: CheckResult; ensName?: string };
 
-const EXAMPLES = [
-  { label: "vitalik.eth", value: "vitalik.eth" },
-  {
-    label: "a burn address (never sends)",
-    value: "0x000000000000000000000000000000000000dEaD",
-  },
-];
-
 export function AddressChecker() {
   const [input, setInput] = useState("");
   const [state, setState] = useState<CheckerState>({ phase: "idle" });
+  const [activeSample, setActiveSample] = useState<SampleCheck | null>(null);
 
   async function runCheck(raw: string) {
     const parsed = parseInput(raw);
@@ -96,6 +91,7 @@ export function AddressChecker() {
         className="checker-form"
         onSubmit={(event) => {
           event.preventDefault();
+          setActiveSample(null);
           void runCheck(input);
         }}
       >
@@ -113,28 +109,40 @@ export function AddressChecker() {
           spellCheck={false}
           placeholder="0x… or yourname.eth"
           value={input}
-          onChange={(event) => setInput(event.target.value)}
+          onChange={(event) => {
+            setInput(event.target.value);
+            setActiveSample(null);
+          }}
         />
         <button className="button" type="submit" disabled={loading}>
           {loading ? "Checking…" : "Check"}
         </button>
       </form>
-      <div className="checker-examples">
-        <span>Try an example:</span>
-        {EXAMPLES.map((example) => (
-          <button
-            key={example.value}
-            type="button"
-            className="example-chip"
-            onClick={() => {
-              setInput(example.value);
-              void runCheck(example.value);
-            }}
-          >
-            {example.label}
-          </button>
-        ))}
+
+      <div className="checker-samples">
+        <p className="checker-samples-label">
+          Not sure yet? Test it on a real public example first — nothing
+          connects to your wallet:
+        </p>
+        <div className="checker-samples-row">
+          {SAMPLE_CHECKS.map((sample) => (
+            <button
+              key={sample.id}
+              type="button"
+              className="sample-chip"
+              disabled={loading}
+              onClick={() => {
+                setActiveSample(sample);
+                setInput(sample.value);
+                void runCheck(sample.value);
+              }}
+            >
+              {sample.label}
+            </button>
+          ))}
+        </div>
       </div>
+
       <p className="checker-note">
         We look up two public facts on Ethereum mainnet and Base: how many
         transactions the address has sent, and whether it holds smart-contract
@@ -145,6 +153,14 @@ export function AddressChecker() {
         {state.phase === "error" && (
           <p className="checker-error" role="alert">
             {state.message}
+          </p>
+        )}
+        {(loading || state.phase === "done") && activeSample && (
+          <p className="sample-note" role="note">
+            <strong>Public example:</strong> you&rsquo;re checking{" "}
+            {activeSample.description}. This is the same read-only check
+            you can run on any address — nothing here is connected to your
+            wallet.
           </p>
         )}
         {state.phase === "done" && (
@@ -202,20 +218,71 @@ function ResultPanel({
           {result.address}
         </p>
 
+        {result.overall === "contract" ? (
+          <Explainer question="What does “smart contract account” mean?">
+            <p>
+              Instead of one key, this account is a small program stored on the
+              blockchain. The program decides who can approve payments — often
+              a team where, say, 2 of 3 people must agree (a
+              &ldquo;multisig&rdquo;, like Safe), or one person with extra
+              safety rules. Because the program can usually swap its approved
+              keys without moving any funds, these wallets may have an easier
+              path to quantum-safe keys later.
+            </p>
+          </Explainer>
+        ) : (
+          <Explainer question="What does “public key” mean?">
+            <p>
+              Think of your wallet as a mailbox. The <strong>public key</strong>{" "}
+              is like the mailbox&rsquo;s number — anyone can see it and drop
+              things in. The <strong>private key</strong> (the thing your seed
+              phrase guards) is the only key that opens the box. Your address
+              is a shortened fingerprint of the public key, and the full public
+              key only becomes visible the first time the address sends
+              something. Knowing a public key doesn&rsquo;t let anyone take
+              anything today — the quantum-safe switch is about keeping it that
+              way far into the future.
+            </p>
+          </Explainer>
+        )}
+
         <h4>What we found, chain by chain</h4>
         <div className="chain-rows">
           {result.chains.map((chain) => (
             <ChainRow key={chain.chain} status={chain} />
           ))}
         </div>
+        <Explainer question="What is this “transactions sent” number?">
+          <p>
+            Every account has a public counter of how many transactions it has
+            sent — technically called its &ldquo;nonce&rdquo;. We read that
+            counter (and nothing else) because it answers one question: has
+            this address ever signed and sent anything? Zero means never, so
+            the key is still hidden. One or more means yes, so the public key
+            is visible onchain.
+          </p>
+        </Explainer>
 
         {delegated && (
-          <p>
-            This address uses a newer feature (EIP-7702) that lets a regular
-            wallet borrow smart-account abilities. It is still a regular
-            wallet, and because turning that feature on publishes a signature,
-            its key counts as exposed.
-          </p>
+          <>
+            <p>
+              This address uses a newer feature (EIP-7702) that lets a regular
+              wallet borrow smart-account abilities. It is still a regular
+              wallet, and because turning that feature on publishes a
+              signature, its key counts as exposed.
+            </p>
+            <Explainer question="What is EIP-7702?">
+              <p>
+                EIP-7702 is a 2025 Ethereum upgrade that lets a regular wallet
+                temporarily borrow smart-wallet conveniences — like doing
+                several steps in one go, or letting an app cover the network
+                fee. Many wallets switch it on automatically, so it&rsquo;s
+                common and not a problem. One side effect: turning it on
+                publishes a signature, which reveals the wallet&rsquo;s public
+                key — the same thing sending a first transaction would do.
+              </p>
+            </Explainer>
+          </>
         )}
 
         <h4>What this means for you</h4>

@@ -806,6 +806,275 @@ code {
   font-size: 0.95rem;
 }
 
+/* ---------- 30-second strip ---------- */
+
+.strip {
+  margin-top: 0.5rem;
+}
+
+.strip-card {
+  border-top: 3px solid var(--accent);
+}
+
+/* ---------- Mini-guide ---------- */
+
+.mini-guide {
+  max-width: 46rem;
+  margin: 0 auto;
+}
+
+.mini-guide-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  width: 100%;
+  text-align: left;
+  font-family: var(--font);
+  font-size: 1rem;
+  background: var(--accent-soft);
+  color: var(--ink);
+  border: 1.5px solid #c4e2d9;
+  border-radius: var(--radius);
+  padding: 0.9rem 1.25rem;
+  cursor: pointer;
+  min-height: 48px;
+}
+
+.mini-guide-toggle:hover {
+  border-color: var(--accent);
+}
+
+.mini-guide-toggle-title {
+  font-weight: 700;
+}
+
+.mini-guide-toggle-hint {
+  color: var(--muted);
+  font-size: 0.9rem;
+  flex: 1 1 auto;
+}
+
+.mini-guide-chevron {
+  flex: none;
+  margin-left: auto;
+  transition: transform 0.15s ease;
+  color: var(--accent-dark);
+}
+
+.mini-guide-chevron.open {
+  transform: rotate(180deg);
+}
+
+.mini-guide-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: none;
+  border-radius: 0 0 var(--radius) var(--radius);
+  padding: 1.25rem 1.5rem 1.5rem;
+  box-shadow: var(--shadow);
+}
+
+.mini-guide-progress {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-dark);
+  margin: 0 0 0.5rem;
+}
+
+.mini-guide-dots {
+  display: inline-flex;
+  gap: 0.3rem;
+}
+
+.mini-guide-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--line);
+}
+
+.mini-guide-dot.active {
+  background: var(--accent);
+}
+
+.mini-guide-nav {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 1.25rem;
+}
+
+.mini-guide-skip {
+  background: none;
+  border: none;
+  font-family: var(--font);
+  font-size: 0.92rem;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+  padding: 0.5rem;
+  margin-left: auto;
+}
+
+.mini-guide-skip:hover {
+  color: var(--ink);
+}
+
+.key-visual {
+  display: flex;
+  align-items: stretch;
+  gap: 0.75rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 1.1rem 0;
+}
+
+.key-visual-box {
+  flex: 1 1 10rem;
+  max-width: 14rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  text-align: center;
+  border-radius: 10px;
+  padding: 0.9rem 1rem;
+  font-size: 0.92rem;
+}
+
+.key-visual-box.hidden-key {
+  background: var(--ok-bg);
+  border: 1px solid var(--ok-line);
+  color: var(--ok-ink);
+}
+
+.key-visual-box.visible-key {
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-line);
+  color: var(--warn-ink);
+}
+
+.key-visual-vs {
+  align-self: center;
+  font-weight: 700;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ---------- Sample checks ---------- */
+
+.checker-samples {
+  margin-top: 0.9rem;
+}
+
+.checker-samples-label {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin: 0 0 0.5rem;
+}
+
+.checker-samples-row {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.sample-chip {
+  font-family: var(--font);
+  font-size: 0.92rem;
+  font-weight: 600;
+  background: var(--accent-soft);
+  border: 1.5px solid #c4e2d9;
+  border-radius: 99px;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  color: var(--accent-dark);
+  min-height: 40px;
+}
+
+.sample-chip:hover {
+  border-color: var(--accent);
+  background: #d8ece5;
+}
+
+.sample-chip:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.sample-note {
+  margin-top: 1rem;
+  background: var(--accent-soft);
+  border: 1px solid #c4e2d9;
+  border-radius: 10px;
+  padding: 0.7rem 1rem;
+  font-size: 0.92rem;
+}
+
+/* ---------- Inline explainers ---------- */
+
+.explainer {
+  margin: 0.6rem 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fafbfc;
+  font-size: 0.93rem;
+}
+
+.explainer summary {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  cursor: pointer;
+  padding: 0.55rem 0.9rem;
+  font-weight: 600;
+  color: var(--accent-dark);
+  list-style: none;
+  border-radius: 10px;
+  min-height: 40px;
+}
+
+.explainer summary::-webkit-details-marker {
+  display: none;
+}
+
+.explainer summary::after {
+  content: "+";
+  margin-left: auto;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.explainer[open] summary::after {
+  content: "–";
+}
+
+.explainer summary:hover {
+  background: var(--accent-soft);
+}
+
+.explainer[open] summary {
+  border-bottom: 1px solid var(--line);
+  border-radius: 10px 10px 0 0;
+}
+
+.explainer-body {
+  padding: 0.6rem 0.9rem 0.8rem;
+  color: var(--ink);
+}
+
+.explainer-body p {
+  margin: 0.3rem 0;
+}
+
 /* ---------- Helpers ---------- */
 
 .visually-hidden {
