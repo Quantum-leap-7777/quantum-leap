@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { AddressChecker } from "@/components/AddressChecker";
+import { MiniGuide } from "@/components/MiniGuide";
 import { PathCards } from "@/components/PathCards";
 
 export default function HomePage() {
@@ -19,6 +20,43 @@ export default function HomePage() {
           <span className="pill">No wallet connection</span>
           <span className="pill">Never asks for your keys</span>
         </div>
+      </section>
+
+      <section className="section strip" aria-labelledby="strip-heading">
+        <h2 id="strip-heading" className="center">
+          What&rsquo;s happening? The 30-second version
+        </h2>
+        <div className="card-grid">
+          <div className="mini-card strip-card">
+            <h3>What&rsquo;s changing</h3>
+            <p>
+              Future quantum computers could eventually weaken the math
+              today&rsquo;s wallets use. So networks like Base and Ethereum are
+              adding newer, quantum-safe locks — the same calm upgrade the rest
+              of the internet is making.
+            </p>
+          </div>
+          <div className="mini-card strip-card">
+            <h3>Do I need to panic?</h3>
+            <p>
+              No. Nothing is broken today, no funds are at risk right now, and
+              no urgent action is needed. Anyone who says otherwise to rush you
+              is trying to scam you.
+            </p>
+          </div>
+          <div className="mini-card strip-card">
+            <h3>What this tool does</h3>
+            <p>
+              Lets you check any public address safely — without connecting a
+              wallet — and then helps you prepare at your own pace, with free
+              guidance and, later, step-by-step tools.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" aria-label="Mini-guide for newcomers">
+        <MiniGuide />
       </section>
 
       <section className="section" aria-labelledby="check-heading">
