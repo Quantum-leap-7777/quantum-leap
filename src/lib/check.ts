@@ -61,13 +61,14 @@ export interface CheckResult {
   overall: AccountKind | "unknown";
 }
 
-const EIP_7702_PREFIX = "0xef0100";
+export const EIP_7702_PREFIX = "0xef0100";
+export const EIP_7702_CODE_BYTE_LENGTH = 23;
 
 export function isEip7702Designator(code: `0x${string}` | undefined): boolean {
   return (
     typeof code === "string" &&
     code.toLowerCase().startsWith(EIP_7702_PREFIX) &&
-    code.length === 2 + 23 * 2 // 0x + 23 bytes
+    code.length === 2 + EIP_7702_CODE_BYTE_LENGTH * 2 // 0x + 23 bytes
   );
 }
 

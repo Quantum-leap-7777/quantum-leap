@@ -1,0 +1,138 @@
+# Quantum-Safe Switch — full context
+
+Quantum-Safe Switch is a free, open-source (MIT), nonprofit, static website. It helps ordinary people and small organizations prepare for the move to post-quantum cryptography on Base and Ethereum, in plain language.
+
+It has no backend, no accounts, and no tracking. The quick check runs in the visitor's browser against public JSON-RPC endpoints. It never connects a wallet, never signs, never asks for a seed phrase or private key, and never holds funds.
+
+Persistent promise, shown on every page: "We will never ask for your seed phrase or private key, and we never hold your funds."
+
+## What "exposed" means
+
+An Ethereum-style address is a fingerprint of a public key. The full public key is published when the account signs something onchain — typically the first transaction it sends. A future large quantum computer might be able to derive a private key from a public key. No such computer exists today.
+
+So:
+
+- **Exposed does not mean broken.** Nearly every active wallet has an exposed key. Today's computers cannot take funds from it.
+- **No action is needed today.** The switch to quantum-safe accounts is preparation, not an emergency.
+- Anyone who says otherwise to rush you, especially anyone who asks for a seed phrase, is running a scam.
+
+## Exact check algorithm
+
+Inputs: a `0x` address (40 hex digits; checksums are normalized) or an ENS name such as `name.eth`.
+
+ENS names are resolved on Ethereum mainnet only, via the public Ethereum RPC (viem `getEnsAddress`). An unknown name is an error, not a verdict. Resolution does not happen on Base.
+
+Then, for each chain, two read-only calls are made in parallel:
+
+| Chain | chainId | Default public RPC (no API key) | Override |
+| --- | --- | --- | --- |
+| Ethereum mainnet | 1 | `https://ethereum-rpc.publicnode.com` | `NEXT_PUBLIC_ETH_RPC_URL` |
+| Base mainnet | 8453 | `https://mainnet.base.org` | `NEXT_PUBLIC_BASE_RPC_URL` |
+
+RPC methods, and only these:
+
+1. `eth_getTransactionCount(address, "latest")` — the nonce, the count of transactions the account has sent.
+2. `eth_getCode(address, "latest")` — bytecode at the address, or empty.
+
+Per-chain classification, in this order:
+
+1. If code is present and is an EIP-7702 designator, the kind is `exposed-eoa` and `isDelegatedEoa` is true. A designator is exactly 23 bytes and starts with `0xef0100` (the prefix plus a 20-byte address). The account is still an externally owned account. Publishing the delegation revealed a signature, so the key counts as exposed even when the nonce is 0. Do not classify this as a contract wallet.
+2. Otherwise, if code is present (anything other than empty or `0x`), the kind is `contract`. This is a smart contract account, for example a Safe. Its quantum-readiness depends on its owners or signers, not on this address alone.
+3. Otherwise, if the nonce is greater than 0, the kind is `exposed-eoa`. The account has sent at least one transaction, so its public key is visible onchain.
+4. Otherwise the kind is `fresh`. The address has never sent a transaction on that chain, so the public key has not been revealed there. It stays hidden only until the address sends (or publishes a signature, including an EIP-7702 delegation).
+
+If a chain's RPC call fails, that chain is reported as failed and is left out of the overall verdict. The other chain is still used.
+
+Overall verdict, across the chains that succeeded:
+
+- Every chain failed: `unknown` (shown to the visitor as "try again", not as a verdict about the address).
+- Any chain is `contract`: overall `contract`.
+- Else any chain is `exposed-eoa`: overall `exposed-eoa`.
+- Else: overall `fresh`.
+
+A single exposure on either chain is enough for `exposed-eoa`. A contract on either chain outranks exposure, because the guidance that matters is "check the signers".
+
+The check cannot see offchain signatures, or a seed phrase shared with a different address that has already sent transactions. A `fresh` result is not a guarantee that the underlying key is secret everywhere.
+
+## The three result kinds, in plain language
+
+- `fresh` — key not exposed yet. The address has not sent a transaction on either chain. Receiving funds does not reveal the key. Sending one does.
+- `exposed-eoa` — key exposed. An ordinary wallet that has sent transactions (or enabled an EIP-7702 delegation). Normal, not broken, nothing to do today. When migration tools exist, this is the kind of address they are for.
+- `contract` — smart contract wallet. Look at the signer keys. Many smart accounts can rotate keys without moving funds, which may make a later migration easier.
+
+Every result repeats: exposed does not mean broken, and no action is needed today.
+
+## Sample public addresses
+
+These are well-known public examples. Checking them connects nothing to the visitor's wallet.
+
+- Fresh: `0x000000000000000000000000000000000000dEaD` — a burn address that receives and does not send. Expected kind `fresh` when its nonce is 0 and it has no code.
+- Exposed: `vitalik.eth` (resolves to `0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045`). A very active wallet. Expected kind `exposed-eoa`. It currently also carries an EIP-7702 delegation on both chains; that must still be classified as `exposed-eoa`, not `contract`.
+- Contract: `0x849D52316331967b6fF1198e5E32A0eB168D039d` — the Gnosis DAO treasury, a Safe. Expected kind `contract`.
+
+## URL interface
+
+`/?address=<address-or-ens>` populates the checker and runs this algorithm immediately. Example: `/?address=vitalik.eth`.
+
+The result panel includes a collapsed-by-default "Machine-readable JSON" disclosure. The JSON object has:
+
+- `tool`: "Quantum-Safe Switch"
+- `spec`: "/agent-spec.json"
+- `input`: the string that was checked
+- `ensName`: the ENS name, or null
+- `resolvedAddress`: checksummed `0x` address
+- `verdict`: `fresh`, `exposed-eoa`, `contract`, or `unknown`
+- `verdictLabel`: a short plain-language label
+- `chains`: one entry per chain with `chain`, `chainId`, `ok`, `nonce`, `hasCode`, `isDelegatedEoa`, `kind`, `error`
+- `checkedAt`: ISO timestamp
+- `safetyReminder`: the exposed-does-not-mean-broken reminder
+
+Stable hooks for a browser-driving agent: `data-agent-role` values `address-input`, `check-submit`, `sample-check` (with `data-sample-id` of `fresh`, `exposed`, or `safe`), `check-result` (with `data-verdict`), and `machine-json`. The result region is also an `aria-live="polite"` container.
+
+## Five paths
+
+1. **Do it myself** (`/paths/do-it-myself/`) — a self-serve migration wizard. Coming soon. Creates and verifies a quantum-safe destination before anything moves, estimates costs, explains each signature, supports a small test transfer, and never holds funds or asks for keys. Testnet wizard targeted Q1 2027. Mainnet targeted mid-2027, after an independent audit.
+2. **Walk me through it** (`/paths/walk-me-through/`) — the same migration with a patient plain-language guide. Coming soon. The guide cannot access a wallet, keys, or funds. Same timeline.
+3. **Not yet — keep me safe meanwhile** (`/paths/keep-me-safe/`) — live today. Guidance, not a migration:
+   - An address keeps its key hidden only until it sends its first transaction or publishes a signature. Receiving does not reveal the key.
+   - Use a separate everyday address for spending, and quieter addresses for long-term holdings.
+   - If you use a Safe or other smart wallet, the account depends on the signers' keys. Check each signer. Remove old devices and departed people. Smart accounts can usually rotate keys without moving funds.
+   - The near-term threat is scams, not quantum computers.
+   - Follow official channels only.
+   - An email sign-up for a future "post-quantum support is live" alert is shown and clearly labeled coming soon. The form stores nothing and sends nothing. It will only ever ask for an email address.
+4. **Bring someone I trust** (`/paths/bring-someone/`) — coming soon. A co-signer or recovery contact (family, friend, advisor) with limited powers: they can approve or recover, and cannot spend alone.
+5. **I run an organization** (`/paths/organizations/`) — coming soon. A read-only scanner for contracts, upgrade admins, multisig owners, and nested Safes, producing a plain-language readiness report. It never takes custody or asks for keys.
+
+Base and Safe dates are targets, not commitments. Confirm anything important on base.org and safe.global.
+
+## Doing a migration safely
+
+A real migration:
+
+- Never asks for a seed phrase or private key, for any reason, on any screen.
+- Is announced publicly, months ahead, on official sites the person visits themselves (bookmarks, not search ads or links in messages).
+- Does not use a deadline, a countdown, a DM, or a surprise "support" agent.
+- Is open source and independently audited, and can be practiced on a testnet.
+- Leaves the person in control: they sign ordinary transactions in their own wallet. Nobody else holds the funds mid-flight.
+- Starts by creating and verifying the new account, not by parking funds somewhere else.
+
+Fake "migrate now" red flags (any one is enough):
+
+- Manufactured urgency ("48 hours or your funds are lost").
+- The message came to you (DM, email, text, popup, social reply).
+- It asks for a seed phrase or private key.
+- A support agent DMs first, or asks for remote-control software.
+- A blind signature, or an unlimited token approval "to migrate".
+- A bonus, airdrop, or giveaway for migrating quickly.
+- A QR code to "sync" the wallet.
+
+Official sources to trust:
+
+- Base: https://base.org
+- Ethereum Foundation: https://ethereum.org and https://blog.ethereum.org and the roadmap at https://ethereum.org/en/roadmap/
+- Safe: https://safe.global
+- NIST post-quantum standards: FIPS 203 (ML-KEM) https://csrc.nist.gov/pubs/fips/203/final , FIPS 204 (ML-DSA) https://csrc.nist.gov/pubs/fips/204/final , FIPS 205 (SLH-DSA) https://csrc.nist.gov/pubs/fips/205/final
+
+## What this project is not
+
+Not financial, investment, legal, tax, or security advice. No token, no fees, no data sales. Software is provided "as is" under the MIT license. The repository is private to its owner on Origin until they share it; the in-site source link points at that repository.

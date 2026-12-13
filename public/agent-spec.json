@@ -1,0 +1,124 @@
+{
+  "name": "Quantum-Safe Switch",
+  "description": "Free, open-source, nonprofit, read-only web app that checks whether a public Ethereum or Base address has revealed its key onchain, and explains how to prepare for post-quantum cryptography without panic.",
+  "identity": {
+    "free": true,
+    "openSource": true,
+    "license": "MIT",
+    "nonprofit": true,
+    "staticSite": true,
+    "backend": false,
+    "tracking": false
+  },
+  "safety": {
+    "readOnly": true,
+    "walletConnection": false,
+    "signing": false,
+    "asksForSeedPhraseOrPrivateKey": false,
+    "holdsFunds": false,
+    "exposedDoesNotMeanBroken": true,
+    "urgentActionNeededToday": false,
+    "reminder": "Exposed does not mean broken and no action is needed today. Quantum-Safe Switch is read-only: it never asks for seed phrases or private keys, and it never holds funds. Real migrations are announced by official sources and never rush you."
+  },
+  "chains": [
+    {
+      "key": "ethereum",
+      "name": "Ethereum mainnet",
+      "chainId": 1,
+      "defaultRpcUrl": "https://ethereum-rpc.publicnode.com",
+      "rpcUrlEnv": "NEXT_PUBLIC_ETH_RPC_URL",
+      "ensResolution": true
+    },
+    {
+      "key": "base",
+      "name": "Base mainnet",
+      "chainId": 8453,
+      "defaultRpcUrl": "https://mainnet.base.org",
+      "rpcUrlEnv": "NEXT_PUBLIC_BASE_RPC_URL",
+      "ensResolution": false
+    }
+  ],
+  "rpcMethods": ["eth_getTransactionCount", "eth_getCode"],
+  "eip7702": {
+    "prefix": "0xef0100",
+    "codeByteLength": 23,
+    "classification": "exposed-eoa",
+    "rule": "Bytecode that is exactly 23 bytes and starts with 0xef0100 is an EIP-7702 delegation designator. The account is still an EOA. Classify it as exposed-eoa with isDelegatedEoa true, even when the nonce is 0. Do not classify it as a contract."
+  },
+  "verdicts": [
+    {
+      "kind": "fresh",
+      "label": "key not exposed yet (never sent a transaction)"
+    },
+    {
+      "kind": "exposed-eoa",
+      "label": "key exposed (an EOA that has signed onchain)"
+    },
+    {
+      "kind": "contract",
+      "label": "smart contract wallet (depends on its signers)"
+    }
+  ],
+  "overallPrecedence": ["contract", "exposed-eoa", "fresh"],
+  "unknownVerdict": "unknown (every chain lookup failed)",
+  "samples": [
+    {
+      "id": "fresh",
+      "label": "Try a fresh wallet",
+      "value": "0x000000000000000000000000000000000000dEaD",
+      "expectedKind": "fresh"
+    },
+    {
+      "id": "exposed",
+      "label": "Try an exposed wallet",
+      "value": "vitalik.eth",
+      "expectedKind": "exposed-eoa"
+    },
+    {
+      "id": "safe",
+      "label": "Try a Safe smart wallet",
+      "value": "0x849D52316331967b6fF1198e5E32A0eB168D039d",
+      "expectedKind": "contract"
+    }
+  ],
+  "queryInterface": {
+    "path": "/",
+    "parameter": "address",
+    "pattern": "/?address=<address-or-ens>",
+    "example": "/?address=vitalik.eth",
+    "accepts": ["0x address", "ENS name"],
+    "behavior": "Populates the checker and runs the read-only check immediately. Nothing connects to a wallet."
+  },
+  "resultJson": {
+    "disclosure": "details[data-agent-role=machine-json]",
+    "collapsedByDefault": true,
+    "fields": [
+      "tool",
+      "spec",
+      "input",
+      "ensName",
+      "resolvedAddress",
+      "verdict",
+      "verdictLabel",
+      "chains",
+      "checkedAt",
+      "safetyReminder"
+    ]
+  },
+  "agentHooks": {
+    "addressInput": "[data-agent-role=address-input]",
+    "submit": "[data-agent-role=check-submit]",
+    "sample": "[data-agent-role=sample-check]",
+    "result": "[data-agent-role=check-result]",
+    "verdictAttribute": "data-verdict",
+    "machineJson": "[data-agent-role=machine-json]"
+  },
+  "documents": {
+    "llms": "/llms.txt",
+    "llmsFull": "/llms-full.txt",
+    "spec": "/agent-spec.json",
+    "wellKnown": "/.well-known/agent.json",
+    "robots": "/robots.txt",
+    "sitemap": "/sitemap.xml"
+  }
+}

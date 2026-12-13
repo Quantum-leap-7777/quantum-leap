@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Explainer } from "@/components/Explainer";
+import { getAddressFromQuery, resultToAgentJson } from "@/lib/agent";
 import { makeChainReaders, resolveEnsName } from "@/lib/chains";
 import {
   CHAIN_LABELS,
@@ -17,12 +18,29 @@ type CheckerState =
   | { phase: "idle" }
   | { phase: "loading" }
   | { phase: "error"; message: string }
-  | { phase: "done"; result: CheckResult; ensName?: string };
+  | {
+      phase: "done";
+      result: CheckResult;
+      ensName?: string;
+      input: string;
+      checkedAt: string;
+    };
 
 export function AddressChecker() {
   const [input, setInput] = useState("");
   const [state, setState] = useState<CheckerState>({ phase: "idle" });
   const [activeSample, setActiveSample] = useState<SampleCheck | null>(null);
+
+  useEffect(() => {
+    // Static export has no server request object. The query string is read
+    // once in the browser so /?address=<addr-or-ens> runs the check on open.
+    const fromQuery = getAddressFromQuery(window.location.search);
+    if (!fromQuery) return;
+    setInput(fromQuery);
+    void runCheck(fromQuery);
+    // runCheck is stable for this mount: it only calls setState and imports.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   async function runCheck(raw: string) {
     const parsed = parseInput(raw);
@@ -66,7 +84,13 @@ export function AddressChecker() {
         });
         return;
       }
-      setState({ phase: "done", result, ensName });
+      setState({
+        phase: "done",
+        result,
+        ensName,
+        input: raw.trim(),
+        checkedAt: new Date().toISOString(),
+      });
     } catch {
       setState({
         phase: "error",
@@ -89,6 +113,7 @@ export function AddressChecker() {
       </p>
       <form
         className="checker-form"
+        data-agent-role="check-form"
         onSubmit={(event) => {
           event.preventDefault();
           setActiveSample(null);
@@ -100,6 +125,7 @@ export function AddressChecker() {
         </label>
         <input
           id="address-input"
+          data-agent-role="address-input"
           className="checker-input"
           type="text"
           inputMode="text"
@@ -114,7 +140,12 @@ export function AddressChecker() {
             setActiveSample(null);
           }}
         />
-        <button className="button" type="submit" disabled={loading}>
+        <button
+          className="button"
+          type="submit"
+          data-agent-role="check-submit"
+          disabled={loading}
+        >
           {loading ? "Checking…" : "Check"}
         </button>
       </form>
@@ -130,6 +161,8 @@ export function AddressChecker() {
               key={sample.id}
               type="button"
               className="sample-chip"
+              data-agent-role="sample-check"
+              data-sample-id={sample.id}
               disabled={loading}
               onClick={() => {
                 setActiveSample(sample);
@@ -164,7 +197,12 @@ export function AddressChecker() {
           </p>
         )}
         {state.phase === "done" && (
-          <ResultPanel result={state.result} ensName={state.ensName} />
+          <ResultPanel
+            result={state.result}
+            ensName={state.ensName}
+            input={state.input}
+            checkedAt={state.checkedAt}
+          />
         )}
       </div>
     </div>
@@ -195,20 +233,29 @@ const HEADLINES = {
 function ResultPanel({
   result,
   ensName,
+  input,
+  checkedAt,
 }: {
   result: CheckResult;
   ensName?: string;
+  input: string;
+  checkedAt: string;
 }) {
   if (result.overall === "unknown") return null;
   const headline = HEADLINES[result.overall];
   const delegated = result.chains.some((c) => c.ok && c.isDelegatedEoa);
 
   return (
-    <section className={`result ${headline.className}`} aria-label="Check result">
+    <section
+      className={`result ${headline.className}`}
+      aria-label="Check result"
+      data-agent-role="check-result"
+      data-verdict={result.overall}
+    >
       <div className="result-headline">
         <ResultIcon kind={result.overall} />
         <div>
-          <h3>{headline.title}</h3>
+          <h3 data-agent-role="verdict">{headline.title}</h3>
           <p>{headline.summary}</p>
         </div>
       </div>
@@ -296,8 +343,61 @@ function ResultPanel({
           popup, or anyone asking for your seed phrase.{" "}
           <Link href="/safety/">Read the safety guide</Link>.
         </div>
+        <MachineJson
+          result={result}
+          input={input}
+          ensName={ensName}
+          checkedAt={checkedAt}
+        />
       </div>
     </section>
+  );
+}
+
+function MachineJson({
+  result,
+  input,
+  ensName,
+  checkedAt,
+}: {
+  result: CheckResult;
+  input: string;
+  ensName?: string;
+  checkedAt: string;
+}) {
+  const text = JSON.stringify(
+    resultToAgentJson(result, { input, ensName, now: new Date(checkedAt) }),
+    null,
+    2,
+  );
+  const [copied, setCopied] = useState(false);
+
+  return (
+    <details className="machine-json" data-agent-role="machine-json">
+      <summary>Machine-readable JSON</summary>
+      <div className="machine-json-body">
+        <p>
+          The same result, as stable JSON for scripts and agents. It contains
+          no secrets.
+        </p>
+        <button
+          type="button"
+          className="button secondary"
+          data-agent-role="copy-json"
+          onClick={() => {
+            void navigator.clipboard.writeText(text).then(
+              () => setCopied(true),
+              () => setCopied(false),
+            );
+          }}
+        >
+          {copied ? "Copied" : "Copy JSON"}
+        </button>
+        <pre data-agent-role="result-json">
+          <code>{text}</code>
+        </pre>
+      </div>
+    </details>
   );
 }
 

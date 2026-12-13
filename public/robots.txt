@@ -1,0 +1,11 @@
+# Quantum-Safe Switch — static site, no tracking, no accounts.
+# Agent index: /llms.txt
+# Full context for agents: /llms-full.txt
+# Machine-readable check spec: /agent-spec.json and /.well-known/agent.json
+# Absolute URLs below use NEXT_PUBLIC_SITE_URL. When that variable is unset,
+# the placeholder host https://quantum-safe-switch.example is used (see .env.example).
+
+User-agent: *
+Allow: /
+
+Sitemap: https://quantum-safe-switch.example/sitemap.xml
