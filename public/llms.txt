@@ -1,0 +1,41 @@
+# Quantum-Safe Switch
+
+> A free, open-source, nonprofit web app that helps ordinary people and small organizations get ready for post-quantum (quantum-safe) cryptography on Base and Ethereum. Every check is read-only: no wallet connection, no signing, no backend, no tracking.
+
+Quantum-Safe Switch never asks for a seed phrase or private key, and it never holds funds. An address whose key is exposed is not broken, and no urgent action is needed today. Anyone demanding an immediate migration or a seed phrase is a scam.
+
+## Safety invariants
+
+- Read-only. The site never connects a wallet, never asks for a signature, and never transmits a secret.
+- Never asks for a seed phrase or private key. Never holds funds.
+- Exposed does not mean broken. No computer that exists today can take funds from an exposed address.
+- No urgent action is needed today. Real migrations are announced by official sources, months ahead, and never arrive as a DM or a countdown.
+- Dates mentioned for Base, Safe, or this project are targets, not commitments.
+- This is educational information, not financial or legal advice.
+
+## Routes
+
+- [Quick check](/): paste a public address or ENS name, or open `/?address=<addr-or-ens>`. Reports whether the key is exposed on Ethereum mainnet and Base, and whether the address is a smart contract account.
+- [Choose your path](/paths/): five paths. One is live; four are previews.
+- [Do it myself](/paths/do-it-myself/): coming-soon migration wizard. Testnet targeted Q1 2027, mainnet mid-2027 after an audit.
+- [Walk me through it](/paths/walk-me-through/): coming-soon AI-guided migration. Same timeline.
+- [Not yet — keep me safe meanwhile](/paths/keep-me-safe/): live guidance. A fresh address keeps its key hidden only until it sends. UI-only email alert placeholder, clearly labeled coming soon, stores nothing.
+- [Bring someone I trust](/paths/bring-someone/): coming-soon co-signer and recovery path.
+- [I run an organization](/paths/organizations/): coming-soon contract and admin-key scanner.
+- [Safety guide](/safety/): how a real migration behaves, and how to spot fake "migrate now" scams.
+- [About](/about/): free, open source (MIT), nonprofit, official sources, disclaimer.
+
+## Query interface
+
+Open `/?address=<0x-address-or-ens>` (for example `/?address=vitalik.eth`). The quick check fills the input and runs immediately. The check stays read-only. Nothing connects to the visitor's wallet.
+
+Sample public examples, also available as buttons: a fresh burn address `0x000000000000000000000000000000000000dEaD`, an exposed wallet `vitalik.eth`, and the Gnosis DAO Safe `0x849D52316331967b6fF1198e5E32A0eB168D039d`.
+
+Verdict kinds used in code and in the result JSON are exactly `fresh`, `exposed-eoa`, and `contract`.
+
+## For agents
+
+- [Full plain-language context, including the check algorithm](/llms-full.txt)
+- [Machine-readable check specification](/agent-spec.json)
+- [Well-known agent card (same specification)](/.well-known/agent.json)
+- Each result panel includes a collapsed "Machine-readable JSON" disclosure with the structured result.

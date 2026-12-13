@@ -83,9 +83,31 @@ build time (see `.env.example`):
 | --- | --- | --- |
 | `NEXT_PUBLIC_ETH_RPC_URL` | `https://ethereum-rpc.publicnode.com` | Ethereum mainnet reads + ENS resolution |
 | `NEXT_PUBLIC_BASE_RPC_URL` | `https://mainnet.base.org` | Base mainnet reads |
+| `NEXT_PUBLIC_SITE_URL` | `https://quantum-safe-switch.example` | Absolute URL used in `robots.txt`, `sitemap.xml`, and JSON-LD. The default is a documented placeholder, not a real host — set this when you deploy. No trailing slash. |
 
 Because the site is static, these values are baked in at build time and
-visible to visitors — never put a secret API key in them.
+visible to visitors — never put a secret API key in them. `robots.txt` and
+`sitemap.xml` are rewritten from `src/lib/routes.json` by
+`scripts/generate-static-meta.mjs` before tests and before `next build`.
+
+## Agent accessibility
+
+The site stays a pure static export. These files are for crawlers and AI
+agents; nothing about them adds a backend or tracking.
+
+| URL | What it is |
+| --- | --- |
+| `/llms.txt` | Short Markdown index: what the project is, safety invariants, every route, and the query interface |
+| `/llms-full.txt` | Full plain-Markdown context, including the exact JSON-RPC check algorithm |
+| `/agent-spec.json` | Machine-readable check spec (chains, RPC methods, EIP-7702 rule, verdict kinds, samples) |
+| `/.well-known/agent.json` | The same specification |
+| `/robots.txt` | `User-agent: *` / `Allow: /`, plus the sitemap and a pointer to `/llms.txt` |
+| `/sitemap.xml` | Every static page |
+| `/?address=<addr-or-ens>` | Opens the quick check and runs it. Example: `/?address=vitalik.eth` |
+
+Each result panel has a collapsed **Machine-readable JSON** disclosure (with
+Copy JSON) and stable `data-agent-role` hooks on the input, submit button,
+sample buttons, and verdict.
 
 ## Tech stack
 

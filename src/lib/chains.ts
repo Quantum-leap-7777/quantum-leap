@@ -7,10 +7,13 @@ import type { ChainKey, ChainReader } from "./check";
  * Public, keyless RPC endpoints. Both can be overridden at build time via
  * environment variables (see .env.example). Everything here is read-only.
  */
+export const DEFAULT_ETH_RPC_URL = "https://ethereum-rpc.publicnode.com";
+export const DEFAULT_BASE_RPC_URL = "https://mainnet.base.org";
+
 export const ETH_RPC_URL =
-  process.env.NEXT_PUBLIC_ETH_RPC_URL || "https://ethereum-rpc.publicnode.com";
+  process.env.NEXT_PUBLIC_ETH_RPC_URL || DEFAULT_ETH_RPC_URL;
 export const BASE_RPC_URL =
-  process.env.NEXT_PUBLIC_BASE_RPC_URL || "https://mainnet.base.org";
+  process.env.NEXT_PUBLIC_BASE_RPC_URL || DEFAULT_BASE_RPC_URL;
 
 function ethereumClient() {
   return createPublicClient({

@@ -3,6 +3,35 @@ import "./globals.css";
 import { SafetyBanner } from "@/components/SafetyBanner";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { SITE_URL } from "@/lib/site";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      name: "Quantum-Safe Switch",
+      url: SITE_URL,
+      description:
+        "A free, open-source, nonprofit, read-only tool that helps people prepare for post-quantum cryptography on Base and Ethereum.",
+    },
+    {
+      "@type": "WebApplication",
+      name: "Quantum-Safe Switch",
+      url: SITE_URL,
+      applicationCategory: "EducationalApplication",
+      operatingSystem: "Any",
+      isAccessibleForFree: true,
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "USD",
+      },
+      description:
+        "Free, open-source, nonprofit educational tool for post-quantum readiness on Base and Ethereum. Read-only: it never connects a wallet, never asks for a seed phrase or private key, and never holds funds.",
+    },
+  ],
+};
 
 export const metadata: Metadata = {
   title: {
@@ -27,6 +56,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
         <a className="skip-link" href="#main">
           Skip to main content
         </a>

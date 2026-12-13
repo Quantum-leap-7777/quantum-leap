@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://quantum-safe-switch.example/</loc>
+  </url>
+  <url>
+    <loc>https://quantum-safe-switch.example/paths/</loc>
+  </url>
+  <url>
+    <loc>https://quantum-safe-switch.example/paths/do-it-myself/</loc>
+  </url>
+  <url>
+    <loc>https://quantum-safe-switch.example/paths/walk-me-through/</loc>
+  </url>
+  <url>
+    <loc>https://quantum-safe-switch.example/paths/keep-me-safe/</loc>
+  </url>
+  <url>
+    <loc>https://quantum-safe-switch.example/paths/bring-someone/</loc>
+  </url>
+  <url>
+    <loc>https://quantum-safe-switch.example/paths/organizations/</loc>
+  </url>
+  <url>
+    <loc>https://quantum-safe-switch.example/safety/</loc>
+  </url>
+  <url>
+    <loc>https://quantum-safe-switch.example/about/</loc>
+  </url>
+</urlset>
