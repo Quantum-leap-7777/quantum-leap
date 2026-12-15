@@ -1,0 +1,117 @@
+import { ArticleView } from "@/i18n/ArticleView";
+import { RichText } from "@/i18n/RichText";
+import { getMessages } from "@/i18n/messages";
+import type { Locale } from "@/i18n/locales";
+import { pathForLocale } from "@/i18n/locales";
+import { AddressChecker } from "@/components/AddressChecker";
+import { ComingSoon } from "@/components/ComingSoon";
+import { MiniGuide } from "@/components/MiniGuide";
+import { NotifySignup } from "@/components/NotifySignup";
+import { PathCards } from "@/components/PathCards";
+import { Walkthrough } from "@/components/Walkthrough";
+import Link from "next/link";
+
+export function HomePage({ locale }: { locale: Locale }) {
+  const m = getMessages(locale);
+  return (
+    <>
+      <section className="hero">
+        <p className="eyebrow">{m.home.eyebrow}</p>
+        <h1>{m.home.title}</h1>
+        <p className="lead">{m.home.lead}</p>
+      </section>
+      <section className="section strip" aria-labelledby="strip-heading">
+        <h2 id="strip-heading" className="center">
+          {m.home.stripTitle}
+        </h2>
+        <div className="card-grid">
+          {m.home.strip.map((item) => (
+            <div className="mini-card strip-card" key={item}>
+              <p>{item}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+      <section className="section" aria-label={m.mini.toggle}>
+        <MiniGuide />
+      </section>
+      <section className="section" aria-labelledby="check-heading">
+        <AddressChecker />
+      </section>
+      <section className="section" aria-labelledby="how-heading">
+        <h2 id="how-heading" className="center">
+          {m.home.looksTitle}
+        </h2>
+        <p className="section-intro center">
+          <RichText locale={locale} text={m.home.looksBody} />
+        </p>
+        <p className="center">
+          <Link href={pathForLocale("/faq/#elsewhere", locale)}>{m.home.elsewhere}</Link>
+        </p>
+      </section>
+      <section className="section" aria-labelledby="paths-heading">
+        <h2 id="paths-heading" className="center">
+          {m.home.pathsTitle}
+        </h2>
+        <p className="section-intro center">{m.home.pathsLead}</p>
+        <PathCards />
+      </section>
+      <section className="section">
+        <div className="callout neutral">
+          <h3>{m.home.scamTitle}</h3>
+          <p>
+            <RichText locale={locale} text={m.home.scamBody} />
+          </p>
+        </div>
+      </section>
+    </>
+  );
+}
+
+export function PathsPage({ locale }: { locale: Locale }) {
+  const m = getMessages(locale).paths.index;
+  return (
+    <article className="page">
+      <h1>{m.title}</h1>
+      <p className="lead">{m.lead}</p>
+      <PathCards />
+    </article>
+  );
+}
+
+export function FaqPage({ locale }: { locale: Locale }) {
+  return <ArticleView article={getMessages(locale).faq} locale={locale} />;
+}
+
+export function SafetyPage({ locale }: { locale: Locale }) {
+  return <ArticleView article={getMessages(locale).safety} locale={locale} />;
+}
+
+export function AboutPage({ locale }: { locale: Locale }) {
+  return <ArticleView article={getMessages(locale).about} locale={locale} />;
+}
+
+export function KeepPage({ locale }: { locale: Locale }) {
+  return (
+    <ArticleView
+      article={getMessages(locale).keep}
+      locale={locale}
+      signup={<NotifySignup />}
+    />
+  );
+}
+
+export function WalkPage() {
+  return <Walkthrough />;
+}
+
+export function SoonPage({
+  locale,
+  which,
+}: {
+  locale: Locale;
+  which: "doItMyself" | "bring" | "org";
+}) {
+  const copy = getMessages(locale).soon[which];
+  return <ComingSoon title={copy.title} lead={copy.lead} features={copy.features} />;
+}

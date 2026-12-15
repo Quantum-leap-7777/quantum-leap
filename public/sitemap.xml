@@ -1,33 +1,123 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://quantum-safe-switch.example/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quantum-safe-switch.example/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://quantum-safe-switch.example/es/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://quantum-safe-switch.example/zh/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://quantum-safe-switch.example/hi/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://quantum-safe-switch.example/ar/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://quantum-safe-switch.example/pt/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://quantum-safe-switch.example/fr/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://quantum-safe-switch.example/ja/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quantum-safe-switch.example/" />
   </url>
   <url>
     <loc>https://quantum-safe-switch.example/paths/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quantum-safe-switch.example/paths/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://quantum-safe-switch.example/es/paths/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://quantum-safe-switch.example/zh/paths/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://quantum-safe-switch.example/hi/paths/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://quantum-safe-switch.example/ar/paths/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://quantum-safe-switch.example/pt/paths/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://quantum-safe-switch.example/fr/paths/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://quantum-safe-switch.example/ja/paths/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quantum-safe-switch.example/paths/" />
   </url>
   <url>
     <loc>https://quantum-safe-switch.example/paths/do-it-myself/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quantum-safe-switch.example/paths/do-it-myself/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://quantum-safe-switch.example/es/paths/do-it-myself/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://quantum-safe-switch.example/zh/paths/do-it-myself/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://quantum-safe-switch.example/hi/paths/do-it-myself/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://quantum-safe-switch.example/ar/paths/do-it-myself/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://quantum-safe-switch.example/pt/paths/do-it-myself/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://quantum-safe-switch.example/fr/paths/do-it-myself/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://quantum-safe-switch.example/ja/paths/do-it-myself/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quantum-safe-switch.example/paths/do-it-myself/" />
   </url>
   <url>
     <loc>https://quantum-safe-switch.example/paths/walk-me-through/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quantum-safe-switch.example/paths/walk-me-through/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://quantum-safe-switch.example/es/paths/walk-me-through/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://quantum-safe-switch.example/zh/paths/walk-me-through/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://quantum-safe-switch.example/hi/paths/walk-me-through/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://quantum-safe-switch.example/ar/paths/walk-me-through/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://quantum-safe-switch.example/pt/paths/walk-me-through/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://quantum-safe-switch.example/fr/paths/walk-me-through/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://quantum-safe-switch.example/ja/paths/walk-me-through/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quantum-safe-switch.example/paths/walk-me-through/" />
   </url>
   <url>
     <loc>https://quantum-safe-switch.example/paths/keep-me-safe/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quantum-safe-switch.example/paths/keep-me-safe/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://quantum-safe-switch.example/es/paths/keep-me-safe/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://quantum-safe-switch.example/zh/paths/keep-me-safe/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://quantum-safe-switch.example/hi/paths/keep-me-safe/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://quantum-safe-switch.example/ar/paths/keep-me-safe/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://quantum-safe-switch.example/pt/paths/keep-me-safe/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://quantum-safe-switch.example/fr/paths/keep-me-safe/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://quantum-safe-switch.example/ja/paths/keep-me-safe/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quantum-safe-switch.example/paths/keep-me-safe/" />
   </url>
   <url>
     <loc>https://quantum-safe-switch.example/paths/bring-someone/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quantum-safe-switch.example/paths/bring-someone/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://quantum-safe-switch.example/es/paths/bring-someone/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://quantum-safe-switch.example/zh/paths/bring-someone/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://quantum-safe-switch.example/hi/paths/bring-someone/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://quantum-safe-switch.example/ar/paths/bring-someone/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://quantum-safe-switch.example/pt/paths/bring-someone/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://quantum-safe-switch.example/fr/paths/bring-someone/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://quantum-safe-switch.example/ja/paths/bring-someone/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quantum-safe-switch.example/paths/bring-someone/" />
   </url>
   <url>
     <loc>https://quantum-safe-switch.example/paths/organizations/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quantum-safe-switch.example/paths/organizations/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://quantum-safe-switch.example/es/paths/organizations/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://quantum-safe-switch.example/zh/paths/organizations/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://quantum-safe-switch.example/hi/paths/organizations/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://quantum-safe-switch.example/ar/paths/organizations/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://quantum-safe-switch.example/pt/paths/organizations/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://quantum-safe-switch.example/fr/paths/organizations/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://quantum-safe-switch.example/ja/paths/organizations/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quantum-safe-switch.example/paths/organizations/" />
   </url>
   <url>
     <loc>https://quantum-safe-switch.example/safety/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quantum-safe-switch.example/safety/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://quantum-safe-switch.example/es/safety/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://quantum-safe-switch.example/zh/safety/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://quantum-safe-switch.example/hi/safety/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://quantum-safe-switch.example/ar/safety/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://quantum-safe-switch.example/pt/safety/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://quantum-safe-switch.example/fr/safety/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://quantum-safe-switch.example/ja/safety/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quantum-safe-switch.example/safety/" />
   </url>
   <url>
     <loc>https://quantum-safe-switch.example/faq/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quantum-safe-switch.example/faq/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://quantum-safe-switch.example/es/faq/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://quantum-safe-switch.example/zh/faq/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://quantum-safe-switch.example/hi/faq/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://quantum-safe-switch.example/ar/faq/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://quantum-safe-switch.example/pt/faq/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://quantum-safe-switch.example/fr/faq/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://quantum-safe-switch.example/ja/faq/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quantum-safe-switch.example/faq/" />
   </url>
   <url>
     <loc>https://quantum-safe-switch.example/about/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quantum-safe-switch.example/about/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://quantum-safe-switch.example/es/about/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://quantum-safe-switch.example/zh/about/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://quantum-safe-switch.example/hi/about/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://quantum-safe-switch.example/ar/about/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://quantum-safe-switch.example/pt/about/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://quantum-safe-switch.example/fr/about/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://quantum-safe-switch.example/ja/about/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quantum-safe-switch.example/about/" />
   </url>
 </urlset>

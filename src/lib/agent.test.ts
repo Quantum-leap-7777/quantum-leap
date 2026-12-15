@@ -269,5 +269,10 @@ describe("robots.txt and sitemap.xml", () => {
     }
     const locs = sitemap.match(/<loc>/g) ?? [];
     expect(locs).toHaveLength(ROUTES.length);
+    expect(sitemap).toContain('hreflang="x-default"');
+    expect(sitemap).toContain('hreflang="ar"');
+    expect(sitemap).toContain('hreflang="zh-Hans"');
+    expect(sitemap).toContain('hreflang="pt-BR"');
+    expect(sitemap).toContain(`${SITE_URL}/es/faq/`);
   });
 });

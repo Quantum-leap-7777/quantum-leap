@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { Walkthrough } from "@/components/Walkthrough";
+import { WalkPage } from "@/views/pages";
+import { en } from "@/i18n/messages/en";
 
 export const metadata: Metadata = {
-  title: "Walk me through it",
-  description:
-    "A calm, seven-step tour for a first visit. Learn what is changing, check an address without connecting a wallet, and leave knowing there is no rush.",
+  title: en.walk.metaTitle,
+  description: en.walk.metaDescription,
 };
 
-export default function WalkMeThroughPage() {
-  return <Walkthrough />;
+export default function Page() {
+  return <WalkPage />;
 }

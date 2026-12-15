@@ -114,6 +114,16 @@
     "verdictAttribute": "data-verdict",
     "machineJson": "[data-agent-role=machine-json]"
   },
+  "languages": [
+    { "code": "en", "hrefLang": "en", "name": "English", "dir": "ltr", "path": "/" },
+    { "code": "es", "hrefLang": "es", "name": "Español", "dir": "ltr", "path": "/es/" },
+    { "code": "zh", "hrefLang": "zh-Hans", "name": "中文（简体）", "dir": "ltr", "path": "/zh/" },
+    { "code": "hi", "hrefLang": "hi", "name": "हिन्दी", "dir": "ltr", "path": "/hi/" },
+    { "code": "ar", "hrefLang": "ar", "name": "العربية", "dir": "rtl", "path": "/ar/" },
+    { "code": "pt", "hrefLang": "pt-BR", "name": "Português (Brasil)", "dir": "ltr", "path": "/pt/" },
+    { "code": "fr", "hrefLang": "fr", "name": "Français", "dir": "ltr", "path": "/fr/" },
+    { "code": "ja", "hrefLang": "ja", "name": "日本語", "dir": "ltr", "path": "/ja/" }
+  ],
   "documents": {
     "llms": "/llms.txt",
     "llmsFull": "/llms-full.txt",
