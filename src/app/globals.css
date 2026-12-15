@@ -1168,6 +1168,111 @@ code {
   text-align: center;
 }
 
+/* ---------- Walk me through ---------- */
+
+.walk-live {
+  background: var(--ok-bg);
+  border-color: var(--ok-line);
+  color: var(--ok-ink);
+}
+
+.walk-progress ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  list-style: none;
+  margin: 0 0 1.25rem;
+  padding: 0;
+}
+
+.walk-step-jump {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0.7rem;
+  border-radius: var(--button-radius);
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.walk-step-jump[aria-current="step"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.walk-count {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent-dark);
+}
+
+.walk-panel h2:focus {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+
+.walk-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.walk-nav .button:disabled {
+  cursor: not-allowed;
+}
+
+.walk-branch {
+  margin: 0.9rem 0;
+  padding: 0.9rem 1rem;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.walk-branch.is-yours {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.walk-yours {
+  display: inline-block;
+  margin-left: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--accent-dark);
+}
+
+.walk-panel .checker-card {
+  margin: 1rem 0;
+  max-width: none;
+}
+
+@media (max-width: 640px) {
+  .walk-nav {
+    flex-direction: column;
+  }
+
+  .walk-nav .button {
+    width: 100%;
+  }
+
+  .walk-nav .button:disabled {
+    cursor: not-allowed;
+  }
+}
+
 @media (max-width: 640px) {
   .site-header-inner {
     justify-content: center;
@@ -1188,7 +1293,8 @@ code {
   }
 
   .path-card,
-  .mini-guide-chevron {
+  .mini-guide-chevron,
+  .walk-step-jump {
     transition: none;
   }
 }

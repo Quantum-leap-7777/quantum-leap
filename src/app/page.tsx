@@ -71,11 +71,11 @@ export default function HomePage() {
           <div className="mini-card">
             <h3>Has the key been revealed?</h3>
             <p>
-              An address is a fingerprint of your public key. The full key is
-              only published when the address <em>sends</em> its first
-              transaction. We check the public &ldquo;transactions sent&rdquo;
-              counter on Ethereum and Base — if it&rsquo;s above zero, the key
-              is visible onchain.
+              An address is a fingerprint of your public key. We look at the
+              public &ldquo;transactions sent&rdquo; counter on Ethereum and
+              Base. If it is above zero, the key is visible there. Other
+              networks, or a message you signed, can show the key too. That
+              is okay.
             </p>
           </div>
           <div className="mini-card">
@@ -104,7 +104,7 @@ export default function HomePage() {
         </h2>
         <p className="section-intro center" style={{ margin: "0 auto" }}>
           Different people need different kinds of help. Pick the one that
-          sounds like you — one is live today, the rest are previews of
+          sounds like you — two are live today, and the rest are previews of
           what&rsquo;s coming.
         </p>
         <PathCards />

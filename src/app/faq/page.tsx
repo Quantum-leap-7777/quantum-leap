@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "FAQ",
   description:
-    "Plain-language answers: passkey smart wallets are still elliptic-curve accounts, deploy a multisig before you fund it, and what hardware wallets do and do not protect.",
+    "Plain-language answers: a key can be visible outside Ethereum and Base, passkey wallets still use today's math, deploy a wallet before you fund it, and what hardware wallets do and do not protect.",
 };
 
 export default function FaqPage() {
@@ -314,12 +314,115 @@ export default function FaqPage() {
         </p>
       </section>
 
+      <section className="content-section" id="elsewhere">
+        <h2>Could my key be visible somewhere else?</h2>
+        <p>
+          The quick check only looks at two networks: Ethereum and Base.
+        </p>
+        <p>
+          If it says your key is not visible, this address has not sent a
+          transaction on those two. The check does not look at every place
+          this wallet may have been used. That is okay.{" "}
+          <strong>Exposed does not mean broken.</strong> There is no rush.
+        </p>
+        <p>
+          Think of your address as a mailbox number. People can see the
+          number. The key that opens the mailbox stays hidden until you use
+          the wallet in a way that shows the key. Sending on Ethereum or Base
+          is one way. It is not the only way.
+        </p>
+        <h3>Other networks</h3>
+        <p>
+          The same wallet address often works on other networks too. Examples
+          are Arbitrum, Optimism, Polygon, BNB Chain, and Avalanche. If you
+          sent a transaction on one of those, the key is already visible.
+          That is normal for a wallet you have used. Nothing is broken.
+        </p>
+        <h3>Messages and approvals you signed</h3>
+        <p>
+          Signing can show the key too, even if you never sent a transaction.
+          A signature is like a stamp with your name pressed into it. Anyone
+          who has that stamp can work out the public key.{" "}
+          <a
+            href="https://ethereum.org/developers/docs/accounts/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Ethereum&rsquo;s account guide
+          </a>{" "}
+          says other people can take a signature and derive the public key
+          from it. That does not let them take your funds today.
+        </p>
+        <p>
+          On the network, a tool named{" "}
+          <a
+            href="https://docs.soliditylang.org/en/latest/units-and-global-variables.html#mathematical-and-cryptographic-functions"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            ecrecover
+          </a>{" "}
+          uses the signature to recover the address that belongs to that
+          public key.
+        </p>
+        <p>You might have signed without noticing. Common examples:</p>
+        <ul>
+          <li>
+            Logging in with &ldquo;Sign in with Ethereum.&rdquo; That is a
+            signed message, described in{" "}
+            <a
+              href="https://eips.ethereum.org/EIPS/eip-4361"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              EIP-4361
+            </a>
+            .
+          </li>
+          <li>
+            Approving a token with a signed &ldquo;permit&rdquo; (
+            <a
+              href="https://eips.ethereum.org/EIPS/eip-2612"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              EIP-2612
+            </a>
+            ). The permit uses the token&rsquo;s own counter, not the
+            &ldquo;transactions sent&rdquo; counter this check reads. Someone
+            else can submit it. Your address can still look unused.
+          </li>
+          <li>
+            A Permit2 signature.{" "}
+            <a
+              href="https://docs.uniswap.org/contracts/permit2/overview"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Permit2
+            </a>{" "}
+            is a contract many apps use so you can approve spending with a
+            signature. That signature can show the key, even before anyone
+            uses it on a network.
+          </li>
+        </ul>
+        <div className="callout good">
+          <p>
+            You do not need to remember these names. If this wallet has signed
+            something, or has been used on another network, the key may
+            already be visible. That is okay. Nothing is broken, and there is
+            no rush. This site will never ask for your seed phrase or private
+            key. You do not need either one to learn this.
+          </p>
+        </div>
+      </section>
+
       <section className="content-section">
         <h2>Where to go next</h2>
         <ul>
           <li>
             <Link href="/">Check an address</Link> — read-only, on Ethereum and
-            Base.
+            Base only. A quiet result there does not cover every network.
           </li>
           <li>
             <Link href="/paths/keep-me-safe/">Keep me safe meanwhile</Link> —

@@ -39,7 +39,7 @@ Per-chain classification, in this order:
 1. If code is present and is an EIP-7702 designator, the kind is `exposed-eoa` and `isDelegatedEoa` is true. A designator is exactly 23 bytes and starts with `0xef0100` (the prefix plus a 20-byte address). The account is still an externally owned account. Publishing the delegation revealed a signature, so the key counts as exposed even when the nonce is 0. Do not classify this as a contract wallet.
 2. Otherwise, if code is present (anything other than empty or `0x`), the kind is `contract`. This is a smart contract account, for example a Safe. Its quantum-readiness depends on its owners or signers, not on this address alone.
 3. Otherwise, if the nonce is greater than 0, the kind is `exposed-eoa`. The account has sent at least one transaction, so its public key is visible onchain.
-4. Otherwise the kind is `fresh`. The address has never sent a transaction on that chain, so the public key has not been revealed there. It stays hidden only until the address sends (or publishes a signature, including an EIP-7702 delegation).
+4. Otherwise the kind is `fresh`. The address has never sent a transaction on that chain, so a transaction on that chain has not revealed the public key. This does not look at other networks or at signatures that never became a transaction from this address.
 
 If a chain's RPC call fails, that chain is reported as failed and is left out of the overall verdict. The other chain is still used.
 
@@ -52,11 +52,19 @@ Overall verdict, across the chains that succeeded:
 
 A single exposure on either chain is enough for `exposed-eoa`. A contract on either chain outranks exposure, because the guidance that matters is "check the signers".
 
-The check cannot see offchain signatures, or a seed phrase shared with a different address that has already sent transactions. A `fresh` result is not a guarantee that the underlying key is secret everywhere.
+The check only looks at Ethereum and Base. It cannot see other networks that use the same address (for example Arbitrum, Optimism, Polygon, BNB Chain, or Avalanche), and it cannot see signatures that never became a transaction from this address. A signature lets anyone derive the public key. Ethereum's account guide says others can take a signature and derive the public key (https://ethereum.org/developers/docs/accounts/). Solidity's `ecrecover` recovers the address associated with that public key from the signature (https://docs.soliditylang.org/en/latest/units-and-global-variables.html#mathematical-and-cryptographic-functions).
+
+Examples that can reveal the key while the transaction count on Ethereum and Base stays at zero:
+
+- EIP-2612 permit: a secp256k1 signature that sets a token allowance. It uses the token's own nonce, not the account nonce. Any address can submit it (https://eips.ethereum.org/EIPS/eip-2612). The EIP's security notes refer to the ecrecover precompile.
+- Permit2: Uniswap's contract for signature-based token transfers and time-bound allowances (https://docs.uniswap.org/contracts/permit2/overview). The signature is the same kind of stamp.
+- Sign-in with Ethereum (EIP-4361): an off-chain login message signed by the account (https://eips.ethereum.org/EIPS/eip-4361).
+
+A `fresh` result is not a guarantee that the key is secret everywhere. Exposed does not mean broken. The check also cannot see a seed phrase shared with a different address that has already sent transactions.
 
 ## The three result kinds, in plain language
 
-- `fresh` — key not exposed yet. The address has not sent a transaction on either chain. Receiving funds does not reveal the key. Sending one does.
+- `fresh` — key not visible on Ethereum or Base. The address has not sent a transaction on either chain. Receiving funds does not reveal the key. Sending one does, and so can another network or a signature, as above.
 - `exposed-eoa` — key exposed. An ordinary wallet that has sent transactions (or enabled an EIP-7702 delegation). Normal, not broken, nothing to do today. When migration tools exist, this is the kind of address they are for.
 - `contract` — smart contract wallet. Look at the signer keys. Many smart accounts can rotate keys without moving funds, which may make a later migration easier.
 
@@ -92,7 +100,7 @@ Stable hooks for a browser-driving agent: `data-agent-role` values `address-inpu
 ## Five paths
 
 1. **Do it myself** (`/paths/do-it-myself/`) — a self-serve migration wizard. Coming soon. Creates and verifies a quantum-safe destination before anything moves, estimates costs, explains each signature, supports a small test transfer, and never holds funds or asks for keys. Testnet wizard targeted Q1 2027. Mainnet targeted mid-2027, after an independent audit.
-2. **Walk me through it** (`/paths/walk-me-through/`) — the same migration with a patient plain-language guide. Coming soon. The guide cannot access a wallet, keys, or funds. Same timeline.
+2. **Walk me through it** (`/paths/walk-me-through/`) — live today. A seven-step plain-language tour for a first visit: what is changing, how to copy an address without sharing a seed phrase, the read-only check, what each result means, safe habits now, what happens later, and a placeholder for a future alert. Progress is saved in the browser's localStorage only. No tracking, no wallet connection, no seed phrase. "Bring someone I trust" stays coming soon and is linked from the guide. The migration wizard itself is still coming soon (testnet targeted Q1 2027, mainnet targeted mid-2027 after an audit).
 3. **Not yet — keep me safe meanwhile** (`/paths/keep-me-safe/`) — live today. Guidance, not a migration:
    - An address keeps its key hidden only until it sends its first transaction or publishes a signature. Receiving does not reveal the key.
    - Use a separate everyday address for spending, and quieter addresses for long-term holdings.

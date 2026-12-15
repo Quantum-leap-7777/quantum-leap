@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   CHAIN_IDS,
+  FRESH_VERDICT_LIMITATION,
   SAFETY_REMINDER,
   VERDICT_LABELS,
   getAddressFromQuery,
@@ -135,7 +136,7 @@ describe("agent documents stay consistent with the check", () => {
     chains: { key: string; chainId: number; defaultRpcUrl: string }[];
     rpcMethods: string[];
     eip7702: { prefix: string; codeByteLength: number; classification: string };
-    verdicts: { kind: AccountKind; label: string }[];
+    verdicts: { kind: AccountKind; label: string; limitation?: string }[];
     samples: { id: string; label: string; value: string; expectedKind: string }[];
     queryInterface: { parameter: string; pattern: string };
     resultJson: { fields: string[] };
@@ -172,6 +173,8 @@ describe("agent documents stay consistent with the check", () => {
     for (const verdict of spec.verdicts) {
       expect(verdict.label).toBe(VERDICT_LABELS[verdict.kind]);
     }
+    const fresh = spec.verdicts.find((verdict) => verdict.kind === "fresh");
+    expect(fresh?.limitation).toBe(FRESH_VERDICT_LIMITATION);
     expect(spec.safety.reminder).toBe(SAFETY_REMINDER);
     expect(spec.samples).toEqual(
       SAMPLE_CHECKS.map(({ id, label, value, expectedKind }) => ({
@@ -240,6 +243,11 @@ describe("agent documents stay consistent with the check", () => {
     expect(full).toContain(
       "https://trezor.io/guides/trezor-devices/trezor-fundamentals/what-does-quantum-ready-mean",
     );
+    expect(full).toContain("https://eips.ethereum.org/EIPS/eip-2612");
+    expect(full).toContain("https://docs.uniswap.org/contracts/permit2/overview");
+    expect(full).toContain("https://ethereum.org/developers/docs/accounts/");
+    expect(full).toContain("ecrecover");
+    expect(full).toContain("only looks at Ethereum and Base");
   });
 });
 

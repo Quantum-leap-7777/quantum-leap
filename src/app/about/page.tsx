@@ -142,9 +142,10 @@ export default function AboutPage() {
         <h2>What phase 1 includes</h2>
         <ul>
           <li>
-            The <Link href="/">quick check</Link>: a read-only look at whether
-            an address&rsquo;s key is exposed on Ethereum and Base, and whether
-            it&rsquo;s a smart contract account.
+            The <Link href="/">quick check</Link>: a read-only look at Ethereum
+            and Base only. A quiet result there does not cover other networks
+            or messages you signed. It also says whether an address is a smart
+            contract account.
           </li>
           <li>
             The <Link href="/paths/keep-me-safe/">keep-me-safe guidance</Link>{" "}
@@ -155,12 +156,14 @@ export default function AboutPage() {
             migrations.
           </li>
           <li>
-            An <Link href="/faq/">FAQ</Link> on passkeys, deploying a wallet
-            before you fund it, and hardware wallets.
+            An <Link href="/faq/">FAQ</Link> on keys that may be visible
+            elsewhere, passkeys, deploying a wallet before you fund it, and
+            hardware wallets.
           </li>
           <li>
-            Previews of the four other <Link href="/paths/">paths</Link>, with
-            their planned timelines.
+            A <Link href="/paths/walk-me-through/">step-by-step tour</Link> for
+            a first visit, plus previews of the other three{" "}
+            <Link href="/paths/">paths</Link>.
           </li>
         </ul>
       </section>
