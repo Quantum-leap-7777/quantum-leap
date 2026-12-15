@@ -1,18 +1,24 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { RichText } from "@/i18n/RichText";
+import { getMessages } from "@/i18n/messages";
+import { localeFromPath, pathForLocale } from "@/i18n/locales";
 
 export default function NotFound() {
+  const pathname = usePathname() ?? "/";
+  const locale = localeFromPath(pathname) ?? "en";
+  const copy = getMessages(locale).notFound;
   return (
-    <div className="page center" style={{ padding: "3rem 0" }}>
-      <h1>Page not found</h1>
-      <p className="lead">
-        That page doesn&rsquo;t exist. If a link brought you here claiming you
-        need to &ldquo;migrate now&rdquo;, treat it with suspicion.
+    <article className="page">
+      <h1>{copy.title}</h1>
+      <p>
+        <RichText locale={locale} text={copy.body} />
       </p>
       <p>
-        <Link className="button" href="/">
-          Back to the quick check
-        </Link>
+        <Link href={pathForLocale("/", locale)}>{copy.home}</Link>
       </p>
-    </div>
+    </article>
   );
 }

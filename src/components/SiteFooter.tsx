@@ -1,69 +1,63 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { RichText } from "@/i18n/RichText";
+import { getMessages } from "@/i18n/messages";
+import { localeFromPath, pathForLocale } from "@/i18n/locales";
+
 const REPO_URL = "https://origin.cursor.com/git/chad-karl/quantum-leap";
 
 export function SiteFooter() {
+  const pathname = usePathname() ?? "/";
+  const locale = localeFromPath(pathname) ?? "en";
+  const messages = getMessages(locale);
+  const links = [
+    { href: pathForLocale("/", locale), label: messages.nav.check },
+    { href: pathForLocale("/paths/", locale), label: messages.nav.paths },
+    { href: pathForLocale("/safety/", locale), label: messages.nav.safety },
+    { href: pathForLocale("/faq/", locale), label: messages.nav.faq },
+    { href: pathForLocale("/about/", locale), label: messages.nav.about },
+  ];
+
   return (
     <footer className="site-footer">
       <div className="site-footer-inner">
         <div>
-          <h3>Quantum-Safe Switch</h3>
-          <p>
-            A free, open-source, nonprofit project helping people prepare
-            calmly for post-quantum cryptography on Base and Ethereum.
-          </p>
+          <h3>{messages.brand.name}</h3>
+          <p>{messages.footer.blurb}</p>
         </div>
         <div>
-          <h3>This site</h3>
+          <h3>{messages.footer.siteTitle}</h3>
           <ul>
-            <li>
-              <a href="/">Quick check</a>
-            </li>
-            <li>
-              <a href="/paths/">Choose your path</a>
-            </li>
-            <li>
-              <a href="/safety/">Safety guide</a>
-            </li>
-            <li>
-              <a href="/faq/">FAQ</a>
-            </li>
-            <li>
-              <a href="/about/">About</a>
-            </li>
+            {links.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href}>{item.label}</Link>
+              </li>
+            ))}
             <li>
               <a href={REPO_URL} rel="noopener noreferrer">
-                Source code
+                {messages.footer.sourceCode}
               </a>
             </li>
           </ul>
         </div>
         <div>
-          <h3>Official sources</h3>
+          <h3>{messages.footer.sourcesTitle}</h3>
           <ul>
             <li>
-              <a
-                href="https://base.org"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Base
+              <a href="https://base.org" target="_blank" rel="noopener noreferrer">
+                {messages.footer.sourceBase}
               </a>
             </li>
             <li>
-              <a
-                href="https://ethereum.org"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Ethereum Foundation
+              <a href="https://ethereum.org" target="_blank" rel="noopener noreferrer">
+                {messages.footer.sourceEthereum}
               </a>
             </li>
             <li>
-              <a
-                href="https://safe.global"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Safe
+              <a href="https://safe.global" target="_blank" rel="noopener noreferrer">
+                {messages.footer.sourceSafe}
               </a>
             </li>
             <li>
@@ -72,7 +66,7 @@ export function SiteFooter() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                NIST post-quantum standards
+                {messages.footer.sourceNist}
               </a>
             </li>
           </ul>
@@ -80,9 +74,7 @@ export function SiteFooter() {
       </div>
       <div className="footer-legal">
         <p>
-          MIT licensed. Educational information only — not financial, legal, or
-          security advice. We never ask for your seed phrase or private key,
-          and we never hold your funds.
+          <RichText locale={locale} text={messages.footer.legal} />
         </p>
       </div>
     </footer>

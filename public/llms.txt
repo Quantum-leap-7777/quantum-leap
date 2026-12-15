@@ -34,6 +34,10 @@ Sample public examples, also available as buttons: a fresh burn address `0x00000
 
 Verdict kinds used in code and in the result JSON are exactly `fresh`, `exposed-eoa`, and `contract`.
 
+## Languages
+
+English is the source of truth and lives at unprefixed URLs (`/`, `/faq/`). The same pages are also exported at `/en/`, `/es/`, `/zh/`, `/hi/`, `/ar/`, `/pt/`, `/fr/`, and `/ja/`. `zh` is Simplified Chinese (`zh-Hans`). `pt` is Brazilian Portuguese (`pt-BR`). Arabic pages are right to left. A visitor's choice is stored in localStorage only. There are no cookies and no analytics. Non-English pages are machine drafts awaiting native-speaker review. Result JSON stays in English.
+
 ## For agents
 
 - [Full plain-language context, including the check algorithm](/llms-full.txt)

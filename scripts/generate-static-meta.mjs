@@ -31,16 +31,42 @@ Allow: /
 Sitemap: ${siteUrl}/sitemap.xml
 `;
 
+const languages = [
+  ["en", ""],
+  ["es", "/es"],
+  ["zh-Hans", "/zh"],
+  ["hi", "/hi"],
+  ["ar", "/ar"],
+  ["pt-BR", "/pt"],
+  ["fr", "/fr"],
+  ["ja", "/ja"],
+];
+
+function localizedPath(route, prefix) {
+  if (!prefix) return route;
+  if (route === "/") return `${prefix}/`;
+  return `${prefix}${route}`;
+}
+
 const urls = routes
-  .map(
-    (route) => `  <url>
+  .map((route) => {
+    const alternates = languages
+      .map(
+        ([lang, prefix]) =>
+          `    <xhtml:link rel="alternate" hreflang="${lang}" href="${siteUrl}${localizedPath(route, prefix)}" />`,
+      )
+      .join("\n");
+    const xDefault = `    <xhtml:link rel="alternate" hreflang="x-default" href="${siteUrl}${route}" />`;
+    return `  <url>
     <loc>${siteUrl}${route}</loc>
-  </url>`,
-  )
+${alternates}
+${xDefault}
+  </url>`;
+  })
   .join("\n");
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urls}
 </urlset>
 `;

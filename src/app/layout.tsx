@@ -3,6 +3,8 @@ import "./globals.css";
 import { SafetyBanner } from "@/components/SafetyBanner";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { SkipLink, TranslationNotice } from "@/components/TranslationNotice";
+import { localeBootScript } from "@/i18n/locales";
 import { SITE_URL } from "@/lib/site";
 
 const jsonLd = {
@@ -54,7 +56,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: localeBootScript() }} />
+      </head>
       <body>
         <script
           type="application/ld+json"
@@ -62,9 +67,8 @@ export default function RootLayout({
             __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
           }}
         />
-        <a className="skip-link" href="#main">
-          Skip to main content
-        </a>
+        <SkipLink />
+        <TranslationNotice />
         <SafetyBanner />
         <SiteHeader />
         <main id="main" className="site-main">
