@@ -1,0 +1,58 @@
+# Before we go live
+
+This is a plain checklist for the people getting Quantum-Safe Switch ready. Do the steps in order. Do not skip the safety ones. The last step is the only one that puts the site on the public internet.
+
+The site stays read-only. It never asks for a seed phrase, recovery words, or a private key, and it never holds funds.
+
+## 1. Set up the community forum
+
+The Questions & answers page (`/qa/`) is a placeholder. The "Ask the community" button does nothing yet, and it must stay that way until this step is done.
+
+Use a hosted Discourse forum. Link out to it from this site. Do not embed the forum inside the page.
+
+- Turn off member-to-member private messages. Help stays in public posts, so everyone can check the advice.
+- Pin the seven community promises in every language we ship: English, Spanish, Simplified Chinese, Hindi, Arabic, Portuguese (Brazil), French, and Japanese. The English wording is in `src/i18n/messages/en.ts` under `qa.promises`.
+- Give real helpers a visible helper badge, and publish a helper list on this site. Helpers only reply in public.
+- Make a category for each language, so people can read in their own language.
+- Recruit two or three volunteer moderators who live in different time zones, so someone is around when a report comes in.
+
+When that is ready, replace the "Community coming soon" label and the disabled Ask button with a real link to the forum. The button must not be a link before then. The test in `src/components/AskCommunityButton.test.ts` checks that it has no `href`.
+
+## 2. Ask native speakers to review the translations
+
+Every language except English is a machine draft. The note is at the top of each file in `src/i18n/messages/`. How to edit a line is in [CONTRIBUTING-TRANSLATIONS.md](../CONTRIBUTING-TRANSLATIONS.md).
+
+Review Arabic and Japanese first. Then Spanish, Simplified Chinese, Hindi, Portuguese (Brazil), and French.
+
+## 3. Update the words after Ethereum's Hegotá scope
+
+Ethereum's Hegotá scope is due on December 17, 2026. After it is published, read it and update the pages that talk about what is changing and when. Do not guess dates. If a date is still a target, say that it is a target.
+
+## 4. Build the paths that are still previews
+
+Two paths are live today: Walk me through it, and Keep me safe meanwhile. These three are still previews:
+
+- Do it myself
+- Bring someone I trust
+- Organizations
+
+Build them only when the safety rules still hold: read-only, no seed phrase, no private key, no funds held here.
+
+## 5. Set the real site address
+
+`NEXT_PUBLIC_SITE_URL` still uses the placeholder `https://quantum-safe-switch.example`. Set it to the real address before you build for the public. No trailing slash. That address is written into `robots.txt`, `sitemap.xml`, and the page description for search tools. See the Configuration section in the [README](../README.md).
+
+## 6. Replace the keep-me-safe alerts signup
+
+The email box on Keep me safe meanwhile is a preview. It does not store an address and it does not send mail. Before launch, either wire it to a real list that only asks for an email, or take the box off the page. It must never ask for a wallet, a seed phrase, or a private key.
+
+## 7. Go live
+
+This is the last step. Do it only after the steps above are done.
+
+- Run `npm test`, `npm run typecheck`, and `npm run build`.
+- Check the safety banner on a page in every language.
+- Open `/qa/` and confirm the Ask button is either a real forum link or still disabled with no `href`.
+- Deploy the static `out/` folder to the host.
+
+Do not deploy before this checklist is done.

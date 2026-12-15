@@ -274,5 +274,8 @@ describe("robots.txt and sitemap.xml", () => {
     expect(sitemap).toContain('hreflang="zh-Hans"');
     expect(sitemap).toContain('hreflang="pt-BR"');
     expect(sitemap).toContain(`${SITE_URL}/es/faq/`);
+    expect(sitemap).toContain(`${SITE_URL}/qa/`);
+    expect(sitemap).toContain(`${SITE_URL}/es/qa/`);
+    expect(sitemap).toContain(`${SITE_URL}/ar/qa/`);
   });
 });

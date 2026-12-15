@@ -17,6 +17,7 @@ export function SiteFooter() {
     { href: pathForLocale("/paths/", locale), label: messages.nav.paths },
     { href: pathForLocale("/safety/", locale), label: messages.nav.safety },
     { href: pathForLocale("/faq/", locale), label: messages.nav.faq },
+    { href: pathForLocale("/qa/", locale), label: messages.nav.qa },
     { href: pathForLocale("/about/", locale), label: messages.nav.about },
   ];
 

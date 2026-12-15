@@ -114,6 +114,10 @@ Stable hooks for a browser-driving agent: `data-agent-role` values `address-inpu
 
 Base and Safe dates are targets, not commitments. Confirm anything important on base.org and safe.global.
 
+## Questions and answers
+
+Full page: `/qa/`, also at `/en/qa/`, `/es/qa/`, `/zh/qa/`, `/hi/qa/`, `/ar/qa/`, `/pt/qa/`, `/fr/qa/`, and `/ja/qa/`. The community forum is not open. "Ask the community" is a disabled button with `aria-disabled="true"` and no href. Until then, the page points to `/faq/` and `/paths/walk-me-through/`. House rules: be kind; real helpers never message first and never ask for recovery words, a seed phrase, or a private key; never share recovery words; help only in public posts; do not click links from strangers or connect a wallet or send money; exposed does not mean broken; report anything that feels off. Real helpers will have a visible badge and a public listing on this site, and they only reply in public.
+
 ## Passkeys, CREATE2, and hardware wallets
 
 Full page: `/faq/`. Exposed does not mean broken. None of this is an emergency, a product recommendation, or financial or legal advice.
