@@ -38,9 +38,10 @@ export default function KeepMeSafePage() {
           <p>
             <strong>Practical habit:</strong> for savings you won&rsquo;t touch
             for years, receive them at a fresh address and let it sit. Check
-            any address with the <Link href="/">quick check</Link> — if it says
-            &ldquo;key not exposed&rdquo;, sending from it is what would change
-            that.
+            any address with the <Link href="/">quick check</Link>. If it says
+            the key is not visible on Ethereum or Base, sending from it on
+            those networks is what would change that. Other networks, or a
+            message you signed, can show the key too. That is okay.
           </p>
         </div>
       </section>

@@ -19,9 +19,9 @@ export const PATHS: PathInfo[] = [
     slug: "walk-me-through",
     title: "Walk me through it",
     tagline:
-      "An AI guide that explains every step in plain language and checks your understanding before anything happens.",
-    status: "soon",
-    cta: "See what's planned",
+      "A calm, step-by-step tour for a first visit. No wallet to connect, no rush, and you can leave and come back.",
+    status: "live",
+    cta: "Start the guide",
   },
   {
     slug: "keep-me-safe",

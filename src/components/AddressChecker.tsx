@@ -9,10 +9,12 @@ import {
   CHAIN_LABELS,
   checkAddress,
   parseInput,
+  type AccountKind,
   type CheckResult,
   type ChainStatus,
 } from "@/lib/check";
 import { SAMPLE_CHECKS, type SampleCheck } from "@/lib/samples";
+import { FRESH_CHAIN_BADGE, FRESH_VERDICT } from "@/lib/verdictCopy";
 
 type CheckerState =
   | { phase: "idle" }
@@ -26,7 +28,12 @@ type CheckerState =
       checkedAt: string;
     };
 
-export function AddressChecker() {
+export function AddressChecker({
+  onResult,
+}: {
+  /** Called with the verdict after a successful read-only check. */
+  onResult?: (kind: AccountKind) => void;
+} = {}) {
   const [input, setInput] = useState("");
   const [state, setState] = useState<CheckerState>({ phase: "idle" });
   const [activeSample, setActiveSample] = useState<SampleCheck | null>(null);
@@ -91,6 +98,7 @@ export function AddressChecker() {
         input: raw.trim(),
         checkedAt: new Date().toISOString(),
       });
+      onResult?.(result.overall);
     } catch {
       setState({
         phase: "error",
@@ -106,10 +114,9 @@ export function AddressChecker() {
     <div className="card checker-card">
       <h2 id="check-heading">Check an address</h2>
       <p className="section-intro">
-        Paste any public address (or ENS name) to see whether its key has been
-        revealed onchain. The check is <strong>read-only</strong>: no wallet
-        connection, no signing, and we never ask for a seed phrase or private
-        key.
+        Paste any public address (or ENS name). We look only at Ethereum and
+        Base. The check is <strong>read-only</strong>: no wallet connection,
+        no signing, and we never ask for a seed phrase or private key.
       </p>
       <form
         className="checker-form"
@@ -212,9 +219,8 @@ export function AddressChecker() {
 const HEADLINES = {
   fresh: {
     className: "kind-fresh",
-    title: "This address hasn't revealed its key yet",
-    summary:
-      "It has never sent a transaction on Ethereum or Base, so its public key is still hidden behind a one-way fingerprint — a form of protection that holds up even against future quantum computers.",
+    title: FRESH_VERDICT.title,
+    summary: FRESH_VERDICT.summary,
   },
   "exposed-eoa": {
     className: "kind-exposed",
@@ -306,11 +312,25 @@ function ResultPanel({
               is like the mailbox&rsquo;s number — anyone can see it and drop
               things in. The <strong>private key</strong> (the thing your seed
               phrase guards) is the only key that opens the box. Your address
-              is a shortened fingerprint of the public key, and the full public
-              key only becomes visible the first time the address sends
-              something. Knowing a public key doesn&rsquo;t let anyone take
-              anything today — the quantum-safe switch is about keeping it that
+              is a shortened fingerprint of the public key. The full public
+              key can show up when the address sends a transaction, when it
+              signs a message, or when you use the same wallet on another
+              network. Knowing a public key doesn&rsquo;t let anyone take
+              anything today. The quantum-safe switch is about keeping it that
               way far into the future.
+            </p>
+          </Explainer>
+        )}
+
+        {result.overall === "fresh" && (
+          <Explainer question="Could my key be visible somewhere else?">
+            <p>
+              Yes, it might, and that is okay. This check only looks at
+              Ethereum and Base. If you used this same wallet on another
+              network, or signed a message or an approval, the key may already
+              be visible. <strong>Exposed does not mean broken.</strong> There
+              is no rush.{" "}
+              <Link href="/faq/#elsewhere">Read the plain-language note</Link>.
             </p>
           </Explainer>
         )}
@@ -428,21 +448,21 @@ function WhatItMeans({ kind }: { kind: "fresh" | "exposed-eoa" | "contract" }) {
     return (
       <ul>
         <li>
-          You can keep <strong>receiving</strong> funds here without revealing
-          the key — it stays hidden only until this address{" "}
-          <strong>sends its first transaction</strong>.
+          You can keep <strong>receiving</strong> funds here. On Ethereum and
+          Base, sending the first transaction is what would show the key.
         </li>
         <li>
-          This check can&rsquo;t see everything: if the address has signed
-          offchain messages, or shares a seed phrase with an address that has
-          sent transactions, its key may be exposed in other ways.
+          This check does not look at other networks, or at messages and
+          approvals you signed. If you have done those, the key may already be
+          visible. That is okay.{" "}
+          <Link href="/faq/#elsewhere">Why that can happen</Link>.
         </li>
         <li>
           See{" "}
           <Link href="/paths/keep-me-safe/">
             &ldquo;keep me safe meanwhile&rdquo;
           </Link>{" "}
-          for simple habits that preserve this head start.
+          for simple habits while you wait. There is no rush.
         </li>
       </ul>
     );
@@ -516,7 +536,7 @@ function ChainRow({ status }: { status: ChainStatus }) {
     ) : status.kind === "exposed-eoa" ? (
       <span className="chain-badge exposed">Key exposed</span>
     ) : (
-      <span className="chain-badge fresh">Key not exposed</span>
+      <span className="chain-badge fresh">{FRESH_CHAIN_BADGE}</span>
     );
   const detail =
     status.kind === "contract"

@@ -170,12 +170,13 @@ function StepKeys() {
         </div>
       </div>
       <p>
-        The full public key is only published the first time an address{" "}
-        <strong>sends</strong> something. And a <strong>visible key is not
-        unsafe today</strong> — nearly every active wallet has one. It only
-        matters for the long run, because a large future quantum computer might
-        work backwards from a public key. That's what networks are calmly
-        preparing for.
+        The full public key is published when an address{" "}
+        <strong>sends</strong> a transaction. A message you sign, or the same
+        wallet on another network, can show it too. A{" "}
+        <strong>visible key is not unsafe today</strong> — nearly every active
+        wallet has one. It only matters for the long run, because a large
+        future quantum computer might work backwards from a public key.
+        That&rsquo;s what networks are calmly preparing for.
       </p>
     </>
   );

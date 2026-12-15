@@ -1,6 +1,6 @@
 {
   "name": "Quantum-Safe Switch",
-  "description": "Free, open-source, nonprofit, read-only web app that checks whether a public Ethereum or Base address has revealed its key onchain, and explains how to prepare for post-quantum cryptography without panic.",
+  "description": "Free, open-source, nonprofit, read-only web app that checks whether a public address has revealed its key by sending a transaction on Ethereum or Base, and explains how to prepare for post-quantum cryptography without panic. A fresh result does not cover other networks or signatures.",
   "identity": {
     "free": true,
     "openSource": true,
@@ -48,7 +48,8 @@
   "verdicts": [
     {
       "kind": "fresh",
-      "label": "key not exposed yet (never sent a transaction)"
+      "label": "key not visible on Ethereum or Base (no transaction sent there)",
+      "limitation": "The quick check only looks at Ethereum and Base. The same key may already be visible from use on another network, or from a signature such as an EIP-2612 permit, a Permit2 signature, or a Sign-in with Ethereum message. A signature lets anyone derive the public key. A fresh verdict is not a guarantee the key is secret everywhere."
     },
     {
       "kind": "exposed-eoa",

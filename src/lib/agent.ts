@@ -19,10 +19,17 @@ export const SAFETY_REMINDER =
   "Exposed does not mean broken and no action is needed today. Quantum-Safe Switch is read-only: it never asks for seed phrases or private keys, and it never holds funds. Real migrations are announced by official sources and never rush you.";
 
 export const VERDICT_LABELS: Record<AccountKind, string> = {
-  fresh: "key not exposed yet (never sent a transaction)",
+  fresh: "key not visible on Ethereum or Base (no transaction sent there)",
   "exposed-eoa": "key exposed (an EOA that has signed onchain)",
   contract: "smart contract wallet (depends on its signers)",
 };
+
+/**
+ * Shown to agents next to the fresh verdict. The check does not look at
+ * other networks or at signatures that never became a transaction.
+ */
+export const FRESH_VERDICT_LIMITATION =
+  "The quick check only looks at Ethereum and Base. The same key may already be visible from use on another network, or from a signature such as an EIP-2612 permit, a Permit2 signature, or a Sign-in with Ethereum message. A signature lets anyone derive the public key. A fresh verdict is not a guarantee the key is secret everywhere.";
 
 /**
  * Extract the `address` parameter from a location search string.

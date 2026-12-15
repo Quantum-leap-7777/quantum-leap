@@ -11,21 +11,25 @@ cryptography on **Base** and **Ethereum** — in plain language, with no panic.
 
 - **Quick check** — paste any public EVM address or ENS name and find out, on
   Ethereum mainnet and Base:
-  - whether the address has ever sent a transaction (a nonce above zero means
-    its public key is exposed onchain);
+  - whether the address has ever sent a transaction on those two networks
+    (a nonce above zero means its public key is visible there). A fresh
+    result does not cover other networks, or messages and approvals the
+    wallet has signed;
   - whether it is a smart contract account (e.g. a Safe), whose
     quantum-readiness depends on its signers;
   - EIP-7702 delegated EOAs are recognized and treated as exposed EOAs, not
     contract wallets.
 
-  Results come in three plain-language kinds: *key not exposed yet*, *key
-  exposed (an EOA that has sent transactions)*, and *smart contract wallet*.
+  Results come in three plain-language kinds: *not visible on Ethereum or
+  Base*, *key exposed (an EOA that has sent transactions)*, and *smart
+  contract wallet*.
   Every result states clearly that **exposed does not mean broken** and that
   **no action is needed today**.
 
 - **Path chooser** — five ways to prepare, shown as cards:
   1. *Do it myself* (migration wizard) — coming soon
-  2. *Walk me through it* (AI-guided) — coming soon
+  2. *Walk me through it* — **live today** (a seven-step plain-language tour;
+     progress stays on the device; no wallet connection)
   3. *Not yet — keep me safe meanwhile* — **live today** (guidance plus a
      clearly-labeled, UI-only alert sign-up placeholder)
   4. *Bring someone I trust* (co-signer / recovery) — coming soon

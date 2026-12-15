@@ -15,15 +15,15 @@ Quantum-Safe Switch never asks for a seed phrase or private key, and it never ho
 
 ## Routes
 
-- [Quick check](/): paste a public address or ENS name, or open `/?address=<addr-or-ens>`. Reports whether the key is exposed on Ethereum mainnet and Base, and whether the address is a smart contract account.
-- [Choose your path](/paths/): five paths. One is live; four are previews.
+- [Quick check](/): paste a public address or ENS name, or open `/?address=<addr-or-ens>`. Reports whether the key was revealed by a transaction on Ethereum mainnet and Base, and whether the address is a smart contract account. A fresh result does not cover other networks or signatures.
+- [Choose your path](/paths/): five paths. Two are live; three are previews.
 - [Do it myself](/paths/do-it-myself/): coming-soon migration wizard. Testnet targeted Q1 2027, mainnet mid-2027 after an audit.
-- [Walk me through it](/paths/walk-me-through/): coming-soon AI-guided migration. Same timeline.
+- [Walk me through it](/paths/walk-me-through/): live seven-step tour. No wallet connection. Progress stays on the device. The check only covers Ethereum and Base.
 - [Not yet — keep me safe meanwhile](/paths/keep-me-safe/): live guidance. A fresh address keeps its key hidden only until it sends. UI-only email alert placeholder, clearly labeled coming soon, stores nothing.
 - [Bring someone I trust](/paths/bring-someone/): coming-soon co-signer and recovery path.
 - [I run an organization](/paths/organizations/): coming-soon contract and admin-key scanner.
 - [Safety guide](/safety/): how a real migration behaves, and how to spot fake "migrate now" scams.
-- [FAQ](/faq/): passkey smart wallets are still elliptic-curve accounts; deploy a multisig before funding it; what hardware wallets do and do not protect.
+- [FAQ](/faq/): a key may already be visible on another network or from a signature; passkey smart wallets are still elliptic-curve accounts; deploy a multisig before funding it; what hardware wallets do and do not protect.
 - [About](/about/): free, open source (MIT), nonprofit, official sources, disclaimer.
 
 ## Query interface
