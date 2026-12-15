@@ -3,14 +3,13 @@
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
-import { getMessages } from "@/i18n/messages";
+import { useMessages } from "@/i18n/MessagesProvider";
 import {
   LOCALE_META,
   LOCALE_STORAGE_KEY,
   LOCALES,
   dirFor,
   htmlLang,
-  localeFromPath,
   movePickerIndex,
   pathForLocale,
   type Locale,
@@ -19,8 +18,7 @@ import {
 export function LanguagePicker() {
   const pathname = usePathname() ?? "/";
   const searchParams = useSearchParams();
-  const locale = localeFromPath(pathname) ?? "en";
-  const messages = getMessages(locale);
+  const { locale, messages } = useMessages();
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(LOCALES.indexOf(locale));
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -81,7 +79,6 @@ export function LanguagePicker() {
         ref={buttonRef}
         type="button"
         className="lang-button"
-        aria-label={messages.picker.button}
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={listId}
@@ -92,38 +89,41 @@ export function LanguagePicker() {
         onKeyDown={onButtonKeyDown}
       >
         <span aria-hidden="true">Aa</span>
+        <span className="visually-hidden">{messages.picker.button} </span>
         <span lang={htmlLang(locale)}>{LOCALE_META[locale].nativeName}</span>
       </button>
       {open ? (
-        <div
-          id={listId}
-          className="lang-menu"
-          role="listbox"
-          aria-label={messages.picker.list}
-          tabIndex={-1}
-          onKeyDown={onListKeyDown}
-        >
-          {LOCALES.map((code, index) => (
-            <Link
-              key={code}
-              href={hrefFor(code)}
-              role="option"
-              lang={htmlLang(code)}
-              hrefLang={htmlLang(code)}
-              aria-selected={code === locale}
-              className={index === active ? "is-active" : undefined}
-              onClick={() => {
-                try {
-                  localStorage.setItem(LOCALE_STORAGE_KEY, code);
-                } catch {
-                  /* private mode */
-                }
-                setOpen(false);
-              }}
-            >
-              {LOCALE_META[code].nativeName}
-            </Link>
-          ))}
+        <div className="lang-menu">
+          <div
+            id={listId}
+            role="listbox"
+            aria-label={messages.picker.list}
+            tabIndex={-1}
+            onKeyDown={onListKeyDown}
+          >
+            {LOCALES.map((code, index) => (
+              <Link
+                key={code}
+                href={hrefFor(code)}
+                role="option"
+                lang={htmlLang(code)}
+                hrefLang={htmlLang(code)}
+                aria-selected={code === locale}
+                className={index === active ? "is-active" : undefined}
+                onClick={() => {
+                  try {
+                    localStorage.setItem(LOCALE_STORAGE_KEY, code);
+                  } catch {
+                    /* private mode */
+                  }
+                  setOpen(false);
+                }}
+              >
+                {LOCALE_META[code].nativeName}
+              </Link>
+            ))}
+          </div>
+          <p className="lang-planned">{messages.picker.traditional}</p>
         </div>
       ) : null}
     </div>

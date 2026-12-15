@@ -5,6 +5,9 @@
 /.next/
 /out/
 
+# generated from @fontsource at build time
+/public/fonts/
+
 # production
 /build
 

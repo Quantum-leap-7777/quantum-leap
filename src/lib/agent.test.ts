@@ -244,7 +244,9 @@ describe("agent documents stay consistent with the check", () => {
       "https://trezor.io/guides/trezor-devices/trezor-fundamentals/what-does-quantum-ready-mean",
     );
     expect(full).toContain("https://eips.ethereum.org/EIPS/eip-2612");
-    expect(full).toContain("https://docs.uniswap.org/contracts/permit2/overview");
+    expect(full).toContain("https://developers.uniswap.org/docs/protocols/permit2/overview");
+    expect(full).not.toContain("email sign-up");
+    expect(full).not.toContain("everyday address for spending");
     expect(full).toContain("https://ethereum.org/developers/docs/accounts/");
     expect(full).toContain("ecrecover");
     expect(full).toContain("only looks at Ethereum and Base");
@@ -277,5 +279,18 @@ describe("robots.txt and sitemap.xml", () => {
     expect(sitemap).toContain(`${SITE_URL}/qa/`);
     expect(sitemap).toContain(`${SITE_URL}/es/qa/`);
     expect(sitemap).toContain(`${SITE_URL}/ar/qa/`);
+  });
+
+  it("lists every route, with hreflang, in the agent spec", () => {
+    const full = JSON.parse(readPublic("agent-spec.json")) as {
+      pages: { path: string; hreflang: { hrefLang: string; href: string }[] }[];
+    };
+    expect(full.pages.map((page) => page.path).sort()).toEqual([...ROUTES].sort());
+    const home = full.pages.find((page) => page.path === "/");
+    expect(home?.hreflang.find((item) => item.hrefLang === "en")?.href).toBe("/");
+    expect(home?.hreflang.find((item) => item.hrefLang === "ar")?.href).toBe("/ar/");
+    const qa = full.pages.find((page) => page.path === "/qa/");
+    expect(qa?.hreflang.find((item) => item.hrefLang === "ja")?.href).toBe("/ja/qa/");
+    expect(qa?.hreflang.find((item) => item.hrefLang === "x-default")?.href).toBe("/qa/");
   });
 });

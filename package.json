@@ -6,8 +6,8 @@
   "description": "A free, open-source, nonprofit web app that helps people get ready for post-quantum cryptography on Base and Ethereum.",
   "scripts": {
     "dev": "next dev",
-    "prebuild": "node scripts/generate-static-meta.mjs",
-    "build": "next build",
+    "prebuild": "node scripts/generate-static-meta.mjs && node scripts/extract-locale-fonts.mjs",
+    "build": "next build && node scripts/stamp-html-lang.mjs",
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test": "node scripts/generate-static-meta.mjs && vitest run",

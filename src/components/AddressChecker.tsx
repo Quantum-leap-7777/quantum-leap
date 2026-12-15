@@ -1,12 +1,11 @@
 "use client";
 
-import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Explainer } from "@/components/Explainer";
 import { RichText } from "@/i18n/RichText";
-import { getMessages } from "@/i18n/messages";
-import { localeFromPath, type Locale } from "@/i18n/locales";
-import type { Messages } from "@/i18n/messages";
+import { useMessages } from "@/i18n/MessagesProvider";
+import type { Locale } from "@/i18n/locales";
+import type { Messages } from "@/i18n/messages/en";
 import { getAddressFromQuery, resultToAgentJson } from "@/lib/agent";
 import { makeChainReaders, resolveEnsName } from "@/lib/chains";
 import {
@@ -18,12 +17,12 @@ import {
   type ChainStatus,
 } from "@/lib/check";
 import { SAMPLE_CHECKS, type SampleCheck } from "@/lib/samples";
+import { attemptCopy, copyButtonLabel } from "@/lib/copyText";
 import { FRESH_CHAIN_BADGE } from "@/lib/verdictCopy";
 
 function useCopy(): { locale: Locale; m: Messages } {
-  const pathname = usePathname() ?? "/";
-  const locale = localeFromPath(pathname) ?? "en";
-  return { locale, m: getMessages(locale) };
+  const { locale, messages } = useMessages();
+  return { locale, m: messages };
 }
 
 type CheckerState =
@@ -334,7 +333,7 @@ function MachineJson({
     null,
     2,
   );
-  const [copied, setCopied] = useState(false);
+  const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
   const { m } = useCopy();
 
   return (
@@ -347,13 +346,14 @@ function MachineJson({
           className="button secondary"
           data-agent-role="copy-json"
           onClick={() => {
-            void navigator.clipboard.writeText(text).then(
-              () => setCopied(true),
-              () => setCopied(false),
-            );
+            void attemptCopy(text).then(setCopyState);
           }}
         >
-          {copied ? m.checker.copied : m.checker.copyJson}
+          {copyButtonLabel(copyState, {
+            idle: m.checker.copyJson,
+            copied: m.checker.copied,
+            failed: m.checker.copyFailed,
+          })}
         </button>
         <pre data-agent-role="result-json">
           <code>{text}</code>

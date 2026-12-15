@@ -7,11 +7,8 @@ import { sameMessageShape, stringPaths } from "./shape";
 const MAY_MATCH_ENGLISH = new Set([
   "brand.name",
   "meta.siteTitle",
-  "brand.phase",
   "nav.faq",
   "faq.metaTitle",
-  "samples.exposed.label",
-  "samples.contract.label",
   "footer.sourceBase",
   "footer.sourceSafe",
   "footer.sourceNist",

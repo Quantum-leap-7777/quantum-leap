@@ -1,14 +1,11 @@
 "use client";
 
-import { usePathname } from "next/navigation";
-import { getMessages } from "@/i18n/messages";
-import { localeFromPath } from "@/i18n/locales";
+import { useMessages } from "@/i18n/MessagesProvider";
 
 export function SafetyBanner() {
-  const pathname = usePathname() ?? "/";
-  const messages = getMessages(localeFromPath(pathname) ?? "en");
+  const { messages } = useMessages();
   return (
-    <div className="safety-banner" role="note">
+    <div className="safety-banner" role="region" aria-label={messages.bannerRegion}>
       <svg
         width="16"
         height="16"

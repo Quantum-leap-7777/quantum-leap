@@ -1,9 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { SafetyBanner } from "@/components/SafetyBanner";
-import { SiteFooter } from "@/components/SiteFooter";
-import { SiteHeader } from "@/components/SiteHeader";
-import { SkipLink, TranslationNotice } from "@/components/TranslationNotice";
 import { localeBootScript } from "@/i18n/locales";
 import { SITE_URL } from "@/lib/site";
 
@@ -15,7 +11,8 @@ const jsonLd = {
       name: "Quantum-Safe Switch",
       url: SITE_URL,
       description:
-        "A free, open-source, nonprofit, read-only tool that helps people prepare for post-quantum cryptography on Base and Ethereum.",
+        "A free, open-source, nonprofit, read-only guide for Ethereum and Base. It checks whether a public address has shown its key. It never asks for a seed phrase or private key, never holds funds, and does not collect email. Eight languages. The community page is not open yet.",
+      inLanguage: ["en", "es", "zh-Hans", "hi", "ar", "pt-BR", "fr", "ja"],
     },
     {
       "@type": "WebApplication",
@@ -30,7 +27,8 @@ const jsonLd = {
         priceCurrency: "USD",
       },
       description:
-        "Free, open-source, nonprofit educational tool for post-quantum readiness on Base and Ethereum. Read-only: it never connects a wallet, never asks for a seed phrase or private key, and never holds funds.",
+        "Free, open-source, nonprofit educational guide for Ethereum and Base. Read-only: it never connects a wallet, never asks for a seed phrase or private key, never holds funds, and does not collect email.",
+      inLanguage: ["en", "es", "zh-Hans", "hi", "ar", "pt-BR", "fr", "ja"],
     },
   ],
 };
@@ -67,14 +65,7 @@ export default function RootLayout({
             __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
           }}
         />
-        <SkipLink />
-        <TranslationNotice />
-        <SafetyBanner />
-        <SiteHeader />
-        <main id="main" className="site-main">
-          {children}
-        </main>
-        <SiteFooter />
+        {children}
       </body>
     </html>
   );

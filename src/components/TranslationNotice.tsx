@@ -1,13 +1,10 @@
 "use client";
 
-import { usePathname } from "next/navigation";
 import { RichText } from "@/i18n/RichText";
-import { getMessages } from "@/i18n/messages";
-import { localeFromPath } from "@/i18n/locales";
+import { useMessages } from "@/i18n/MessagesProvider";
 
 export function SkipLink() {
-  const pathname = usePathname() ?? "/";
-  const messages = getMessages(localeFromPath(pathname) ?? "en");
+  const { messages } = useMessages();
   return (
     <a className="skip-link" href="#main">
       {messages.skip}
@@ -16,12 +13,11 @@ export function SkipLink() {
 }
 
 export function TranslationNotice() {
-  const pathname = usePathname() ?? "/";
-  const locale = localeFromPath(pathname) ?? "en";
+  const { locale, messages } = useMessages();
   if (locale === "en") return null;
   return (
-    <p className="translation-notice" role="note">
-      <RichText locale={locale} text={getMessages(locale).review} />
+    <p className="translation-notice" role="region" aria-label={messages.reviewRegion}>
+      <RichText locale={locale} text={messages.review} />
     </p>
   );
 }

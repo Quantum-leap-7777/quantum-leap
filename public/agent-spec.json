@@ -38,7 +38,10 @@
       "ensResolution": false
     }
   ],
-  "rpcMethods": ["eth_getTransactionCount", "eth_getCode"],
+  "rpcMethods": [
+    "eth_getTransactionCount",
+    "eth_getCode"
+  ],
   "eip7702": {
     "prefix": "0xef0100",
     "codeByteLength": 23,
@@ -60,7 +63,11 @@
       "label": "smart contract wallet (depends on its signers)"
     }
   ],
-  "overallPrecedence": ["contract", "exposed-eoa", "fresh"],
+  "overallPrecedence": [
+    "contract",
+    "exposed-eoa",
+    "fresh"
+  ],
   "unknownVerdict": "unknown (every chain lookup failed)",
   "samples": [
     {
@@ -87,7 +94,10 @@
     "parameter": "address",
     "pattern": "/?address=<address-or-ens>",
     "example": "/?address=vitalik.eth",
-    "accepts": ["0x address", "ENS name"],
+    "accepts": [
+      "0x address",
+      "ENS name"
+    ],
     "behavior": "Populates the checker and runs the read-only check immediately. Nothing connects to a wallet."
   },
   "resultJson": {
@@ -115,32 +125,547 @@
     "machineJson": "[data-agent-role=machine-json]"
   },
   "languages": [
-    { "code": "en", "hrefLang": "en", "name": "English", "dir": "ltr", "path": "/" },
-    { "code": "es", "hrefLang": "es", "name": "Español", "dir": "ltr", "path": "/es/" },
-    { "code": "zh", "hrefLang": "zh-Hans", "name": "中文（简体）", "dir": "ltr", "path": "/zh/" },
-    { "code": "hi", "hrefLang": "hi", "name": "हिन्दी", "dir": "ltr", "path": "/hi/" },
-    { "code": "ar", "hrefLang": "ar", "name": "العربية", "dir": "rtl", "path": "/ar/" },
-    { "code": "pt", "hrefLang": "pt-BR", "name": "Português (Brasil)", "dir": "ltr", "path": "/pt/" },
-    { "code": "fr", "hrefLang": "fr", "name": "Français", "dir": "ltr", "path": "/fr/" },
-    { "code": "ja", "hrefLang": "ja", "name": "日本語", "dir": "ltr", "path": "/ja/" }
+    {
+      "code": "en",
+      "hrefLang": "en",
+      "name": "English",
+      "dir": "ltr",
+      "path": "/"
+    },
+    {
+      "code": "es",
+      "hrefLang": "es",
+      "name": "Espa\u00f1ol",
+      "dir": "ltr",
+      "path": "/es/"
+    },
+    {
+      "code": "zh",
+      "hrefLang": "zh-Hans",
+      "name": "\u4e2d\u6587\uff08\u7b80\u4f53\uff09",
+      "dir": "ltr",
+      "path": "/zh/"
+    },
+    {
+      "code": "hi",
+      "hrefLang": "hi",
+      "name": "\u0939\u093f\u0928\u094d\u0926\u0940",
+      "dir": "ltr",
+      "path": "/hi/"
+    },
+    {
+      "code": "ar",
+      "hrefLang": "ar",
+      "name": "\u0627\u0644\u0639\u0631\u0628\u064a\u0629",
+      "dir": "rtl",
+      "path": "/ar/"
+    },
+    {
+      "code": "pt",
+      "hrefLang": "pt-BR",
+      "name": "Portugu\u00eas (Brasil)",
+      "dir": "ltr",
+      "path": "/pt/"
+    },
+    {
+      "code": "fr",
+      "hrefLang": "fr",
+      "name": "Fran\u00e7ais",
+      "dir": "ltr",
+      "path": "/fr/"
+    },
+    {
+      "code": "ja",
+      "hrefLang": "ja",
+      "name": "\u65e5\u672c\u8a9e",
+      "dir": "ltr",
+      "path": "/ja/"
+    }
   ],
   "pages": [
+    {
+      "id": "check",
+      "path": "/",
+      "title": "Quick check",
+      "status": "live",
+      "hreflang": [
+        {
+          "hrefLang": "en",
+          "href": "/"
+        },
+        {
+          "hrefLang": "x-default",
+          "href": "/"
+        },
+        {
+          "hrefLang": "es",
+          "href": "/es/"
+        },
+        {
+          "hrefLang": "zh-Hans",
+          "href": "/zh/"
+        },
+        {
+          "hrefLang": "hi",
+          "href": "/hi/"
+        },
+        {
+          "hrefLang": "ar",
+          "href": "/ar/"
+        },
+        {
+          "hrefLang": "pt-BR",
+          "href": "/pt/"
+        },
+        {
+          "hrefLang": "fr",
+          "href": "/fr/"
+        },
+        {
+          "hrefLang": "ja",
+          "href": "/ja/"
+        }
+      ]
+    },
+    {
+      "id": "paths",
+      "path": "/paths/",
+      "title": "Choose your path",
+      "status": "live",
+      "hreflang": [
+        {
+          "hrefLang": "en",
+          "href": "/paths/"
+        },
+        {
+          "hrefLang": "x-default",
+          "href": "/paths/"
+        },
+        {
+          "hrefLang": "es",
+          "href": "/es/paths/"
+        },
+        {
+          "hrefLang": "zh-Hans",
+          "href": "/zh/paths/"
+        },
+        {
+          "hrefLang": "hi",
+          "href": "/hi/paths/"
+        },
+        {
+          "hrefLang": "ar",
+          "href": "/ar/paths/"
+        },
+        {
+          "hrefLang": "pt-BR",
+          "href": "/pt/paths/"
+        },
+        {
+          "hrefLang": "fr",
+          "href": "/fr/paths/"
+        },
+        {
+          "hrefLang": "ja",
+          "href": "/ja/paths/"
+        }
+      ]
+    },
+    {
+      "id": "do-it-myself",
+      "path": "/paths/do-it-myself/",
+      "title": "Do it myself",
+      "status": "coming-soon",
+      "hreflang": [
+        {
+          "hrefLang": "en",
+          "href": "/paths/do-it-myself/"
+        },
+        {
+          "hrefLang": "x-default",
+          "href": "/paths/do-it-myself/"
+        },
+        {
+          "hrefLang": "es",
+          "href": "/es/paths/do-it-myself/"
+        },
+        {
+          "hrefLang": "zh-Hans",
+          "href": "/zh/paths/do-it-myself/"
+        },
+        {
+          "hrefLang": "hi",
+          "href": "/hi/paths/do-it-myself/"
+        },
+        {
+          "hrefLang": "ar",
+          "href": "/ar/paths/do-it-myself/"
+        },
+        {
+          "hrefLang": "pt-BR",
+          "href": "/pt/paths/do-it-myself/"
+        },
+        {
+          "hrefLang": "fr",
+          "href": "/fr/paths/do-it-myself/"
+        },
+        {
+          "hrefLang": "ja",
+          "href": "/ja/paths/do-it-myself/"
+        }
+      ]
+    },
+    {
+      "id": "walk",
+      "path": "/paths/walk-me-through/",
+      "title": "Walk me through it",
+      "status": "live",
+      "hreflang": [
+        {
+          "hrefLang": "en",
+          "href": "/paths/walk-me-through/"
+        },
+        {
+          "hrefLang": "x-default",
+          "href": "/paths/walk-me-through/"
+        },
+        {
+          "hrefLang": "es",
+          "href": "/es/paths/walk-me-through/"
+        },
+        {
+          "hrefLang": "zh-Hans",
+          "href": "/zh/paths/walk-me-through/"
+        },
+        {
+          "hrefLang": "hi",
+          "href": "/hi/paths/walk-me-through/"
+        },
+        {
+          "hrefLang": "ar",
+          "href": "/ar/paths/walk-me-through/"
+        },
+        {
+          "hrefLang": "pt-BR",
+          "href": "/pt/paths/walk-me-through/"
+        },
+        {
+          "hrefLang": "fr",
+          "href": "/fr/paths/walk-me-through/"
+        },
+        {
+          "hrefLang": "ja",
+          "href": "/ja/paths/walk-me-through/"
+        }
+      ]
+    },
+    {
+      "id": "keep",
+      "path": "/paths/keep-me-safe/",
+      "title": "Keep me safe meanwhile",
+      "status": "live",
+      "hreflang": [
+        {
+          "hrefLang": "en",
+          "href": "/paths/keep-me-safe/"
+        },
+        {
+          "hrefLang": "x-default",
+          "href": "/paths/keep-me-safe/"
+        },
+        {
+          "hrefLang": "es",
+          "href": "/es/paths/keep-me-safe/"
+        },
+        {
+          "hrefLang": "zh-Hans",
+          "href": "/zh/paths/keep-me-safe/"
+        },
+        {
+          "hrefLang": "hi",
+          "href": "/hi/paths/keep-me-safe/"
+        },
+        {
+          "hrefLang": "ar",
+          "href": "/ar/paths/keep-me-safe/"
+        },
+        {
+          "hrefLang": "pt-BR",
+          "href": "/pt/paths/keep-me-safe/"
+        },
+        {
+          "hrefLang": "fr",
+          "href": "/fr/paths/keep-me-safe/"
+        },
+        {
+          "hrefLang": "ja",
+          "href": "/ja/paths/keep-me-safe/"
+        }
+      ]
+    },
+    {
+      "id": "bring",
+      "path": "/paths/bring-someone/",
+      "title": "Bring someone I trust",
+      "status": "coming-soon",
+      "hreflang": [
+        {
+          "hrefLang": "en",
+          "href": "/paths/bring-someone/"
+        },
+        {
+          "hrefLang": "x-default",
+          "href": "/paths/bring-someone/"
+        },
+        {
+          "hrefLang": "es",
+          "href": "/es/paths/bring-someone/"
+        },
+        {
+          "hrefLang": "zh-Hans",
+          "href": "/zh/paths/bring-someone/"
+        },
+        {
+          "hrefLang": "hi",
+          "href": "/hi/paths/bring-someone/"
+        },
+        {
+          "hrefLang": "ar",
+          "href": "/ar/paths/bring-someone/"
+        },
+        {
+          "hrefLang": "pt-BR",
+          "href": "/pt/paths/bring-someone/"
+        },
+        {
+          "hrefLang": "fr",
+          "href": "/fr/paths/bring-someone/"
+        },
+        {
+          "hrefLang": "ja",
+          "href": "/ja/paths/bring-someone/"
+        }
+      ]
+    },
+    {
+      "id": "organizations",
+      "path": "/paths/organizations/",
+      "title": "For organizations",
+      "status": "coming-soon",
+      "hreflang": [
+        {
+          "hrefLang": "en",
+          "href": "/paths/organizations/"
+        },
+        {
+          "hrefLang": "x-default",
+          "href": "/paths/organizations/"
+        },
+        {
+          "hrefLang": "es",
+          "href": "/es/paths/organizations/"
+        },
+        {
+          "hrefLang": "zh-Hans",
+          "href": "/zh/paths/organizations/"
+        },
+        {
+          "hrefLang": "hi",
+          "href": "/hi/paths/organizations/"
+        },
+        {
+          "hrefLang": "ar",
+          "href": "/ar/paths/organizations/"
+        },
+        {
+          "hrefLang": "pt-BR",
+          "href": "/pt/paths/organizations/"
+        },
+        {
+          "hrefLang": "fr",
+          "href": "/fr/paths/organizations/"
+        },
+        {
+          "hrefLang": "ja",
+          "href": "/ja/paths/organizations/"
+        }
+      ]
+    },
+    {
+      "id": "safety",
+      "path": "/safety/",
+      "title": "Safety guide",
+      "status": "live",
+      "hreflang": [
+        {
+          "hrefLang": "en",
+          "href": "/safety/"
+        },
+        {
+          "hrefLang": "x-default",
+          "href": "/safety/"
+        },
+        {
+          "hrefLang": "es",
+          "href": "/es/safety/"
+        },
+        {
+          "hrefLang": "zh-Hans",
+          "href": "/zh/safety/"
+        },
+        {
+          "hrefLang": "hi",
+          "href": "/hi/safety/"
+        },
+        {
+          "hrefLang": "ar",
+          "href": "/ar/safety/"
+        },
+        {
+          "hrefLang": "pt-BR",
+          "href": "/pt/safety/"
+        },
+        {
+          "hrefLang": "fr",
+          "href": "/fr/safety/"
+        },
+        {
+          "hrefLang": "ja",
+          "href": "/ja/safety/"
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "path": "/faq/",
+      "title": "FAQ",
+      "status": "live",
+      "hreflang": [
+        {
+          "hrefLang": "en",
+          "href": "/faq/"
+        },
+        {
+          "hrefLang": "x-default",
+          "href": "/faq/"
+        },
+        {
+          "hrefLang": "es",
+          "href": "/es/faq/"
+        },
+        {
+          "hrefLang": "zh-Hans",
+          "href": "/zh/faq/"
+        },
+        {
+          "hrefLang": "hi",
+          "href": "/hi/faq/"
+        },
+        {
+          "hrefLang": "ar",
+          "href": "/ar/faq/"
+        },
+        {
+          "hrefLang": "pt-BR",
+          "href": "/pt/faq/"
+        },
+        {
+          "hrefLang": "fr",
+          "href": "/fr/faq/"
+        },
+        {
+          "hrefLang": "ja",
+          "href": "/ja/faq/"
+        }
+      ]
+    },
     {
       "id": "qa",
       "path": "/qa/",
       "title": "Questions & answers",
       "status": "community-coming-soon",
-      "askControl": "button[disabled][aria-disabled=true] with no href",
       "hreflang": [
-        { "hrefLang": "en", "href": "/qa/" },
-        { "hrefLang": "x-default", "href": "/qa/" },
-        { "hrefLang": "es", "href": "/es/qa/" },
-        { "hrefLang": "zh-Hans", "href": "/zh/qa/" },
-        { "hrefLang": "hi", "href": "/hi/qa/" },
-        { "hrefLang": "ar", "href": "/ar/qa/" },
-        { "hrefLang": "pt-BR", "href": "/pt/qa/" },
-        { "hrefLang": "fr", "href": "/fr/qa/" },
-        { "hrefLang": "ja", "href": "/ja/qa/" }
+        {
+          "hrefLang": "en",
+          "href": "/qa/"
+        },
+        {
+          "hrefLang": "x-default",
+          "href": "/qa/"
+        },
+        {
+          "hrefLang": "es",
+          "href": "/es/qa/"
+        },
+        {
+          "hrefLang": "zh-Hans",
+          "href": "/zh/qa/"
+        },
+        {
+          "hrefLang": "hi",
+          "href": "/hi/qa/"
+        },
+        {
+          "hrefLang": "ar",
+          "href": "/ar/qa/"
+        },
+        {
+          "hrefLang": "pt-BR",
+          "href": "/pt/qa/"
+        },
+        {
+          "hrefLang": "fr",
+          "href": "/fr/qa/"
+        },
+        {
+          "hrefLang": "ja",
+          "href": "/ja/qa/"
+        }
+      ],
+      "askControl": "button[disabled][aria-disabled=true] with no href"
+    },
+    {
+      "id": "about",
+      "path": "/about/",
+      "title": "About",
+      "status": "live",
+      "hreflang": [
+        {
+          "hrefLang": "en",
+          "href": "/about/"
+        },
+        {
+          "hrefLang": "x-default",
+          "href": "/about/"
+        },
+        {
+          "hrefLang": "es",
+          "href": "/es/about/"
+        },
+        {
+          "hrefLang": "zh-Hans",
+          "href": "/zh/about/"
+        },
+        {
+          "hrefLang": "hi",
+          "href": "/hi/about/"
+        },
+        {
+          "hrefLang": "ar",
+          "href": "/ar/about/"
+        },
+        {
+          "hrefLang": "pt-BR",
+          "href": "/pt/about/"
+        },
+        {
+          "hrefLang": "fr",
+          "href": "/fr/about/"
+        },
+        {
+          "hrefLang": "ja",
+          "href": "/ja/about/"
+        }
       ]
     }
   ],
