@@ -155,6 +155,10 @@ export default function AboutPage() {
             migrations.
           </li>
           <li>
+            An <Link href="/faq/">FAQ</Link> on passkeys, deploying a wallet
+            before you fund it, and hardware wallets.
+          </li>
+          <li>
             Previews of the four other <Link href="/paths/">paths</Link>, with
             their planned timelines.
           </li>

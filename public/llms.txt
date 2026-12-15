@@ -23,6 +23,7 @@ Quantum-Safe Switch never asks for a seed phrase or private key, and it never ho
 - [Bring someone I trust](/paths/bring-someone/): coming-soon co-signer and recovery path.
 - [I run an organization](/paths/organizations/): coming-soon contract and admin-key scanner.
 - [Safety guide](/safety/): how a real migration behaves, and how to spot fake "migrate now" scams.
+- [FAQ](/faq/): passkey smart wallets are still elliptic-curve accounts; deploy a multisig before funding it; what hardware wallets do and do not protect.
 - [About](/about/): free, open source (MIT), nonprofit, official sources, disclaimer.
 
 ## Query interface

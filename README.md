@@ -38,6 +38,13 @@ cryptography on **Base** and **Ethereum** — in plain language, with no panic.
 - **Safety guide** — how to tell a real migration from a scam: real
   migrations never ask for a seed phrase; check official sources only; the red
   flags of fake "migrate now" schemes; what a genuine migration looks like.
+  It also explains that a passkey or smart wallet is not a quantum shield,
+  and that a counterfactual wallet should be deployed before it is funded.
+
+- **FAQ** — passkey smart wallets still use elliptic-curve signatures; deploy
+  a smart wallet or multisig before sending meaningful funds; what hardware
+  wallets (including published Trezor and Ledger notes) do and do not protect.
+  Vendor claims are described from the vendor's own pages, not recommended.
 
 - **About** — mission (free, open source, nonprofit), links to official
   sources (Base, Ethereum Foundation, Safe, NIST FIPS 203/204/205), and a

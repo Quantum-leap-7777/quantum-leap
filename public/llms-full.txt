@@ -96,7 +96,8 @@ Stable hooks for a browser-driving agent: `data-agent-role` values `address-inpu
 3. **Not yet — keep me safe meanwhile** (`/paths/keep-me-safe/`) — live today. Guidance, not a migration:
    - An address keeps its key hidden only until it sends its first transaction or publishes a signature. Receiving does not reveal the key.
    - Use a separate everyday address for spending, and quieter addresses for long-term holdings.
-   - If you use a Safe or other smart wallet, the account depends on the signers' keys. Check each signer. Remove old devices and departed people. Smart accounts can usually rotate keys without moving funds.
+   - If you use a Safe or other smart wallet, the account depends on the signers' keys. Check each signer. Remove old devices and departed people. Smart accounts can usually rotate keys without moving funds. A passkey wallet is not automatically quantum-safe: WebAuthn ES256 is ECDSA on P-256 (secp256r1). See the FAQ.
+   - Deploy a smart wallet or multisig onchain before sending meaningful funds. A counterfactual CREATE2 address is not a deployed contract yet. The quick check's `eth_getCode` result shows whether code is present.
    - The near-term threat is scams, not quantum computers.
    - Follow official channels only.
    - An email sign-up for a future "post-quantum support is live" alert is shown and clearly labeled coming soon. The form stores nothing and sends nothing. It will only ever ask for an email address.
@@ -104,6 +105,38 @@ Stable hooks for a browser-driving agent: `data-agent-role` values `address-inpu
 5. **I run an organization** (`/paths/organizations/`) — coming soon. A read-only scanner for contracts, upgrade admins, multisig owners, and nested Safes, producing a plain-language readiness report. It never takes custody or asks for keys.
 
 Base and Safe dates are targets, not commitments. Confirm anything important on base.org and safe.global.
+
+## Passkeys, CREATE2, and hardware wallets
+
+Full page: `/faq/`. Exposed does not mean broken. None of this is an emergency, a product recommendation, or financial or legal advice.
+
+### Passkey smart wallets are quantum-vulnerable too
+
+A passkey (WebAuthn) usually signs with ES256: ECDSA on NIST curve P-256, also called secp256r1. That is an elliptic curve. A large future quantum computer running Shor's algorithm is expected to threaten elliptic curves, including both P-256 and Ethereum's secp256k1. NIST's post-quantum project exists for that reason (https://csrc.nist.gov/projects/post-quantum-cryptography). P-256 is specified in FIPS 186-5 (https://csrc.nist.gov/pubs/fips/186-5/final). WebAuthn algorithm identifiers: https://www.w3.org/TR/webauthn-2/#sctn-alg-identifier.
+
+A smart wallet is not automatically quantum-safe. Coinbase's published smart wallet can take a passkey owner stored as a 64-byte secp256r1 public key and verifies a WebAuthn signature; an Ethereum-address owner on the same wallet is checked with secp256k1. Source: https://github.com/coinbase/smart-wallet. RIP-7212 is a secp256r1 precompile that makes those signatures cheaper to verify on chains that adopt it (https://github.com/ethereum/RIPs/blob/master/RIPS/rip-7212.md). It does not make them post-quantum. Once that account is deployed, the passkey public key is in contract storage, so it is visible. Visible does not mean broken.
+
+The upside: a plain EOA cannot change its signature scheme without a new address. Many smart wallets can change signers, modules, or (if the contract is upgradeable) verification rules without moving funds. Safe documents owner changes at https://docs.safe.global. Coinbase's wallet is written as an upgradeable contract; who may approve an upgrade is defined by that contract, and post-quantum signers are not available to switch on today. An immutable contract cannot change its rules.
+
+### Deploy before you fund
+
+CREATE2 (EIP-1014, https://eips.ethereum.org/EIPS/eip-1014) predicts a contract address before deployment. Funding that counterfactual address means sending to code that is not onchain yet. Ethereum addresses are 20 bytes (160 bits). A collision is two different init codes that deploy to the same address.
+
+Vitalik Buterin, Ethereum Research, 26 November 2021 (https://ethresear.ch/t/what-would-break-if-we-lose-address-collision-resistance/11356): a contract already onchain is not the collision case he flagged; a not-yet-created multisig is, because a participant could search for different code that deploys to the same address and takes the funds. His simple mitigation: deploy before the address receives funds. He also wrote that a classical collision on today's addresses is on the order of 2^80 tries, not a casual search.
+
+December 2026: on Ethereum Research (https://ethresear.ch/t/sha3-384-vs-shake256-384-and-40b-vs-48b-for-100-year-ethereum-state-trees-sponge-cliffs-evm-spill-and-benchmarks/26397) he wrote that keeping 20-byte addresses means either lengthening them or explicitly accepting weaker collision resistance. That choice is not made. Quantum search does not break hashes the way Shor's algorithm breaks elliptic curves; it can make collision search cheaper (a quadratic speedup). Researchers on that thread describe the quantum collision cost of a 160-bit address as much lower than the classical 2^80 bound. Treat this as a long-term precaution. The habit: deploy the smart wallet or multisig before sending meaningful funds, then confirm code is present. The quick check's `eth_getCode` says whether code exists. It does not prove the code is the wallet you expect.
+
+### Hardware wallets
+
+A hardware wallet (examples: Ledger, Trezor) holds keys and signs so malware on a computer has a harder time stealing the key. The signatures are still elliptic-curve signatures. An address whose public key is exposed onchain is exposed whatever device holds the private key. Exposed does not mean broken.
+
+Migration, when networks support it, will likely mean a firmware or app update plus a new account type. That is a plan, not a finished migration.
+
+Trezor, about the Safe 7, says the device uses SLH-DSA-128 (NIST FIPS 205) to verify firmware in the boardloader and ML-DSA-44 (NIST FIPS 204) for a device certificate. Trezor's own guide says a quantum-ready device does not protect assets from quantum computers at this time, because blockchains have not upgraded, and that support for every future standard is not guaranteed: https://trezor.io/guides/trezor-devices/trezor-fundamentals/what-does-quantum-ready-mean and https://trezor.io/guides/trezor-devices/trezor-safe-7/going-quantum-our-choices-for-trezor-safe-7-s-quantum-readiness. This is a description, not a recommendation.
+
+Ledger, December 2026 (https://www.ledger.com/blog-preparing-post-quantum-cryptography): current devices have no post-quantum accelerator in the secure element; ML-KEM and ML-DSA are experimental SDK building blocks; Ledger Atom is a 2027 target for hardware support. Those dates are the vendor's targets. They do not mean coins held on a Ledger are quantum-safe today.
+
+Check vendor claims only on the vendor's own site. Never type a seed phrase into a website. Fake "quantum upgrade" firmware, apps, and emails are scams. A hardware wallet can be one signer on a smart wallet; the device does not make that signer's exposed key quantum-safe.
 
 ## Doing a migration safely
 
