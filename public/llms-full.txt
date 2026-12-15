@@ -57,7 +57,7 @@ The check only looks at Ethereum and Base. It cannot see other networks that use
 Examples that can reveal the key while the transaction count on Ethereum and Base stays at zero:
 
 - EIP-2612 permit: a secp256k1 signature that sets a token allowance. It uses the token's own nonce, not the account nonce. Any address can submit it (https://eips.ethereum.org/EIPS/eip-2612). The EIP's security notes refer to the ecrecover precompile.
-- Permit2: Uniswap's contract for signature-based token transfers and time-bound allowances (https://docs.uniswap.org/contracts/permit2/overview). The signature is the same kind of stamp.
+- Permit2: Uniswap's contract for signature-based token transfers and time-bound allowances (https://developers.uniswap.org/docs/protocols/permit2/overview). The signature is the same kind of stamp.
 - Sign-in with Ethereum (EIP-4361): an off-chain login message signed by the account (https://eips.ethereum.org/EIPS/eip-4361).
 
 A `fresh` result is not a guarantee that the key is secret everywhere. Exposed does not mean broken. The check also cannot see a seed phrase shared with a different address that has already sent transactions.
@@ -99,18 +99,17 @@ Stable hooks for a browser-driving agent: `data-agent-role` values `address-inpu
 
 ## Five paths
 
-1. **Do it myself** (`/paths/do-it-myself/`) — a self-serve migration wizard. Coming soon. Creates and verifies a quantum-safe destination before anything moves, estimates costs, explains each signature, supports a small test transfer, and never holds funds or asks for keys. Testnet wizard targeted Q1 2027. Mainnet targeted mid-2027, after an independent audit.
-2. **Walk me through it** (`/paths/walk-me-through/`) — live today. A seven-step plain-language tour for a first visit: what is changing, how to copy an address without sharing a seed phrase, the read-only check, what each result means, safe habits now, what happens later, and a placeholder for a future alert. Progress is saved in the browser's localStorage only. No tracking, no wallet connection, no seed phrase. "Bring someone I trust" stays coming soon and is linked from the guide. The migration wizard itself is still coming soon (testnet targeted Q1 2027, mainnet targeted mid-2027 after an audit).
+1. **Do it myself** (`/paths/do-it-myself/`) — a preview, not a finished tool. A later version could be a step-by-step guide you run on your own, on a test network first, with no seed phrase. Testnet practice targeted Q1 2027. A mainnet path targeted mid-2027, after a public audit. Those dates are targets for this site, not a network's schedule.
+2. **Walk me through it** (`/paths/walk-me-through/`) — live today. Seven short steps: what is changing, how to find an address without sharing a seed phrase, the read-only check, what each result means, calm habits now, what happens later, and a close that points at the still-closed "bring someone" path. The last step says alerts are coming soon. There is no email box. Progress stays in localStorage on this device. No tracking, no wallet connection, no seed phrase.
 3. **Not yet — keep me safe meanwhile** (`/paths/keep-me-safe/`) — live today. Guidance, not a migration:
-   - An address keeps its key hidden only until it sends its first transaction or publishes a signature. Receiving does not reveal the key.
-   - Use a separate everyday address for spending, and quieter addresses for long-term holdings.
-   - If you use a Safe or other smart wallet, the account depends on the signers' keys. Check each signer. Remove old devices and departed people. Smart accounts can usually rotate keys without moving funds. A passkey wallet is not automatically quantum-safe: WebAuthn ES256 is ECDSA on P-256 (secp256r1). See the FAQ.
-   - Deploy a smart wallet or multisig onchain before sending meaningful funds. A counterfactual CREATE2 address is not a deployed contract yet. The quick check's `eth_getCode` result shows whether code is present.
-   - The near-term threat is scams, not quantum computers.
-   - Follow official channels only.
-   - An email sign-up for a future "post-quantum support is live" alert is shown and clearly labeled coming soon. The form stores nothing and sends nothing. It will only ever ask for an email address.
-4. **Bring someone I trust** (`/paths/bring-someone/`) — coming soon. A co-signer or recovery contact (family, friend, advisor) with limited powers: they can approve or recover, and cannot spend alone.
-5. **I run an organization** (`/paths/organizations/`) — coming soon. A read-only scanner for contracts, upgrade admins, multisig owners, and nested Safes, producing a plain-language readiness report. It never takes custody or asks for keys.
+   - Prefer an address that has not sent yet when you can. Receiving does not reveal the key. A send on another network, or a signature, can. Exposed does not mean broken.
+   - Do not reuse one key everywhere. A fresh address for a new purpose stays quiet until you use it.
+   - A Safe or a passkey is not a quantum shield. A passkey can stop you typing a seed phrase into a fake site. Neither uses a post-quantum signature. See `/faq/#passkeys`.
+   - If you are creating a contract account, deploy it before you send funds. That is a long-term precaution, not an emergency. See `/faq/#deploy-first`.
+   - Treat urgency as a scam signal.
+   - News shows up on this page and in the public repository. The page says alerts are coming soon. There is no email box, and nothing is stored.
+4. **Bring someone I trust** (`/paths/bring-someone/`) — coming soon. A preview of sharing the later work with a person you trust. It does not move funds, and it tells you not to hand anyone a seed phrase while you wait.
+5. **I run an organization** (`/paths/organizations/`) — coming soon. A preview for a team that shares a Safe or another treasury. It does not move funds or ask for keys.
 
 Base and Safe dates are targets, not commitments. Confirm anything important on base.org and safe.global.
 

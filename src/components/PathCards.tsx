@@ -1,9 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { getMessages } from "@/i18n/messages";
-import { localeFromPath, pathForLocale } from "@/i18n/locales";
+import { useMessages } from "@/i18n/MessagesProvider";
+import { pathForLocale } from "@/i18n/locales";
 import { PATHS } from "@/lib/paths";
 
 const CARD_KEY = {
@@ -15,9 +14,7 @@ const CARD_KEY = {
 } as const;
 
 export function PathCards() {
-  const pathname = usePathname() ?? "/";
-  const locale = localeFromPath(pathname) ?? "en";
-  const messages = getMessages(locale);
+  const { locale, messages } = useMessages();
 
   return (
     <div className="card-grid path-grid">
@@ -29,7 +26,7 @@ export function PathCards() {
             <span className={`status-badge ${path.status === "live" ? "live" : "soon"}`}>
               {path.status === "live" ? messages.paths.statusLive : messages.paths.statusSoon}
             </span>
-            <h3>{card.title}</h3>
+            <h2>{card.title}</h2>
             <p>{card.tagline}</p>
             <span className="path-cta" aria-hidden="true">
               {card.cta}

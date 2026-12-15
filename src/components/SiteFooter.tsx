@@ -1,17 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { RichText } from "@/i18n/RichText";
-import { getMessages } from "@/i18n/messages";
-import { localeFromPath, pathForLocale } from "@/i18n/locales";
+import { useMessages } from "@/i18n/MessagesProvider";
+import { pathForLocale } from "@/i18n/locales";
 
 const REPO_URL = "https://origin.cursor.com/git/chad-karl/quantum-leap";
 
 export function SiteFooter() {
-  const pathname = usePathname() ?? "/";
-  const locale = localeFromPath(pathname) ?? "en";
-  const messages = getMessages(locale);
+  const { locale, messages } = useMessages();
   const links = [
     { href: pathForLocale("/", locale), label: messages.nav.check },
     { href: pathForLocale("/paths/", locale), label: messages.nav.paths },

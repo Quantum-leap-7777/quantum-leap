@@ -1,12 +1,10 @@
 "use client";
 
-import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AddressChecker } from "@/components/AddressChecker";
 import { NotifySignup } from "@/components/NotifySignup";
 import { RichText } from "@/i18n/RichText";
-import { getMessages } from "@/i18n/messages";
-import { localeFromPath } from "@/i18n/locales";
+import { useMessages } from "@/i18n/MessagesProvider";
 import type { AccountKind } from "@/lib/check";
 import {
   WALKTHROUGH_STEP_KEY,
@@ -74,9 +72,7 @@ export function Walkthrough() {
     writeItem(WALKTHROUGH_VERDICT_KEY, kind);
   }, []);
 
-  const pathname = usePathname() ?? "/";
-  const locale = localeFromPath(pathname) ?? "en";
-  const messages = getMessages(locale);
+  const { messages } = useMessages();
   const copy = messages.walk;
   const current = WALKTHROUGH_STEPS[step - 1];
   const currentCopy = copy.steps[step - 1];
@@ -163,9 +159,8 @@ function StepBody({
   verdict: AccountKind | null;
   onResult: (kind: AccountKind) => void;
 }) {
-  const pathname = usePathname() ?? "/";
-  const locale = localeFromPath(pathname) ?? "en";
-  const copy = getMessages(locale).walk.steps[stepIndex];
+  const { locale, messages } = useMessages();
+  const copy = messages.walk.steps[stepIndex];
 
   return (
     <>
@@ -184,7 +179,7 @@ function StepBody({
                 {verdict === branch.kind ? (
                   <span className="walk-yours">
                     {" "}
-                    {getMessages(locale).walk.yours}
+                    {messages.walk.yours}
                   </span>
                 ) : null}
               </h3>

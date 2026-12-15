@@ -25,11 +25,13 @@ export const en = {
   skip: "Skip to main content",
   banner:
     "We will never ask for your seed phrase or private key, and we never hold your funds.",
+  bannerRegion: "Safety promise",
   review:
     "This translation is being reviewed by native speakers. [Help improve it](https://origin.cursor.com/git/chad-karl/quantum-leap).",
+  reviewRegion: "Translation note",
   brand: {
     name: "Quantum-Safe Switch",
-    phase: "Phase 1",
+    phase: "Early version",
   },
   nav: {
     label: "Main navigation",
@@ -39,11 +41,13 @@ export const en = {
     faq: "FAQ",
     qa: "Questions & answers",
     about: "About",
+    more: "More",
   },
   picker: {
     label: "Language",
     button: "Choose language",
     list: "Languages",
+    traditional: "Traditional Chinese is planned.",
   },
   footer: {
     blurb:
@@ -115,25 +119,27 @@ export const en = {
   checker: {
     title: "Quick check",
     intro:
-      "Paste a public address (it starts with 0x) or a name like name.eth. We only read public information. We never ask for a seed phrase or a private key.",
-    label: "Address or ENS name",
+      "Paste a public address (it starts with 0x) or a name like name.eth. Those names are called ENS. We only read public information. We never ask for a seed phrase or a private key.",
+    label: "Address or a name like name.eth",
     placeholder: "0x… or name.eth",
     samplesLabel: "Try a sample",
     submit: "Check address",
     working: "Checking…",
-    errorEmpty: "Enter an address or an ENS name.",
-    errorInvalid: "That does not look like an address or an ENS name.",
+    errorEmpty: "Enter an address or a name like name.eth.",
+    errorInvalid: "That does not look like an address or a name like name.eth.",
     errorBadAddress:
       "That looks like an address, but it is not valid. An address is 0x followed by 40 letters (a–f) and digits.",
-    errorEns: "We could not find that ENS name on Ethereum.",
+    errorEns:
+      "We could not find that name on Ethereum. Names like name.eth are called ENS.",
     errorUnknown: "We could not reach Ethereum or Base. Nothing was changed. Try again in a moment.",
-    note: "We look up two public facts on Ethereum and Base: how many transactions this address has sent, and whether it holds contract code. That is all.",
+    note: "We look up two public facts on Ethereum and Base: how many transactions this address has sent, and whether a program lives at that address. That is all.",
     sampleLead: "Not sure yet? Try a public example. Nothing connects to your wallet.",
     sampleNote: "Public example: {description} This is the same read-only check.",
     chainFailed: "Could not read this network. Try again in a moment.",
     chainContractDetail: "Contract code is at this address.",
     chainNever: "Has never sent a transaction.",
-    chainDelegated: "No transaction sent, but an EIP-7702 delegation is active.",
+    chainDelegated:
+      "No transaction sent, but the key was shown when this address handed work to a program.",
     sentOne: "Has sent 1 transaction.",
     sentMany: "Has sent {n} transactions.",
     meansTitle: "What this means for you",
@@ -148,7 +154,7 @@ export const en = {
     exposedBadge: "Key already visible",
     contractBadge: "Contract",
     delegatedNote:
-      "This address has EIP-7702 delegation code. It is still a key-controlled account, and that key is already visible.",
+      "This address let a program act for it. The key that did that is already visible. It is still a normal account, not a program of its own. For the curious: the technical name is EIP-7702.",
     jsonTitle: "Machine-readable result",
     jsonNote: "This JSON stays in English so other programs can read it. It contains no secrets.",
     copyJson: "Copy JSON",
@@ -179,15 +185,15 @@ export const en = {
   },
   samples: {
     fresh: {
-      label: "Fresh address",
+      label: "A quiet address",
       description: "A public burn address that has not sent a transaction.",
     },
     exposed: {
-      label: "vitalik.eth",
+      label: "A used wallet",
       description: "A well-known address that has sent transactions.",
     },
     contract: {
-      label: "Gnosis DAO Safe",
+      label: "A shared account",
       description: "A known Safe contract on Ethereum.",
     },
   },
@@ -288,7 +294,7 @@ export const en = {
       doItMyself: {
         title: "Do it myself",
         tagline:
-          "A step-by-step migration wizard for moving to a quantum-safe account on your own, at your own pace.",
+          "A step-by-step guide for moving to a quantum-safe account on your own, at your own pace.",
         cta: "See what's planned",
       },
       walk: {
@@ -306,13 +312,13 @@ export const en = {
       bring: {
         title: "Bring someone I trust",
         tagline:
-          "Add a co-signer or recovery contact — a family member, friend, or advisor — so you never face a migration alone.",
+          "Add a family member, friend, or advisor you trust, so you never face the change alone. For the curious: that person is sometimes called a co-signer or a recovery contact.",
         cta: "See what's planned",
       },
       org: {
         title: "I run an organization",
         tagline:
-          "A scanner for contracts, admin keys, and multisig signers, with a readiness report you can share with your team.",
+          "A look at shared accounts and the people who can move the money, with a plain report for your team. For the curious: that means the contracts, the admin keys, and the people who must sign together.",
         cta: "See what's planned",
       },
     },
@@ -336,7 +342,8 @@ export const en = {
   },
   notify: {
     title: "A note about updates",
-    body: "This form is a preview. It does not store anything and it does not send email. When there is news, it will be on this page and in the public repository.",
+    body: "When there is news, it will be on this page and in the public repository.",
+    alerts: "Alerts are coming soon.",
     repo: "Open the repository",
     emailLabel: "Email address",
     placeholder: "you@example.com",
@@ -379,7 +386,7 @@ export const en = {
         id: "not-a-shield",
         title: "A smarter wallet is not a quantum shield",
         blocks: [
-          p("Passkeys, smart wallets, and hardware devices are useful for today’s thefts. They do not, by themselves, make funds safe from a future quantum computer."),
+          p("A passkey or a smarter wallet still uses today’s math. That does not, by itself, make the funds safe from a future quantum computer. Passkeys, smart wallets, and hardware devices can still help against today’s thefts."),
           p("A passkey on Ethereum today uses the same family of signatures wallets already use (ECDSA on a P-256 curve, also called secp256r1, via WebAuthn ES256). RIP-7212 adds a precompile for that curve. It is not post-quantum."),
           p("A contract can change its rules only when it was built to allow that, and only when the current owners agree. Not every contract can. [Read the FAQ on passkeys](/faq/#passkeys)."),
           p("Deploying a contract before you send funds is a long-term precaution, not an emergency. [Read why](/faq/#deploy-first)."),
@@ -495,7 +502,7 @@ en.faq = {
         ul([
           "Logging in with “Sign in with Ethereum.” That is a signed message, described in [EIP-4361](https://eips.ethereum.org/EIPS/eip-4361).",
           "Approving a token with a signed “permit” ([EIP-2612](https://eips.ethereum.org/EIPS/eip-2612)). The permit uses the token’s own counter, not the “transactions sent” counter this check reads. Someone else can submit it. Your address can still look unused.",
-          "A Permit2 signature. [Permit2](https://docs.uniswap.org/contracts/permit2/overview) is a contract many apps use so you can approve spending with a signature. That signature can show the key, even before anyone uses it on a network.",
+          "A Permit2 signature. [Permit2](https://developers.uniswap.org/docs/protocols/permit2/overview) is a contract many apps use so you can approve spending with a signature. That signature can show the key, even before anyone uses it on a network.",
         ]),
         good("You do not need to remember these names. If this wallet has signed something, or has been used on another network, the key may already be visible. That is okay. Nothing is broken, and there is no rush. This site will never ask for your seed phrase or private key. You do not need either one to learn this."),
       ],
@@ -516,7 +523,7 @@ en.faq = {
 en.about = {
   metaTitle: "About",
   metaDescription:
-    "Why Quantum-Safe Switch exists, what Phase 1 does, and the official sources it points to.",
+    "Why Quantum-Safe Switch exists, what this early version does, and the official sources it points to.",
   title: "About",
   lead: "Quantum-Safe Switch is a free, open-source guide. It helps you look at a public address and understand the wait for quantum-safe accounts. It is not a company, and it does not hold funds.",
   sections: [
@@ -549,12 +556,14 @@ en.about = {
       ],
     },
     {
-      title: "What Phase 1 includes",
+      title: "What this early version includes",
       blocks: [
         ul([
           "A read-only quick check on Ethereum and Base. It cannot see every network or every signature.",
           "A keep-me-safe page, a safety guide, and this FAQ.",
           "A walk-through you can leave and come back to.",
+          "A questions and answers page. The community is not open yet.",
+          "The same pages in eight languages. Every language except English is still a draft.",
         ]),
       ],
     },

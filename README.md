@@ -7,7 +7,7 @@ cryptography on **Base** and **Ethereum** — in plain language, with no panic.
 > **We will never ask for your seed phrase or private key, and we never hold
 > your funds.** Every check on this site is read-only.
 
-## What it does (phase 1)
+## What this early version does
 
 - **Quick check** — paste any public EVM address or ENS name and find out, on
   Ethereum mainnet and Base:

@@ -22,7 +22,9 @@ When that is ready, replace the "Community coming soon" label and the disabled A
 
 Every language except English is a machine draft. The note is at the top of each file in `src/i18n/messages/`. How to edit a line is in [CONTRIBUTING-TRANSLATIONS.md](../CONTRIBUTING-TRANSLATIONS.md).
 
-Review Arabic and Japanese first. Then Spanish, Simplified Chinese, Hindi, Portuguese (Brazil), and French.
+Start with Arabic and Japanese. On those two, read the safety banner and the check result first, including the line that appears for a used wallet. Then read the rest of those two languages. After that, review Spanish, Simplified Chinese, Hindi, Portuguese (Brazil), and French.
+
+Traditional Chinese is not a language on the site yet. The language menu says it is planned. Browsers set to Traditional Chinese still get English.
 
 ## 3. Update the words after Ethereum's Hegotá scope
 
@@ -42,9 +44,9 @@ Build them only when the safety rules still hold: read-only, no seed phrase, no 
 
 `NEXT_PUBLIC_SITE_URL` still uses the placeholder `https://quantum-safe-switch.example`. Set it to the real address before you build for the public. No trailing slash. That address is written into `robots.txt`, `sitemap.xml`, and the page description for search tools. See the Configuration section in the [README](../README.md).
 
-## 6. Replace the keep-me-safe alerts signup
+## 6. Replace the "Alerts are coming soon" line
 
-The email box on Keep me safe meanwhile is a preview. It does not store an address and it does not send mail. Before launch, either wire it to a real list that only asks for an email, or take the box off the page. It must never ask for a wallet, a seed phrase, or a private key.
+Keep me safe meanwhile, and the last step of Walk me through it, say "Alerts are coming soon." There is no email box. Nothing is stored. Before launch, replace that line with a real signup that only asks for an email address, or leave the line and do not collect addresses. It must never ask for a wallet, a seed phrase, or a private key.
 
 ## 7. Go live
 

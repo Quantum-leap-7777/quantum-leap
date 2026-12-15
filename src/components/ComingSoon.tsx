@@ -1,9 +1,7 @@
 "use client";
 
-import { usePathname } from "next/navigation";
 import { RichText } from "@/i18n/RichText";
-import { getMessages } from "@/i18n/messages";
-import { localeFromPath } from "@/i18n/locales";
+import { useMessages } from "@/i18n/MessagesProvider";
 
 export function ComingSoon({
   title,
@@ -14,9 +12,8 @@ export function ComingSoon({
   lead: string;
   features: string[];
 }) {
-  const pathname = usePathname() ?? "/";
-  const locale = localeFromPath(pathname) ?? "en";
-  const copy = getMessages(locale).paths.coming;
+  const { locale, messages } = useMessages();
+  const copy = messages.paths.coming;
 
   return (
     <article className="page">

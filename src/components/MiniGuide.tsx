@@ -1,15 +1,12 @@
 "use client";
 
-import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { RichText } from "@/i18n/RichText";
-import { getMessages } from "@/i18n/messages";
-import { localeFromPath } from "@/i18n/locales";
+import { useMessages } from "@/i18n/MessagesProvider";
 
 export function MiniGuide() {
-  const pathname = usePathname() ?? "/";
-  const locale = localeFromPath(pathname) ?? "en";
-  const copy = getMessages(locale).mini;
+  const { locale, messages } = useMessages();
+  const copy = messages.mini;
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState(0);
   const lastStep = step === copy.steps.length - 1;
