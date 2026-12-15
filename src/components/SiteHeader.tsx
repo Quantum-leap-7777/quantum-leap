@@ -16,6 +16,7 @@ export function SiteHeader() {
     { href: pathForLocale("/paths/", locale), label: messages.nav.paths, home: false },
     { href: pathForLocale("/safety/", locale), label: messages.nav.safety, home: false },
     { href: pathForLocale("/faq/", locale), label: messages.nav.faq, home: false },
+    { href: pathForLocale("/qa/", locale), label: messages.nav.qa, home: false },
     { href: pathForLocale("/about/", locale), label: messages.nav.about, home: false },
   ];
 

@@ -124,6 +124,26 @@
     { "code": "fr", "hrefLang": "fr", "name": "Français", "dir": "ltr", "path": "/fr/" },
     { "code": "ja", "hrefLang": "ja", "name": "日本語", "dir": "ltr", "path": "/ja/" }
   ],
+  "pages": [
+    {
+      "id": "qa",
+      "path": "/qa/",
+      "title": "Questions & answers",
+      "status": "community-coming-soon",
+      "askControl": "button[disabled][aria-disabled=true] with no href",
+      "hreflang": [
+        { "hrefLang": "en", "href": "/qa/" },
+        { "hrefLang": "x-default", "href": "/qa/" },
+        { "hrefLang": "es", "href": "/es/qa/" },
+        { "hrefLang": "zh-Hans", "href": "/zh/qa/" },
+        { "hrefLang": "hi", "href": "/hi/qa/" },
+        { "hrefLang": "ar", "href": "/ar/qa/" },
+        { "hrefLang": "pt-BR", "href": "/pt/qa/" },
+        { "hrefLang": "fr", "href": "/fr/qa/" },
+        { "hrefLang": "ja", "href": "/ja/qa/" }
+      ]
+    }
+  ],
   "documents": {
     "llms": "/llms.txt",
     "llmsFull": "/llms-full.txt",

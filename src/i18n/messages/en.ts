@@ -37,6 +37,7 @@ export const en = {
     paths: "Choose your path",
     safety: "Safety guide",
     faq: "FAQ",
+    qa: "Questions & answers",
     about: "About",
   },
   picker: {
@@ -56,6 +57,34 @@ export const en = {
     sourceCode: "Source code",
     legal:
       "Open source under the [MIT license](https://origin.cursor.com/git/chad-karl/quantum-leap). This site is not financial, legal, or security advice. We will never ask for your seed phrase or private key, and we never hold your funds.",
+  },
+  qa: {
+    metaTitle: "Questions & answers",
+    metaDescription:
+      "A calm place for questions about the quantum-safe change. The community is not open yet. No question is too basic.",
+    title: "Questions & answers",
+    welcome:
+      "This will be a place where people who have done this before, and people who are new, help each other through the quantum-safe change. No question is too basic.",
+    soon: "Community coming soon",
+    ask: "Ask the community",
+    until:
+      "Until then, the [FAQ](/faq/) and [Walk me through it](/paths/walk-me-through/) can help.",
+    promisesTitle: "Our community promises",
+    promisesLead:
+      "These house rules stay pinned at the top. They are how we keep this place kind and safe.",
+    promises: [
+      "Be kind. No question is too basic.",
+      "Real helpers never message you first, and they never ask for your recovery words, seed phrase, or private key.",
+      "Never share your recovery words with anyone, here or anywhere.",
+      "We only help in public posts, so everyone can check the advice.",
+      "Don't click links from strangers. We will never ask you to connect your wallet or send money.",
+      "Exposed does not mean broken. Take your time.",
+      "If something feels off, report it.",
+    ],
+    helpersTitle: "How you'll recognize a real helper",
+    helpersBody:
+      "Helpers will have a visible helper badge, and they will be listed on this site. They only reply in public.",
+    helperBadge: "Helper",
   },
   notFound: {
     title: "Page not found",

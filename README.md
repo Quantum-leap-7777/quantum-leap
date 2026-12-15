@@ -56,6 +56,10 @@ cryptography on **Base** and **Ethereum** — in plain language, with no panic.
 
 A persistent banner on every page repeats the safety promise.
 
+- **Questions & answers** (`/qa/`) — a community page that is not open yet. The Ask button is disabled and has no link. House rules stay on the page.
+
+Before a public launch, follow [docs/LAUNCH-CHECKLIST.md](docs/LAUNCH-CHECKLIST.md). It covers the forum, translation review, the remaining paths, the real site address, and deploy as the last step.
+
 ## How the check works
 
 The check is pure read-only JSON-RPC, straight from your browser:

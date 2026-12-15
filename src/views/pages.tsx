@@ -4,6 +4,7 @@ import { getMessages } from "@/i18n/messages";
 import type { Locale } from "@/i18n/locales";
 import { pathForLocale } from "@/i18n/locales";
 import { AddressChecker } from "@/components/AddressChecker";
+import { AskCommunityButton } from "@/components/AskCommunityButton";
 import { ComingSoon } from "@/components/ComingSoon";
 import { MiniGuide } from "@/components/MiniGuide";
 import { NotifySignup } from "@/components/NotifySignup";
@@ -103,6 +104,41 @@ export function KeepPage({ locale }: { locale: Locale }) {
 
 export function WalkPage() {
   return <Walkthrough />;
+}
+
+export function QuestionsPage({ locale }: { locale: Locale }) {
+  const copy = getMessages(locale).qa;
+  return (
+    <article className="page qa-page">
+      <p className="status-badge soon">{copy.soon}</p>
+      <h1>{copy.title}</h1>
+      <p className="lead">{copy.welcome}</p>
+      <div className="qa-ask">
+        <AskCommunityButton label={copy.ask} />
+        <p>
+          <RichText locale={locale} text={copy.until} />
+        </p>
+      </div>
+      <section className="content-section" aria-labelledby="qa-promises">
+        <h2 id="qa-promises">{copy.promisesTitle}</h2>
+        <p>{copy.promisesLead}</p>
+        <ol className="qa-promises">
+          {copy.promises.map((promise) => (
+            <li key={promise}>
+              <p>{promise}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+      <section className="content-section qa-helpers" aria-labelledby="qa-helpers">
+        <h2 id="qa-helpers">{copy.helpersTitle}</h2>
+        <p className="qa-helper-badge">
+          <span aria-hidden="true">{copy.helperBadge}</span>
+        </p>
+        <p>{copy.helpersBody}</p>
+      </section>
+    </article>
+  );
 }
 
 export function SoonPage({
