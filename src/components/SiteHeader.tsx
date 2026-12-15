@@ -7,6 +7,7 @@ const NAV_ITEMS = [
   { href: "/", label: "Quick check" },
   { href: "/paths/", label: "Choose your path" },
   { href: "/safety/", label: "Safety guide" },
+  { href: "/faq/", label: "FAQ" },
   { href: "/about/", label: "About" },
 ];
 

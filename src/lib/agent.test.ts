@@ -226,6 +226,20 @@ describe("agent documents stay consistent with the check", () => {
     expect(full).toContain("fips/203/final");
     expect(full).toContain("fips/204/final");
     expect(full).toContain("fips/205/final");
+    expect(full).toContain("secp256r1");
+    expect(full).toContain("CREATE2");
+    expect(full).toContain("SLH-DSA-128");
+    expect(full).toContain("/faq/");
+    expect(full).toContain(
+      "https://ethresear.ch/t/what-would-break-if-we-lose-address-collision-resistance/11356",
+    );
+    expect(full).toContain("https://github.com/coinbase/smart-wallet");
+    expect(full).toContain(
+      "https://www.ledger.com/blog-preparing-post-quantum-cryptography",
+    );
+    expect(full).toContain(
+      "https://trezor.io/guides/trezor-devices/trezor-fundamentals/what-does-quantum-ready-mean",
+    );
   });
 });
 

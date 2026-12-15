@@ -24,6 +24,9 @@ export function SiteFooter() {
               <a href="/safety/">Safety guide</a>
             </li>
             <li>
+              <a href="/faq/">FAQ</a>
+            </li>
+            <li>
               <a href="/about/">About</a>
             </li>
             <li>

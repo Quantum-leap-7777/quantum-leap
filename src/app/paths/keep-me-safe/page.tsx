@@ -64,10 +64,71 @@ export default function KeepMeSafePage() {
           and departed people). Smart accounts can usually rotate keys without
           moving funds, which will make adopting post-quantum signers easier.
         </p>
+        <p>
+          A <strong>passkey</strong> — a fingerprint or face login stored by
+          your phone — does not change that. The usual passkey signature
+          (WebAuthn&rsquo;s ES256) is still an elliptic-curve signature, on a
+          curve called P-256. A smart wallet that uses one, including
+          Coinbase&rsquo;s passkey wallet, is not automatically quantum-safe.
+          Exposed does not mean broken. The calm upside is the one above: many
+          of these accounts can later change who may sign, or how a signature
+          is checked, without moving the funds. A plain one-key account cannot.
+          Not every contract can be changed, and quantum-safe signers are a
+          plan until the networks support them. The{" "}
+          <Link href="/faq/#passkeys">FAQ</Link> has the sources.
+        </p>
+      </section>
+
+      <section className="content-section" id="deploy-first">
+        <h2>4. Deploy the wallet before you fund it</h2>
+        <p>
+          Some smart wallets and multisigs can show you an address before the
+          program exists onchain. Ethereum can predict that address with{" "}
+          <strong>CREATE2</strong>. People call this{" "}
+          <strong>counterfactual</strong>: the address is real, the contract is
+          not deployed yet, and it can still receive funds.
+        </p>
+        <p>
+          Addresses are 160 bits long. In the long run, a collision search —
+          hunting for a <em>different</em> program that lands on that same
+          not-yet-deployed address — gets cheaper if quantum search improves.
+          Vitalik Buterin described the multisig version of this risk in{" "}
+          <a
+            href="https://ethresear.ch/t/what-would-break-if-we-lose-address-collision-resistance/11356"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            2021
+          </a>
+          , and in December 2026 he wrote again that keeping 20-byte addresses
+          means either lengthening them or accepting weaker collision
+          resistance (
+          <a
+            href="https://ethresear.ch/t/sha3-384-vs-shake256-384-and-40b-vs-48b-for-100-year-ethereum-state-trees-sponge-cliffs-evm-spill-and-benchmarks/26397"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Ethereum Research
+          </a>
+          ). This is not an emergency. Nobody&rsquo;s laptop is doing that
+          search today, and a contract that is already deployed is not the case
+          he flagged.
+        </p>
+        <div className="callout good">
+          <p>
+            <strong>The habit:</strong> deploy the smart wallet or multisig
+            onchain before you send meaningful funds, then check that code is
+            there. The <Link href="/">quick check</Link> already looks for
+            code. No code means nothing is deployed at that address yet. Code
+            present means a program is there — for a large balance, also
+            confirm it in a block explorer you open yourself. More detail is
+            in the <Link href="/faq/#deploy-first">FAQ</Link>.
+          </p>
+        </div>
       </section>
 
       <section className="content-section">
-        <h2>4. Guard against the real near-term threat: scams</h2>
+        <h2>5. Guard against the real near-term threat: scams</h2>
         <p>
           For the next few years, the biggest quantum-related danger
           isn&rsquo;t a quantum computer — it&rsquo;s people pretending one is
@@ -85,7 +146,7 @@ export default function KeepMeSafePage() {
       </section>
 
       <section className="content-section">
-        <h2>5. Let the news come to you</h2>
+        <h2>6. Let the news come to you</h2>
         <p>
           You don&rsquo;t need to monitor research papers. Follow official
           channels —{" "}

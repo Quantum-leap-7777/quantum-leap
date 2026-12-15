@@ -176,6 +176,78 @@ export default function SafetyPage() {
         </p>
       </section>
 
+      <section className="content-section" id="not-a-shield">
+        <h2>A smarter wallet is not a quantum shield</h2>
+        <p>
+          Three ideas are easy to mix up. None of them means your funds are
+          broken today. <strong>Exposed does not mean broken.</strong>
+        </p>
+        <h3>Passkeys and smart wallets</h3>
+        <p>
+          A passkey is a fingerprint or face login kept on your device. The
+          usual one still signs with an elliptic curve called P-256
+          (secp256r1), via the WebAuthn standard. That is the same family of
+          math quantum computers threaten, not a different, safe kind.
+          Coinbase&rsquo;s smart wallet, for example, can use a passkey as an
+          owner and stores that public key in the contract. A smart wallet is
+          therefore not automatically quantum-safe.
+        </p>
+        <p>
+          The upside is real, and it is limited. Many smart wallets can later
+          change signers, add a module, or upgrade how they check a signature,
+          without moving the funds to a new address. A plain one-key account
+          cannot. Not every contract is upgradeable, and quantum-safe signers
+          are a plan until networks support them. Sources and the careful
+          version are in the <Link href="/faq/#passkeys">FAQ</Link>.
+        </p>
+        <h3>Deploy before you fund</h3>
+        <p>
+          A multisig or smart wallet can have an address before its program is
+          onchain (a counterfactual address, predicted with CREATE2). With
+          today&rsquo;s 160-bit addresses, a long-term collision search could
+          someday look for different code that deploys to that same empty
+          address. Vitalik Buterin described this in{" "}
+          <a
+            href="https://ethresear.ch/t/what-would-break-if-we-lose-address-collision-resistance/11356"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            2021
+          </a>{" "}
+          and again in{" "}
+          <a
+            href="https://ethresear.ch/t/sha3-384-vs-shake256-384-and-40b-vs-48b-for-100-year-ethereum-state-trees-sponge-cliffs-evm-spill-and-benchmarks/26397"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            December 2026
+          </a>
+          . It is a precaution, not an emergency. The habit: deploy first, then
+          fund. The <Link href="/">quick check</Link> shows whether code is
+          already at the address.
+        </p>
+        <h3>Hardware wallets and fake upgrades</h3>
+        <p>
+          A hardware wallet protects a key from malware and theft. It still
+          signs with elliptic-curve math, so an exposed public key is exposed
+          no matter which device holds the private key. Migration, when it
+          comes, will likely be a firmware or app update plus a new account
+          type the network actually supports. Vendor posts about
+          &ldquo;quantum-ready&rdquo; devices — including what Trezor and Ledger
+          have published — describe device or firmware preparation. They do not
+          say your coins are quantum-safe today. Read them only on the
+          vendor&rsquo;s own site.
+        </p>
+        <div className="callout danger">
+          <p>
+            Never type a seed phrase into a website to &ldquo;upgrade for
+            quantum.&rdquo; A real firmware update does not ask for it. Fake
+            firmware, emails, and chat messages do. Details and the vendor
+            sources are in the <Link href="/faq/#hardware">hardware FAQ</Link>.
+          </p>
+        </div>
+      </section>
+
       <section className="content-section">
         <h2>If you think you&rsquo;ve been targeted</h2>
         <ul>

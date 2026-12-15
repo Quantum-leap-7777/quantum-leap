@@ -266,6 +266,7 @@ function ResultPanel({
         </p>
 
         {result.overall === "contract" ? (
+          <>
           <Explainer question="What does “smart contract account” mean?">
             <p>
               Instead of one key, this account is a small program stored on the
@@ -277,6 +278,27 @@ function ResultPanel({
               path to quantum-safe keys later.
             </p>
           </Explainer>
+          <Explainer question="Is a passkey or smart wallet quantum-safe?">
+            <p>
+              Not by itself. A <strong>passkey</strong> is a login your device
+              stores, but the usual one (WebAuthn&rsquo;s ES256) is still an
+              elliptic-curve signature on a curve called P-256, also known as
+              secp256r1. That is the same family of math a future quantum
+              computer could threaten — a different curve from a normal
+              Ethereum key, not a quantum-safe one. A smart wallet that uses a
+              passkey, such as Coinbase&rsquo;s, is therefore not automatically
+              quantum-safe. <strong>Exposed does not mean broken.</strong>
+            </p>
+            <p>
+              The useful difference is flexibility. Many smart wallets can
+              later change signers, add a module, or upgrade how they check
+              signatures, without moving the funds. A plain account cannot. Not
+              every contract is upgradeable, and post-quantum signers are a
+              plan, not something you can finish today.{" "}
+              <Link href="/faq/#passkeys">Read the plain-language explanation</Link>.
+            </p>
+          </Explainer>
+          </>
         ) : (
           <Explainer question="What does “public key” mean?">
             <p>
@@ -453,6 +475,13 @@ function WhatItMeans({ kind }: { kind: "fresh" | "exposed-eoa" | "contract" }) {
         A smart contract account (like a Safe) is controlled by its{" "}
         <strong>owners&rsquo; keys</strong>. Run this same check on each owner
         or signer address to see their exposure.
+      </li>
+      <li>
+        A passkey or smart wallet is <strong>not automatically quantum-safe</strong>.
+        Passkeys still sign with elliptic-curve math. The upside is that many
+        of these accounts can change signers later without moving funds, which
+        a plain account cannot. Exposed does not mean broken.{" "}
+        <Link href="/faq/#passkeys">What that means</Link>.
       </li>
       <li>
         Many smart accounts can <strong>rotate or upgrade keys</strong> without
