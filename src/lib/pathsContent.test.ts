@@ -1,0 +1,131 @@
+import { readFileSync, readdirSync, statSync } from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import { LOCALES } from "../i18n/locales";
+import { MESSAGES } from "../i18n/messages";
+import type { ArticleContent } from "../i18n/ArticleView";
+import { collectPageReading, type ReadNode } from "./readAloud";
+import { PATHS } from "./paths";
+
+const LIVE = ["do-it-myself", "bring-someone", "organizations"] as const;
+
+/** Asks the reader to hand over a secret. Warnings that say not to type one are fine. */
+const ASKS_FOR_SECRET =
+  /(?:enter|type|paste|share|send|tell us) your (?:seed|recovery words|private key)/i;
+
+function articles(locale: (typeof LOCALES)[number]): ArticleContent[] {
+  const soon = MESSAGES[locale].soon;
+  return [soon.doItMyself, soon.bring, soon.org];
+}
+
+function stepsOf(article: ArticleContent): string[] {
+  const section = article.sections.find((item) => item.id === "steps");
+  const list = section?.blocks.find((block) => block.kind === "ol");
+  return list && list.kind === "ol" ? list.items : [];
+}
+
+function walk(dir: string, out: string[] = []): string[] {
+  for (const name of readdirSync(dir)) {
+    const full = path.join(dir, name);
+    if (statSync(full).isDirectory()) walk(full, out);
+    else if (name.endsWith(".ts") || name.endsWith(".tsx")) out.push(full);
+  }
+  return out;
+}
+
+function el(name: string, attrs: Record<string, string>, ...kids: ReadNode[]): ReadNode {
+  return {
+    nodeType: 1,
+    nodeName: name,
+    childNodes: kids,
+    getAttribute(attr) {
+      return Object.prototype.hasOwnProperty.call(attrs, attr) ? attrs[attr] : null;
+    },
+  };
+}
+
+function text(value: string): ReadNode {
+  return { nodeType: 3, nodeName: "#text", nodeValue: value, childNodes: [] };
+}
+
+describe("the three live paths", () => {
+  it("marks Do it myself, Bring someone, and Organizations as live", () => {
+    for (const slug of LIVE) {
+      expect(PATHS.find((item) => item.slug === slug)?.status).toBe("live");
+    }
+  });
+
+  it("renders a short guide in every locale, with the safety promise and no secret to type", () => {
+    const chrome = readFileSync(new URL("../components/SiteChrome.tsx", import.meta.url), "utf8");
+    const english = readFileSync(new URL("../app/(en)/layout.tsx", import.meta.url), "utf8");
+    const localized = readFileSync(new URL("../app/[locale]/layout.tsx", import.meta.url), "utf8");
+    expect(chrome).toContain("<SafetyBanner />");
+    expect(english).toContain("<SiteChrome");
+    expect(localized).toContain("<SiteChrome");
+
+    for (const locale of LOCALES) {
+      const messages = MESSAGES[locale];
+      expect(messages.banner.length).toBeGreaterThan(20);
+      for (const article of articles(locale)) {
+        expect(article.bannerTone).toBe("live");
+        expect(article.banner && article.banner.length).toBeGreaterThan(10);
+        const steps = stepsOf(article);
+        expect(steps.length).toBeGreaterThanOrEqual(3);
+        expect(steps.length).toBeLessThanOrEqual(6);
+        const ids = article.sections.map((section) => section.id);
+        expect(ids).toEqual(expect.arrayContaining(["need", "time", "steps"]));
+        expect(ids.some((id) => id === "watch" || id === "rules")).toBe(true);
+        expect(JSON.stringify(article)).not.toMatch(ASKS_FOR_SECRET);
+      }
+    }
+  });
+
+  it("has no input that could collect a seed phrase", () => {
+    const offenders = walk(path.resolve("src")).filter((file) => {
+      const source = readFileSync(file, "utf8");
+      return /<input\b[^>]*(seed|recovery|private key)/i.test(source);
+    });
+    expect(offenders).toEqual([]);
+    const actions = readFileSync(new URL("../components/PathActions.tsx", import.meta.url), "utf8");
+    expect(actions).not.toContain("<input");
+    expect(actions).toContain("window.location.href");
+  });
+
+  it("lets Read this to me speak the steps and skip a closed technical note", () => {
+    const article = MESSAGES.en.soon.org;
+    const steps = stepsOf(article);
+    const curious = article.sections
+      .flatMap((section) => section.blocks)
+      .find((block) => block.kind === "curious");
+    expect(curious && curious.kind === "curious" && curious.text).toContain("1.5.0");
+
+    const details = (open: boolean) =>
+      el(
+        "details",
+        open ? { open: "" } : {},
+        el("summary", {}, text("For the curious:")),
+        el("p", {}, text(curious && curious.kind === "curious" ? curious.text : "")),
+      );
+    const page = (open: boolean) =>
+      el(
+        "main",
+        {},
+        el("h1", {}, text(article.title)),
+        el("ol", {}, ...steps.map((step) => el("li", {}, text(step)))),
+        details(open),
+      );
+    const options = { addressPhrase: "your address", curiousLead: "For the curious:" };
+    const closed = collectPageReading(null, page(false), options)
+      .map((segment) => segment.text)
+      .join("\n");
+    expect(closed).toContain("List the wallets");
+    expect(closed).not.toContain("1.5.0");
+    expect(closed).not.toContain("Hegotá");
+
+    const opened = collectPageReading(null, page(true), options)
+      .map((segment) => segment.text)
+      .join("\n");
+    expect(opened).toContain("1.5.0");
+    expect(opened).toContain("Hegotá");
+  });
+});

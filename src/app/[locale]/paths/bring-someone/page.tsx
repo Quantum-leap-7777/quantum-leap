@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { SoonPage } from "@/views/pages";
+import { BringPage } from "@/views/pages";
 import { getMessages } from "@/i18n/messages";
 import { isLocale, type Locale } from "@/i18n/locales";
 
@@ -23,5 +23,5 @@ export default async function Page({
 }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  return <SoonPage locale={locale} which="bring" />;
+  return <BringPage locale={locale} />;
 }

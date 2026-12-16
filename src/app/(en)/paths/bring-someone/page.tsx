@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SoonPage } from "@/views/pages";
+import { BringPage } from "@/views/pages";
 import { en } from "@/i18n/messages/en";
 
 export const metadata: Metadata = {
@@ -8,5 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <SoonPage locale="en" which="bring" />;
+  return <BringPage locale="en" />;
 }

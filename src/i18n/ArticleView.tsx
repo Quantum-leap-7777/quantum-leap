@@ -1,3 +1,5 @@
+import { CopyPageLink, PrintListButton } from "@/components/PathActions";
+import { getMessages } from "./messages";
 import { RichText } from "./RichText";
 import type { Locale } from "./locales";
 
@@ -7,6 +9,9 @@ export type TextBlock =
   | { kind: "ul"; items: string[] }
   | { kind: "ol"; items: string[] }
   | { kind: "callout"; tone: "good" | "danger"; text: string }
+  | { kind: "curious"; text: string }
+  | { kind: "copy" }
+  | { kind: "print" }
   | { kind: "signup" };
 
 export type ArticleSection = {
@@ -22,6 +27,10 @@ export type ArticleContent = {
   lead: string;
   banner?: string;
   bannerTone?: "live" | "soon";
+  copyLabel?: string;
+  copiedLabel?: string;
+  copyFailed?: string;
+  printLabel?: string;
   sections: ArticleSection[];
 };
 
@@ -64,6 +73,7 @@ export function ArticleView({
               block={block}
               key={`${section.title}-${index}`}
               locale={locale}
+              article={article}
               signup={signup}
             />
           ))}
@@ -76,10 +86,12 @@ export function ArticleView({
 function BlockView({
   block,
   locale,
+  article,
   signup,
 }: {
   block: TextBlock;
   locale: Locale;
+  article: ArticleContent;
   signup?: React.ReactNode;
 }) {
   if (block.kind === "p") {
@@ -109,6 +121,36 @@ function BlockView({
           <RichText locale={locale} text={block.text} />
         </p>
       </div>
+    );
+  }
+  if (block.kind === "curious") {
+    return (
+      <details className="explainer">
+        <summary>{getMessages(locale).read.curiousLead}</summary>
+        <div className="explainer-body">
+          <p>
+            <RichText locale={locale} text={block.text} />
+          </p>
+        </div>
+      </details>
+    );
+  }
+  if (block.kind === "copy") {
+    return (
+      <p className="no-print" data-read="skip">
+        <CopyPageLink
+          idle={article.copyLabel ?? ""}
+          copied={article.copiedLabel ?? ""}
+          failed={article.copyFailed ?? ""}
+        />
+      </p>
+    );
+  }
+  if (block.kind === "print") {
+    return (
+      <p className="no-print" data-read="skip">
+        <PrintListButton label={article.printLabel ?? ""} />
+      </p>
     );
   }
   return signup ? <>{signup}</> : null;

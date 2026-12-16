@@ -14,6 +14,9 @@ const danger = (text: string): TextBlock => ({
   tone: "danger",
   text,
 });
+const curious = (text: string): TextBlock => ({ kind: "curious", text });
+const copyLink: TextBlock = { kind: "copy" };
+const printList: TextBlock = { kind: "print" };
 const signup: TextBlock = { kind: "signup" };
 
 export const en = {
@@ -128,9 +131,9 @@ export const en = {
     looksBody:
       "Only Ethereum and Base. If this address has sent a transaction there, the public key is already visible. A signature, or a send on another network, can show the key too. That is okay. **Exposed does not mean broken.** There is no rush.",
     elsewhere: "Could my key be visible somewhere else?",
-    pathsTitle: "Two paths are live today",
+    pathsTitle: "Choose a path",
     pathsLead:
-      "Walk through the idea, or read the habits for waiting. The other paths are previews.",
+      "All five are ready to read. None of them moves money. You can change your mind.",
     scamTitle: "If someone is rushing you",
     scamBody:
       "A real upgrade does not need your seed phrase, and it does not happen in a chat window. Read the [safety guide](/safety/) before you click a link someone sent you.",
@@ -297,7 +300,7 @@ export const en = {
       },
       {
         title: "You did it",
-        body: "You know what the check can and cannot see. That is the whole first step. If you want a person to do the later work with you, [bring someone](/paths/bring-someone/) is a preview of that path. It is not live yet.",
+        body: "You know what the check can and cannot see. That is the whole first step. If you want a person to sit with you, [bring someone](/paths/bring-someone/) is ready. You can also get ready [on your own](/paths/do-it-myself/).",
       },
     ],
   },
@@ -305,7 +308,7 @@ export const en = {
     index: {
       metaTitle: "Choose your path",
       metaDescription:
-        "Five ways to get ready. Two are live today: a guided walk-through, and habits for waiting.",
+        "Five read-only guides: a walk-through, habits for waiting, doing it yourself, sitting with someone you trust, and a plan for teams.",
       title: "Choose your path",
       lead: "Pick the one that fits. You can change your mind. Nothing here connects a wallet.",
     },
@@ -313,8 +316,8 @@ export const en = {
       doItMyself: {
         title: "Do it myself",
         tagline:
-          "A step-by-step guide for moving to a quantum-safe account on your own, at your own pace.",
-        cta: "See what's planned",
+          "A short list if you want to get ready alone. No rush, and no money moves today.",
+        cta: "Read the steps",
       },
       walk: {
         title: "Walk me through it",
@@ -331,14 +334,14 @@ export const en = {
       bring: {
         title: "Bring someone I trust",
         tagline:
-          "Add a family member, friend, or advisor you trust, so you never face the change alone. For the curious: that person is sometimes called a co-signer or a recovery contact.",
-        cta: "See what's planned",
+          "Sit with a family member or a friend. They help you read. They never need your recovery words.",
+        cta: "Read the steps",
       },
       org: {
         title: "I run an organization",
         tagline:
-          "A look at shared accounts and the people who can move the money, with a plain report for your team. For the curious: that means the contracts, the admin keys, and the people who must sign together.",
-        cta: "See what's planned",
+          "A planning list for a nonprofit, a DAO, a small business, or a team that shares funds.",
+        cta: "Read the steps",
       },
     },
     statusLive: "Available now",
@@ -431,27 +434,9 @@ export const en = {
   about: {} as ArticleContent,
   keep: {} as ArticleContent,
   soon: {
-    doItMyself: {} as {
-      metaTitle: string;
-      metaDescription: string;
-      title: string;
-      lead: string;
-      features: string[];
-    },
-    bring: {} as {
-      metaTitle: string;
-      metaDescription: string;
-      title: string;
-      lead: string;
-      features: string[];
-    },
-    org: {} as {
-      metaTitle: string;
-      metaDescription: string;
-      title: string;
-      lead: string;
-      features: string[];
-    },
+    doItMyself: {} as ArticleContent,
+    bring: {} as ArticleContent,
+    org: {} as ArticleContent,
   },
 };
 
@@ -650,43 +635,209 @@ en.keep = {
 
 en.soon.doItMyself = {
   metaTitle: "Do it myself",
-  metaDescription: "A preview of a later self-serve wizard. It does not move funds.",
+  metaDescription:
+    "A calm checklist for getting ready on your own. Nothing moves, and nobody needs your recovery words.",
   title: "Do it myself",
-  lead: "Later, this path could be a wizard you run on your own, on a test network first. Today it is only a description.",
-  features: [
-    "A checklist in plain words.",
-    "Practice on a test network before any real funds.",
-    "No seed phrase, at any step.",
-    "A clear stop if something does not match the official docs.",
-    "Links back to Base, Ethereum, and Safe.",
+  lead: "This path is for you if you are comfortable doing the steps alone. Nothing here moves money. Exposed does not mean broken.",
+  banner: "Available now. This page does not connect a wallet, and it does not move funds.",
+  bannerTone: "live",
+  sections: [
+    {
+      id: "need",
+      title: "What you need",
+      blocks: [
+        ul([
+          "A public address you want to look at. Not your recovery words.",
+          "The name of each wallet you use, and which networks it touches.",
+          "A bookmark for each wallet’s own app or site, the one you already open yourself.",
+        ]),
+      ],
+    },
+    {
+      id: "time",
+      title: "About how long",
+      blocks: [
+        p("About 20 minutes to write the list. The later move, when a real option exists, is another day. There is no rush, and nobody needs to move money today."),
+      ],
+    },
+    {
+      id: "steps",
+      title: "The steps",
+      blocks: [
+        ol([
+          "Check your address with the [quick check](/). Write down the result in your own words. A visible key is not an emergency.",
+          "Write down which wallets you use, and which networks they touch. Keep that list away from your recovery words.",
+          "Keep your recovery words offline and private. Do not type them into a website, including this one. Do not read them to anyone.",
+          "Watch for official updates from your wallet and from the network. Check this site too. Official news does not arrive as a surprise message.",
+          "When a real quantum-safe option exists, move calmly in your wallet’s own app. Never through a link someone sends you. You can wait.",
+        ]),
+        curious(
+          "Today’s wallets sign with elliptic-curve math, often called ECDSA. Post-quantum signatures are a different family. NIST has published FIPS 203, 204, and 205 for that family. Your wallet does not use them yet. [Base’s December 2026 note](https://www.base.org/blog/post-quantum-roadmap) says Base is targeting the first quarter of 2027 for post-quantum signatures and account migration, and the first half of 2027 for the rest of its stack. Those are targets. The detailed spec was not published in that note. Ethereum’s Hegotá upgrade was still setting its scope on 17 December 2026, and it has no mainnet date. This site will update when the plans settle.",
+        ),
+      ],
+    },
+    {
+      id: "watch",
+      title: "What to watch out for",
+      blocks: [
+        danger(
+          "Nobody legitimate will message you to “upgrade” your wallet. Nobody legitimate will ask for your recovery words or your private key.",
+        ),
+        ul([
+          "A countdown, or “your funds will be frozen tonight.”",
+          "A link in a chat, an email, or a text.",
+          "Someone who wants to screen-share or control your device.",
+        ]),
+        p("Close it. Open your wallet the way you usually do. The [safety guide](/safety/) says more."),
+      ],
+    },
   ],
 };
 
 en.soon.bring = {
-  metaTitle: "Bring someone",
-  metaDescription: "A preview of getting ready with a person you trust. It does not move funds.",
-  title: "Bring someone",
-  lead: "Later, this path could help you and a person you trust share the work. Today it is only a description. Do not hand anyone your seed phrase while you wait.",
-  features: [
-    "A way to explain the idea to a friend or family member.",
-    "A shared checklist, still read-only.",
-    "No remote access and no seed phrase.",
-    "Room to pause.",
-    "A reminder that urgency is a scam signal.",
+  metaTitle: "Bring someone I trust",
+  metaDescription:
+    "How to sit with a family member or a friend and get ready together, without handing over recovery words.",
+  title: "Bring someone I trust",
+  lead: "This path is for you if you want a family member or a friend beside you. They help you read. They never need your secrets. You stay in control.",
+  banner:
+    "Available now. Do this on your own device. The helper never needs your recovery words or private key.",
+  bannerTone: "live",
+  copyLabel: "Copy the link to this page",
+  copiedLabel: "Link copied",
+  copyFailed: "Copy did not work. Copy the address from the bar yourself.",
+  printLabel: "Print this list",
+  sections: [
+    {
+      id: "need",
+      title: "What you need",
+      blocks: [
+        ul([
+          "A person you already know and trust.",
+          "Your own phone or computer. Not theirs.",
+          "This page, opened by you.",
+        ]),
+      ],
+    },
+    {
+      id: "time",
+      title: "About how long",
+      blocks: [
+        p("One calm sitting, about 30 to 45 minutes. You can stop and finish another day. Nobody needs to move money today."),
+      ],
+    },
+    {
+      id: "share",
+      title: "Share this site",
+      blocks: [
+        p("Copy the link and send it yourself, from your own message. Do not use a link a stranger sent you. Copying a link does not track anyone."),
+        copyLink,
+      ],
+    },
+    {
+      id: "steps",
+      title: "Sit together",
+      blocks: [
+        ol([
+          "Read the safety banner at the top out loud. Both of you.",
+          "Run the [quick check](/) on a public address, on your device. Your helper can look. They do not type secrets.",
+          "Make a short list of the wallets you use. Leave the recovery words where they already are. Do not read them aloud.",
+          "Agree who will check this site later for updates. Checking is not the same as moving money.",
+          "Stop if anything feels rushed. You can close the page and come back.",
+        ]),
+      ],
+    },
+    {
+      id: "rules",
+      title: "Safety rules for both of you",
+      blocks: [
+        danger(
+          "The helper never needs your recovery words or your private key. You stay in control. Do this on your own device. Stop if anything feels rushed.",
+        ),
+        ul([
+          "The helper does not install software for you from a message.",
+          "The helper does not ask you to screen-share your wallet.",
+          "If a third person messages either of you to “finish the upgrade,” ignore them.",
+        ]),
+      ],
+    },
+    {
+      id: "talk",
+      title: "Read this together",
+      blocks: [
+        p("A short list you can print or read aloud. It is a conversation starter, not a form to fill in."),
+        ol([
+          "What is a public address, and why are we leaving the recovery words closed?",
+          "Exposed does not mean broken. There is no rush.",
+          "Which wallets do we use, in plain names?",
+          "Who will watch this site for news?",
+          "If someone rushes us, we stop and open the wallet the usual way.",
+        ]),
+        printList,
+        curious(
+          "A person who can approve a shared account is sometimes called a signer. This page is not asking you to add one today. It is only a way to read together.",
+        ),
+      ],
+    },
   ],
 };
 
 en.soon.org = {
   metaTitle: "For organizations",
-  metaDescription: "A preview for teams that share a treasury. It does not move funds.",
+  metaDescription:
+    "A calm planning list for teams that share funds. It does not pick a product or move money.",
   title: "For organizations",
-  lead: "Later, this path could help a team that shares a Safe or another treasury. Today it is only a description.",
-  features: [
-    "A plain briefing a non-specialist can read.",
-    "Questions for the current owners, not a new vendor pitch.",
-    "No key export and no seed phrase.",
-    "A note that upgradeability is not the same as a quantum migration.",
-    "Links to the official Safe docs and to this site’s FAQ.",
+  lead: "For a nonprofit, a DAO, a small business, or a team that holds funds together. This is a planning page. It does not move money, and it does not name one product as the answer.",
+  banner:
+    "Available now. This page does not connect a wallet, and it does not collect anyone’s recovery words.",
+  bannerTone: "live",
+  sections: [
+    {
+      id: "need",
+      title: "What you need",
+      blocks: [
+        ul([
+          "A list of the wallets the team uses.",
+          "The names of the people who can approve a payment. Not their secrets.",
+          "One person who will watch for official news.",
+        ]),
+      ],
+    },
+    {
+      id: "time",
+      title: "About how long",
+      blocks: [
+        p("A first meeting of about an hour. A rehearsal later, on a day with no deadline. Nobody needs to move money today."),
+      ],
+    },
+    {
+      id: "steps",
+      title: "The steps",
+      blocks: [
+        ol([
+          "List the wallets and the networks. Write who can move funds from each one. Do not collect recovery words.",
+          "Where several people must agree, prefer a shared account. A multisig is one kind: several people sign, and no one person holds the only key.",
+          "Plan a rehearsal. Walk through the steps on a practice network, or with an amount the team can afford to lose. Do it on a calm day, not during a scare.",
+          "Assign who watches for updates from the networks you use, and from this site. They share what they find in an ordinary meeting.",
+          "Write a calm plan for the day real post-quantum options exist: who decides, who signs, which official app you will open, and how you will ignore surprise messages.",
+        ]),
+        curious(
+          "Safe is one example of a shared account, not the only one. Safe contracts version 1.5.0 is a current version of that software ([Safe’s release](https://github.com/safe-fndn/safe-smart-account/releases/tag/v1.5.0)). It still uses today’s signatures. It is not post-quantum. [Base’s December 2026 note](https://www.base.org/blog/post-quantum-roadmap) targets the first quarter of 2027 for post-quantum signatures and account migration on Base, and the first half of 2027 for the rest of Base’s stack. Ethereum’s Hegotá upgrade was still setting its scope on 17 December 2026. There is no mainnet date. This site will update when the plans settle.",
+        ),
+      ],
+    },
+    {
+      id: "watch",
+      title: "What to watch out for",
+      blocks: [
+        ul([
+          "A vendor who says the team must migrate this week.",
+          "Anyone who asks a signer for recovery words “to set up the new account.”",
+          "A claim that a smarter wallet is already quantum-safe. Today’s smart accounts still use today’s math.",
+        ]),
+        p("Read the [safety guide](/safety/) and the [FAQ on passkeys](/faq/#passkeys) before the team signs anything new."),
+      ],
+    },
   ],
 };
 
