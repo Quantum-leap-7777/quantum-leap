@@ -34,6 +34,11 @@ export function SiteFooter() {
               </li>
             ))}
             <li>
+              <a href="#welcome" data-intro-replay="">
+                {messages.intro.replay}
+              </a>
+            </li>
+            <li>
               <a href={REPO_URL} rel="noopener noreferrer">
                 {messages.footer.sourceCode}
               </a>

@@ -214,6 +214,14 @@ code {
   font-weight: 600;
 }
 
+/* Body fonts ship weight 400 only, so bold text stays that face. */
+:lang(ja),
+:lang(zh),
+:lang(ar),
+:lang(hi) {
+  font-synthesis: none;
+}
+
 /* ---------- Header / footer ---------- */
 
 .site-header {
@@ -377,8 +385,8 @@ code {
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  min-height: 44px;
-  min-width: 44px;
+  min-height: 48px;
+  min-width: 48px;
   padding: 0.4rem 0.85rem;
   border-radius: 999px;
   font-family: var(--font);
@@ -1345,6 +1353,7 @@ code {
   .read-aloud,
   .translation-notice,
   .skip-link,
+  .welcome-intro,
   .no-print {
     display: none;
   }
@@ -1859,7 +1868,111 @@ code {
 
   .path-card,
   .mini-guide-chevron,
-  .walk-step-jump {
+  .walk-step-jump,
+  .welcome-intro,
+  .welcome-slide {
     transition: none;
+    animation: none;
   }
+}
+
+/* First visit: one slide, and the app waits. The safety banner stays. */
+html.intro-open .site-header,
+html.intro-open .site-footer,
+html.intro-open .page-body {
+  display: none;
+}
+
+html.intro-open .site-main {
+  display: flex;
+  flex-direction: column;
+  padding-top: 0.5rem;
+}
+
+html.intro-open .welcome-intro {
+  order: 1;
+}
+
+html.intro-open .read-aloud {
+  order: 2;
+  margin: 0.5rem 0 0;
+}
+
+html.intro-seen:not(.intro-open) .welcome-intro {
+  display: none;
+}
+
+/* Before React: one slide, and a link can still change it. After React, the hidden attribute does the hiding. */
+html.intro-open .welcome-intro:not(.is-ready) .welcome-slide {
+  display: none;
+}
+
+html.intro-open .welcome-intro:not(.is-ready) .welcome-slide:target,
+html.intro-open .welcome-intro:not(.is-ready):not(:has(.welcome-slide:target)) .welcome-slide:first-child {
+  display: block;
+}
+
+.welcome-intro {
+  touch-action: pan-y;
+}
+
+.welcome-skip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.35rem 0.85rem;
+  color: var(--accent-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  border-radius: var(--button-radius);
+}
+
+.welcome-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 0.25rem 0 0.5rem;
+}
+
+.welcome-art svg {
+  width: 8.5rem;
+  height: auto;
+}
+
+.welcome-slide h1 {
+  font-size: clamp(1.85rem, 6vw, 2.4rem);
+  margin-bottom: 0.35rem;
+}
+
+.welcome-slide p {
+  font-size: 1.45rem;
+  line-height: 1.45;
+  font-weight: 600;
+}
+
+:lang(ja) .welcome-slide p,
+:lang(zh) .welcome-slide p {
+  font-weight: 400;
+}
+
+.welcome-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin-top: 0.75rem;
+}
+
+.welcome-back,
+.welcome-skip {
+  flex: 1 1 8rem;
+}
+
+.welcome-controls .welcome-next,
+.welcome-controls .welcome-start {
+  flex: 1 0 100%;
+  min-height: 56px;
+  font-size: 1.15rem;
 }

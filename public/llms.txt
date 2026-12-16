@@ -39,9 +39,11 @@ Verdict kinds used in code and in the result JSON are exactly `fresh`, `exposed-
 
 English is the source of truth and lives at unprefixed URLs (`/`, `/faq/`). The same pages are also exported at `/en/`, `/es/`, `/zh/`, `/hi/`, `/ar/`, `/pt/`, `/fr/`, and `/ja/`. `zh` is Simplified Chinese (`zh-Hans`). `pt` is Brazilian Portuguese (`pt-BR`). Arabic pages are right to left. A visitor's choice is stored in localStorage only. There are no cookies and no analytics. Non-English pages are machine drafts awaiting native-speaker review. Result JSON stays in English.
 
+A five-slide welcome shows on a first visit and can be skipped. That choice is `qss-intro=seen` in localStorage. Watch the intro, in the menu and the footer, plays it again. With JavaScript off, the five slides are a stacked section on the page. Nothing about the welcome is sent anywhere. While it is open, Read this to me speaks the safety promise and the current slide.
+
 ## Reading aloud
 
-Every page has a **Read this to me** button at the top of the main content. It speaks with the device's own voice (`speechSynthesis`). There is no server, no third-party voice, and no account. Reading starts with the safety promise, then the page in order. A raw address is spoken as "your address". If the device has no voice for that page's language, the page is not read in a different language. The only saved choice is reading speed, in localStorage under `qss-speech-rate`.
+Every page has a **Read this to me** button at the top of the main content. It speaks with the device's own voice (`speechSynthesis`). There is no server, no third-party voice, and no account. Reading starts with the safety promise, then the page in order. A raw address is spoken as "your address". If the device has no voice for that page's language, the page is not read in a different language. The only saved choice is reading speed, in localStorage under `qss-speech-rate` (Slower, then Normal, then Faster). Slower is the default. Stop and the speed control appear after reading starts. If the device has no matching voice, that note appears only after the button is tapped.
 
 ## For agents
 

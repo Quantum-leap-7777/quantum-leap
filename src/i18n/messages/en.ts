@@ -71,6 +71,58 @@ export const en = {
     list: "Languages",
     traditional: "Traditional Chinese is planned.",
   },
+  intro: {
+    label: "A short welcome",
+    skip: "Skip",
+    back: "Back",
+    next: "Next",
+    start: "Let’s begin",
+    replay: "Watch the intro",
+    dots: "Slides",
+    progress: "Slide {current} of {total}",
+    slides: [
+      {
+        id: "crypto",
+        title: "What is crypto?",
+        body: [
+          "Crypto is money and records on the internet, not in a bank.",
+          "Bitcoin started in 2009. No single company controls it.",
+        ],
+      },
+      {
+        id: "coins",
+        title: "Ethereum and other coins",
+        body: [
+          "Ethereum added apps, and money that can follow rules.",
+          "Base is a network built on Ethereum. Many other coins exist too.",
+        ],
+      },
+      {
+        id: "chain",
+        title: "What a blockchain is for",
+        body: [
+          "A blockchain is a shared record, copied on thousands of computers, so nobody can quietly change it.",
+          "Your wallet’s secret key proves what is yours. Never share your recovery words.",
+        ],
+      },
+      {
+        id: "change",
+        title: "What is changing",
+        body: [
+          "Future quantum computers could one day crack today’s digital locks. NIST published new standards in 2024.",
+          "Ethereum and Base are planning upgrades. Exposed does not mean broken, and there is time.",
+        ],
+      },
+      {
+        id: "site",
+        title: "What this site does",
+        body: [
+          "This site is a free, read-only check, with simple steps.",
+          "It never asks for your recovery words or keys, and it never holds money.",
+        ],
+      },
+    ],
+  },
   footer: {
     blurb:
       "A free, read-only guide for people getting ready for post-quantum cryptography on Base and Ethereum. Open source. No wallet connection. No tracking.",
