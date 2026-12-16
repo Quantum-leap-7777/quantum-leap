@@ -1,5 +1,6 @@
 /* Warm Human Guide. Light mode only. Fonts are self-hosted (SIL Open Font License) — no font CDN.
-   Nunito covers Latin. Noto covers Arabic, Devanagari, Simplified Chinese, and Japanese. */
+   Nunito is the body face. Headings use a rounded face per script (Fredoka, Baloo 2,
+   or M PLUS Rounded 1c). Noto covers Arabic, Devanagari, Simplified Chinese, and Japanese body text. */
 @import "@fontsource/nunito/latin-400.css";
 @import "@fontsource/nunito/latin-600.css";
 @import "@fontsource/nunito/latin-700.css";
@@ -58,6 +59,8 @@
     "Noto Sans JP", "Avenir Next", Avenir, "PingFang SC", "Hiragino Sans",
     "Noto Sans CJK SC", "Noto Sans CJK JP", "Yu Gothic", "Nirmala UI",
     "Segoe UI", "Gill Sans", "Trebuchet MS", sans-serif;
+  --heading:
+    "Fredoka", "Fredoka Fallback", "Nunito", sans-serif;
   --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
 }
 
@@ -79,13 +82,51 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+:lang(hi) {
+  --heading: "Baloo 2", "Baloo 2 Fallback", "Noto Sans Devanagari", "Nunito", sans-serif;
+}
+
+:lang(ja) {
+  --heading: "M PLUS Rounded 1c", "M PLUS Rounded 1c Fallback", "Noto Sans JP", "Nunito", sans-serif;
+}
+
+:lang(zh),
+:lang(zh-Hans) {
+  --heading: "Noto Sans SC", "Nunito", sans-serif;
+}
+
+:lang(ar) {
+  --heading: "Noto Sans Arabic", "Nunito", sans-serif;
+}
+
+h1,
+h2,
+h3,
+.brand {
+  font-family: var(--heading);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
 h1,
 h2,
 h3 {
   line-height: 1.25;
-  font-weight: 600;
-  letter-spacing: -0.01em;
   margin: 0 0 0.5rem;
+}
+
+/* The promise and the check result stay in the body face. */
+.safety-banner,
+.safety-banner strong,
+.result,
+.result h3,
+.result h4 {
+  font-family: var(--font);
+}
+
+.result h3 {
+  font-weight: 600;
+  letter-spacing: 0;
 }
 
 h2[id],
@@ -200,7 +241,7 @@ code {
   gap: 0.5rem;
   color: var(--ink);
   text-decoration: none;
-  font-weight: 600;
+  font-weight: 500;
   font-size: 1.05rem;
   flex: none;
   min-width: 0;
@@ -235,6 +276,7 @@ code {
 }
 
 .brand-tag {
+  font-family: var(--font);
   font-size: 0.75rem;
   font-weight: 600;
   color: var(--accent-dark);

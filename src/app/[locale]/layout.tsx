@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { SiteChrome } from "@/components/SiteChrome";
-import { fontStylesheet } from "@/i18n/fonts";
+import { FontLinks } from "@/i18n/FontLinks";
 import { isLocale, LOCALES } from "@/i18n/locales";
 import { getMessages } from "@/i18n/messages";
 
@@ -19,10 +19,9 @@ export default async function LocaleLayout({
 }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  const href = fontStylesheet(locale);
   return (
     <>
-      {href ? <link rel="stylesheet" href={href} /> : null}
+      <FontLinks locale={locale} />
       <SiteChrome locale={locale} messages={getMessages(locale)}>
         {children}
       </SiteChrome>
