@@ -89,6 +89,11 @@ export function htmlLang(locale: Locale): string {
   return LOCALE_META[locale].htmlLang;
 }
 
+/** Two-letter code for the compact phone language button, such as EN or ES. */
+export function localeShortCode(locale: Locale): string {
+  return locale.toUpperCase();
+}
+
 export function dirFor(locale: Locale): "ltr" | "rtl" {
   return LOCALE_META[locale].dir;
 }

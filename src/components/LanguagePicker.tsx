@@ -10,6 +10,7 @@ import {
   LOCALES,
   dirFor,
   htmlLang,
+  localeShortCode,
   movePickerIndex,
   pathForLocale,
   type Locale,
@@ -89,8 +90,15 @@ export function LanguagePicker() {
         onKeyDown={onButtonKeyDown}
       >
         <span aria-hidden="true">Aa</span>
-        <span className="visually-hidden">{messages.picker.button} </span>
-        <span lang={htmlLang(locale)}>{LOCALE_META[locale].nativeName}</span>
+        <span className="lang-native" aria-hidden="true" lang={htmlLang(locale)}>
+          {LOCALE_META[locale].nativeName}
+        </span>
+        <span className="lang-short" aria-hidden="true">
+          {localeShortCode(locale)}
+        </span>
+        <span className="visually-hidden">
+          {messages.picker.button} {LOCALE_META[locale].nativeName}
+        </span>
       </button>
       {open ? (
         <div className="lang-menu">
