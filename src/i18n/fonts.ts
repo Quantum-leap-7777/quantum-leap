@@ -1,14 +1,35 @@
 import type { Locale } from "./locales";
 
+const LATIN = new Set<Locale>(["en", "es", "pt", "fr"]);
+
 /**
- * Extra self-hosted font stylesheet for scripts Nunito does not cover.
- * Latin pages (English, Spanish, Portuguese, French) do not get one,
- * so they never download Chinese, Japanese, Arabic, or Devanagari CSS.
+ * Stylesheets and the one heading file to preload.
+ * Latin pages get Fredoka only. Hindi and Japanese append their rounded
+ * heading face to the body-font sheet. Chinese and Arabic stay on Noto.
  */
-export function fontStylesheet(locale: Locale): string | null {
-  if (locale === "ar") return "/fonts/ar.css";
-  if (locale === "hi") return "/fonts/hi.css";
-  if (locale === "zh") return "/fonts/zh.css";
-  if (locale === "ja") return "/fonts/ja.css";
-  return null;
+export function localeFontLinks(locale: Locale): {
+  stylesheets: string[];
+  preload: string | null;
+} {
+  if (LATIN.has(locale)) {
+    return {
+      stylesheets: ["/fonts/latin.css"],
+      preload: "/fonts/files/fredoka-latin-500-normal.woff2",
+    };
+  }
+  if (locale === "hi") {
+    return {
+      stylesheets: ["/fonts/hi.css"],
+      preload: "/fonts/files/baloo-2-devanagari-500-normal.woff2",
+    };
+  }
+  if (locale === "ja") {
+    return {
+      stylesheets: ["/fonts/ja.css"],
+      preload: "/fonts/files/m-plus-rounded-1c-heading-500.woff2",
+    };
+  }
+  if (locale === "zh") return { stylesheets: ["/fonts/zh.css"], preload: null };
+  if (locale === "ar") return { stylesheets: ["/fonts/ar.css"], preload: null };
+  return { stylesheets: [], preload: null };
 }

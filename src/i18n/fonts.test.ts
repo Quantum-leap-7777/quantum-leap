@@ -1,22 +1,54 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { fontStylesheet } from "./fonts";
+import ja from "./messages/ja.json";
+import { headingText, isHeadingKey } from "../../scripts/heading-glyphs.mjs";
+import { localeFontLinks } from "./fonts";
 
 describe("locale font stylesheets", () => {
-  it("keeps Chinese and Japanese font CSS off Latin pages", () => {
-    const css = readFileSync(new URL("../app/globals.css", import.meta.url), "utf8");
+  const css = readFileSync(new URL("../app/globals.css", import.meta.url), "utf8");
+
+  it("keeps CJK and Devanagari font files off the shared stylesheet", () => {
     expect(css).not.toContain("noto-sans-sc");
     expect(css).not.toContain("noto-sans-jp");
     expect(css).not.toContain("noto-sans-arabic");
     expect(css).not.toContain("noto-sans-devanagari");
+    expect(css).not.toContain("m-plus-rounded");
+    expect(css).not.toContain("baloo-2");
+    expect(css).not.toContain("fredoka-latin");
     expect(css).toContain("nunito/latin-400.css");
-    expect(fontStylesheet("en")).toBeNull();
-    expect(fontStylesheet("es")).toBeNull();
-    expect(fontStylesheet("pt")).toBeNull();
-    expect(fontStylesheet("fr")).toBeNull();
-    expect(fontStylesheet("ja")).toBe("/fonts/ja.css");
-    expect(fontStylesheet("zh")).toBe("/fonts/zh.css");
-    expect(fontStylesheet("ar")).toBe("/fonts/ar.css");
-    expect(fontStylesheet("hi")).toBe("/fonts/hi.css");
+  });
+
+  it("gives Latin pages Fredoka, and only Hindi and Japanese a rounded heading file", () => {
+    expect(localeFontLinks("en")).toEqual({
+      stylesheets: ["/fonts/latin.css"],
+      preload: "/fonts/files/fredoka-latin-500-normal.woff2",
+    });
+    expect(localeFontLinks("es").stylesheets).toEqual(["/fonts/latin.css"]);
+    expect(localeFontLinks("pt").preload).toBe("/fonts/files/fredoka-latin-500-normal.woff2");
+    expect(localeFontLinks("fr").stylesheets).toEqual(["/fonts/latin.css"]);
+    expect(localeFontLinks("hi").preload).toBe("/fonts/files/baloo-2-devanagari-500-normal.woff2");
+    expect(localeFontLinks("ja").preload).toBe("/fonts/files/m-plus-rounded-1c-heading-500.woff2");
+    expect(localeFontLinks("zh")).toEqual({ stylesheets: ["/fonts/zh.css"], preload: null });
+    expect(localeFontLinks("ar")).toEqual({ stylesheets: ["/fonts/ar.css"], preload: null });
+  });
+
+  it("draws headings in the rounded face and leaves the banner and check result in the body face", () => {
+    expect(css).toContain('font-family: var(--heading)');
+    expect(css).toMatch(/\.safety-banner[\s\S]*font-family: var\(--font\)/);
+    expect(css).toMatch(/\.result h3[\s\S]*font-family: var\(--font\)/);
+  });
+});
+
+describe("Japanese heading subset", () => {
+  it("includes the hero and the brand name, and skips body paragraphs", () => {
+    expect(isHeadingKey("home.title")).toBe(true);
+    expect(isHeadingKey("brand.name")).toBe(true);
+    expect(isHeadingKey("faq.sections[0].blocks[1].text")).toBe(true);
+    expect(isHeadingKey("home.lead")).toBe(false);
+    expect(isHeadingKey("checker.resultTitle.fresh")).toBe(false);
+    const text = headingText(ja);
+    expect(text).toContain(ja["home.title"]);
+    expect(text).toContain("Quantum-Safe Switch");
+    expect(text).not.toContain(ja["home.lead"]);
   });
 });
