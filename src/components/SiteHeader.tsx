@@ -5,7 +5,14 @@ import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useId, useRef, useState } from "react";
 import { LanguagePicker } from "@/components/LanguagePicker";
 import { useMessages } from "@/i18n/MessagesProvider";
-import { isHomePath, pathForLocale } from "@/i18n/locales";
+import { pathForLocale } from "@/i18n/locales";
+import {
+  navIsCurrent,
+  phoneMenuTransition,
+  phoneNavLinks,
+  type PhoneMenuEvent,
+  type PhoneNavId,
+} from "@/lib/phoneMenu";
 
 export function SiteHeader() {
   const pathname = usePathname() ?? "/";
@@ -22,9 +29,7 @@ export function SiteHeader() {
   ];
 
   function isCurrent(item: { href: string; home: boolean }) {
-    return item.home
-      ? isHomePath(pathname)
-      : pathname === item.href || pathname.startsWith(item.href);
+    return navIsCurrent(pathname, item.href, item.home);
   }
 
   return (
@@ -32,7 +37,7 @@ export function SiteHeader() {
       <div className="site-header-inner">
         <Link href={pathForLocale("/", locale)} className="brand">
           <img className="brand-mark" src="/brand/toad.svg" alt="" width={42} height={42} />
-          <span>{messages.brand.name}</span>
+          <span className="brand-name">{messages.brand.name}</span>
           <span className="brand-tag">{messages.brand.phase}</span>
         </Link>
         <nav className="site-nav" aria-label={messages.nav.label}>
@@ -52,11 +57,127 @@ export function SiteHeader() {
             isCurrent={isCurrent}
           />
         </nav>
-        <Suspense fallback={null}>
-          <LanguagePicker />
-        </Suspense>
+        <div className="header-tools">
+          <PhoneMenu
+            label={messages.nav.menu}
+            navLabel={messages.nav.label}
+            items={phoneNavLinks(locale).map((item) => ({
+              ...item,
+              label: messages.nav[item.id],
+            }))}
+            pathname={pathname}
+          />
+          <Suspense fallback={null}>
+            <LanguagePicker />
+          </Suspense>
+        </div>
       </div>
     </header>
+  );
+}
+
+function PhoneMenu({
+  label,
+  navLabel,
+  items,
+  pathname,
+}: {
+  label: string;
+  navLabel: string;
+  items: { id: PhoneNavId; href: string; home: boolean; label: string }[];
+  pathname: string;
+}) {
+  const menuId = useId();
+  const detailsRef = useRef<HTMLDetailsElement>(null);
+  const summaryRef = useRef<HTMLElement>(null);
+  const [open, setOpen] = useState(false);
+
+  function apply(event: PhoneMenuEvent, focus: "now" | "defer" | "skip" = "now") {
+    const next = phoneMenuTransition(detailsRef.current?.open ?? open, event);
+    const details = detailsRef.current;
+    if (details && details.open !== next.open) details.open = next.open;
+    if (next.focus === "panel") details?.querySelector("a")?.focus();
+    if (next.focus !== "button" || focus === "skip") return;
+    const button = summaryRef.current;
+    // A tap's own focus move happens after mousedown. Wait, then restore the button
+    // unless the tap landed on another control.
+    if (focus === "defer") window.setTimeout(() => button?.focus(), 0);
+    else button?.focus();
+  }
+  const applyRef = useRef(apply);
+  applyRef.current = apply;
+
+  useEffect(() => {
+    if (detailsRef.current?.open) detailsRef.current.open = false;
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        applyRef.current("escape");
+      }
+    };
+    const onPointer = (event: MouseEvent) => {
+      const details = detailsRef.current;
+      if (!details || details.contains(event.target as Node)) return;
+      const node = event.target instanceof Element ? event.target : null;
+      const keepsFocus = Boolean(node?.closest("a, button, input, textarea, select, [tabindex]"));
+      applyRef.current("outside", keepsFocus ? "skip" : "defer");
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("mousedown", onPointer);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("mousedown", onPointer);
+    };
+  }, [open]);
+
+  return (
+    <details
+      ref={detailsRef}
+      className="phone-menu"
+      onToggle={(event) => {
+        const nextOpen = event.currentTarget.open;
+        setOpen(nextOpen);
+        if (nextOpen) event.currentTarget.querySelector("a")?.focus();
+      }}
+    >
+      <summary
+        ref={summaryRef}
+        className="phone-menu-button"
+        aria-expanded={open}
+        aria-controls={menuId}
+      >
+        <MenuIcon />
+        <span className="phone-menu-label">{label}</span>
+      </summary>
+      <div id={menuId} className="phone-menu-panel">
+        <nav aria-label={navLabel}>
+          {items.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={navIsCurrent(pathname, item.href, item.home) ? "page" : undefined}
+              onClick={() => apply("link")}
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+      </div>
+    </details>
+  );
+}
+
+function MenuIcon() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+      <path d="M4 7h16" />
+      <path d="M4 12h16" />
+      <path d="M4 17h16" />
+    </svg>
   );
 }
 

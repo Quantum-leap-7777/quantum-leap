@@ -15,6 +15,7 @@ const MAY_MATCH_ENGLISH = new Set([
   "notify.placeholder",
   "read.normal",
   "read.pause",
+  "nav.menu",
   "about.sections[2].blocks[0].items[0]",
   "about.sections[2].blocks[0].items[2]",
   "about.sections[2].blocks[0].items[3]",

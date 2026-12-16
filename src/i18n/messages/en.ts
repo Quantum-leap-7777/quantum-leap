@@ -60,6 +60,7 @@ export const en = {
     qa: "Questions & answers",
     about: "About",
     more: "More",
+    menu: "Menu",
   },
   picker: {
     label: "Language",
