@@ -8,6 +8,8 @@ Persistent promise, shown on every page: "We will never ask for your seed phrase
 
 A **Read this to me** control at the top of the main content speaks that promise first, then the headings, paragraphs, and a check result once it is on the page. It uses the browser's built-in `speechSynthesis` and a voice that matches the page language. Nothing is sent to a server. Navigation, the footer, code, and collapsed technical notes are not read.
 
+A five-slide welcome plays on a first visit, before the check. Skip and Let’s begin store `qss-intro=seen` in localStorage and do not contact a server. Watch the intro, in the menu and the footer, opens it again. Arrow keys and swipe move between slides. There is no autoplay. With JavaScript off, the slides are a normal stacked section. While the welcome is open, Read this to me speaks the safety promise and the current slide only.
+
 ## What "exposed" means
 
 An Ethereum-style address is a fingerprint of a public key. The full public key is published when the account signs something onchain — typically the first transaction it sends. A future large quantum computer might be able to derive a private key from a public key. No such computer exists today.

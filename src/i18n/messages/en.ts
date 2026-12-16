@@ -71,6 +71,59 @@ export const en = {
     list: "Languages",
     traditional: "Traditional Chinese is planned.",
   },
+  intro: {
+    label: "A short welcome",
+    skip: "Skip",
+    back: "Back",
+    next: "Next",
+    start: "Let’s begin",
+    replay: "Watch the intro",
+    dots: "Slides",
+    progress: "Slide {current} of {total}",
+    slides: [
+      {
+        id: "crypto",
+        title: "What is crypto?",
+        body: [
+          "Crypto is money and records that live on the internet, instead of in a bank.",
+          "Bitcoin started in 2009. It was the first digital cash that no single company controls.",
+        ],
+      },
+      {
+        id: "coins",
+        title: "Ethereum and other coins",
+        body: [
+          "Ethereum added apps, and money that can follow rules.",
+          "Many other coins and networks exist. Base is a network built on top of Ethereum.",
+        ],
+      },
+      {
+        id: "chain",
+        title: "What a blockchain is for",
+        body: [
+          "A blockchain is a shared public record. Thousands of computers keep a copy, so nobody can quietly change it.",
+          "Your wallet holds a secret key that proves what is yours. That is why you never share your recovery words.",
+        ],
+      },
+      {
+        id: "change",
+        title: "What is changing",
+        body: [
+          "Powerful quantum computers, in the future, could one day crack today’s digital locks.",
+          "Experts are already building new locks. NIST published standards in 2024. Networks like Ethereum and Base are planning upgrades.",
+          "Exposed does not mean broken. There is time.",
+        ],
+      },
+      {
+        id: "site",
+        title: "What this site does",
+        body: [
+          "This site is a free, read-only check, with simple step-by-step paths.",
+          "It never asks for your recovery words or keys. It never holds money.",
+        ],
+      },
+    ],
+  },
   footer: {
     blurb:
       "A free, read-only guide for people getting ready for post-quantum cryptography on Base and Ethereum. Open source. No wallet connection. No tracking.",

@@ -52,6 +52,7 @@ export function SiteHeader() {
           ))}
           <MoreMenu
             label={messages.nav.more}
+            replayLabel={messages.intro.replay}
             items={more}
             current={more.some((item) => isCurrent(item))}
             isCurrent={isCurrent}
@@ -61,6 +62,7 @@ export function SiteHeader() {
           <PhoneMenu
             label={messages.nav.menu}
             navLabel={messages.nav.label}
+            replayLabel={messages.intro.replay}
             items={phoneNavLinks(locale).map((item) => ({
               ...item,
               label: messages.nav[item.id],
@@ -79,11 +81,13 @@ export function SiteHeader() {
 function PhoneMenu({
   label,
   navLabel,
+  replayLabel,
   items,
   pathname,
 }: {
   label: string;
   navLabel: string;
+  replayLabel: string;
   items: { id: PhoneNavId; href: string; home: boolean; label: string }[];
   pathname: string;
 }) {
@@ -165,6 +169,9 @@ function PhoneMenu({
               {item.label}
             </Link>
           ))}
+          <a href="#welcome" data-intro-replay="" onClick={() => apply("link")}>
+            {replayLabel}
+          </a>
         </nav>
       </div>
     </details>
@@ -183,11 +190,13 @@ function MenuIcon() {
 
 function MoreMenu({
   label,
+  replayLabel,
   items,
   current,
   isCurrent,
 }: {
   label: string;
+  replayLabel: string;
   items: { href: string; label: string; home: boolean }[];
   current: boolean;
   isCurrent: (item: { href: string; home: boolean }) => boolean;
@@ -241,6 +250,9 @@ function MoreMenu({
               {item.label}
             </Link>
           ))}
+          <a href="#welcome" data-intro-replay="" onClick={() => setOpen(false)}>
+            {replayLabel}
+          </a>
         </div>
       ) : null}
     </div>

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { localeBootScript } from "@/i18n/locales";
+import { introBootScript } from "@/lib/welcomeIntro";
 import { SITE_URL } from "@/lib/site";
 
 const jsonLd = {
@@ -58,6 +59,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: localeBootScript() }} />
+        <script dangerouslySetInnerHTML={{ __html: introBootScript() }} />
       </head>
       <body>
         <script
