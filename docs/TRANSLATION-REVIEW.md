@@ -1,0 +1,325 @@
+# Translation review (machine drafts vs English)
+
+**Scope:** `es`, `zh` (Simplified), `hi`, `ar` (RTL), `pt` (Brazil), `fr`, `ja` against English in `src/i18n/messages/en.ts`.  
+**This is a report only.** No copy on `main` was changed. No deploy.
+
+**Method:** Key-parity dump of all 448 live strings; line-by-line review of the safety banner, welcome slides, five paths, results, read-aloud labels, and the no-voice note; spot-check of FAQ / About / Keep me safe. Wallet-UI terms were checked against what MetaMask, Trust Wallet, Binance, and Apple actually show in each language.
+
+**Catalog health (all seven locales):**
+
+- Same live keys as English. Placeholders `{description}`, `{n}`, `{current}`, `{total}` are intact. Markdown links and `**bold**` are intact. Dates `2009`, `2021`, `2024`, December 2026, 17 December 2026, Q1 / mid-2027 match English.
+- Sixteen JSON keys are **dead** in every locale: `soon.*.features[0–4]` (old preview bullets) and `intro.slides[3].body[2]` (duplicate of the “exposed does not mean broken” line after the slideshow was trimmed to two sentences). They never appear on the site. Safe to delete when a native pass edits the files.
+- `zh` is Simplified (`htmlLang: zh-Hans`, Noto Sans SC). Traditional Chinese is not shipped; the picker already says it is planned; browsers set to zh-TW / zh-HK / zh-Hant stay on English. That is correct.
+
+**How to read priorities**
+
+- **Critical:** a beginner could misread a safety promise, or a real wallet’s own words are missing, so a scam page that uses the usual term might not match the warning.
+- **Should fix:** meaning drift, scare words, leftover English, or the same idea said three different ways on one visit.
+- **Polish:** stiff machine tone, leftover `Q1`, unused keys.
+
+Suggested rewrites are starting points for a native speaker, not final copy.
+
+---
+
+## Cross-cutting (every locale)
+
+| Priority | Key / file | Current | Suggested | Why |
+| --- | --- | --- | --- | --- |
+| Should fix | `soon.doItMyself.features[*]`, `soon.bring.features[*]`, `soon.org.features[*]` | Five translated bullets per path | Delete the keys | English no longer has `features`; these never render. |
+| Should fix | `intro.slides[3].body[2]` | Duplicate of “exposed does not mean broken” | Delete the key | English slide 4 has two sentences only; this third line is unused. |
+| Polish | `paths.coming.when1` | `Q1 2027` left in Latin in es, zh, hi, ar, pt, fr | Spell out “first quarter of 2027” in that language (ja already does) | Beginners do not know `Q1`. |
+
+**Read-aloud:** Play / pause / no-voice strings exist in every locale. Arabic `dir=rtl` is stamped on `<html>` and intro swipe/arrow keys reverse. Address input is forced `dir="ltr"`. Noto Sans Arabic / SC / JP / Devanagari are wired. No leftover English in `read.noVoice` or `read.noVoiceHint`.
+
+---
+
+## Spanish (`es`) — readiness: **close, needs a native pass on the slogan and wallet words**
+
+Banner promise is clear. `frase semilla` is understood, but MetaMask/Coinbase Spanish say **frase de recuperación** (or **frase secreta de recuperación**). The slogan **Expuesto no significa roto** is a calque: “roto” sounds like the wallet is physically broken.
+
+### Critical
+
+| Key | Current | Suggested | Why |
+| --- | --- | --- | --- |
+| `banner` | Nunca te pediremos tu frase semilla (seed phrase) ni tu clave privada (private key), y nunca guardamos tus fondos. | Nunca te pediremos tu frase de recuperación (seed phrase) ni tu clave privada (private key), y nunca tenemos tu dinero. | Use the words Spanish wallets actually show; keep the English scam terms in parentheses. |
+| `intro.slides[2].body[1]` / `qa.promises[2]` | Nunca compartas tus **palabras de recuperación** | Nunca compartas tu **frase de recuperación** | “Palabras de recuperación” is not what wallets print; a reader may not connect it to the 12/24 words. |
+| `checker.explainerExposedTitle` (and every “Expuesto no significa roto”) | Expuesto no significa roto | Que se vea la clave no significa que esté en peligro | “Roto” is scary and easy to misread as “the wallet is broken.” |
+
+### Should fix
+
+| Key | Current | Suggested | Why |
+| --- | --- | --- | --- |
+| `safety.sections[0].blocks[0].text` | Tu frase semilla (las 12 o 24 palabras) y tu clave privada | Tu frase de recuperación (seed phrase: las 12 o 24 palabras) y tu clave privada (private key) | Safety page should repeat the English scam terms, not only the banner. |
+| `checker.intro` | …Nunca pedimos una frase semilla ni una clave privada. | …Nunca pedimos una frase de recuperación (seed phrase) ni una clave privada (private key). | Same promise as the banner, with the same words. |
+| `footer.legal`, `about.sections[4].blocks[0].text` | …frase semilla ni tu clave privada… | Match the banner wording, including the English parentheses | The legal line must not be a weaker, less scannable version of the promise. |
+| `safety.sections[2].blocks[0].text` vs `blocks[1].text` | clave de acceso / llave de acceso | Pick **passkey** in parentheses, one Spanish term (llave de acceso *or* clave de acceso) | Same object, two names, plus “claves de acceso” again in `soon.org`. |
+| `intro.skip` vs `mini.skip` | Omitir / Saltar | Use **Saltar** in both | Two skip labels on one first visit. |
+
+### Polish
+
+| Key | Current | Suggested | Why |
+| --- | --- | --- | --- |
+| `brand.phase` | Versión temprana | Versión inicial | Calque of “Early version.” |
+| `read.play` | Léeme esto | Léeme esta página | Slightly more natural for a button. |
+| `paths.coming.when1` | Objetivo: Q1 2027 | Objetivo: primer trimestre de 2027 | Spell out the quarter. |
+
+Register is friendly *tú*, short sentences, Latin American *computadora* / *billetera*. Good beginner tone once the slogan and recovery-phrase term are unified.
+
+---
+
+## Simplified Chinese (`zh`) — readiness: **usable draft; slogan and 助记词/恢复词 split need a native pass**
+
+Copy is Simplified (简体). `htmlLang` is `zh-Hans`. Traditional (繁體) is future work; `picker.traditional` already says so. Do not map zh-TW/HK onto this file.
+
+**助记词** is the word real wallets use (MetaMask, Binance, OKX). **恢复词** is also used, but mixing the two on one visit makes the “never share” line look like a different secret.
+
+### Critical
+
+| Key | Current | Suggested | Why |
+| --- | --- | --- | --- |
+| `banner` | 我们永远不会向你要助记词（seed phrase）或私钥（private key），也从不替你保管资金。 | Keep this. It is the right wallet wording. | Banner is already the term wallets use. |
+| `intro.slides[2].body[1]` | 钱包里的秘密钥匙证明哪些是你的。不要把**恢复词**告诉别人。 | 钱包的私钥证明哪些是你的。不要把**助记词**（那 12 或 24 个词）告诉任何人。 | “恢复词” plus “秘密钥匙” does not match the banner; a reader may think there are two different secrets. |
+| `qa.promises[2]` | 不要把恢复词告诉任何人… | 不要把助记词告诉任何人，这里不行，别处也不行。 | Same as English “never share your recovery words,” using the wallet term. |
+| `checker.explainerExposedTitle` (all 已经暴露并不代表已经坏了) | 已经暴露并不代表已经坏了 | 公钥能被看到，并不等于钱包被盗，也不等于现在就能被打开 | “坏了” sounds like the wallet is already broken. That fights the calm English line. |
+
+### Should fix
+
+| Key | Current | Suggested | Why |
+| --- | --- | --- | --- |
+| `qa.promises[1]` | …恢复词、助记词（seed phrase）或私钥… | …助记词（seed phrase）或私钥（private key）… | Listing 恢复词 *and* 助记词 looks like two items. English lists recovery words / seed phrase / private key as one cluster. |
+| `paths.cards.bring.tagline` and all `soon.bring` / `soon.doItMyself` recovery-word lines | 恢复词 | 助记词 | One term across paths, results, and the welcome. |
+| `intro.slides[3].body[1]` | 以太坊和 Base 正在计划升级 | Ethereum 和 Base 正在计划升级 | Everywhere else keeps the Latin name `Ethereum`; this slide alone switches to 以太坊. |
+| `checker.intro` | 我们从不索要助记词或私钥。 | 我们从不向你要助记词（seed phrase）或私钥（private key）。 | “索要” is stiffer than the rest of the site; add the English scam terms. |
+| `mini.steps[0].body` | 看见公钥，并不代表钱包坏了。 | 看见公钥，并不代表钱包出了问题，更不等于被盗。 | Same scare-word as the slogan. |
+
+### Polish
+
+| Key | Current | Suggested | Why |
+| --- | --- | --- | --- |
+| `read.curiousLead` | 想多了解的人： | 想多了解一点： | Slightly less stiff. |
+| `soon.doItMyself.sections[3].blocks[0].text` | 正经的人不会… | 靠谱的人不会… | “正经” is a bit lecturing; the Keep-me-safe page already uses 靠谱. |
+| `paths.coming.when1` | 目标是 Q1 2027 | 目标是 2027 年第一季度 | Spell out the quarter. |
+
+Tone is plain 你, short sentences, good beginner register once 助记词 and the slogan are locked.
+
+---
+
+## Hindi (`hi`) — readiness: **not launch-ready without a native reviewer**
+
+The banner uses **गुप्त शब्द** for seed phrase. That is not what Hindi wallet screens say. They show **सीड फ्रेज़**, **सीक्रेट रिकवरी फ्रेज़**, or **पुनर्प्राप्ति वाक्यांश**. A scam that asks for a “सीड फ्रेज़” will not match this banner. Grammar on **रिकवरी शब्द** is off (English stem + Hindi noun, wrong agreement). **टूटा** for “broken” sounds like the wallet is smashed.
+
+### Critical
+
+| Key | Current | Suggested | Why |
+| --- | --- | --- | --- |
+| `banner` | हम आपसे कभी आपके गुप्त शब्द (seed phrase) या निजी चाबी (private key) नहीं माँगेंगे। आपके पैसे भी हम कभी अपने पास नहीं रखते। | हम आपसे कभी आपका सीड फ्रेज़ (seed phrase / रिकवरी शब्द) या प्राइवेट की (private key) नहीं माँगेंगे। आपके पैसे हम अपने पास नहीं रखते। | Use the labels Hindi wallets actually print. “गुप्त शब्द” is too vague (any secret words). |
+| `checker.intro` | …हम कभी भी **सीड फ्रेज़** या **निजी कुंजी** नहीं माँगते। | Match the banner: सीड फ्रेज़ (seed phrase) और प्राइवेट की (private key) | Same page as the banner, three different terms (गुप्त शब्द / सीड फ्रेज़ / निजी चाबी / निजी कुंजी). |
+| `intro.slides[2].body[1]` | …अपनी रिकवरी शब्द कभी न दें। | अपना सीड फ्रेज़ (रिकवरी शब्द) किसी को न दें। | Grammar is wrong (*अपनी रिकवरी शब्द*), and it does not match the banner. |
+| `qa.promises[2]` | अपने रिकवरी शब्द किसी को न बताएँ… | अपना सीड फ्रेज़ किसी को न बताएँ, न यहाँ, न कहीं और। | The never-share line must use the same words as the banner. |
+| `checker.explainerExposedTitle` | चाबी दिखने का यह मतलब नहीं कि वॉलेट टूटा है | चाबी दिखना यह नहीं कहता कि वॉलेट ख़तरे में है, या कि पैसे चले गए | “टूटा” is scary and physical. |
+
+### Should fix
+
+| Key | Current | Suggested | Why |
+| --- | --- | --- | --- |
+| `home.lead` | …जिन्होंने क्रिप्टो कभी नहीं **छुआ**… | …जिन्होंने क्रिप्टो कभी इस्तेमाल नहीं किया… | “छुआ” (touched) is slangy for this audience. |
+| `safety.sections[2].blocks[0].text` | अधिक समझदार **बटुआ** … स्मार्ट **बटुए** | स्मार्ट वॉलेट | Mixes Sanskrit *बटुआ* with loanword *वॉलेट* on the same page (`samples.exposed` also uses बटुआ). |
+| `nav.faq` vs `nav.qa` | सवाल-जवाब / (QA also questions) | FAQ: अक्सर पूछे जाने वाले सवाल; QA: सवाल और जवाब | Both nav items currently collapse into “questions.” |
+| `read.play` | यह मुझे पढ़कर सुनाओ | इसे पढ़कर सुनाएँ | Imperative *सुनाओ* is very familiar; the rest of the site uses आप. |
+| `intro.progress` | स्लाइड {current} / {total} | स्लाइड {current} में से {total} | Leftover slash; “स्लाइड” is leftover English (same as ja/pt). |
+| `checker.sentMany` | {n} लेन-देन भेजे हैं। | इस पते ने {n} लेन-देन भेजे हैं। | Missing subject; easy to misread. |
+
+### Polish
+
+| Key | Current | Suggested | Why |
+| --- | --- | --- | --- |
+| `read.curiousLead` | जिज्ञासु लोगों के लिए: | जानने वालों के लिए: | “जिज्ञासु” is textbook-stiff. |
+| `notify.placeholder` | you@example.com | aap@udaharan.com or keep Latin but it is leftover English | Allowed to stay Latin; still looks untranslated next to Hindi labels. |
+
+---
+
+## Arabic (`ar`) — readiness: **not launch-ready; first native pass should be banner + results**
+
+RTL plumbing is in place (`dir="rtl"`, reversed intro keys, LTR address field, Noto Sans Arabic). Dual forms on the “sit together” path (`يساعدانك`, `اعملا`) are a good sign.
+
+**Critical meaning problem:** “Exposed does not mean broken” is rendered **ظهور المفتاح لا يعني أن المحفظة معطّلة**. *معطّلة* means disabled / out of service. A used-wallet result then reads as “your wallet is not disabled,” which is not the English promise and can sound like a status warning.
+
+**Wallet terms:** **عبارة الاسترداد** is what Trust Wallet / Binance Arabic use. Keep it. **المفتاح الخاص** is the usual private-key term; the draft often says **المفتاح السري**, which can be confused with the seed.
+
+### Critical
+
+| Key | Current | Suggested | Why |
+| --- | --- | --- | --- |
+| `banner` | لن نطلب منك أبداً عبارة الاسترداد (seed phrase) أو المفتاح السري (private key). ولا نحتفظ بأموالك أبداً. | لن نطلب منك أبداً عبارة الاسترداد (seed phrase) ولا المفتاح الخاص (private key)، ولن نحتفظ بأموالك. | Keep عبارة الاسترداد; switch private key to المفتاح الخاص, the wallet UI term. |
+| `checker.intro` | …أو المفتاح **الخاص** (private key). | Keep المفتاح الخاص here; make the banner match it | Banner and checker already disagree (سري vs خاص) on one screen. |
+| `checker.explainerExposedTitle` (all معطّلة lines, including `checker.resultBody.exposed-eoa`) | ظهور المفتاح لا يعني أن المحفظة معطّلة / لا شيء معطّل | ظهور المفتاح لا يعني أن المحفظة مخترقة، ولا يعني أن أموالك في خطر | “Disabled” is the wrong idea; this is the used-wallet result, so it is safety-critical. |
+| `qa.promises[2]` / `intro.slides[2].body[1]` | لا تشارك **كلمات الاسترداد** | لا تشارك **عبارة الاسترداد** (الكلمات الاثنتي عشرة أو الأربع والعشرين) | Two names for the same secret (عبارة vs كلمات). Scammers will use one of them. |
+
+### Should fix
+
+| Key | Current | Suggested | Why |
+| --- | --- | --- | --- |
+| `checker.sentMany` | أرسل {n} معاملة. | أرسل {n} معاملات. (or a number-aware sentence) | Arabic needs dual / 3–10 / 11+ agreement; singular معاملة is wrong for most `{n}`. |
+| `checker.sampleNote` | مثال **عام** | مثال **علني** | عام means “general” as easily as “public.” |
+| `checker.chainContractDetail` | يوجد **رمز** عقد | يوجد **كود** العقد / شفرة العقد | رمز is also “emoji / symbol.” |
+| `keep.sections[4].blocks[0].text` | آمنة من **الكم** | آمنة من الحواسيب الكمومية | الكم is clipped; looks like a leftover. |
+| `intro.slides[3].body[1]` | **إيثيريوم** وBase | Ethereum وBase | One slide localizes the name; the rest of the site keeps Ethereum. |
+| `notify.placeholder` | you@example.com | example@example.com written LTR, or an Arabic hint plus Latin example | Leftover English in an otherwise translated form. |
+| `picker.traditional` | الصينية التقليدية **مخططة**. | الصينية التقليدية قيد الإعداد. | مخططة is stiff / unclear. |
+
+### Polish
+
+| Key | Current | Suggested | Why |
+| --- | --- | --- | --- |
+| Mixed Western commas and `Q1 2027` | Q1 left in Latin | الربع الأول من 2027 | Fine in bilingual UI; still opaque to beginners. |
+| Default masculine (`أبقِني آمناً`, `كن لطيفاً`) | masculine | Native reviewer should decide on gender-neutral phrasing | Expected in Arabic UI; not a blocker if the safety lines are fixed. |
+
+Launch checklist already says to start native review with Arabic. This report agrees: banner + used-wallet result first.
+
+---
+
+## Portuguese, Brazil (`pt`) — readiness: **close; swap the seed-phrase term and the slogan**
+
+Tone is good Brazilian Portuguese (*você*, *a gente*). **frase-semente** is a calque. MetaMask PT-BR uses **frase secreta de recuperação**; other apps use **frase de recuperação**. **Exposto não significa quebrado** has the same scare-calque as Spanish.
+
+### Critical
+
+| Key | Current | Suggested | Why |
+| --- | --- | --- | --- |
+| `banner` | Nunca vamos pedir sua frase-semente (seed phrase) nem sua chave privada (private key), e o seu dinheiro não fica com a gente. | Nunca vamos pedir sua frase de recuperação (seed phrase) nem sua chave privada (private key), e o seu dinheiro não fica com a gente. | “Frase-semente” is not on wallet screens; keep the informal “não fica com a gente,” it is clear. |
+| `intro.slides[2].body[1]` / `qa.promises[2]` | Nunca compartilhe suas **palavras de recuperação** | Nunca compartilhe sua **frase de recuperação** | Same split as Spanish: “palavras” vs the phrase wallets show. |
+| `checker.explainerExposedTitle` | Exposto não significa quebrado | Ver a chave não quer dizer que a carteira foi invadida | “Quebrado” sounds like the wallet is wrecked. |
+
+### Should fix
+
+| Key | Current | Suggested | Why |
+| --- | --- | --- | --- |
+| `checker.resultBody.fresh` | …uma transação **na Ethereum** nem na Base | …no Ethereum nem na Base | Gender slips to feminine once; the rest of the file uses *o Ethereum*. |
+| `faq.sections[3].blocks[6].text` | guia de contas **da Ethereum** | do Ethereum | Same gender slip. |
+| `intro.progress` | **Slide** {current} de {total} | Tela {current} de {total} | Leftover English. |
+| `footer.legal` | already has (seed phrase) / (private key) | Keep; make `checker.intro` match | Checker omits the English parentheticals. |
+| `paths.coming.when1` | Previsto para Q1 2027 | Previsto para o primeiro trimestre de 2027 | Spell out the quarter. |
+
+### Polish
+
+| Key | Current | Suggested | Why |
+| --- | --- | --- | --- |
+| `home.title` | …Seu dinheiro fica onde está. | Veja se a chave de uma carteira já apareceu. Nada se move. | Slightly punchier than English “Nothing moves,” but still fine; optional. |
+| `read.play` | Leia isto para mim | Ler em voz alta | Button-shaped alternative; current is acceptable. |
+
+---
+
+## French (`fr`) — readiness: **close; fix tu/vous, the slogan, and the safety-guide name**
+
+**phrase secrète** is what MetaMask French shows (often **phrase secrète de récupération**). That part of the banner is in good shape. **Exposé ne veut pas dire cassé** is the same broken-wallet calque. The site is *vous* everywhere except the read-aloud play button.
+
+### Critical
+
+| Key | Current | Suggested | Why |
+| --- | --- | --- | --- |
+| `banner` | Nous ne vous demanderons jamais votre phrase secrète (seed phrase) ni votre clé privée (private key), et nous ne gardons jamais vos fonds. | …phrase secrète de récupération (seed phrase) ni votre clé privée (private key), et nous ne détenons jamais vos fonds. | “Phrase secrète” is OK; adding “de récupération” matches wallet screens. “Garder” can mean “look after.” |
+| `checker.intro` | …une **phrase de récupération** ni une clé privée. | …votre phrase secrète (seed phrase) ni votre clé privée (private key). | Banner and checker already use two names for the same secret. |
+| `checker.explainerExposedTitle` | Exposé ne veut pas dire cassé | Voir la clé ne veut pas dire que le portefeuille est en danger | “Cassé” is scary and physical. |
+| `qa.promises[2]` | Ne partagez jamais vos **mots de récupération** | Ne partagez jamais votre **phrase secrète de récupération** | Third synonym (mots / phrase secrète / phrase de récupération). |
+
+### Should fix
+
+| Key | Current | Suggested | Why |
+| --- | --- | --- | --- |
+| `read.play` | **Lis**-moi ceci | Lisez-moi ceci / Lire cette page | Only *tu* on the site. |
+| `nav.safety` and most safety links | Guide de **prudence** | Guide de **sécurité** | `checker.reassurance` and the org path already say “guide de sécurité.” Two names for one page. |
+| `footer.legal` | omits (seed phrase) / (private key) | Copy the banner parentheses | Weaker than the banner. |
+| `meta.siteDescription` | comptes **adaptés au quantique** | comptes résistants aux ordinateurs quantiques | “Adapté au quantique” is machine-stiff and repeats across the file. |
+| `brand.phase` | Version précoce | Première version | Calque of “Early.” |
+
+### Polish
+
+| Key | Current | Suggested | Why |
+| --- | --- | --- | --- |
+| `nav.faq` / `faq.metaTitle` | FAQ | Questions fréquentes | Allowed to stay; French readers know FAQ. |
+| `paths.coming.when1` | Objectif : Q1 2027 | Objectif : 1er trimestre 2027 | Spell out the quarter. |
+
+---
+
+## Japanese (`ja`) — readiness: **not launch-ready; first native pass should be banner + used-wallet result**
+
+Launch checklist already flags Japanese with Arabic. The draft is over-simplified in places (*やさしい言葉*, *財布*) and then switches to です/ます. Four different labels for the same 12/24 words appear on one visit.
+
+**Wallet terms:** MetaMask Japanese uses **シークレットリカバリーフレーズ**. **シードフレーズ** is widely understood and is fine on the banner with `(seed phrase)`. **秘密鍵** is the right private-key word.
+
+**聞く** on the banner can be read as “hear / listen to,” not “ask for.”
+
+### Critical
+
+| Key | Current | Suggested | Why |
+| --- | --- | --- | --- |
+| `banner` | シードフレーズ（seed phrase）や秘密鍵（private key）を**聞く**ことは、決してありません。あなたのお金を預かることもありません。 | シードフレーズ（seed phrase）や秘密鍵（private key）の入力を求めることはありません。あなたのお金を預かることもありません。 | “聞く” is ambiguous (hear vs ask). The promise must be impossible to misread. |
+| `checker.intro` | …**リカバリーフレーズ**や秘密鍵は、決して聞きません。 | …シードフレーズ（seed phrase）や秘密鍵（private key）の入力は求めません。 | Banner says シードフレーズ; checker says リカバリーフレーズ. |
+| `qa.promises[2]` | **復元用の言葉**は、ここでも、どこでも、だれにも渡さないでください。 | シードフレーズ（復元用の12語または24語）は、だれにも渡さないでください。 | Fourth label (復元用). Scam DMs will not use this phrasing. |
+| `intro.slides[2].body[1]` | **復旧用の言葉**は誰にも渡さないでください。 | シードフレーズはだれにも渡さないでください。 | Fifth label (復旧用). Welcome slide must match the banner. |
+| `paths.cards.bring.tagline` / `soon.bring.*` | **回復用の言葉** | シードフレーズ | Sixth label (回復用). |
+| `checker.explainerExposedTitle` | 見えていても、壊れているわけではありません | 鍵が見えても、壊れているわけでも、盗まれているわけでもありません | “壊れている” is closer than Arabic *معطّلة*, but still sounds like a broken object. Native reviewer should soften. |
+| `checker.resultBody.exposed-eoa` | …壊れてはいません。急がなくて大丈夫です。 | …普段どおりです。今日、急ぐ必要はありません。 | This is the used-wallet result; “not broken” can still scare. |
+
+### Should fix
+
+| Key | Current | Suggested | Why |
+| --- | --- | --- | --- |
+| `samples.exposed.label` | 使ったことのある**財布** | 使ったことのあるウォレット | 財布 is a physical purse. |
+| `safety.sections[2].blocks[0].text` | より賢い**財布** | スマートウォレット | Same mix. |
+| `nav.safety` vs `checker.reassurance` | 安全の**案内** / 安全**ガイド** | Pick one (安全ガイド) | Two names for the same page. |
+| `review` | 子どものころから日本語を使う人が確認しています | 日本語を母語とする人が確認しています | Over-literal “native speaker.” |
+| `safety.sections[0].blocks[0].text` | シードフレーズ（12語または24語）と秘密鍵 | シードフレーズ（seed phrase、12語または24語）と秘密鍵（private key） | English scam terms missing on the safety page. |
+| `mini.of` | ／全 | ／ | Incomplete “Step X of Y”; native reviewer should reshape the progress label. |
+
+### Polish
+
+| Key | Current | Suggested | Why |
+| --- | --- | --- | --- |
+| `walk.title` | 順番に教えてください | 順を追って案内します | Sounds like the *user* is asking to be taught. |
+| `brand.phase` | 初期版 | まだ早い版です / 公開前の版 | Stiff. |
+| `paths.coming.when1` | めやすはQ1 2027（1月から3月）です。 | Keep; this is the only locale that explains Q1 | Good pattern for the others. |
+
+Register swings between picture-book (*やさしい*, *とばす*) and です/ます. A native pass should pick one adult-but-plain voice.
+
+---
+
+## Read-aloud and no-voice (all locales)
+
+These are in good shape. No English leftovers in the no-voice note.
+
+| Locale | `read.play` | `read.noVoice` | Notes |
+| --- | --- | --- | --- |
+| es | Léeme esto | Tu dispositivo todavía no tiene una voz para este idioma. | Fine. |
+| zh | 读给我听 | 你的设备还没有这个语言的语音。 | Fine; voice matching is `zh-CN` / Hans only (Traditional voices skipped). |
+| hi | यह मुझे पढ़कर सुनाओ | आपके डिवाइस में अभी इस भाषा की आवाज़ नहीं है। | Play button is too familiar (तू); rest is आप. |
+| ar | اقرأ هذا لي | جهازك ليس فيه صوت لهذه اللغة بعد. | Fine; RTL. |
+| pt | Leia isto para mim | Seu aparelho ainda não tem uma voz para este idioma. | Fine. |
+| fr | Lis-moi ceci | Votre appareil n'a pas encore de voix pour cette langue. | Play is *tu*; rest is *vous*. |
+| ja | 読んで聞かせて | この言語の音声が、この端末にはまだありません。 | Fine. |
+
+`read.noVoiceHint` correctly tells people to add the language in device speech settings and reload. Placeholders in `intro.progress` are intact (`{current}` `{total}`).
+
+---
+
+## Overall readiness
+
+| Locale | Rating | Native reviewer before launch? |
+| --- | --- | --- |
+| **ar** | Not ready | **Yes — first.** Slogan reads as “wallet is not disabled.” Private-key term splits. |
+| **ja** | Not ready | **Yes — joint first with ar.** Banner verb 聞く; six labels for recovery words; 財布. |
+| **hi** | Not ready | **Yes — immediately after ar/ja.** Banner term गुप्त शब्द is not a wallet label; slogan uses टूटा. |
+| **zh** | Draft OK for internal QA | **Yes, before public launch.** Simplified is correct. Lock 助记词 and rewrite 坏了. Traditional is future work. |
+| **es** | Close | **Yes, shorter pass.** Unify frase de recuperación; rewrite “roto.” |
+| **pt** | Close | **Yes, shorter pass.** Unify frase de recuperação; rewrite “quebrado.” |
+| **fr** | Close | **Yes, shorter pass.** Unify phrase secrète de récupération; *tu/vous*; guide de sécurité. |
+
+**Launch order for humans** (same as `docs/LAUNCH-CHECKLIST.md`, confirmed by this review): Arabic and Japanese first (banner + used-wallet result, then the rest), then Hindi, then Spanish, Simplified Chinese, Portuguese (Brazil), French.
+
+**Do not ship** any locale as “reviewed” until a native speaker has signed off on:
+
+1. The banner (`banner`)
+2. “Never share your recovery words” (`intro.slides[2].body[1]`, `qa.promises[2]`)
+3. “Exposed does not mean broken” on the used-wallet result (`checker.resultBody.exposed-eoa`, `checker.explainerExposedTitle`, `checker.reassurance`)
+
+English remains the source of truth. After a native pass, keep the machine-draft note at the top of `src/i18n/messages/<locale>.ts` until that pass is done, as `CONTRIBUTING-TRANSLATIONS.md` says.
