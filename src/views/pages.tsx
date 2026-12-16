@@ -5,7 +5,6 @@ import type { Locale } from "@/i18n/locales";
 import { pathForLocale } from "@/i18n/locales";
 import { AddressChecker } from "@/components/AddressChecker";
 import { AskCommunityButton } from "@/components/AskCommunityButton";
-import { ComingSoon } from "@/components/ComingSoon";
 import { MiniGuide } from "@/components/MiniGuide";
 import { NotifySignup } from "@/components/NotifySignup";
 import { PathCards } from "@/components/PathCards";
@@ -141,13 +140,14 @@ export function QuestionsPage({ locale }: { locale: Locale }) {
   );
 }
 
-export function SoonPage({
-  locale,
-  which,
-}: {
-  locale: Locale;
-  which: "doItMyself" | "bring" | "org";
-}) {
-  const copy = getMessages(locale).soon[which];
-  return <ComingSoon title={copy.title} lead={copy.lead} features={copy.features} />;
+export function DiyPage({ locale }: { locale: Locale }) {
+  return <ArticleView article={getMessages(locale).soon.doItMyself} locale={locale} />;
+}
+
+export function BringPage({ locale }: { locale: Locale }) {
+  return <ArticleView article={getMessages(locale).soon.bring} locale={locale} />;
+}
+
+export function OrgPage({ locale }: { locale: Locale }) {
+  return <ArticleView article={getMessages(locale).soon.org} locale={locale} />;
 }

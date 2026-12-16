@@ -1339,6 +1339,21 @@ code {
   font-size: 0.93rem;
 }
 
+@media print {
+  .site-header,
+  .site-footer,
+  .read-aloud,
+  .translation-notice,
+  .skip-link,
+  .no-print {
+    display: none;
+  }
+
+  .safety-banner {
+    position: static;
+  }
+}
+
 .explainer summary {
   display: flex;
   align-items: center;
