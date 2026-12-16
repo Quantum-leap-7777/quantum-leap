@@ -5,7 +5,7 @@ import { useMessages } from "@/i18n/MessagesProvider";
 export function SafetyBanner() {
   const { messages } = useMessages();
   return (
-    <div className="safety-banner" role="region" aria-label={messages.bannerRegion}>
+    <div className="safety-banner" role="region" aria-label={messages.bannerRegion} data-read="block">
       <svg
         width="16"
         height="16"

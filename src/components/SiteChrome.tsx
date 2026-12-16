@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SafetyBanner } from "@/components/SafetyBanner";
@@ -7,6 +8,8 @@ import { SkipLink, TranslationNotice } from "@/components/TranslationNotice";
 import { MessagesProvider } from "@/i18n/MessagesProvider";
 import type { Locale } from "@/i18n/locales";
 import type { Messages } from "@/i18n/messages/en";
+
+const ReadAloud = dynamic(() => import("@/components/ReadAloud"));
 
 export function SiteChrome({
   locale,
@@ -24,6 +27,7 @@ export function SiteChrome({
       <SafetyBanner />
       <SiteHeader />
       <main id="main" className="site-main">
+        <ReadAloud />
         {children}
       </main>
       <SiteFooter />

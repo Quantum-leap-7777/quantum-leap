@@ -203,6 +203,9 @@ describe("agent documents stay consistent with the check", () => {
     }
     expect(llms).toContain("/?address=<addr-or-ens>");
     expect(llms).toContain("/llms-full.txt");
+    expect(llms).toContain("Read this to me");
+    expect(llms).toContain("speechSynthesis");
+    expect(llms).toContain("qss-speech-rate");
     expect(llms).toContain("/agent-spec.json");
   });
 
