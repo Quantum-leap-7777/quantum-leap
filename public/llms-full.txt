@@ -6,6 +6,8 @@ It has no backend, no accounts, and no tracking. The quick check runs in the vis
 
 Persistent promise, shown on every page: "We will never ask for your seed phrase or private key, and we never hold your funds."
 
+A **Read this to me** control at the top of the main content speaks that promise first, then the headings, paragraphs, and a check result once it is on the page. It uses the browser's built-in `speechSynthesis` and a voice that matches the page language. Nothing is sent to a server. Navigation, the footer, code, and collapsed technical notes are not read.
+
 ## What "exposed" means
 
 An Ethereum-style address is a fingerprint of a public key. The full public key is published when the account signs something onchain — typically the first transaction it sends. A future large quantum computer might be able to derive a private key from a public key. No such computer exists today.

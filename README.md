@@ -124,6 +124,17 @@ Each result panel has a collapsed **Machine-readable JSON** disclosure (with
 Copy JSON) and stable `data-agent-role` hooks on the input, submit button,
 sample buttons, and verdict.
 
+## Reading aloud
+
+Every page has a **Read this to me** button at the top of the main content.
+It uses the device's built-in speech (`speechSynthesis`): no server, no
+third-party voice, and no tracking. The safety promise is read first. A hex
+address is spoken as "your address". If the device has no voice for the page
+language, the button stays in place and explains how to add one, and the page
+is not read in another language. Reading speed is the only saved choice
+(`qss-speech-rate` in localStorage). Passages can opt out later with
+`data-read="skip"` or `data-skip`.
+
 ## Tech stack
 
 - [Next.js](https://nextjs.org/) 15 (App Router, `output: "export"` — pure

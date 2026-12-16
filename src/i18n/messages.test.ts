@@ -13,6 +13,8 @@ const MAY_MATCH_ENGLISH = new Set([
   "footer.sourceSafe",
   "footer.sourceNist",
   "notify.placeholder",
+  "read.normal",
+  "read.pause",
   "about.sections[2].blocks[0].items[0]",
   "about.sections[2].blocks[0].items[2]",
   "about.sections[2].blocks[0].items[3]",
