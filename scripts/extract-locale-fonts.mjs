@@ -78,23 +78,45 @@ function webFace({ family, file, range }) {
 let copied = 0;
 const css = {};
 for (const [locale, pack] of Object.entries(packs)) {
+  const messages = fs.readFileSync(
+    path.resolve("src/i18n/messages", `${locale}.json`),
+    "utf8",
+  );
+  const source = path.join("node_modules/@fontsource", pack, "400.css");
+  let sheet = fs.readFileSync(source, "utf8");
+  sheet = sheet.replace(/, url\(\.\/files\/[^)]+\.woff\) format\('woff'\)/g, "");
+  sheet = sheet.replaceAll("url(./files/", "url(/fonts/files/");
+  const blocks = sheet.match(/\/\*[^*]*\*\/\s*@font-face\s*\{[^}]+\}/g) ?? [];
   let text = "";
-  for (const weight of ["400", "700"]) {
-    const source = path.join("node_modules/@fontsource", pack, `${weight}.css`);
-    let sheet = fs.readFileSync(source, "utf8");
-    sheet = sheet.replace(/, url\(\.\/files\/[^)]+\.woff\) format\('woff'\)/g, "");
-    for (const match of sheet.matchAll(/url\(\.\/files\/([^)]+\.woff2)\)/g)) {
-      const name = match[1];
-      const to = path.join(filesDir, name);
+  for (const block of blocks) {
+    const range = block.match(/unicode-range:\s*([^;]+)/);
+    if (!range || !rangeHits(range[1], messages)) continue;
+    const file = block.match(/url\(\/fonts\/files\/([^)]+\.woff2)\)/);
+    if (file) {
+      const to = path.join(filesDir, file[1]);
       if (!fs.existsSync(to)) {
-        fs.copyFileSync(path.join("node_modules/@fontsource", pack, "files", name), to);
+        fs.copyFileSync(path.join("node_modules/@fontsource", pack, "files", file[1]), to);
         copied += 1;
       }
     }
-    sheet = sheet.replaceAll("url(./files/", "url(/fonts/files/");
-    text += `${sheet}\n`;
+    text += `${block}\n`;
   }
   css[locale] = text;
+}
+
+function rangeHits(range, text) {
+  const points = new Set();
+  for (const char of text) points.add(char.codePointAt(0));
+  for (const part of range.split(",")) {
+    const match = part.trim().match(/^U\+([0-9a-fA-F]+)(?:-([0-9a-fA-F]+))?$/);
+    if (!match) continue;
+    const start = Number.parseInt(match[1], 16);
+    const end = match[2] ? Number.parseInt(match[2], 16) : start;
+    for (const point of points) {
+      if (point >= start && point <= end) return true;
+    }
+  }
+  return false;
 }
 
 const fredoka = copyWoff("fredoka", "fredoka-latin-500-normal.woff2");

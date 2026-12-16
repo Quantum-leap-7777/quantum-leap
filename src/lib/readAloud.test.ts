@@ -6,6 +6,7 @@ import {
   maxChunkChars,
   parseSpeechSpeed,
   pickVoice,
+  nextSpeechSpeed,
   playLabelKey,
   readerControlState,
   scrollBehavior,
@@ -214,16 +215,23 @@ describe("voice selection", () => {
 });
 
 describe("controls", () => {
-  it("hides the control when speech is unsupported, and disables it when no voice matches", () => {
+  it("hides the control when speech is unsupported", () => {
     expect(readerControlState({ phase: "idle", voice: "missing" }).hidden).toBe(true);
-    const none = readerControlState({ phase: "idle", voice: "none" });
-    expect(none.hidden).toBe(false);
-    expect(none.playDisabled).toBe(true);
-    expect(none.showNoVoice).toBe(true);
-    expect(none.stopDisabled).toBe(true);
   });
 
-  it("tracks play, pause, and stop", () => {
+  it("keeps a missing voice off the page until the visitor taps Read", () => {
+    const waiting = readerControlState({ phase: "idle", voice: "none", asked: false });
+    expect(waiting.hidden).toBe(false);
+    expect(waiting.playDisabled).toBe(false);
+    expect(waiting.showNoVoice).toBe(false);
+    expect(waiting.showExtras).toBe(false);
+    const asked = readerControlState({ phase: "idle", voice: "none", asked: true });
+    expect(asked.showNoVoice).toBe(true);
+    expect(asked.showExtras).toBe(false);
+    expect(readerControlState({ phase: "idle", voice: "pending" }).showNoVoice).toBe(false);
+  });
+
+  it("tracks play, pause, and stop, and cycles one speed control", () => {
     expect(playLabelKey("idle")).toBe("play");
     expect(playLabelKey("playing")).toBe("pause");
     expect(playLabelKey("paused")).toBe("resume");
@@ -231,8 +239,12 @@ describe("controls", () => {
     expect(playing.playPressed).toBe(true);
     expect(playing.playDisabled).toBe(false);
     expect(playing.stopDisabled).toBe(false);
+    expect(playing.showExtras).toBe(true);
     expect(readerControlState({ phase: "paused", voice: "ready" }).playPressed).toBe(false);
-    expect(readerControlState({ phase: "idle", voice: "pending" }).playDisabled).toBe(true);
+    expect(readerControlState({ phase: "idle", voice: "ready" }).showExtras).toBe(false);
+    expect(nextSpeechSpeed("slower")).toBe("normal");
+    expect(nextSpeechSpeed("normal")).toBe("faster");
+    expect(nextSpeechSpeed("faster")).toBe("slower");
   });
 
   it("speaks the next chunk when one ends, and pause, resume, and stop reach the synth", () => {

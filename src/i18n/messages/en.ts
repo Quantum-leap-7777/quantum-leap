@@ -85,8 +85,8 @@ export const en = {
         id: "crypto",
         title: "What is crypto?",
         body: [
-          "Crypto is money and records that live on the internet, instead of in a bank.",
-          "Bitcoin started in 2009. It was the first digital cash that no single company controls.",
+          "Crypto is money and records on the internet, not in a bank.",
+          "Bitcoin started in 2009. No single company controls it.",
         ],
       },
       {
@@ -94,32 +94,31 @@ export const en = {
         title: "Ethereum and other coins",
         body: [
           "Ethereum added apps, and money that can follow rules.",
-          "Many other coins and networks exist. Base is a network built on top of Ethereum.",
+          "Base is a network built on Ethereum. Many other coins exist too.",
         ],
       },
       {
         id: "chain",
         title: "What a blockchain is for",
         body: [
-          "A blockchain is a shared public record. Thousands of computers keep a copy, so nobody can quietly change it.",
-          "Your wallet holds a secret key that proves what is yours. That is why you never share your recovery words.",
+          "A blockchain is a shared record, copied on thousands of computers, so nobody can quietly change it.",
+          "Your wallet’s secret key proves what is yours. Never share your recovery words.",
         ],
       },
       {
         id: "change",
         title: "What is changing",
         body: [
-          "Powerful quantum computers, in the future, could one day crack today’s digital locks.",
-          "Experts are already building new locks. NIST published standards in 2024. Networks like Ethereum and Base are planning upgrades.",
-          "Exposed does not mean broken. There is time.",
+          "Future quantum computers could one day crack today’s digital locks. NIST published new standards in 2024.",
+          "Ethereum and Base are planning upgrades. Exposed does not mean broken, and there is time.",
         ],
       },
       {
         id: "site",
         title: "What this site does",
         body: [
-          "This site is a free, read-only check, with simple step-by-step paths.",
-          "It never asks for your recovery words or keys. It never holds money.",
+          "This site is a free, read-only check, with simple steps.",
+          "It never asks for your recovery words or keys, and it never holds money.",
         ],
       },
     ],

@@ -103,6 +103,8 @@ describe("welcome intro", () => {
     expect(welcome).not.toContain(".safety-banner");
     expect(css).toContain("prefers-reduced-motion");
     expect(css).toContain(".welcome-slide");
+    expect(css).toContain("min-height: 48px");
+    expect(css).toContain("min-height: 56px");
   });
 
   it("stores the choice on this device and does not phone home", () => {
@@ -114,6 +116,8 @@ describe("welcome intro", () => {
     const source = readFileSync(new URL("../components/WelcomeIntro.tsx", import.meta.url), "utf8");
     expect(source).not.toContain("setInterval");
     expect(source).not.toContain("autoplay");
+    expect(source).not.toContain("welcome-dots");
+    expect(source).not.toContain("/brand/toad.svg");
     const art = readFileSync(new URL("../components/WelcomeArt.tsx", import.meta.url), "utf8");
     expect(art).not.toContain("<text");
   });

@@ -383,15 +383,26 @@ export function piecesFromSegments(
   );
 }
 
+const SPEED_ORDER: SpeechSpeed[] = ["slower", "normal", "faster"];
+
+/** One control cycles the saved speed. Slower stays the start. */
+export function nextSpeechSpeed(current: SpeechSpeed): SpeechSpeed {
+  const index = SPEED_ORDER.indexOf(current);
+  return SPEED_ORDER[(index + 1) % SPEED_ORDER.length] ?? "slower";
+}
+
 export function readerControlState(input: {
   phase: Playback;
   voice: VoiceSupport;
+  /** The visitor tapped Read. Until then, a missing voice stays off the page. */
+  asked?: boolean;
 }): {
   hidden: boolean;
   playDisabled: boolean;
   playPressed: boolean;
   stopDisabled: boolean;
   showNoVoice: boolean;
+  showExtras: boolean;
 } {
   if (input.voice === "missing") {
     return {
@@ -400,15 +411,17 @@ export function readerControlState(input: {
       playPressed: false,
       stopDisabled: true,
       showNoVoice: false,
+      showExtras: false,
     };
   }
-  const showNoVoice = input.voice === "none";
   return {
     hidden: false,
-    playDisabled: showNoVoice || input.voice === "pending",
+    // Stay tappable while voices load, so the first paint never changes shape.
+    playDisabled: false,
     playPressed: input.phase === "playing",
     stopDisabled: input.phase === "idle",
-    showNoVoice,
+    showNoVoice: Boolean(input.asked) && input.voice === "none",
+    showExtras: input.phase !== "idle",
   };
 }
 

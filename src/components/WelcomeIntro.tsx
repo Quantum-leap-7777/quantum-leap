@@ -4,13 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { WelcomeArt } from "@/components/WelcomeArt";
 import { useMessages } from "@/i18n/MessagesProvider";
 import { dirFor } from "@/i18n/locales";
-import {
-  INTRO_EVENT,
-  introKeyAction,
-  introMove,
-  introProgress,
-  introSwipe,
-} from "@/lib/welcomeIntro";
+import { INTRO_EVENT, introKeyAction, introMove, introSwipe } from "@/lib/welcomeIntro";
 
 /**
  * Five short slides before the app on a first visit.
@@ -118,19 +112,8 @@ export function WelcomeIntro({ children }: { children: React.ReactNode }) {
               hidden={inactive ? true : undefined}
               aria-hidden={inactive ? true : undefined}
             >
-              <div className="welcome-top">
-                <p className="welcome-progress">
-                  {introProgress(copy.progress, number, slides.length)}
-                </p>
-                <a className="welcome-skip" href="#main" data-intro-dismiss="">
-                  {copy.skip}
-                </a>
-              </div>
               <div className="welcome-art" aria-hidden="true">
                 <WelcomeArt name={slide.id} />
-                {slide.id === "site" ? (
-                  <img src="/brand/toad.svg" alt="" width="88" height="80" />
-                ) : null}
               </div>
               <h1
                 tabIndex={-1}
@@ -141,23 +124,10 @@ export function WelcomeIntro({ children }: { children: React.ReactNode }) {
               {slide.body.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
-              <div className="welcome-dots" role="group" aria-label={copy.dots} data-read="skip">
-                {slides.map((item, dotIndex) => (
-                  <a
-                    key={item.id}
-                    href={`#welcome-${dotIndex + 1}`}
-                    aria-current={dotIndex === slideIndex ? "true" : undefined}
-                    aria-label={introProgress(copy.progress, dotIndex + 1, slides.length)}
-                    onClick={(event) => {
-                      event.preventDefault();
-                      go(dotIndex);
-                    }}
-                  >
-                    <span />
-                  </a>
-                ))}
-              </div>
               <div className="welcome-controls" data-read="skip">
+                <a className="welcome-skip" href="#main" data-intro-dismiss="">
+                  {copy.skip}
+                </a>
                 {slideIndex > 0 ? (
                   <a
                     className="button secondary welcome-back"

@@ -10,6 +10,7 @@ import {
   collectPageReading,
   createReadSession,
   maxChunkChars,
+  nextSpeechSpeed,
   parseSpeechSpeed,
   pickVoice,
   piecesFromSegments,
@@ -35,6 +36,7 @@ export default function ReadAloud() {
   const pathname = usePathname();
   const noteId = useId();
   const [voice, setVoice] = useState<VoiceSupport>("pending");
+  const [asked, setAsked] = useState(false);
   const [phase, setPhase] = useState<Playback>("idle");
   const [speed, setSpeed] = useState<SpeechSpeed>(DEFAULT_SPEED_SAFE);
   const [status, setStatus] = useState("");
@@ -66,10 +68,7 @@ export default function ReadAloud() {
     apply();
     synth.addEventListener("voiceschanged", apply);
     const giveUp = window.setTimeout(() => {
-      if (!settled) {
-        voiceRef.current = null;
-        setVoice("none");
-      }
+      if (!settled) voiceRef.current = null;
     }, 1200);
     return () => {
       synth.removeEventListener("voiceschanged", apply);
@@ -91,7 +90,7 @@ export default function ReadAloud() {
     };
   }, [pathname, locale]);
 
-  const controls = readerControlState({ phase, voice });
+  const controls = readerControlState({ phase, voice, asked });
   if (controls.hidden) return null;
 
   const labelKey = playLabelKey(phase);
@@ -128,8 +127,16 @@ export default function ReadAloud() {
       return;
     }
     const synth = window.speechSynthesis;
-    const chosen = voiceRef.current;
-    if (!synth || !chosen) return;
+    if (!synth) return;
+    let chosen = voiceRef.current ?? pickVoice(synth.getVoices(), locale);
+    if (!chosen) {
+      voiceRef.current = null;
+      setAsked(true);
+      setVoice("none");
+      return;
+    }
+    voiceRef.current = chosen;
+    if (voice !== "ready") setVoice("ready");
     const segments = collectPageReading(
       document.querySelector(".safety-banner"),
       document.getElementById("main"),
@@ -184,28 +191,22 @@ export default function ReadAloud() {
         {phase === "playing" ? <PauseIcon /> : <SpeakerIcon />}
         <span>{label}</span>
       </button>
-      <button
-        type="button"
-        className="read-aloud-stop"
-        aria-disabled={controls.stopDisabled}
-        onClick={onStop}
-      >
-        <StopIcon />
-        <span>{copy.stop}</span>
-      </button>
-      <div className="read-aloud-speeds" role="group" aria-label={copy.speed}>
-        {(["slower", "normal", "faster"] as const).map((option) => (
+      {controls.showExtras ? (
+        <>
+          <button type="button" className="read-aloud-stop" onClick={onStop}>
+            <StopIcon />
+            <span>{copy.stop}</span>
+          </button>
           <button
-            key={option}
             type="button"
             className="read-aloud-speed"
-            aria-pressed={speed === option}
-            onClick={() => onSpeed(option)}
+            aria-label={copy.speed}
+            onClick={() => onSpeed(nextSpeechSpeed(speed))}
           >
-            {copy[option]}
+            {copy[speed]}
           </button>
-        ))}
-      </div>
+        </>
+      ) : null}
       {controls.showNoVoice ? (
         <p id={noteId} className="read-aloud-note">
           {copy.noVoice} {copy.noVoiceHint}

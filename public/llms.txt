@@ -43,7 +43,7 @@ A five-slide welcome shows on a first visit and can be skipped. That choice is `
 
 ## Reading aloud
 
-Every page has a **Read this to me** button at the top of the main content. It speaks with the device's own voice (`speechSynthesis`). There is no server, no third-party voice, and no account. Reading starts with the safety promise, then the page in order. A raw address is spoken as "your address". If the device has no voice for that page's language, the page is not read in a different language. The only saved choice is reading speed, in localStorage under `qss-speech-rate`.
+Every page has a **Read this to me** button at the top of the main content. It speaks with the device's own voice (`speechSynthesis`). There is no server, no third-party voice, and no account. Reading starts with the safety promise, then the page in order. A raw address is spoken as "your address". If the device has no voice for that page's language, the page is not read in a different language. The only saved choice is reading speed, in localStorage under `qss-speech-rate` (Slower, then Normal, then Faster). Slower is the default. Stop and the speed control appear after reading starts. If the device has no matching voice, that note appears only after the button is tapped.
 
 ## For agents
 

@@ -32,6 +32,13 @@ describe("locale font stylesheets", () => {
     expect(localeFontLinks("ar")).toEqual({ stylesheets: ["/fonts/ar.css"], preload: null });
   });
 
+  it("copies only the regular weight, and only faces the page actually uses", () => {
+    const script = readFileSync(new URL("../../scripts/extract-locale-fonts.mjs", import.meta.url), "utf8");
+    expect(script).toContain('pack, "400.css"');
+    expect(script).toContain("rangeHits");
+    expect(script).not.toContain("700.css");
+  });
+
   it("draws headings in the rounded face and leaves the banner and check result in the body face", () => {
     expect(css).toContain('font-family: var(--heading)');
     expect(css).toMatch(/\.safety-banner[\s\S]*font-family: var\(--font\)/);
