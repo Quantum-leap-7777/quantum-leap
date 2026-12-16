@@ -1,5 +1,6 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { LOCALES } from "./locales";
+import { LOCALES, type Locale } from "./locales";
 import { en } from "./messages/en";
 import { MESSAGES } from "./messages";
 import { sameMessageShape, stringPaths } from "./shape";
@@ -62,6 +63,68 @@ describe("message catalogs", () => {
         "https://origin.cursor.com/git/chad-karl/quantum-leap",
       );
       expect(messages.banner.length).toBeGreaterThan(20);
+    }
+  });
+
+  it("uses one recovery-word term in each locale banner and drops old alternatives", () => {
+    const recoveryTerm: Record<Exclude<Locale, "en">, string> = {
+      es: "frase de recuperación",
+      zh: "助记词",
+      hi: "सीड फ्रेज़",
+      ar: "عبارة الاسترداد",
+      pt: "frase de recuperação",
+      fr: "phrase secrète de récupération",
+      ja: "シードフレーズ",
+    };
+    const oldAlternatives: Record<Exclude<Locale, "en">, string[]> = {
+      es: ["frase semilla", "palabras de recuperación"],
+      zh: ["恢复词"],
+      hi: ["गुप्त शब्द", "रिकवरी शब्द"],
+      ar: ["كلمات الاسترداد"],
+      pt: ["frase-semente", "palavras de recuperação"],
+      fr: ["mots de récupération"],
+      ja: [
+        "リカバリーフレーズ",
+        "復元用の言葉",
+        "復旧用の言葉",
+        "回復用の言葉",
+      ],
+    };
+
+    expect(MESSAGES.en.banner).toContain("seed phrase");
+    for (const locale of LOCALES) {
+      if (locale === "en") continue;
+      expect(MESSAGES[locale].banner, `${locale} banner`).toContain(
+        recoveryTerm[locale],
+      );
+      const blob = JSON.stringify(MESSAGES[locale]);
+      for (const old of oldAlternatives[locale]) {
+        expect(blob.includes(old), `${locale} still uses “${old}”`).toBe(false);
+      }
+    }
+  });
+
+  it("drops the unused preview-bullet and extra intro keys from every JSON catalog", () => {
+    const unused = [
+      ...[0, 1, 2, 3, 4].flatMap((index) => [
+        `soon.doItMyself.features[${index}]`,
+        `soon.bring.features[${index}]`,
+        `soon.org.features[${index}]`,
+      ]),
+      "intro.slides[3].body[2]",
+    ];
+    expect(unused).toHaveLength(16);
+    const live = new Set(stringPaths(en));
+    for (const locale of LOCALES) {
+      if (locale === "en") continue;
+      const dict = JSON.parse(
+        readFileSync(new URL(`./messages/${locale}.json`, import.meta.url), "utf8"),
+      ) as Record<string, string>;
+      for (const key of unused) {
+        expect(key in dict, `${locale} still has ${key}`).toBe(false);
+      }
+      const extra = Object.keys(dict).filter((key) => !live.has(key));
+      expect(extra, locale).toEqual([]);
     }
   });
 });

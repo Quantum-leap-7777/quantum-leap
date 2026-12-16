@@ -1,14 +1,68 @@
 # Translation review (machine drafts vs English)
 
 **Scope:** `es`, `zh` (Simplified), `hi`, `ar` (RTL), `pt` (Brazil), `fr`, `ja` against English in `src/i18n/messages/en.ts`.  
-**This is a report only.** No copy on `main` was changed. No deploy.
+**Do not merge to main. Do not deploy.** Every non-English locale is still **machine-drafted, pending native review** (`src/i18n/messages/<locale>.ts` header and `LOCALE_META.status`).
 
 **Method:** Key-parity dump of all 448 live strings; line-by-line review of the safety banner, welcome slides, five paths, results, read-aloud labels, and the no-voice note; spot-check of FAQ / About / Keep me safe. Wallet-UI terms were checked against what MetaMask, Trust Wallet, Binance, and Apple actually show in each language.
+
+---
+
+## Fixed (applied on `cursor/translation-review-ce23`)
+
+Critical and should-fix items from the audit below are applied. Polish is left unless it was a one-line grammar fix after the glossary swap (article agreement on “frase”). Native reviewers should still sign off on the banner, the never-share line, and the slogan.
+
+**Catalog after the pass:** 448 live keys, same as English. The 16 unused JSON keys (`soon.*.features[0–4]` and `intro.slides[3].body[2]`) are deleted from every locale. English never had them. Placeholders, markdown, and dates are unchanged.
+
+### Glossary (one term per locale)
+
+Use these words everywhere: banner, intro, paths, checker, results, curious notes. Keep the English scam labels `(seed phrase)` and `(private key)` in the banner and the matching legal / checker lines.
+
+| Locale | Recovery words (12/24) | English meaning | Private key | English meaning |
+| --- | --- | --- | --- | --- |
+| es | **frase de recuperación** | recovery phrase (what Spanish wallets print) | **clave privada** | private key |
+| zh | **助记词** | mnemonic / seed phrase (MetaMask, Binance, OKX) | **私钥** | private key |
+| hi | **सीड फ्रेज़** | seed phrase (the label Hindi wallet screens show) | **प्राइवेट की** | private key |
+| ar | **عبارة الاسترداد** | recovery phrase (Trust Wallet / Binance Arabic) | **المفتاح الخاص** | private key |
+| pt | **frase de recuperação** | recovery phrase (Brazilian wallet UI) | **chave privada** | private key |
+| fr | **phrase secrète de récupération** | secret recovery phrase (MetaMask French) | **clé privée** | private key |
+| ja | **シードフレーズ** | seed phrase (widely understood; banner keeps `(seed phrase)`) | **秘密鍵** | private key |
+
+Dropped alternatives (must not reappear): es *frase semilla* / *palabras de recuperación*; zh *恢复词*; hi *गुप्त शब्द* / *रिकवरी शब्द*; ar *كلمات الاسترداد*; pt *frase-semente* / *palavras de recuperação*; fr *mots de récupération*; ja *リカバリーフレーズ* / *復元用の言葉* / *復旧用の言葉* / *回復用の言葉*.
+
+### Slogan (“Exposed does not mean broken”)
+
+Calm rewrite: visible / known, not already unsafe or failed. No broken / disabled / damaged wording.
+
+| Locale | New line | English back-translation |
+| --- | --- | --- |
+| es | Visible no significa en peligro | Visible does not mean in danger |
+| zh | 能被看到，不等于不安全 | Being visible is not the same as being unsafe |
+| hi | चाबी दिखना ख़तरे का मतलब नहीं | Seeing the key does not mean danger |
+| ar | ظهور المفتاح لا يعني الخطر | The key showing does not mean danger |
+| pt | Visível não significa em perigo | Visible does not mean in danger |
+| fr | Visible ne veut pas dire en danger | Visible does not mean in danger |
+| ja | 見えていても危険ではありません | Even if it is visible, it is not dangerous |
+
+Wired through `checker.explainerExposedTitle`, `checker.reassurance`, `checker.resultBody.exposed-eoa`, intro slide 4, paths, FAQ, About, and curious notes.
+
+### Other should-fix items in this pass
+
+- **es:** banner “nunca tenemos tu dinero”; checker / safety / footer English parentheses; skip labels both **Saltar**.
+- **zh:** 助记词 everywhere; checker “向你要” + English parentheses; intro uses **Ethereum**, not 以太坊.
+- **hi:** सीड फ्रेज़ / प्राइवेट की; FAQ vs QA nav labels; play button आप register; intro progress “में से”; sentMany has a subject; “छुआ” → इस्तेमाल.
+- **ar:** ولا on the banner; المفتاح الخاص; مثال علني; كود العقد; الكم → الحواسيب الكمومية; picker “قيد الإعداد”.
+- **pt:** checker English parentheses; Ethereum stays masculine; intro progress **Tela**.
+- **fr:** *vous* on the play button; **guide de sécurité**; banner parentheses on the legal line; no doubled “récupération”.
+- **ja:** banner verb **入力を求める**; ウォレット not 財布; 安全ガイド; safety page English parentheses; used-wallet result no longer says 壊れて.
+
+The original audit follows, so native reviewers can see what was flagged. Treat the glossary and slogan tables above as the current source of truth.
+
+---
 
 **Catalog health (all seven locales):**
 
 - Same live keys as English. Placeholders `{description}`, `{n}`, `{current}`, `{total}` are intact. Markdown links and `**bold**` are intact. Dates `2009`, `2021`, `2024`, December 2026, 17 December 2026, Q1 / mid-2027 match English.
-- Sixteen JSON keys are **dead** in every locale: `soon.*.features[0–4]` (old preview bullets) and `intro.slides[3].body[2]` (duplicate of the “exposed does not mean broken” line after the slideshow was trimmed to two sentences). They never appear on the site. Safe to delete when a native pass edits the files.
+- Sixteen JSON keys that were dead (`soon.*.features[0–4]` and `intro.slides[3].body[2]`) have been **deleted**.
 - `zh` is Simplified (`htmlLang: zh-Hans`, Noto Sans SC). Traditional Chinese is not shipped; the picker already says it is planned; browsers set to zh-TW / zh-HK / zh-Hant stay on English. That is correct.
 
 **How to read priorities**
