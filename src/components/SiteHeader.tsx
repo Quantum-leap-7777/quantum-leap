@@ -31,20 +31,7 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="site-header-inner">
         <Link href={pathForLocale("/", locale)} className="brand">
-          <svg
-            width="26"
-            height="26"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M12 2 4 5.5v5.2c0 5 3.4 9.3 8 10.8 4.6-1.5 8-5.8 8-10.8V5.5L12 2Z" />
-            <path d="M9 12l2 2 4-4.5" />
-          </svg>
+          <img className="brand-mark" src="/brand/toad.svg" alt="" width={42} height={42} />
           <span>{messages.brand.name}</span>
           <span className="brand-tag">{messages.brand.phase}</span>
         </Link>

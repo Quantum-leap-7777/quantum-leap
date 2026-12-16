@@ -34,6 +34,7 @@ const jsonLd = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Quantum-Safe Switch — get ready for post-quantum Ethereum and Base",
     template: "%s · Quantum-Safe Switch",
@@ -45,7 +46,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#F5F2EB",
+  themeColor: "#F4F7FB",
 };
 
 export default function RootLayout({
