@@ -1,6 +1,8 @@
 /**
  * Copy self-hosted font files into public/fonts.
- * Nunito stays in the main stylesheet. Everything else is linked per locale,
+ * Nunito is copied here too, and the main stylesheet points at these files,
+ * so a preload uses the same URL as the face the text paints with.
+ * Everything else is linked per locale,
  * so an English page never requests Chinese, Japanese, Arabic, or Devanagari CSS.
  *
  * Heading faces (weight 500, the shared weight every family actually ships):
@@ -76,6 +78,10 @@ function webFace({ family, file, range }) {
 }
 
 let copied = 0;
+for (const weight of [400, 600, 700]) {
+  copyWoff("nunito", `nunito-latin-${weight}-normal.woff2`);
+  copied += 1;
+}
 const css = {};
 for (const [locale, pack] of Object.entries(packs)) {
   const messages = fs.readFileSync(

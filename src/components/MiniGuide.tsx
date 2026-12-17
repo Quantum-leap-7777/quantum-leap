@@ -3,10 +3,10 @@
 import { useState } from "react";
 import { RichText } from "@/i18n/RichText";
 import { useMessages } from "@/i18n/MessagesProvider";
+import type { Messages } from "@/i18n/messages/en";
 
-export function MiniGuide() {
-  const { locale, messages } = useMessages();
-  const copy = messages.mini;
+export function MiniGuide({ copy }: { copy: Messages["mini"] }) {
+  const { locale } = useMessages();
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState(0);
   const lastStep = step === copy.steps.length - 1;

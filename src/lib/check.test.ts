@@ -1,4 +1,6 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { getAddress } from "viem";
 import {
   checkAddress,
   classifyAccount,
@@ -234,5 +236,47 @@ describe("parseInput", () => {
 
   it("flags empty input", () => {
     expect(parseInput("   ").type).toBe("empty");
+  });
+
+  it("rejects a private key and a seed phrase without treating them as an address", () => {
+    const privateKey = `0x${"ab".repeat(32)}`;
+    expect(privateKey.slice(2)).toHaveLength(64);
+    expect(parseInput(privateKey).type).toBe("invalid");
+    expect(
+      parseInput(
+        "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about",
+      ).type,
+    ).toBe("invalid");
+  });
+
+  it("matches viem checksums for mixed, lower, and upper case", () => {
+    const samples = [VITALIK, BURN_ADDRESS, GNOSIS_DAO_SAFE, `0x${"ab".repeat(20)}`];
+    for (const sample of samples) {
+      expect(parseInput(sample.toLowerCase())).toEqual({
+        type: "address",
+        address: getAddress(sample),
+      });
+      expect(parseInput(sample.toUpperCase().replace("0X", "0x"))).toEqual({
+        type: "address",
+        address: getAddress(sample),
+      });
+    }
+    expect(parseInput(VITALIK)).toEqual({ type: "address", address: VITALIK });
+  });
+});
+
+describe("the first page does not import the RPC client", () => {
+  it("keeps viem inside the chains module that loads on demand", () => {
+    const check = readFileSync(new URL("./check.ts", import.meta.url), "utf8");
+    const checker = readFileSync(
+      new URL("../components/AddressChecker.tsx", import.meta.url),
+      "utf8",
+    );
+    const loader = readFileSync(new URL("./loadChains.ts", import.meta.url), "utf8");
+    expect(check).not.toMatch(/from ["']viem["']/);
+    expect(checker).not.toContain('from "@/lib/chains"');
+    expect(checker).not.toContain("from 'viem'");
+    expect(checker).toContain("loadChains()");
+    expect(loader).toContain('import("@/lib/chains")');
   });
 });

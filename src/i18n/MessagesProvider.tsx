@@ -2,9 +2,9 @@
 
 import { createContext, useContext } from "react";
 import type { Locale } from "./locales";
-import type { Messages } from "./messages/en";
+import type { ChromeMessages } from "./slices";
 
-const MessagesContext = createContext<{ locale: Locale; messages: Messages } | null>(
+const MessagesContext = createContext<{ locale: Locale; messages: ChromeMessages } | null>(
   null,
 );
 
@@ -14,7 +14,7 @@ export function MessagesProvider({
   children,
 }: {
   locale: Locale;
-  messages: Messages;
+  messages: ChromeMessages;
   children: React.ReactNode;
 }) {
   return (
@@ -24,7 +24,7 @@ export function MessagesProvider({
   );
 }
 
-export function useMessages(): { locale: Locale; messages: Messages } {
+export function useMessages(): { locale: Locale; messages: ChromeMessages } {
   const value = useContext(MessagesContext);
   if (!value) {
     throw new Error("useMessages must be used inside MessagesProvider");

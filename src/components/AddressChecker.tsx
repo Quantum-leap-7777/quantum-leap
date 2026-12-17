@@ -1,13 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import { Explainer } from "@/components/Explainer";
 import { RichText } from "@/i18n/RichText";
 import { useMessages } from "@/i18n/MessagesProvider";
-import type { Locale } from "@/i18n/locales";
-import type { Messages } from "@/i18n/messages/en";
+import type { CheckerCopy } from "@/i18n/slices";
 import { getAddressFromQuery, resultToAgentJson } from "@/lib/agent";
-import { makeChainReaders, resolveEnsName } from "@/lib/chains";
 import {
   CHAIN_LABELS,
   checkAddress,
@@ -16,13 +14,23 @@ import {
   type CheckResult,
   type ChainStatus,
 } from "@/lib/check";
+import { loadChains } from "@/lib/loadChains";
 import { SAMPLE_CHECKS, type SampleCheck } from "@/lib/samples";
 import { attemptCopy, copyButtonLabel } from "@/lib/copyText";
 import { FRESH_CHAIN_BADGE } from "@/lib/verdictCopy";
 
-function useCopy(): { locale: Locale; m: Messages } {
-  const { locale, messages } = useMessages();
-  return { locale, m: messages };
+const CheckerCopyContext = createContext<CheckerCopy | null>(null);
+
+/** Start downloading the read-only RPC client as soon as the field is used. */
+function warmChecker() {
+  void loadChains();
+}
+
+function useCopy(): CheckerCopy & { locale: ReturnType<typeof useMessages>["locale"] } {
+  const value = useContext(CheckerCopyContext);
+  if (!value) throw new Error("AddressChecker is missing its copy");
+  const { locale } = useMessages();
+  return { locale, ...value };
 }
 
 type CheckerState =
@@ -39,15 +47,28 @@ type CheckerState =
 
 export function AddressChecker({
   onResult,
+  checker,
+  samples,
 }: {
   /** Called with the verdict after a successful read-only check. */
   onResult?: (kind: AccountKind) => void;
-} = {}) {
+} & CheckerCopy) {
+  return (
+    <CheckerCopyContext.Provider value={{ checker, samples }}>
+      <CheckerForm onResult={onResult} />
+    </CheckerCopyContext.Provider>
+  );
+}
+
+function CheckerForm({
+  onResult,
+}: {
+  onResult?: (kind: AccountKind) => void;
+}) {
   const [input, setInput] = useState("");
   const [state, setState] = useState<CheckerState>({ phase: "idle" });
   const [activeSample, setActiveSample] = useState<SampleCheck | null>(null);
-  const { locale, m } = useCopy();
-  const copy = m.checker;
+  const { checker: copy, samples } = useCopy();
 
   useEffect(() => {
     // Static export has no server request object. The query string is read
@@ -80,6 +101,7 @@ export function AddressChecker({
 
     setState({ phase: "loading" });
     try {
+      const { makeChainReaders, resolveEnsName } = await loadChains();
       let address: `0x${string}`;
       let ensName: string | undefined;
       if (parsed.type === "ens") {
@@ -152,6 +174,8 @@ export function AddressChecker({
           spellCheck={false}
           placeholder={copy.placeholder}
           value={input}
+          onFocus={warmChecker}
+          onPointerDown={warmChecker}
           onChange={(event) => {
             setInput(event.target.value);
             setActiveSample(null);
@@ -162,6 +186,8 @@ export function AddressChecker({
           type="submit"
           data-agent-role="check-submit"
           disabled={loading}
+          onFocus={warmChecker}
+          onPointerDown={warmChecker}
         >
           {loading ? copy.working : copy.submit}
         </button>
@@ -178,13 +204,15 @@ export function AddressChecker({
               data-agent-role="sample-check"
               data-sample-id={sample.id}
               disabled={loading}
+              onFocus={warmChecker}
+              onPointerDown={warmChecker}
               onClick={() => {
                 setActiveSample(sample);
                 setInput(sample.value);
                 void runCheck(sample.value);
               }}
             >
-              {m.samples[sample.id === "safe" ? "contract" : sample.id === "exposed" ? "exposed" : "fresh"].label}
+              {samples[sample.id === "safe" ? "contract" : sample.id === "exposed" ? "exposed" : "fresh"].label}
             </button>
           ))}
         </div>
@@ -202,7 +230,7 @@ export function AddressChecker({
           <p className="sample-note" role="note">
             {copy.sampleNote.replace(
               "{description}",
-              m.samples[
+              samples[
                 activeSample.id === "safe"
                   ? "contract"
                   : activeSample.id === "exposed"
@@ -243,8 +271,7 @@ function ResultPanel({
   checkedAt: string;
 }) {
   if (result.overall === "unknown") return null;
-  const { locale, m } = useCopy();
-  const copy = m.checker;
+  const { locale, checker: copy } = useCopy();
   const headlineClass = HEADLINE_CLASS[result.overall];
   const delegated = result.chains.some((c) => c.ok && c.isDelegatedEoa);
 
@@ -334,13 +361,13 @@ function MachineJson({
     2,
   );
   const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
-  const { m } = useCopy();
+  const { checker: copy } = useCopy();
 
   return (
     <details className="machine-json" data-agent-role="machine-json">
-      <summary>{m.checker.jsonTitle}</summary>
+      <summary>{copy.jsonTitle}</summary>
       <div className="machine-json-body">
-        <p>{m.checker.jsonNote}</p>
+        <p>{copy.jsonNote}</p>
         <button
           type="button"
           className="button secondary"
@@ -350,9 +377,9 @@ function MachineJson({
           }}
         >
           {copyButtonLabel(copyState, {
-            idle: m.checker.copyJson,
-            copied: m.checker.copied,
-            failed: m.checker.copyFailed,
+            idle: copy.copyJson,
+            copied: copy.copied,
+            failed: copy.copyFailed,
           })}
         </button>
         <pre data-agent-role="result-json">
@@ -365,8 +392,7 @@ function MachineJson({
 
 function ChainRow({ status }: { status: ChainStatus }) {
   const name = CHAIN_LABELS[status.chain];
-  const { m } = useCopy();
-  const copy = m.checker;
+  const { checker: copy } = useCopy();
   if (!status.ok) {
     return (
       <div className="chain-row">

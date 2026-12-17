@@ -8,7 +8,7 @@ import { SkipLink, TranslationNotice } from "@/components/TranslationNotice";
 import { WelcomeIntro } from "@/components/WelcomeIntro";
 import { MessagesProvider } from "@/i18n/MessagesProvider";
 import type { Locale } from "@/i18n/locales";
-import type { Messages } from "@/i18n/messages/en";
+import type { ChromeMessages } from "@/i18n/slices";
 
 const ReadAloud = dynamic(() => import("@/components/ReadAloud"));
 
@@ -18,7 +18,7 @@ export function SiteChrome({
   children,
 }: {
   locale: Locale;
-  messages: Messages;
+  messages: ChromeMessages;
   children: React.ReactNode;
 }) {
   return (

@@ -1,4 +1,4 @@
-import { getAddress, isAddress } from "viem";
+import { toChecksumAddress } from "./checksum";
 
 /**
  * Core, pure logic for the read-only quick check.
@@ -130,7 +130,7 @@ export async function checkAddress(
   address: `0x${string}`,
   readers: Record<ChainKey, ChainReader>,
 ): Promise<CheckResult> {
-  const normalized = getAddress(address);
+  const normalized = toChecksumAddress(address);
   const chains = await Promise.all([
     checkOnChain("ethereum", readers.ethereum, normalized),
     checkOnChain("base", readers.base, normalized),
@@ -146,19 +146,30 @@ export type ParsedInput =
 
 /** Loose ENS shape: at least one dot, a plausible TLD, no spaces. */
 const ENS_PATTERN = /^[a-z0-9()[\]_-]+(\.[a-z0-9()[\]_-]+)*\.[a-z]{2,}$/i;
+const ADDRESS_BODY = /^[0-9a-fA-F]{40}$/;
 
 export function parseInput(raw: string): ParsedInput {
   const trimmed = raw.trim();
   if (trimmed === "") return { type: "empty" };
   if (trimmed.startsWith("0x") || trimmed.startsWith("0X")) {
-    if (isAddress(trimmed, { strict: false })) {
-      return { type: "address", address: getAddress(trimmed) };
+    const body = trimmed.slice(2);
+    if (!ADDRESS_BODY.test(body)) {
+      return {
+        type: "invalid",
+        reason:
+          "That looks like an address, but it isn't valid. An address is 0x followed by exactly 40 letters (a–f) and digits.",
+      };
     }
-    return {
-      type: "invalid",
-      reason:
-        "That looks like an address, but it isn't valid. An address is 0x followed by exactly 40 letters (a–f) and digits.",
-    };
+    const checksummed = toChecksumAddress(`0x${body}`);
+    const mixed = body !== body.toLowerCase() && body !== body.toUpperCase();
+    if (mixed && `0x${body}` !== checksummed) {
+      return {
+        type: "invalid",
+        reason:
+          "That looks like an address, but it isn't valid. An address is 0x followed by exactly 40 letters (a–f) and digits.",
+      };
+    }
+    return { type: "address", address: checksummed };
   }
   const lowered = trimmed.toLowerCase();
   if (ENS_PATTERN.test(lowered)) {

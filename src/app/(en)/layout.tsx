@@ -1,6 +1,7 @@
 import { SiteChrome } from "@/components/SiteChrome";
 import { FontLinks } from "@/i18n/FontLinks";
 import { en } from "@/i18n/messages/en";
+import { chromeMessages } from "@/i18n/slices";
 
 export default function EnglishLayout({
   children,
@@ -10,7 +11,7 @@ export default function EnglishLayout({
   return (
     <>
       <FontLinks locale="en" />
-      <SiteChrome locale="en" messages={en}>
+      <SiteChrome locale="en" messages={chromeMessages(en)}>
         {children}
       </SiteChrome>
     </>

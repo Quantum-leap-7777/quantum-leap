@@ -5,7 +5,7 @@
   "license": "MIT",
   "description": "A free, open-source, nonprofit web app that helps people get ready for post-quantum cryptography on Base and Ethereum.",
   "scripts": {
-    "dev": "next dev",
+    "dev": "node scripts/extract-locale-fonts.mjs && next dev",
     "prebuild": "node scripts/generate-static-meta.mjs && node scripts/extract-locale-fonts.mjs",
     "build": "next build && node scripts/stamp-html-lang.mjs",
     "start": "next start",

@@ -3,6 +3,7 @@ import { RichText } from "@/i18n/RichText";
 import { getMessages } from "@/i18n/messages";
 import type { Locale } from "@/i18n/locales";
 import { pathForLocale } from "@/i18n/locales";
+import { checkerCopy, notifyCopy, pathCardCopy, walkClientPayload } from "@/i18n/slices";
 import { AddressChecker } from "@/components/AddressChecker";
 import { AskCommunityButton } from "@/components/AskCommunityButton";
 import { MiniGuide } from "@/components/MiniGuide";
@@ -33,10 +34,10 @@ export function HomePage({ locale }: { locale: Locale }) {
         </div>
       </section>
       <section className="section" aria-label={m.mini.toggle}>
-        <MiniGuide />
+        <MiniGuide copy={m.mini} />
       </section>
       <section className="section" aria-labelledby="check-heading">
-        <AddressChecker />
+        <AddressChecker {...checkerCopy(m)} />
       </section>
       <section className="section" aria-labelledby="how-heading">
         <h2 id="how-heading" className="center">
@@ -54,7 +55,7 @@ export function HomePage({ locale }: { locale: Locale }) {
           {m.home.pathsTitle}
         </h2>
         <p className="section-intro center">{m.home.pathsLead}</p>
-        <PathCards />
+        <PathCards {...pathCardCopy(m)} />
       </section>
       <section className="section">
         <div className="callout neutral">
@@ -69,12 +70,13 @@ export function HomePage({ locale }: { locale: Locale }) {
 }
 
 export function PathsPage({ locale }: { locale: Locale }) {
-  const m = getMessages(locale).paths.index;
+  const messages = getMessages(locale);
+  const m = messages.paths.index;
   return (
     <article className="page">
       <h1>{m.title}</h1>
       <p className="lead">{m.lead}</p>
-      <PathCards />
+      <PathCards {...pathCardCopy(messages)} />
     </article>
   );
 }
@@ -92,17 +94,18 @@ export function AboutPage({ locale }: { locale: Locale }) {
 }
 
 export function KeepPage({ locale }: { locale: Locale }) {
+  const messages = getMessages(locale);
   return (
     <ArticleView
-      article={getMessages(locale).keep}
+      article={messages.keep}
       locale={locale}
-      signup={<NotifySignup />}
+      signup={<NotifySignup {...notifyCopy(messages)} />}
     />
   );
 }
 
-export function WalkPage() {
-  return <Walkthrough />;
+export function WalkPage({ locale }: { locale: Locale }) {
+  return <Walkthrough {...walkClientPayload(getMessages(locale))} />;
 }
 
 export function QuestionsPage({ locale }: { locale: Locale }) {

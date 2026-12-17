@@ -6,15 +6,16 @@ export function FontLinks({ locale }: { locale: Locale }) {
   const { stylesheets, preload } = localeFontLinks(locale);
   return (
     <>
-      {preload ? (
+      {preload.map((href) => (
         <link
+          key={href}
           rel="preload"
-          href={preload}
+          href={href}
           as="font"
           type="font/woff2"
           crossOrigin="anonymous"
         />
-      ) : null}
+      ))}
       {stylesheets.map((href) => (
         <link key={href} rel="stylesheet" href={href} />
       ))}

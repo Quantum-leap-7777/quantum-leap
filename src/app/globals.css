@@ -1,9 +1,29 @@
 /* Warm Human Guide. Light mode only. Fonts are self-hosted (SIL Open Font License) — no font CDN.
    Nunito is the body face. Headings use a rounded face per script (Fredoka, Baloo 2,
    or M PLUS Rounded 1c). Noto covers Arabic, Devanagari, Simplified Chinese, and Japanese body text. */
-@import "@fontsource/nunito/latin-400.css";
-@import "@fontsource/nunito/latin-600.css";
-@import "@fontsource/nunito/latin-700.css";
+/* Nunito files are copied to /fonts by scripts/extract-locale-fonts.mjs so the
+   first screen can preload the exact file the text uses. */
+@font-face {
+  font-family: "Nunito";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/files/nunito-latin-400-normal.woff2) format("woff2");
+}
+@font-face {
+  font-family: "Nunito";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/fonts/files/nunito-latin-600-normal.woff2) format("woff2");
+}
+@font-face {
+  font-family: "Nunito";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/fonts/files/nunito-latin-700-normal.woff2) format("woff2");
+}
 
 :root {
   /* Sky, deep blue, navy, and cream taken from the toad. Text stays navy, never sky blue. */

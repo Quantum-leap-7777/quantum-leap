@@ -15,21 +15,31 @@ describe("locale font stylesheets", () => {
     expect(css).not.toContain("m-plus-rounded");
     expect(css).not.toContain("baloo-2");
     expect(css).not.toContain("fredoka-latin");
-    expect(css).toContain("nunito/latin-400.css");
+    expect(css).toContain("/fonts/files/nunito-latin-400-normal.woff2");
+    expect(css).toContain("/fonts/files/nunito-latin-600-normal.woff2");
+    expect(css).not.toContain("@fontsource/nunito");
   });
 
   it("gives Latin pages Fredoka, and only Hindi and Japanese a rounded heading file", () => {
     expect(localeFontLinks("en")).toEqual({
       stylesheets: ["/fonts/latin.css"],
-      preload: "/fonts/files/fredoka-latin-500-normal.woff2",
+      preload: [
+        "/fonts/files/nunito-latin-600-normal.woff2",
+        "/fonts/files/fredoka-latin-500-normal.woff2",
+      ],
     });
     expect(localeFontLinks("es").stylesheets).toEqual(["/fonts/latin.css"]);
-    expect(localeFontLinks("pt").preload).toBe("/fonts/files/fredoka-latin-500-normal.woff2");
+    expect(localeFontLinks("pt").preload[1]).toBe("/fonts/files/fredoka-latin-500-normal.woff2");
     expect(localeFontLinks("fr").stylesheets).toEqual(["/fonts/latin.css"]);
-    expect(localeFontLinks("hi").preload).toBe("/fonts/files/baloo-2-devanagari-500-normal.woff2");
-    expect(localeFontLinks("ja").preload).toBe("/fonts/files/m-plus-rounded-1c-heading-500.woff2");
-    expect(localeFontLinks("zh")).toEqual({ stylesheets: ["/fonts/zh.css"], preload: null });
-    expect(localeFontLinks("ar")).toEqual({ stylesheets: ["/fonts/ar.css"], preload: null });
+    expect(localeFontLinks("hi").preload).toEqual([
+      "/fonts/files/baloo-2-devanagari-500-normal.woff2",
+    ]);
+    expect(localeFontLinks("ja").preload).toEqual([
+      "/fonts/files/noto-sans-jp-119-400-normal.woff2",
+      "/fonts/files/m-plus-rounded-1c-heading-500.woff2",
+    ]);
+    expect(localeFontLinks("zh")).toEqual({ stylesheets: ["/fonts/zh.css"], preload: [] });
+    expect(localeFontLinks("ar")).toEqual({ stylesheets: ["/fonts/ar.css"], preload: [] });
   });
 
   it("copies only the regular weight, and only faces the page actually uses", () => {

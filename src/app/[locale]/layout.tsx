@@ -3,6 +3,7 @@ import { SiteChrome } from "@/components/SiteChrome";
 import { FontLinks } from "@/i18n/FontLinks";
 import { isLocale, LOCALES } from "@/i18n/locales";
 import { getMessages } from "@/i18n/messages";
+import { chromeMessages } from "@/i18n/slices";
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
@@ -22,7 +23,7 @@ export default async function LocaleLayout({
   return (
     <>
       <FontLinks locale={locale} />
-      <SiteChrome locale={locale} messages={getMessages(locale)}>
+      <SiteChrome locale={locale} messages={chromeMessages(getMessages(locale))}>
         {children}
       </SiteChrome>
     </>

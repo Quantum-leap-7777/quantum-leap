@@ -5,6 +5,8 @@ import { AddressChecker } from "@/components/AddressChecker";
 import { NotifySignup } from "@/components/NotifySignup";
 import { RichText } from "@/i18n/RichText";
 import { useMessages } from "@/i18n/MessagesProvider";
+import type { CheckerCopy, NotifyCopy } from "@/i18n/slices";
+import type { Messages } from "@/i18n/messages/en";
 import type { AccountKind } from "@/lib/check";
 import {
   WALKTHROUGH_STEP_KEY,
@@ -33,7 +35,21 @@ function writeItem(key: string, value: string) {
   }
 }
 
-export function Walkthrough() {
+export function Walkthrough({
+  walk,
+  statusLive,
+  checker,
+  samples,
+  notify,
+  statusSoon,
+}: {
+  walk: Messages["walk"];
+  statusLive: string;
+  checker: CheckerCopy["checker"];
+  samples: CheckerCopy["samples"];
+  notify: NotifyCopy["notify"];
+  statusSoon: string;
+}) {
   const [step, setStep] = useState(1);
   const [verdict, setVerdict] = useState<AccountKind | null>(null);
   const [ready, setReady] = useState(false);
@@ -72,8 +88,7 @@ export function Walkthrough() {
     writeItem(WALKTHROUGH_VERDICT_KEY, kind);
   }, []);
 
-  const { messages } = useMessages();
-  const copy = messages.walk;
+  const copy = walk;
   const current = WALKTHROUGH_STEPS[step - 1];
   const currentCopy = copy.steps[step - 1];
   const atStart = step === 1;
@@ -81,7 +96,7 @@ export function Walkthrough() {
 
   return (
     <article className="page walkthrough" id="walkthrough">
-      <p className="soon-banner walk-live">{messages.paths.statusLive}</p>
+      <p className="soon-banner walk-live">{statusLive}</p>
       <h1>{copy.title}</h1>
       <p className="lead">{copy.lead}</p>
 
@@ -119,6 +134,11 @@ export function Walkthrough() {
           stepIndex={step - 1}
           verdict={verdict}
           onResult={onResult}
+          walk={walk}
+          checker={checker}
+          samples={samples}
+          notify={notify}
+          statusSoon={statusSoon}
         />
         <div className="walk-nav">
           <button
@@ -153,21 +173,33 @@ function StepBody({
   stepIndex,
   verdict,
   onResult,
+  walk,
+  checker,
+  samples,
+  notify,
+  statusSoon,
 }: {
   stepId: (typeof WALKTHROUGH_STEPS)[number]["id"];
   stepIndex: number;
   verdict: AccountKind | null;
   onResult: (kind: AccountKind) => void;
+  walk: Messages["walk"];
+  checker: CheckerCopy["checker"];
+  samples: CheckerCopy["samples"];
+  notify: NotifyCopy["notify"];
+  statusSoon: string;
 }) {
-  const { locale, messages } = useMessages();
-  const copy = messages.walk.steps[stepIndex];
+  const { locale } = useMessages();
+  const copy = walk.steps[stepIndex];
 
   return (
     <>
       <p>
         <RichText locale={locale} text={copy.body} />
       </p>
-      {stepId === "check" ? <AddressChecker onResult={onResult} /> : null}
+      {stepId === "check" ? (
+        <AddressChecker onResult={onResult} checker={checker} samples={samples} />
+      ) : null}
       {stepId === "means" && "branches" in copy && copy.branches
         ? copy.branches.map((branch) => (
             <section
@@ -179,7 +211,7 @@ function StepBody({
                 {verdict === branch.kind ? (
                   <span className="walk-yours">
                     {" "}
-                    {messages.walk.yours}
+                    {walk.yours}
                   </span>
                 ) : null}
               </h3>
@@ -189,7 +221,7 @@ function StepBody({
             </section>
           ))
         : null}
-      {stepId === "done" ? <NotifySignup /> : null}
+      {stepId === "done" ? <NotifySignup notify={notify} statusSoon={statusSoon} /> : null}
     </>
   );
 }
