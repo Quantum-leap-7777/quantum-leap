@@ -60,6 +60,15 @@ export type ScamResult =
   | { kind: "clear" }
   | { kind: "warnings"; findings: Finding[] };
 
+/**
+ * Sites this guide sends people to, plus the wallet names already on that list.
+ * Subdomains count: app.safe.global is covered by safe.global.
+ *
+ * GitHub is linked for source code and is left off. Adding github.com would
+ * treat github.io, GitHub's own pages host, as a look-alike. origin.cursor.com
+ * is the repository, not a wallet or a help site.
+ * "safe" is also an ordinary word, so its look-alike rule is narrower.
+ */
 const NAMED_OFFICIAL = [
   "coinbase.com",
   "metamask.io",
@@ -71,7 +80,24 @@ const NAMED_OFFICIAL = [
   "trezor.io",
   "binance.com",
   "kraken.com",
+  "safe.global",
+  "soliditylang.org",
+  "ethresear.ch",
+  "nist.gov",
+  "ftc.gov",
+  "ic3.gov",
 ];
+
+/** Words that, next to "safe", are how a fake Safe site introduces itself. */
+const SAFE_COMPANIONS = new Set([
+  "global",
+  "wallet",
+  "support",
+  "login",
+  "secure",
+  "verify",
+  "official",
+]);
 
 const SHORTENERS = [
   "bit.ly",
@@ -327,6 +353,10 @@ function isLookAlike(foldedHost: string): boolean {
   const host = foldedHost.replace(/\.$/, "");
   if (isOfficialHost(host)) return false;
   for (const domain of officialDomains()) {
+    if (domain === "safe.global") {
+      if (isSafeLookAlike(host)) return true;
+      continue;
+    }
     const brand = domain.slice(0, domain.lastIndexOf("."));
     if (hostMentionsBrand(host, brand)) return true;
     if (brand.length >= 6 && !brand.includes("-")) {
@@ -337,6 +367,48 @@ function isLookAlike(foldedHost: string): boolean {
       const distance = damerau(registrableName(host), brand);
       if (distance > 0 && distance <= 2) return true;
     }
+  }
+  return false;
+}
+
+/**
+ * Safe's real name is short and ordinary, so a hyphenated "safe" is not enough.
+ * A fake still has to use the name itself, smash it into "safeglobal",
+ * mistype it on .global, or pair it with a wallet word.
+ */
+function isSafeLookAlike(host: string): boolean {
+  const labels = host.split(".").filter(Boolean);
+  const tld = labels[labels.length - 1] ?? "";
+  if (labels.some((label) => label === "safe" || label === "safeglobal")) return true;
+  if (tld === "global") {
+    for (const label of labels) {
+      if (label === "global") continue;
+      if (isRepeatedLetterTypo(label, "safe") || isAdjacentSwap(label, "safe")) return true;
+    }
+  }
+  for (const label of labels) {
+    const parts = label.split("-");
+    if (!parts.includes("safe")) continue;
+    if (parts.some((part) => SAFE_COMPANIONS.has(part))) return true;
+  }
+  return false;
+}
+
+function isRepeatedLetterTypo(typo: string, brand: string): boolean {
+  if (typo.length !== brand.length + 1) return false;
+  for (let index = 0; index < brand.length; index += 1) {
+    const doubled = brand.slice(0, index) + brand[index] + brand.slice(index);
+    if (doubled === typo) return true;
+  }
+  return false;
+}
+
+function isAdjacentSwap(typo: string, brand: string): boolean {
+  if (typo.length !== brand.length) return false;
+  for (let index = 0; index < brand.length - 1; index += 1) {
+    const swapped =
+      brand.slice(0, index) + brand[index + 1] + brand[index] + brand.slice(index + 2);
+    if (swapped === typo) return true;
   }
   return false;
 }

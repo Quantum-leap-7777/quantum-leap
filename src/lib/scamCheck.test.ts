@@ -84,10 +84,26 @@ describe("link checks", () => {
       "https://trezor.io/",
       "https://www.binance.com/en",
       "https://pro.kraken.com/",
+      "https://safe.global/",
+      "https://www.safe.global/",
+      "https://app.safe.global/",
+      "https://app.safe.global/home",
+      "https://blog.ethereum.org/",
+      "https://eips.ethereum.org/EIPS/eip-4361",
+      "https://www.base.org/blog/post-quantum-roadmap",
+      "https://developers.uniswap.org/docs/protocols/permit2/overview",
+      "https://docs.soliditylang.org/en/latest/units-and-global-variables.html",
+      "https://csrc.nist.gov/pubs/fips/203/final",
+      "https://www.nist.gov/",
+      "https://ethresear.ch/t/what-would-break-if-we-lose-address-collision-resistance/11356",
+      "https://reportfraud.ftc.gov/",
+      "https://www.ftc.gov/",
+      "https://ic3.gov/",
+      "https://www.ic3.gov/",
       "https://quantum-safe-switch.example/",
       "https://quantum-safe-switch.example/help/",
     ];
-    expect(officialDomains()).toEqual(expect.arrayContaining([
+    expect(officialDomains()).toEqual([
       "coinbase.com",
       "metamask.io",
       "ethereum.org",
@@ -98,8 +114,14 @@ describe("link checks", () => {
       "trezor.io",
       "binance.com",
       "kraken.com",
+      "safe.global",
+      "soliditylang.org",
+      "ethresear.ch",
+      "nist.gov",
+      "ftc.gov",
+      "ic3.gov",
       "quantum-safe-switch.example",
-    ]));
+    ]);
     for (const url of official) {
       expect(checkScam(url), url).toEqual({ kind: "clear" });
     }
@@ -132,6 +154,43 @@ describe("link checks", () => {
     expect(codes(checkScam("https://quantum-safe-switch-support.example/"))).toContain(
       "lookAlike",
     );
+  });
+
+  it("flags Safe look-alikes and leaves the real Safe names alone", () => {
+    const fakes = [
+      "https://safe-global.com/",
+      "https://safeglobal.io/",
+      "https://safe.globa1/",
+      "https://saffe.global/",
+      "https://safe-wallet-support.com/",
+      "https://sfae.global/",
+    ];
+    for (const url of fakes) {
+      expect(codes(checkScam(url)), url).toEqual(["lookAlike"]);
+    }
+    const innocent = [
+      "https://safety.com/",
+      "https://safest.com/",
+      "https://save.com/",
+      "https://sale.com/",
+      "https://sale.global/",
+      "https://stay-safe.com/",
+      "https://safe-harbor.com/",
+      "https://feel-safe.com/",
+      "https://minister.com/",
+      "https://solidity.org/",
+      "https://github.com/ethereum/RIPs",
+      "https://username.github.io/project",
+      "https://origin.cursor.com/git/chad-karl/quantum-leap",
+    ];
+    for (const url of innocent) {
+      expect(codes(checkScam(url)), url).not.toContain("lookAlike");
+    }
+    expect(codes(checkScam("https://ethresear.com/"))).toEqual(["lookAlike"]);
+    expect(codes(checkScam("https://soliditylang.com/"))).toContain("lookAlike");
+    expect(codes(checkScam("https://nist.com/"))).toEqual(["lookAlike"]);
+    expect(codes(checkScam("https://reportfraud.ftc.com/"))).toContain("lookAlike");
+    expect(codes(checkScam("https://ic3.com/"))).toEqual(["lookAlike"]);
   });
 
   it("flags an IP address host", () => {
