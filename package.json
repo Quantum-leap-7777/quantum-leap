@@ -33,6 +33,6 @@
     "@types/react-dom": "^19.1.0",
     "subset-font": "^2.10.0",
     "typescript": "^5.9.0",
-    "vitest": "^3.2.0"
+    "vitest": "^5.1.2"
   }
 }
