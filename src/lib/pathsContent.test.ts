@@ -194,9 +194,13 @@ describe("one story about the five paths", () => {
       expect(doc).not.toMatch(/Q1 2027|mid-2027/);
       expect(doc).not.toMatch(/still previews/i);
     }
-    expect(readme).toMatch(/Alerts are coming soon/);
+    expect(readme).toMatch(/We may add alerts later/);
+    expect(readme).not.toMatch(/Alerts are coming soon/);
     expect(readme).not.toMatch(/\(migration wizard\)|still previews/);
-    expect(checklist).toMatch(/Alerts are coming soon/);
+    expect(checklist).toMatch(/We may add alerts later/);
+    expect(checklist).not.toMatch(/Alerts are coming soon/);
+    expect(MESSAGES.en.notify.alerts).toBe("We may add alerts later.");
+    expect(MESSAGES.en.paths.statusSoon).toBe("Maybe later");
     expect(checklist).not.toMatch(/these three are still/i);
   });
 });
