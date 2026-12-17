@@ -1996,3 +1996,73 @@ html.intro-open .welcome-intro:not(.is-ready):not(:has(.welcome-slide:target)) .
   min-height: 56px;
   font-size: 1.15rem;
 }
+
+/* Phone tap targets: 48px square, and 8px between neighbors.
+   Padding and min-size only, so the ink of each control stays the same. */
+@media (max-width: 640px) {
+  .site-header-inner,
+  .header-tools,
+  .phone-menu-panel nav,
+  .lang-menu [role="listbox"],
+  .site-footer ul,
+  .walk-progress ol {
+    gap: 0.5rem;
+  }
+
+  .phone-menu-button,
+  .lang-button,
+  .phone-menu-panel a,
+  .lang-menu a,
+  .sample-chip,
+  .explainer summary,
+  .machine-json summary,
+  .walk-step-jump,
+  .site-footer ul a,
+  .skip-link,
+  .welcome-skip,
+  .welcome-back,
+  .read-aloud-play,
+  .read-aloud-stop,
+  .read-aloud-speed,
+  .section p > a:only-child,
+  .page p > a:only-child,
+  .callout p > a:only-child,
+  .notify-card p > a:only-child {
+    min-width: 48px;
+    min-height: 48px;
+  }
+
+  .brand {
+    min-height: 48px;
+  }
+
+  .phone-menu-panel a,
+  .lang-menu a,
+  .explainer summary,
+  .machine-json summary,
+  .site-footer ul a,
+  .brand {
+    display: flex;
+    align-items: center;
+  }
+
+  .lang-menu [role="listbox"],
+  .site-footer ul {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .site-footer li {
+    margin: 0;
+  }
+
+  .section p > a:only-child,
+  .page p > a:only-child,
+  .callout p > a:only-child,
+  .notify-card p > a:only-child {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding-inline: 0.35rem;
+  }
+}
