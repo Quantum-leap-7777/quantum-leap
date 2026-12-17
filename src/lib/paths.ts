@@ -2,7 +2,8 @@ export interface PathInfo {
   slug: string;
   title: string;
   tagline: string;
-  status: "live" | "soon";
+  /** live: a guide you can use today. guide: a written explainer, not a tool. */
+  status: "live" | "guide";
   cta: string;
 }
 
@@ -11,8 +12,8 @@ export const PATHS: PathInfo[] = [
     slug: "do-it-myself",
     title: "Do it myself",
     tagline:
-      "A short list if you want to get ready alone. No rush, and no money moves today.",
-    status: "live",
+      "A checklist you can read alone. It explains the steps. It does not move money.",
+    status: "guide",
     cta: "Read the steps",
   },
   {
@@ -27,7 +28,7 @@ export const PATHS: PathInfo[] = [
     slug: "keep-me-safe",
     title: "Not yet — keep me safe meanwhile",
     tagline:
-      "No migration today. Practical habits that keep your keys as safe as possible until the tools are ready.",
+      "No migration today. Practical habits you can follow while you wait. Nothing on this page moves funds.",
     status: "live",
     cta: "Read the guidance",
   },
@@ -35,16 +36,16 @@ export const PATHS: PathInfo[] = [
     slug: "bring-someone",
     title: "Bring someone I trust",
     tagline:
-      "Sit with a family member or a friend. They help you read. They never need your recovery words.",
-    status: "live",
+      "How to sit with someone you trust and read together. It does not hand them your recovery words.",
+    status: "guide",
     cta: "Read the steps",
   },
   {
     slug: "organizations",
     title: "I run an organization",
     tagline:
-      "A planning list for a nonprofit, a DAO, a small business, or a team that shares funds.",
-    status: "live",
+      "A planning list for a team that shares funds. It does not scan accounts or move money.",
+    status: "guide",
     cta: "Read the steps",
   },
 ];

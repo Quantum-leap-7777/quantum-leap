@@ -26,7 +26,7 @@ export type ArticleContent = {
   title: string;
   lead: string;
   banner?: string;
-  bannerTone?: "live" | "soon";
+  bannerTone?: "live" | "soon" | "guide";
   copyLabel?: string;
   copiedLabel?: string;
   copyFailed?: string;

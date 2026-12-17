@@ -81,7 +81,7 @@ The original audit follows, so native reviewers can see what was flagged. Treat 
 
 **Catalog health (all seven locales):**
 
-- Same live keys as English. Placeholders `{description}`, `{n}`, `{current}`, `{total}` are intact. Markdown links and `**bold**` are intact. Dates `2009`, `2021`, `2024`, December 2026, 17 December 2026, Q1 / mid-2027 match English.
+- Same live keys as English. Placeholders `{description}`, `{n}`, `{current}`, `{total}` are intact. Markdown links and `**bold**` are intact. Dates `2009`, `2021`, `2024`, December 2026, and 17 December 2026 match English. The unused `paths.coming` timeline and the unused email-form labels are deleted.
 - Sixteen JSON keys that were dead (`soon.*.features[0–4]` and `intro.slides[3].body[2]`) have been **deleted**.
 - `zh` is Simplified (`htmlLang: zh-Hans`, Noto Sans SC). Traditional Chinese is not shipped; the picker already says it is planned; browsers set to zh-TW / zh-HK / zh-Hant stay on English. That is correct.
 
@@ -89,7 +89,7 @@ The original audit follows, so native reviewers can see what was flagged. Treat 
 
 - **Critical:** a beginner could misread a safety promise, or a real wallet’s own words are missing, so a scam page that uses the usual term might not match the warning.
 - **Should fix:** meaning drift, scare words, leftover English, or the same idea said three different ways on one visit.
-- **Polish:** stiff machine tone, leftover `Q1`, unused keys.
+- **Polish:** stiff machine tone, unused keys.
 
 Suggested rewrites are starting points for a native speaker, not final copy.
 
@@ -101,7 +101,6 @@ Suggested rewrites are starting points for a native speaker, not final copy.
 | --- | --- | --- | --- | --- |
 | Should fix | `soon.doItMyself.features[*]`, `soon.bring.features[*]`, `soon.org.features[*]` | Five translated bullets per path | Delete the keys | English no longer has `features`; these never render. |
 | Should fix | `intro.slides[3].body[2]` | Duplicate of “exposed does not mean broken” | Delete the key | English slide 4 has two sentences only; this third line is unused. |
-| Polish | `paths.coming.when1` | `Q1 2027` left in Latin in es, zh, hi, ar, pt, fr | Spell out “first quarter of 2027” in that language (ja already does) | Beginners do not know `Q1`. |
 
 **Read-aloud:** Play / pause / no-voice strings exist in every locale. Arabic `dir=rtl` is stamped on `<html>` and intro swipe/arrow keys reverse. Address input is forced `dir="ltr"`. Noto Sans Arabic / SC / JP / Devanagari are wired. No leftover English in `read.noVoice` or `read.noVoiceHint`.
 
@@ -135,7 +134,6 @@ Banner promise is clear. `frase semilla` is understood, but MetaMask/Coinbase Sp
 | --- | --- | --- | --- |
 | `brand.phase` | Versión temprana | Versión inicial | Calque of “Early version.” |
 | `read.play` | Léeme esto | Léeme esta página | Slightly more natural for a button. |
-| `paths.coming.when1` | Objetivo: Q1 2027 | Objetivo: primer trimestre de 2027 | Spell out the quarter. |
 
 Register is friendly *tú*, short sentences, Latin American *computadora* / *billetera*. Good beginner tone once the slogan and recovery-phrase term are unified.
 
@@ -172,7 +170,6 @@ Copy is Simplified (简体). `htmlLang` is `zh-Hans`. Traditional (繁體) is fu
 | --- | --- | --- | --- |
 | `read.curiousLead` | 想多了解的人： | 想多了解一点： | Slightly less stiff. |
 | `soon.doItMyself.sections[3].blocks[0].text` | 正经的人不会… | 靠谱的人不会… | “正经” is a bit lecturing; the Keep-me-safe page already uses 靠谱. |
-| `paths.coming.when1` | 目标是 Q1 2027 | 目标是 2027 年第一季度 | Spell out the quarter. |
 
 Tone is plain 你, short sentences, good beginner register once 助记词 and the slogan are locked.
 
@@ -208,7 +205,6 @@ The banner uses **गुप्त शब्द** for seed phrase. That is not wh
 | Key | Current | Suggested | Why |
 | --- | --- | --- | --- |
 | `read.curiousLead` | जिज्ञासु लोगों के लिए: | जानने वालों के लिए: | “जिज्ञासु” is textbook-stiff. |
-| `notify.placeholder` | you@example.com | aap@udaharan.com or keep Latin but it is leftover English | Allowed to stay Latin; still looks untranslated next to Hindi labels. |
 
 ---
 
@@ -238,14 +234,12 @@ RTL plumbing is in place (`dir="rtl"`, reversed intro keys, LTR address field, N
 | `checker.chainContractDetail` | يوجد **رمز** عقد | يوجد **كود** العقد / شفرة العقد | رمز is also “emoji / symbol.” |
 | `keep.sections[4].blocks[0].text` | آمنة من **الكم** | آمنة من الحواسيب الكمومية | الكم is clipped; looks like a leftover. |
 | `intro.slides[3].body[1]` | **إيثيريوم** وBase | Ethereum وBase | One slide localizes the name; the rest of the site keeps Ethereum. |
-| `notify.placeholder` | you@example.com | example@example.com written LTR, or an Arabic hint plus Latin example | Leftover English in an otherwise translated form. |
 | `picker.traditional` | الصينية التقليدية **مخططة**. | الصينية التقليدية قيد الإعداد. | مخططة is stiff / unclear. |
 
 ### Polish
 
 | Key | Current | Suggested | Why |
 | --- | --- | --- | --- |
-| Mixed Western commas and `Q1 2027` | Q1 left in Latin | الربع الأول من 2027 | Fine in bilingual UI; still opaque to beginners. |
 | Default masculine (`أبقِني آمناً`, `كن لطيفاً`) | masculine | Native reviewer should decide on gender-neutral phrasing | Expected in Arabic UI; not a blocker if the safety lines are fixed. |
 
 Launch checklist already says to start native review with Arabic. This report agrees: banner + used-wallet result first.
@@ -272,7 +266,6 @@ Tone is good Brazilian Portuguese (*você*, *a gente*). **frase-semente** is a c
 | `faq.sections[3].blocks[6].text` | guia de contas **da Ethereum** | do Ethereum | Same gender slip. |
 | `intro.progress` | **Slide** {current} de {total} | Tela {current} de {total} | Leftover English. |
 | `footer.legal` | already has (seed phrase) / (private key) | Keep; make `checker.intro` match | Checker omits the English parentheticals. |
-| `paths.coming.when1` | Previsto para Q1 2027 | Previsto para o primeiro trimestre de 2027 | Spell out the quarter. |
 
 ### Polish
 
@@ -311,7 +304,6 @@ Tone is good Brazilian Portuguese (*você*, *a gente*). **frase-semente** is a c
 | Key | Current | Suggested | Why |
 | --- | --- | --- | --- |
 | `nav.faq` / `faq.metaTitle` | FAQ | Questions fréquentes | Allowed to stay; French readers know FAQ. |
-| `paths.coming.when1` | Objectif : Q1 2027 | Objectif : 1er trimestre 2027 | Spell out the quarter. |
 
 ---
 
@@ -352,7 +344,6 @@ Launch checklist already flags Japanese with Arabic. The draft is over-simplifie
 | --- | --- | --- | --- |
 | `walk.title` | 順番に教えてください | 順を追って案内します | Sounds like the *user* is asking to be taught. |
 | `brand.phase` | 初期版 | まだ早い版です / 公開前の版 | Stiff. |
-| `paths.coming.when1` | めやすはQ1 2027（1月から3月）です。 | Keep; this is the only locale that explains Q1 | Good pattern for the others. |
 
 Register swings between picture-book (*やさしい*, *とばす*) and です/ます. A native pass should pick one adult-but-plain voice.
 

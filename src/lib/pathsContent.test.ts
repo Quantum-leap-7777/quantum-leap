@@ -7,7 +7,8 @@ import type { ArticleContent } from "../i18n/ArticleView";
 import { collectPageReading, type ReadNode } from "./readAloud";
 import { PATHS } from "./paths";
 
-const LIVE = ["do-it-myself", "bring-someone", "organizations"] as const;
+const GUIDE = ["do-it-myself", "bring-someone", "organizations"] as const;
+const READY = ["walk-me-through", "keep-me-safe"] as const;
 
 /** Asks the reader to hand over a secret. Warnings that say not to type one are fine. */
 const ASKS_FOR_SECRET =
@@ -48,9 +49,12 @@ function text(value: string): ReadNode {
   return { nodeType: 3, nodeName: "#text", nodeValue: value, childNodes: [] };
 }
 
-describe("the three live paths", () => {
-  it("marks Do it myself, Bring someone, and Organizations as live", () => {
-    for (const slug of LIVE) {
+describe("the three guide-only paths", () => {
+  it("marks Do it myself, Bring someone, and Organizations as guides", () => {
+    for (const slug of GUIDE) {
+      expect(PATHS.find((item) => item.slug === slug)?.status).toBe("guide");
+    }
+    for (const slug of READY) {
       expect(PATHS.find((item) => item.slug === slug)?.status).toBe("live");
     }
   });
@@ -67,7 +71,9 @@ describe("the three live paths", () => {
       const messages = MESSAGES[locale];
       expect(messages.banner.length).toBeGreaterThan(20);
       for (const article of articles(locale)) {
-        expect(article.bannerTone).toBe("live");
+        expect(article.bannerTone).toBe("guide");
+        expect(article.banner).toMatch(/guide|guía|指南|गाइड|دليل|guia|ガイド/i);
+        expect(article.banner).not.toMatch(/Q1 2027|mid-2027|coming soon/i);
         expect(article.banner && article.banner.length).toBeGreaterThan(10);
         const steps = stepsOf(article);
         expect(steps.length).toBeGreaterThanOrEqual(3);
@@ -127,5 +133,70 @@ describe("the three live paths", () => {
       .join("\n");
     expect(opened).toContain("1.5.0");
     expect(opened).toContain("Hegotá");
+  });
+});
+
+describe("one story about the five paths", () => {
+  const MINI =
+    "Run the quick check on a public address. Then pick a path. Two are ready to use now: the step-by-step tour, and habits for waiting. The other three are guides only for now. They explain what will change and what to do meanwhile. Nothing here moves funds.";
+
+  it("counts the same two ready paths and three guides in the cards and the mini-guide", () => {
+    const ready = PATHS.filter((item) => item.status === "live");
+    const guides = PATHS.filter((item) => item.status === "guide");
+    expect(ready.map((item) => item.slug)).toEqual([...READY]);
+    expect(guides.map((item) => item.slug)).toEqual([...GUIDE]);
+    expect(MESSAGES.en.mini.steps[2].body).toBe(MINI);
+    expect(MESSAGES.en.home.pathsLead).toContain("Two are ready to use now");
+    expect(MESSAGES.en.home.pathsLead).toContain("Three are guides only for now");
+    expect(MESSAGES.en.paths.statusLive).toBe("Available now");
+    expect(MESSAGES.en.paths.statusGuide).toBe("Guide only for now");
+    expect(MESSAGES.en.paths.cards.walk.tagline).not.toMatch(/coming soon/i);
+    expect(MESSAGES.en.paths.cards.keep.tagline).not.toMatch(/tools are ready/i);
+  });
+
+  it("does not leave a timeline or an email form in any locale", () => {
+    const dropped = [
+      "paths.coming.when1",
+      "paths.coming.when2",
+      "notify.emailLabel",
+      "notify.placeholder",
+      "notify.button",
+      "notify.confirmation",
+    ];
+    for (const locale of LOCALES) {
+      const messages = MESSAGES[locale];
+      const blob = JSON.stringify(messages);
+      expect(messages.paths).not.toHaveProperty("coming");
+      expect(messages.notify).not.toHaveProperty("emailLabel");
+      expect(messages.notify).not.toHaveProperty("placeholder");
+      expect(messages.notify).not.toHaveProperty("button");
+      expect(messages.notify).not.toHaveProperty("confirmation");
+      expect(messages.notify.note).not.toMatch(/\bform\b|formulario|formulaire|फ़ॉर्म|نموذج|formulário|表单|フォーム/i);
+      expect(messages.mini.steps[2].body).not.toMatch(/Q1 2027|mid-2027/);
+      expect(messages.paths.statusGuide.length).toBeGreaterThan(3);
+      for (const key of dropped) expect(blob).not.toContain(key);
+      expect(messages.soon.doItMyself.bannerTone).toBe("guide");
+      expect(messages.soon.bring.bannerTone).toBe("guide");
+      expect(messages.soon.org.bannerTone).toBe("guide");
+      expect(messages.keep.bannerTone).toBe("live");
+    }
+  });
+
+  it("says the same thing in the README and the launch checklist", () => {
+    const readme = readFileSync(new URL("../../README.md", import.meta.url), "utf8");
+    const checklist = readFileSync(
+      new URL("../../docs/LAUNCH-CHECKLIST.md", import.meta.url),
+      "utf8",
+    );
+    for (const doc of [readme, checklist]) {
+      expect(doc).toMatch(/ready to use now/i);
+      expect(doc).toMatch(/guide only for now/i);
+      expect(doc).not.toMatch(/Q1 2027|mid-2027/);
+      expect(doc).not.toMatch(/still previews/i);
+    }
+    expect(readme).toMatch(/Alerts are coming soon/);
+    expect(readme).not.toMatch(/\(migration wizard\)|still previews/);
+    expect(checklist).toMatch(/Alerts are coming soon/);
+    expect(checklist).not.toMatch(/these three are still/i);
   });
 });

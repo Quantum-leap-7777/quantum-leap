@@ -30,15 +30,22 @@ Traditional Chinese is not a language on the site yet. The language menu says it
 
 Ethereum's Hegotá scope is due on December 17, 2026. After it is published, read it and update the pages that talk about what is changing and when. Do not guess dates. If a date is still a target, say that it is a target.
 
-## 4. Build the paths that are still previews
+## 4. Keep the five paths honest
 
-Two paths are live today: Walk me through it, and Keep me safe meanwhile. These three are still previews:
+All five paths are on the site. None of them moves funds, and none of them asks for a seed phrase or a private key.
+
+Ready to use now:
+
+- Walk me through it. A seven-step tour. The quick check is inside it. Progress stays on the device.
+- Not yet — keep me safe meanwhile. Habits you can follow while you wait.
+
+Guide only for now. Each one explains what will change and what to do meanwhile. They are not a wizard, a co-signer setup, or a scanner:
 
 - Do it myself
 - Bring someone I trust
-- Organizations
+- I run an organization
 
-Build them only when the safety rules still hold: read-only, no seed phrase, no private key, no funds held here.
+Do not put a date on these pages, and do not promise that a tool is coming. If a later path is added, it stays read-only: no seed phrase, no private key, and no funds held here.
 
 ## 5. Set the real site address
 
@@ -46,7 +53,7 @@ Build them only when the safety rules still hold: read-only, no seed phrase, no 
 
 ## 6. Replace the "Alerts are coming soon" line
 
-Keep me safe meanwhile, and the last step of Walk me through it, say "Alerts are coming soon." There is no email box. Nothing is stored. Before launch, replace that line with a real signup that only asks for an email address, or leave the line and do not collect addresses. It must never ask for a wallet, a seed phrase, or a private key.
+Keep me safe meanwhile, and the last step of Walk me through it, say "Alerts are coming soon." There is no email box, and the unused email labels are not in the copy. Nothing is stored. Before launch, replace that line with a real signup that only asks for an email address, or leave the line and do not collect addresses. It must never ask for a wallet, a seed phrase, or a private key.
 
 ## 7. Go live
 

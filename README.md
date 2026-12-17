@@ -26,18 +26,23 @@ cryptography on **Base** and **Ethereum** — in plain language, with no panic.
   Every result states clearly that **exposed does not mean broken** and that
   **no action is needed today**.
 
-- **Path chooser** — five ways to prepare, shown as cards:
-  1. *Do it myself* (migration wizard) — coming soon
-  2. *Walk me through it* — **live today** (a seven-step plain-language tour;
-     progress stays on the device; no wallet connection)
-  3. *Not yet — keep me safe meanwhile* — **live today** (guidance plus a
-     clearly-labeled, UI-only alert sign-up placeholder)
-  4. *Bring someone I trust* (co-signer / recovery) — coming soon
-  5. *I run an organization* (contract & admin-key scanner) — coming soon
+- **Path chooser** — five read-only guides, shown as cards. None of them
+  moves funds. There is no migration wizard, no co-signer setup, and no
+  contract scanner.
+  1. *Walk me through it* — **ready to use now.** A seven-step tour. The
+     quick check is inside it. Progress stays on this device.
+  2. *Not yet — keep me safe meanwhile* — **ready to use now.** Habits for
+     the wait. There is no email form. The page says “Alerts are coming soon.”
+     and points at this site and the public repository.
+  3. *Do it myself* — **guide only for now.** A checklist you can read alone.
+     It explains what will change and what to do meanwhile.
+  4. *Bring someone I trust* — **guide only for now.** How to sit with
+     someone and read together. It can copy a link and print the list. It
+     does not hand them your recovery words.
+  5. *I run an organization* — **guide only for now.** A planning list for a
+     team. It does not scan accounts.
 
-  Coming-soon pages describe what each path will do and the planned timeline
-  (testnet wizard targeted Q1 2027, mainnet targeted mid-2027 after an audit;
-  Base/Safe dates are targets, not commitments).
+  The guides do not give a date, and they do not promise a later tool.
 
 - **Safety guide** — how to tell a real migration from a scam: real
   migrations never ask for a seed phrase; check official sources only; the red
@@ -58,7 +63,7 @@ A persistent banner on every page repeats the safety promise.
 
 - **Questions & answers** (`/qa/`) — a community page that is not open yet. The Ask button is disabled and has no link. House rules stay on the page.
 
-Before a public launch, follow [docs/LAUNCH-CHECKLIST.md](docs/LAUNCH-CHECKLIST.md). It covers the forum, translation review, the remaining paths, the real site address, and deploy as the last step.
+Before a public launch, follow [docs/LAUNCH-CHECKLIST.md](docs/LAUNCH-CHECKLIST.md). It covers the forum, translation review, the real site address, and deploy as the last step.
 
 ## How the check works
 

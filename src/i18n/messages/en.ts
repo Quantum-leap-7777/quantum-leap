@@ -189,7 +189,7 @@ export const en = {
     scamLink: "Got a weird link or message? Check it",
     pathsTitle: "Choose a path",
     pathsLead:
-      "All five are ready to read. None of them moves money. You can change your mind.",
+      "Two are ready to use now. Three are guides only for now. None of them moves money.",
     scamTitle: "If someone is rushing you",
     scamBody:
       "A real upgrade does not need your seed phrase, and it does not happen in a chat window. Read the [safety guide](/safety/) before you click a link someone sent you.",
@@ -426,7 +426,7 @@ export const en = {
       },
       {
         title: "What you can do right now",
-        body: "Run the quick check on a public address. Then pick a path. Two of them are ready today: a guided walk-through, and habits for waiting. Nothing here moves funds.",
+        body: "Run the quick check on a public address. Then pick a path. Two are ready to use now: the step-by-step tour, and habits for waiting. The other three are guides only for now. They explain what will change and what to do meanwhile. Nothing here moves funds.",
       },
     ],
   },
@@ -487,7 +487,7 @@ export const en = {
       },
       {
         title: "You did it",
-        body: "You know what the check can and cannot see. That is the whole first step. If you want a person to sit with you, [bring someone](/paths/bring-someone/) is ready. You can also get ready [on your own](/paths/do-it-myself/).",
+        body: "You know what the check can and cannot see. That is the whole first step. The habits page is ready to use now. [Bring someone](/paths/bring-someone/) and [doing it yourself](/paths/do-it-myself/) are guides only for now. They explain what to do. They do not move funds.",
       },
     ],
   },
@@ -495,15 +495,15 @@ export const en = {
     index: {
       metaTitle: "Choose your path",
       metaDescription:
-        "Five read-only guides: a walk-through, habits for waiting, doing it yourself, sitting with someone you trust, and a plan for teams.",
+        "Five read-only guides. Two are ready to use now: a walk-through and habits for waiting. Three are guides only for now.",
       title: "Choose your path",
-      lead: "Pick the one that fits. You can change your mind. Nothing here connects a wallet.",
+      lead: "Pick the one that fits. Two are ready to use now. Three are guides only for now. Nothing here connects a wallet.",
     },
     cards: {
       doItMyself: {
         title: "Do it myself",
         tagline:
-          "A short list if you want to get ready alone. No rush, and no money moves today.",
+          "A checklist you can read alone. It explains the steps. It does not move money.",
         cta: "Read the steps",
       },
       walk: {
@@ -515,51 +515,32 @@ export const en = {
       keep: {
         title: "Not yet — keep me safe meanwhile",
         tagline:
-          "No migration today. Practical habits that keep your keys as safe as possible until the tools are ready.",
+          "No migration today. Practical habits you can follow while you wait. Nothing on this page moves funds.",
         cta: "Read the guidance",
       },
       bring: {
         title: "Bring someone I trust",
         tagline:
-          "Sit with a family member or a friend. They help you read. They never need your recovery words.",
+          "How to sit with someone you trust and read together. It does not hand them your recovery words.",
         cta: "Read the steps",
       },
       org: {
         title: "I run an organization",
         tagline:
-          "A planning list for a nonprofit, a DAO, a small business, or a team that shares funds.",
+          "A planning list for a team that shares funds. It does not scan accounts or move money.",
         cta: "Read the steps",
       },
     },
     statusLive: "Available now",
     statusSoon: "Coming soon",
-    coming: {
-      banner: "This path is a preview. It does not move funds, and it is not a finished tool.",
-      willDo: "What a later version could help with",
-      timelineTitle: "A rough timeline",
-      when1: "Targeted Q1 2027",
-      when1body: "A testnet wizard, so people can practice without real funds.",
-      when2: "Targeted mid-2027",
-      when2body: "A mainnet path, only after a public audit.",
-      datesTitle: "Dates are targets, not promises",
-      datesBody:
-        "Networks and vendors publish their own plans. Check [Base](https://base.org) and [Safe](https://safe.global) rather than a date on this page.",
-      todayTitle: "What you can do today",
-      todayBody:
-        "Run the [quick check](/). Read [keep me safe meanwhile](/paths/keep-me-safe/).",
-    },
+    statusGuide: "Guide only for now",
   },
   notify: {
     title: "A note about updates",
     body: "When there is news, it will be on this page and in the public repository.",
     alerts: "Alerts are coming soon.",
     repo: "Open the repository",
-    emailLabel: "Email address",
-    placeholder: "you@example.com",
-    button: "Notify me",
-    confirmation:
-      "Sign-up is not live yet. Nothing was sent or stored. Until then, watch the official Base and Safe sites.",
-    note: "This form never asks for a wallet, a seed phrase, or a private key.",
+    note: "This page never asks for a wallet, a seed phrase, or a private key.",
   },
   safety: {
     metaTitle: "Safety guide",
@@ -826,8 +807,9 @@ en.soon.doItMyself = {
     "A calm checklist for getting ready on your own. Nothing moves, and nobody needs your recovery words.",
   title: "Do it myself",
   lead: "This path is for you if you are comfortable doing the steps alone. Nothing here moves money. Exposed does not mean broken.",
-  banner: "Available now. This page does not connect a wallet, and it does not move funds.",
-  bannerTone: "live",
+  banner:
+    "Guide only for now. It explains what will change and what to do meanwhile. It does not move funds.",
+  bannerTone: "guide",
   sections: [
     {
       id: "need",
@@ -888,8 +870,8 @@ en.soon.bring = {
   title: "Bring someone I trust",
   lead: "This path is for you if you want a family member or a friend beside you. They help you read. They never need your secrets. You stay in control.",
   banner:
-    "Available now. Do this on your own device. The helper never needs your recovery words or private key.",
-  bannerTone: "live",
+    "Guide only for now. It explains how to read together. It does not set up a shared wallet, and the helper never needs your recovery words.",
+  bannerTone: "guide",
   copyLabel: "Copy the link to this page",
   copiedLabel: "Link copied",
   copyFailed: "Copy did not work. Copy the address from the bar yourself.",
@@ -976,8 +958,8 @@ en.soon.org = {
   title: "For organizations",
   lead: "For a nonprofit, a DAO, a small business, or a team that holds funds together. This is a planning page. It does not move money, and it does not name one product as the answer.",
   banner:
-    "Available now. This page does not connect a wallet, and it does not collect anyone’s recovery words.",
-  bannerTone: "live",
+    "Guide only for now. It explains what a team can plan. It does not scan accounts, and it does not move funds.",
+  bannerTone: "guide",
   sections: [
     {
       id: "need",

@@ -57,14 +57,14 @@ export function checkerCopy(messages: Messages): CheckerCopy {
 export type PathCardCopy = {
   cards: Messages["paths"]["cards"];
   statusLive: string;
-  statusSoon: string;
+  statusGuide: string;
 };
 
 export function pathCardCopy(messages: Messages): PathCardCopy {
   return {
     cards: messages.paths.cards,
     statusLive: messages.paths.statusLive,
-    statusSoon: messages.paths.statusSoon,
+    statusGuide: messages.paths.statusGuide,
   };
 }
 

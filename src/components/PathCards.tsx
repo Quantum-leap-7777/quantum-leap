@@ -14,7 +14,7 @@ const CARD_KEY = {
   organizations: "org",
 } as const;
 
-export function PathCards({ cards, statusLive, statusSoon }: PathCardCopy) {
+export function PathCards({ cards, statusLive, statusGuide }: PathCardCopy) {
   const { locale } = useMessages();
 
   return (
@@ -22,10 +22,11 @@ export function PathCards({ cards, statusLive, statusSoon }: PathCardCopy) {
       {PATHS.map((path) => {
         const card = cards[CARD_KEY[path.slug as keyof typeof CARD_KEY]];
         const href = pathForLocale(`/paths/${path.slug}/`, locale);
+        const ready = path.status === "live";
         return (
           <Link key={path.slug} href={href} className="path-card">
-            <span className={`status-badge ${path.status === "live" ? "live" : "soon"}`}>
-              {path.status === "live" ? statusLive : statusSoon}
+            <span className={`status-badge ${ready ? "live" : "guide"}`}>
+              {ready ? statusLive : statusGuide}
             </span>
             <h2>{card.title}</h2>
             <p>{card.tagline}</p>

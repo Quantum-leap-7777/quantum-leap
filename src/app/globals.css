@@ -650,10 +650,15 @@ code {
   border: 1px solid var(--ok-line);
 }
 
-.status-badge.soon {
+.status-badge.soon,
+.status-badge.guide {
   background: var(--card);
-  color: var(--muted);
+  color: var(--ink);
   border: 1px solid var(--line);
+}
+
+.status-badge.soon {
+  color: var(--muted);
 }
 
 /* ---------- Checker ---------- */
