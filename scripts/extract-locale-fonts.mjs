@@ -3,13 +3,15 @@
  * Nunito is copied here too, and the main stylesheet points at these files,
  * so a preload uses the same URL as the face the text paints with.
  * Everything else is linked per locale,
- * so an English page never requests Chinese, Japanese, Arabic, or Devanagari CSS.
+ * so an English page never requests Arabic, Devanagari, or Japanese CSS.
  *
  * Heading faces (weight 500, the shared weight every family actually ships):
  *   Latin pages: Fredoka
  *   Hindi: Baloo 2, on top of Noto Sans Devanagari for body text
  *   Japanese: M PLUS Rounded 1c, subset to heading glyphs plus the brand name
- *   Chinese and Arabic: no rounded face
+ *   Arabic: Noto Sans Arabic for body and headings
+ * Chinese and Japanese body text use the system UI face (PingFang, Hiragino,
+ * Noto Sans CJK, Yu Gothic). The full Noto slices were dozens of files.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -19,8 +21,6 @@ import { headingText, unicodeRange } from "./heading-glyphs.mjs";
 const packs = {
   ar: "noto-sans-arabic",
   hi: "noto-sans-devanagari",
-  zh: "noto-sans-sc",
-  ja: "noto-sans-jp",
 };
 
 const outDir = path.resolve("public/fonts");
@@ -153,7 +153,7 @@ const subset = await subsetFont(
 );
 const headingFile = "m-plus-rounded-1c-heading-500.woff2";
 fs.writeFileSync(path.join(filesDir, headingFile), subset);
-css.ja += `${fallbackFace("M PLUS Rounded 1c")}
+css.ja = `${fallbackFace("M PLUS Rounded 1c")}
 ${webFace({ family: "M PLUS Rounded 1c", file: headingFile, range: unicodeRange(sample) })}`;
 
 for (const [locale, text] of Object.entries(css)) {
@@ -167,8 +167,6 @@ const licenses = {
   "Nunito-OFL.txt": "nunito",
   "NotoSansArabic-OFL.txt": "noto-sans-arabic",
   "NotoSansDevanagari-OFL.txt": "noto-sans-devanagari",
-  "NotoSansSC-OFL.txt": "noto-sans-sc",
-  "NotoSansJP-OFL.txt": "noto-sans-jp",
 };
 for (const [name, pack] of Object.entries(licenses)) {
   fs.copyFileSync(
@@ -178,7 +176,7 @@ for (const [name, pack] of Object.entries(licenses)) {
 }
 
 console.log(
-  `locale fonts: ${copied} woff2 files, css for latin, ${Object.keys(packs).join(", ")}; ` +
+  `locale fonts: ${copied} woff2 files, css for latin, ${Object.keys(css).join(", ")}; ` +
     `Japanese heading subset ${(subset.length / 1024).toFixed(1)} KiB ` +
     `from ${[...new Set(sample)].length} characters`,
 );

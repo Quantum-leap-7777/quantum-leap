@@ -20,30 +20,35 @@ describe("locale font stylesheets", () => {
     expect(css).not.toContain("@fontsource/nunito");
   });
 
-  it("gives Latin pages Fredoka, and only Hindi and Japanese a rounded heading file", () => {
+  it("preloads the intro sentence on Latin pages, and no CJK body file", () => {
     expect(localeFontLinks("en")).toEqual({
       stylesheets: ["/fonts/latin.css"],
-      preload: [
-        "/fonts/files/nunito-latin-600-normal.woff2",
-        "/fonts/files/fredoka-latin-500-normal.woff2",
-      ],
+      preload: ["/fonts/files/nunito-latin-600-normal.woff2"],
     });
     expect(localeFontLinks("es").stylesheets).toEqual(["/fonts/latin.css"]);
-    expect(localeFontLinks("pt").preload[1]).toBe("/fonts/files/fredoka-latin-500-normal.woff2");
+    expect(localeFontLinks("pt").preload).toEqual([
+      "/fonts/files/nunito-latin-600-normal.woff2",
+    ]);
     expect(localeFontLinks("fr").stylesheets).toEqual(["/fonts/latin.css"]);
     expect(localeFontLinks("hi").preload).toEqual([
       "/fonts/files/baloo-2-devanagari-500-normal.woff2",
     ]);
-    expect(localeFontLinks("ja").preload).toEqual([
-      "/fonts/files/noto-sans-jp-119-400-normal.woff2",
-      "/fonts/files/m-plus-rounded-1c-heading-500.woff2",
-    ]);
-    expect(localeFontLinks("zh")).toEqual({ stylesheets: ["/fonts/zh.css"], preload: [] });
+    expect(localeFontLinks("ja")).toEqual({ stylesheets: ["/fonts/ja.css"], preload: [] });
+    expect(localeFontLinks("zh")).toEqual({ stylesheets: [], preload: [] });
     expect(localeFontLinks("ar")).toEqual({ stylesheets: ["/fonts/ar.css"], preload: [] });
   });
 
-  it("copies only the regular weight, and only faces the page actually uses", () => {
+  it("keeps CJK body text on the system face and still swaps webfonts", () => {
+    expect(css).not.toContain('"Noto Sans JP"');
+    expect(css).not.toContain('"Noto Sans SC"');
+    expect(css).toContain("Hiragino Sans");
+    expect(css).toContain("PingFang SC");
+    expect(css).toContain("font-display: swap");
+    expect(css).toContain("unicode-range:");
     const script = readFileSync(new URL("../../scripts/extract-locale-fonts.mjs", import.meta.url), "utf8");
+    expect(script).not.toContain("noto-sans-jp");
+    expect(script).not.toContain("noto-sans-sc");
+    expect(script).toContain("m-plus-rounded-1c");
     expect(script).toContain('pack, "400.css"');
     expect(script).toContain("rangeHits");
     expect(script).not.toContain("700.css");

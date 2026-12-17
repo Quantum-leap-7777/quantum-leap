@@ -1,7 +1,7 @@
 import { localeFontLinks } from "./fonts";
 import type { Locale } from "./locales";
 
-/** Hoisted into <head> by the app router. Preloads only the hero heading weight. */
+/** Hoisted into <head> by the app router. Preloads only the intro sentence face. */
 export function FontLinks({ locale }: { locale: Locale }) {
   const { stylesheets, preload } = localeFontLinks(locale);
   return (
