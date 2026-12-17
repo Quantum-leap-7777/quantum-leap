@@ -123,6 +123,16 @@ Full page: `/help/`, in every locale. This is for a person who may be panicking 
 
 If recovery words or a private key were typed or shared, the first step is to move funds to a new wallet from a device the person trusts, and to treat the old wallet as unsafe. If someone asks for those words, or to verify or sync a wallet, stop: nobody legitimate asks, and real support does not message first. A payment cannot be reversed. Do not pay a recovery service. United States reports go to https://reportfraud.ftc.gov/ and https://www.ic3.gov/. Elsewhere, local police. A lost device can be restored from recovery words. An unsure signature may be an approval; cancel it from Ethereum's own guide at https://ethereum.org/guides/how-to-revoke-token-access/, opened by the reader, not from a link in a message. A wrong address or network usually cannot be undone. The page never asks for a seed phrase or a private key, and it never holds funds. Read aloud speaks the lead and each situation title. An open section's steps are spoken too.
 
+## Check a link or message
+
+Full page: `/check-link/`, in every locale. A beginner pastes a web address or the text of a DM, email, or text. The check runs entirely in the browser. It makes no network request, stores nothing, and has no backend. It never says a link is safe or verified. Results are "Warning signs found" or "No common warning signs found, but stay careful," plus the habit of opening sites from a bookmark or by typing the address, and a link to `/help/`.
+
+If the paste looks like 12 or 24 recovery words, or like a 64-character hex private key, the page refuses it, clears the box, and points at `/help/#recovery-words`.
+
+Link signs: not https; punycode (`xn--`) or mixed alphabets; a look-alike of coinbase.com, metamask.io, ethereum.org, base.org, uniswap.org, phantom.com, ledger.com, trezor.io, binance.com, kraken.com, or this site (extra words, a swapped or missing letter, or the wrong ending); an IP address; a shortened link; a very long name in front of the site; pushy words such as claim, airdrop, verify, sync, validate, recovery, wallet-connect, giveaway, or bonus. The real domains above are not flagged as look-alikes.
+
+Message signs: a request for recovery words or a private key; verify, sync, or validate a wallet; a rush or a threat; a prize, airdrop, or doubled money; support writing first; a request to move funds to another wallet; an app install or a screen share. Links inside the message get the link checks. With JavaScript off, the same signs stay on the page as a list. Read aloud can read the list.
+
 ## Questions and answers
 
 Full page: `/qa/`, also at `/en/qa/`, `/es/qa/`, `/zh/qa/`, `/hi/qa/`, `/ar/qa/`, `/pt/qa/`, `/fr/qa/`, and `/ja/qa/`. The community forum is not open. "Ask the community" is a disabled button with `aria-disabled="true"` and no href. Until then, the page points to `/faq/` and `/paths/walk-me-through/`. House rules: be kind; real helpers never message first and never ask for recovery words, a seed phrase, or a private key; never share recovery words; help only in public posts; do not click links from strangers or connect a wallet or send money; exposed does not mean broken; report anything that feels off. Real helpers will have a visible badge and a public listing on this site, and they only reply in public.

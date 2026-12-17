@@ -109,6 +109,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://quantum-safe-switch.example/help/" />
   </url>
   <url>
+    <loc>https://quantum-safe-switch.example/check-link/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quantum-safe-switch.example/check-link/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://quantum-safe-switch.example/es/check-link/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://quantum-safe-switch.example/zh/check-link/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://quantum-safe-switch.example/hi/check-link/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://quantum-safe-switch.example/ar/check-link/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://quantum-safe-switch.example/pt/check-link/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://quantum-safe-switch.example/fr/check-link/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://quantum-safe-switch.example/ja/check-link/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quantum-safe-switch.example/check-link/" />
+  </url>
+  <url>
     <loc>https://quantum-safe-switch.example/faq/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://quantum-safe-switch.example/faq/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://quantum-safe-switch.example/es/faq/" />

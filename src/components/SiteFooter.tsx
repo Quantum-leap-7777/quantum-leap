@@ -12,6 +12,7 @@ export function SiteFooter() {
   const links = [
     { href: pathForLocale("/", locale), label: messages.nav.check },
     { href: pathForLocale("/help/", locale), label: messages.nav.help },
+    { href: pathForLocale("/check-link/", locale), label: messages.nav.link },
     { href: pathForLocale("/paths/", locale), label: messages.nav.paths },
     { href: pathForLocale("/safety/", locale), label: messages.nav.safety },
     { href: pathForLocale("/faq/", locale), label: messages.nav.faq },

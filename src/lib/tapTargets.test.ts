@@ -21,6 +21,7 @@ describe("phone tap targets", () => {
       ".skip-link",
       ".welcome-skip",
       ".help-jumps a",
+      ".scam-check .button",
       ".hero p > a:only-child",
       ".read-aloud-play",
     ]) {
@@ -40,6 +41,7 @@ describe("phone tap targets", () => {
       ".site-footer ul",
       ".walk-progress ol",
       ".help-jumps ul",
+      ".scam-check",
     ]) {
       expect(phone, group).toContain(group);
     }

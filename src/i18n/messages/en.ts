@@ -60,6 +60,7 @@ export const en = {
     paths: "Choose your path",
     safety: "Safety guide",
     help: "Get help",
+    link: "Check a link",
     faq: "FAQ",
     qa: "Questions & answers",
     about: "About",
@@ -185,6 +186,7 @@ export const en = {
       "Only Ethereum and Base. If this address has sent a transaction there, the public key is already visible. A signature, or a send on another network, can show the key too. That is okay. **Exposed does not mean broken.** There is no rush.",
     elsewhere: "Could my key be visible somewhere else?",
     helpLink: "Something went wrong? Get help",
+    scamLink: "Got a weird link or message? Check it",
     pathsTitle: "Choose a path",
     pathsLead:
       "All five are ready to read. None of them moves money. You can change your mind.",
@@ -270,6 +272,49 @@ export const en = {
           "This is a painful mistake, and it happens to careful people. There is no rush to open a recovery link. Read this, then use a site you already trust.",
       },
     ],
+  },
+  scam: {
+    metaTitle: "Check a link or message",
+    metaDescription:
+      "Paste a web address or a message. The check stays on your device and looks for common tricks. It cannot promise a link is okay to open.",
+    title: "Check a link or message",
+    lead: "Paste a web address, or the words of a message someone sent you. The check stays on this device. Nothing is sent anywhere, and nothing is stored. A quiet result is not a promise.",
+    label: "Link or message",
+    placeholder: "Paste a web address or a message",
+    button: "Check this",
+    noscript:
+      "Turning on JavaScript lets this page read what you paste. It still never connects to the internet. The list below works either way.",
+    empty: "Paste a link or a message first.",
+    warningsTitle: "Warning signs found",
+    clearTitle: "No common warning signs found, but stay careful",
+    clearBody:
+      "This only looks for common tricks. It cannot promise the link is okay to open. When you are unsure, do not click.",
+    secretTitle: "Stop. That looks like recovery words or a private key.",
+    secretBody:
+      "Never paste your recovery words (your seed phrase) or your private key anywhere, including this page. The box has been cleared, and they were not checked. If you already shared them, use a device you trust.",
+    secretLink: "What to do if you shared your recovery words",
+    habit: "Open sites from your own bookmark, or by typing the address yourself.",
+    helpLink: "What to do if something went wrong",
+    checklistTitle: "Red flags you can spot yourself",
+    reasons: {
+      notHttps: "The address does not start with https, so someone on the way could read it.",
+      punycode: "The address hides letters inside a code that starts with xn--.",
+      mixedScript: "The address mixes alphabets, so it can look like a name you already trust.",
+      lookAlike: "This is not the real site. The name only looks close to a well-known one.",
+      ipHost: "The address is a row of numbers, not a name you can recognize.",
+      shortener: "This is a shortened link. You cannot see where it goes until it opens.",
+      longSubdomain: "A very long name sits in front of the site, which can hide the real one.",
+      riskyWord: "The address uses a pushy word such as verify, claim, airdrop, or bonus.",
+      asksSecret:
+        "It asks for your recovery words (your seed phrase) or your private key. Nobody real ever needs those.",
+      verifyWallet: "It asks you to verify, sync, or validate a wallet. That is a common trick.",
+      urgency: "It rushes you, or it threatens your account. Rushing is the trick.",
+      prize: "It offers a prize, an airdrop, or money that grows. Unexpected money is bait.",
+      supportFirst: "It says it is support. Real support does not write to you first.",
+      moveFunds:
+        "It tells you to move your funds to another wallet. A stranger should not choose that wallet.",
+      remoteApp: "It asks you to install an app or share your screen. That can hand over your device.",
+    },
   },
   checker: {
     title: "Quick check",

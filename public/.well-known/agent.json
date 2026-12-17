@@ -580,6 +580,50 @@
       ]
     },
     {
+      "id": "check-link",
+      "path": "/check-link/",
+      "title": "Check a link or message",
+      "status": "live",
+      "hreflang": [
+        {
+          "hrefLang": "en",
+          "href": "/check-link/"
+        },
+        {
+          "hrefLang": "x-default",
+          "href": "/check-link/"
+        },
+        {
+          "hrefLang": "es",
+          "href": "/es/check-link/"
+        },
+        {
+          "hrefLang": "zh-Hans",
+          "href": "/zh/check-link/"
+        },
+        {
+          "hrefLang": "hi",
+          "href": "/hi/check-link/"
+        },
+        {
+          "hrefLang": "ar",
+          "href": "/ar/check-link/"
+        },
+        {
+          "hrefLang": "pt-BR",
+          "href": "/pt/check-link/"
+        },
+        {
+          "hrefLang": "fr",
+          "href": "/fr/check-link/"
+        },
+        {
+          "hrefLang": "ja",
+          "href": "/ja/check-link/"
+        }
+      ]
+    },
+    {
       "id": "faq",
       "path": "/faq/",
       "title": "FAQ",

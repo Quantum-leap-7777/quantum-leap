@@ -23,6 +23,9 @@ export function HomePage({ locale }: { locale: Locale }) {
         <p className="center">
           <Link href={pathForLocale("/help/", locale)}>{m.home.helpLink}</Link>
         </p>
+        <p className="center">
+          <Link href={pathForLocale("/check-link/", locale)}>{m.home.scamLink}</Link>
+        </p>
       </section>
       <section className="section strip" aria-labelledby="strip-heading">
         <h2 id="strip-heading" className="center">
