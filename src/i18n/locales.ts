@@ -177,6 +177,7 @@ export function movePickerIndex(
  */
 export function localeBootScript(): string {
   return `(function(){
+document.documentElement.classList.add("js");
 var LOCALES=${JSON.stringify(LOCALES)};
 var HTML=${JSON.stringify(Object.fromEntries(LOCALES.map((code) => [code, LOCALE_META[code].htmlLang])))};
 var RTL=${JSON.stringify(LOCALES.filter((code) => LOCALE_META[code].dir === "rtl"))};

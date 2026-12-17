@@ -765,6 +765,14 @@ code {
   color: var(--ink);
 }
 
+.checker-noscript {
+  margin: 0.85rem 0 0;
+  padding: 0.8rem 0.95rem;
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--ink);
+}
+
 .checker-services bdi,
 .checker-secret bdi {
   unicode-bidi: isolate;
@@ -1673,7 +1681,23 @@ code {
   color: var(--accent-dark);
 }
 
-.walk-panel h2:focus {
+.walk-step + .walk-step {
+  margin-top: 1.5rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--line);
+}
+
+/* Before React, one step. The rest stay in the HTML for visitors without JavaScript. */
+html.js .walkthrough:not(.is-ready) .walk-step:not(.is-current) {
+  display: none;
+}
+
+html:not(.js) .walk-progress,
+html:not(.js) .walk-nav {
+  display: none;
+}
+
+.walk-step h2:focus {
   outline: 3px solid var(--focus);
   outline-offset: 4px;
 }
@@ -1712,7 +1736,7 @@ code {
   color: var(--accent-dark);
 }
 
-.walk-panel .checker-card {
+.walk-step .checker-card {
   margin: 1rem 0;
   max-width: none;
 }
@@ -1804,6 +1828,18 @@ code {
 
 .lang-picker {
   position: relative;
+}
+
+.lang-picker summary {
+  list-style: none;
+}
+
+.lang-picker summary::-webkit-details-marker {
+  display: none;
+}
+
+.lang-picker summary::marker {
+  content: "";
 }
 
 .header-tools {

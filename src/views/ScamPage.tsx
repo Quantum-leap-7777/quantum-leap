@@ -17,7 +17,7 @@ export function ScamPage({ locale }: { locale: Locale }) {
         secretHref={pathForLocale("/help/#recovery-words", locale)}
       />
       <noscript>
-        <p>{scam.noscript}</p>
+        <p className="checker-noscript">{scam.noscript}</p>
       </noscript>
       <h2>{scam.checklistTitle}</h2>
       <ul className="scam-checklist">

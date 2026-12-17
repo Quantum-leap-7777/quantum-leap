@@ -284,7 +284,7 @@ export const en = {
     placeholder: "Paste a web address or a message",
     button: "Check this",
     noscript:
-      "Turning on JavaScript lets this page read what you paste. It still never connects to the internet. The list below works either way.",
+      "This check needs JavaScript turned on. It reads the link on this device only. Nothing is sent. The tips below work without JavaScript, and so do the safety guide and the help page.",
     empty: "Paste a link or a message first.",
     warningsTitle: "Warning signs found",
     clearTitle: "No common warning signs found, but stay careful",
@@ -323,6 +323,8 @@ export const en = {
       "Paste a public address (it starts with 0x) or a name like name.eth. Those names are called ENS. We only read public information. We never ask for a seed phrase or a private key.",
     rpcNote:
       "To check, we ask two public services, {ethHost} and {baseHost}, about this address. Only the public address is sent. Nothing is saved.",
+    noscript:
+      "This check needs JavaScript turned on. It only sends the public address. Nothing else is sent, and nothing is saved. The safety guide, the help page, and the scam tips all work without it.",
     secretTitle: "That looks like a seed phrase or a private key.",
     secretBody:
       "Never paste these anywhere. This site never needs them. Nothing was sent, and the box has been cleared.",

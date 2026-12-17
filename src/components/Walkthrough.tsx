@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AddressChecker } from "@/components/AddressChecker";
 import { NotifySignup } from "@/components/NotifySignup";
 import { RichText } from "@/i18n/RichText";
@@ -60,7 +60,7 @@ export function Walkthrough({
   const [moveFocus, setMoveFocus] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     setStep(parseStoredStep(readItem(WALKTHROUGH_STEP_KEY)));
     setVerdict(parseStoredVerdict(readItem(WALKTHROUGH_VERDICT_KEY)));
     setReady(true);
@@ -93,13 +93,14 @@ export function Walkthrough({
   }, []);
 
   const copy = walk;
-  const current = WALKTHROUGH_STEPS[step - 1];
-  const currentCopy = copy.steps[step - 1];
   const atStart = step === 1;
   const atEnd = step === WALKTHROUGH_STEPS.length;
 
   return (
-    <article className="page walkthrough" id="walkthrough">
+    <article
+      className={ready ? "page walkthrough is-ready" : "page walkthrough"}
+      id="walkthrough"
+    >
       <p className="soon-banner walk-live">{statusLive}</p>
       <h1>{copy.title}</h1>
       <p className="lead">{copy.lead}</p>
@@ -126,50 +127,65 @@ export function Walkthrough({
         </ol>
       </nav>
 
-      <section className="walk-panel" aria-labelledby="walk-step-title">
-        <h2 id="walk-step-title" tabIndex={-1} ref={headingRef}>
-          <span className="walk-count">
-            {copy.step} {step} {copy.of} {WALKTHROUGH_STEPS.length}
-          </span>
-          {currentCopy.title}
-        </h2>
-        <StepBody
-          stepId={current.id}
-          stepIndex={step - 1}
-          verdict={verdict}
-          onResult={onResult}
-          walk={walk}
-          checker={checker}
-          samples={samples}
-          ethHost={ethHost}
-          baseHost={baseHost}
-          notify={notify}
-          statusSoon={statusSoon}
-        />
-        <div className="walk-nav">
-          <button
-            type="button"
-            className="button secondary walk-back"
-            onClick={() => goTo(previousStep(step))}
-            disabled={atStart}
+      {WALKTHROUGH_STEPS.map((item, index) => {
+        const number = index + 1;
+        const currentStep = number === step;
+        const inactive = ready && !currentStep;
+        return (
+          <section
+            key={item.id}
+            className={currentStep ? "walk-step is-current" : "walk-step"}
+            hidden={inactive ? true : undefined}
+            aria-hidden={inactive ? true : undefined}
+            aria-labelledby={currentStep ? "walk-step-title" : undefined}
           >
-            {copy.back}
-          </button>
-          {atEnd ? (
-            <button type="button" className="button" onClick={() => goTo(1)}>
-              {copy.startOver}
-            </button>
-          ) : (
-            <button
-              type="button"
-              className="button walk-next"
-              onClick={() => goTo(nextStep(step))}
+            <h2
+              id={currentStep ? "walk-step-title" : undefined}
+              tabIndex={currentStep ? -1 : undefined}
+              ref={currentStep ? headingRef : undefined}
             >
-              {copy.next}
-            </button>
-          )}
-        </div>
-      </section>
+              <span className="walk-count">
+                {copy.step} {number} {copy.of} {WALKTHROUGH_STEPS.length}
+              </span>
+              {copy.steps[index].title}
+            </h2>
+            <StepBody
+              stepId={item.id}
+              stepIndex={index}
+              active={currentStep || !ready}
+              verdict={verdict}
+              onResult={onResult}
+              walk={walk}
+              checker={checker}
+              samples={samples}
+              ethHost={ethHost}
+              baseHost={baseHost}
+              notify={notify}
+              statusSoon={statusSoon}
+            />
+          </section>
+        );
+      })}
+
+      <div className="walk-nav">
+        <button
+          type="button"
+          className="button secondary walk-back"
+          onClick={() => goTo(previousStep(step))}
+          disabled={atStart}
+        >
+          {copy.back}
+        </button>
+        {atEnd ? (
+          <button type="button" className="button" onClick={() => goTo(1)}>
+            {copy.startOver}
+          </button>
+        ) : (
+          <button type="button" className="button walk-next" onClick={() => goTo(nextStep(step))}>
+            {copy.next}
+          </button>
+        )}
+      </div>
     </article>
   );
 }
@@ -177,6 +193,7 @@ export function Walkthrough({
 function StepBody({
   stepId,
   stepIndex,
+  active,
   verdict,
   onResult,
   walk,
@@ -189,6 +206,8 @@ function StepBody({
 }: {
   stepId: (typeof WALKTHROUGH_STEPS)[number]["id"];
   stepIndex: number;
+  /** The check form stays in the HTML before JavaScript, and mounts on its own step after. */
+  active: boolean;
   verdict: AccountKind | null;
   onResult: (kind: AccountKind) => void;
   walk: Messages["walk"];
@@ -207,7 +226,7 @@ function StepBody({
       <p>
         <RichText locale={locale} text={copy.body} />
       </p>
-      {stepId === "check" ? (
+      {stepId === "check" && active ? (
         <AddressChecker
           onResult={onResult}
           checker={checker}

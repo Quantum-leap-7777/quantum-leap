@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Suspense, useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { LanguagePicker } from "@/components/LanguagePicker";
 import { useMessages } from "@/i18n/MessagesProvider";
 import { pathForLocale } from "@/i18n/locales";
@@ -71,9 +71,7 @@ export function SiteHeader() {
             }))}
             pathname={pathname}
           />
-          <Suspense fallback={null}>
-            <LanguagePicker />
-          </Suspense>
+          <LanguagePicker />
         </div>
       </div>
     </header>

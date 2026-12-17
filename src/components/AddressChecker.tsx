@@ -199,6 +199,9 @@ function CheckerForm({
       <h2 id="check-heading">{copy.title}</h2>
       <p className="section-intro">{copy.intro}</p>
       <ServiceNote template={copy.rpcNote} ethHost={ethHost} baseHost={baseHost} />
+      <noscript>
+        <p className="checker-noscript">{copy.noscript}</p>
+      </noscript>
       <form
         className="checker-form"
         data-agent-role="check-form"

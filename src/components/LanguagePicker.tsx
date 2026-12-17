@@ -1,8 +1,7 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { useMessages } from "@/i18n/MessagesProvider";
 import {
   LOCALE_META,
@@ -16,16 +15,21 @@ import {
   type Locale,
 } from "@/i18n/locales";
 
+/**
+ * The links are real anchors in the static HTML, inside a details menu.
+ * Opening the menu and changing language both work with JavaScript off.
+ * With JavaScript, the same links also remember the choice on this device.
+ */
 export function LanguagePicker() {
   const pathname = usePathname() ?? "/";
-  const searchParams = useSearchParams();
   const { locale, messages } = useMessages();
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(LOCALES.indexOf(locale));
-  const buttonRef = useRef<HTMLButtonElement>(null);
+  const [search, setSearch] = useState("");
+  const detailsRef = useRef<HTMLDetailsElement>(null);
+  const summaryRef = useRef<HTMLElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const listId = useId();
-  const search = searchParams.toString();
 
   useEffect(() => {
     document.documentElement.lang = htmlLang(locale);
@@ -33,29 +37,33 @@ export function LanguagePicker() {
   }, [locale]);
 
   useEffect(() => {
-    if (!open) return;
+    setSearch(window.location.search.replace(/^\?/, ""));
+  }, [pathname]);
+
+  useEffect(() => {
+    const details = detailsRef.current;
+    if (!details) return;
     const onPointer = (event: MouseEvent) => {
-      const target = event.target as Node;
-      if (listRef.current?.contains(target) || buttonRef.current?.contains(target)) {
-        return;
-      }
-      setOpen(false);
+      if (!details.open || details.contains(event.target as Node)) return;
+      details.open = false;
     };
     document.addEventListener("mousedown", onPointer);
     return () => document.removeEventListener("mousedown", onPointer);
-  }, [open]);
+  }, []);
 
   function hrefFor(code: Locale): string {
     const path = pathForLocale(pathname, code);
     return search ? `${path}?${search}` : path;
   }
 
-  function onButtonKeyDown(event: React.KeyboardEvent) {
-    if (event.key === "ArrowDown" || event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      setOpen(true);
-      setActive(LOCALES.indexOf(locale));
-    }
+  function onSummaryKeyDown(event: React.KeyboardEvent) {
+    if (event.key !== "ArrowDown") return;
+    event.preventDefault();
+    const details = detailsRef.current;
+    if (details) details.open = true;
+    const index = LOCALES.indexOf(locale);
+    setActive(index);
+    listRef.current?.querySelectorAll<HTMLAnchorElement>("a")[index]?.focus();
   }
 
   function onListKeyDown(event: React.KeyboardEvent) {
@@ -63,31 +71,29 @@ export function LanguagePicker() {
     if (next !== null) {
       event.preventDefault();
       setActive(next);
-      const option = listRef.current?.querySelectorAll<HTMLAnchorElement>("a")[next];
-      option?.focus();
+      listRef.current?.querySelectorAll<HTMLAnchorElement>("a")[next]?.focus();
       return;
     }
     if (event.key === "Escape") {
       event.preventDefault();
-      setOpen(false);
-      buttonRef.current?.focus();
+      if (detailsRef.current) detailsRef.current.open = false;
+      summaryRef.current?.focus();
     }
   }
 
   return (
-    <div className="lang-picker" ref={listRef}>
-      <button
-        ref={buttonRef}
-        type="button"
+    <details
+      className="lang-picker"
+      ref={detailsRef}
+      onToggle={(event) => setOpen(event.currentTarget.open)}
+    >
+      <summary
+        ref={summaryRef}
         className="lang-button"
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={listId}
-        onClick={() => {
-          setOpen((was) => !was);
-          setActive(LOCALES.indexOf(locale));
-        }}
-        onKeyDown={onButtonKeyDown}
+        onKeyDown={onSummaryKeyDown}
       >
         <span aria-hidden="true">Aa</span>
         <span className="lang-native" aria-hidden="true" lang={htmlLang(locale)}>
@@ -99,41 +105,40 @@ export function LanguagePicker() {
         <span className="visually-hidden">
           {messages.picker.button} {LOCALE_META[locale].nativeName}
         </span>
-      </button>
-      {open ? (
-        <div className="lang-menu">
-          <div
-            id={listId}
-            role="listbox"
-            aria-label={messages.picker.list}
-            tabIndex={-1}
-            onKeyDown={onListKeyDown}
-          >
-            {LOCALES.map((code, index) => (
-              <Link
-                key={code}
-                href={hrefFor(code)}
-                role="option"
-                lang={htmlLang(code)}
-                hrefLang={htmlLang(code)}
-                aria-selected={code === locale}
-                className={index === active ? "is-active" : undefined}
-                onClick={() => {
-                  try {
-                    localStorage.setItem(LOCALE_STORAGE_KEY, code);
-                  } catch {
-                    /* private mode */
-                  }
-                  setOpen(false);
-                }}
-              >
-                {LOCALE_META[code].nativeName}
-              </Link>
-            ))}
-          </div>
-          <p className="lang-planned">{messages.picker.traditional}</p>
+      </summary>
+      <div className="lang-menu">
+        <div
+          id={listId}
+          ref={listRef}
+          role="listbox"
+          aria-label={messages.picker.list}
+          tabIndex={-1}
+          onKeyDown={onListKeyDown}
+        >
+          {LOCALES.map((code, index) => (
+            <a
+              key={code}
+              href={hrefFor(code)}
+              role="option"
+              lang={htmlLang(code)}
+              hrefLang={htmlLang(code)}
+              aria-selected={code === locale}
+              className={index === active ? "is-active" : undefined}
+              onClick={() => {
+                try {
+                  localStorage.setItem(LOCALE_STORAGE_KEY, code);
+                } catch {
+                  /* private mode */
+                }
+                if (detailsRef.current) detailsRef.current.open = false;
+              }}
+            >
+              {LOCALE_META[code].nativeName}
+            </a>
+          ))}
         </div>
-      ) : null}
-    </div>
+        <p className="lang-planned">{messages.picker.traditional}</p>
+      </div>
+    </details>
   );
 }
