@@ -237,7 +237,7 @@
   "faq.sections[3].blocks[1].text": "如果它说公钥还看不到，那是这个地址没有在这两个网络上发送过交易。这次查看不会去看这个钱包可能用过的每一个地方。这没关系。**能被看到，不等于不安全。** 不用着急。",
   "faq.sections[3].blocks[2].text": "可以把地址想成邮箱号码。人们看得见这个号码。配套的公钥会先藏着，直到你用钱包的方式把它露出来。在 Ethereum 或 Base 上发送，是一种方式。不是唯一的方式。",
   "faq.sections[3].blocks[3].text": "其他网络",
-  "faq.sections[3].blocks[4].text": "同一个钱包地址，常常在别的网络上也能用。比如 Arbitrum、Optimism、Polygon、BNB Chain 和 Avalanche。如果你在其中某一个上发送过交易，公钥就已经能被看到。用过的钱包都是这样。没有坏。",
+  "faq.sections[3].blocks[4].text": "同一个钱包地址，常常在别的网络上也能用。比如 Arbitrum、Optimism、Polygon、BNB Chain 和 Avalanche。如果你在其中某一个上发送过交易，公钥就已经能被看到。用过的钱包都是这样。没有危险。",
   "faq.sections[3].blocks[5].text": "你签过名的消息和批准",
   "faq.sections[3].blocks[6].text": "签名也可能把公钥露出来，即使你从没发送过交易。签名像一枚压着你名字的章。拿到这枚章的人，可以算出公钥。[Ethereum 的账户指南](https://ethereum.org/developers/docs/accounts/) 说，别人可以拿着签名，从里面推导出公钥。这并不能让他们今天就把你的资金拿走。",
   "faq.sections[3].blocks[7].text": "在网络上，一个叫 [ecrecover](https://docs.soliditylang.org/en/latest/units-and-global-variables.html#mathematical-and-cryptographic-functions) 的工具，会用签名找回属于那把公钥的地址。",

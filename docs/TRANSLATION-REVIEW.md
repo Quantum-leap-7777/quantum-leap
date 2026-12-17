@@ -1,7 +1,7 @@
 # Translation review (machine drafts vs English)
 
 **Scope:** `es`, `zh` (Simplified), `hi`, `ar` (RTL), `pt` (Brazil), `fr`, `ja` against English in `src/i18n/messages/en.ts`.  
-**Do not merge to main. Do not deploy.** Every non-English locale is still **machine-drafted, pending native review** (`src/i18n/messages/<locale>.ts` header and `LOCALE_META.status`).
+Every non-English locale is still **machine-drafted, pending native review** (`src/i18n/messages/<locale>.ts` header and `LOCALE_META.status`). Do not deploy.
 
 **Method:** Key-parity dump of all 448 live strings; line-by-line review of the safety banner, welcome slides, five paths, results, read-aloud labels, and the no-voice note; spot-check of FAQ / About / Keep me safe. Wallet-UI terms were checked against what MetaMask, Trust Wallet, Binance, and Apple actually show in each language.
 
@@ -37,13 +37,33 @@ Calm rewrite: visible / known, not already unsafe or failed. No broken / disable
 | --- | --- | --- |
 | es | Visible no significa en peligro | Visible does not mean in danger |
 | zh | 能被看到，不等于不安全 | Being visible is not the same as being unsafe |
-| hi | चाबी दिखना ख़तरे का मतलब नहीं | Seeing the key does not mean danger |
-| ar | ظهور المفتاح لا يعني الخطر | The key showing does not mean danger |
+| hi | दिखाई देना ख़तरे में होना नहीं है | Being visible is not being in danger |
+| ar | الظهور لا يعني الخطر | Visibility does not mean danger |
 | pt | Visível não significa em perigo | Visible does not mean in danger |
 | fr | Visible ne veut pas dire en danger | Visible does not mean in danger |
 | ja | 見えていても危険ではありません | Even if it is visible, it is not dangerous |
 
-Wired through `checker.explainerExposedTitle`, `checker.reassurance`, `checker.resultBody.exposed-eoa`, intro slide 4, paths, FAQ, About, and curious notes.
+Hindi and Arabic no longer mention the key being seen or shown. Wired through `checker.explainerExposedTitle`, `checker.reassurance`, intro slide 4, paths, FAQ, About, and curious notes.
+
+### Safety pass (all 8 locales)
+
+A beginner-safety reread of banner, intro, checker, results, paths, FAQ, and legal lines. Looked for copy that could be read as “it is OK to share recovery words or a private key,” “your funds are broken or lost,” or “this site holds funds / asks for secrets.”
+
+**Changed**
+
+| Locale | Key | Before | After | Back-translation |
+| --- | --- | --- | --- | --- |
+| hi | slogan (14 keys) | चाबी दिखना ख़तरे का मतलब नहीं | दिखाई देना ख़तरे में होना नहीं है | Being visible is not being in danger |
+| ar | slogan (14 keys) | ظهور المفتاح لا يعني الخطر | الظهور لا يعني الخطر | Visibility does not mean danger |
+| zh | `faq.sections[3].blocks[4].text` | …用过的钱包都是这样。**没有坏。** | …用过的钱包都是这样。**没有危险。** | …That is normal for a used wallet. Nothing is in danger. |
+| en | `checker.resultBody.exposed-eoa` | Nothing is broken, and there is no rush. | Nothing is in danger, and there is no rush. | (English source) |
+| en | `mini.steps[0].body` | Seeing the key does not mean the wallet is broken. | Seeing the key does not mean the wallet is in danger. | (English source) |
+| en | `faq.sections[3].blocks[4].text` | Nothing is broken. | Nothing is in danger. | (English source) |
+| en | `faq.sections[3].blocks[10].text` | Nothing is broken, and there is no rush. | Nothing is in danger, and there is no rush. | (English source) |
+
+English slogan stays **Exposed does not mean broken** (source phrase). Body lines that a beginner could read as “the wallet/funds are broken” now say **in danger**, matching es/pt/fr.
+
+**Checked, no change:** never-share lines; banners and legal “we never ask / we never hold funds”; paste-a-**public**-address prompts; “That is okay” after a *public* key being visible (not recovery words). Native-review flags left on.
 
 ### Other should-fix items in this pass
 

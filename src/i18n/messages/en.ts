@@ -252,7 +252,7 @@ export const en = {
       fresh:
         "This address has not sent a transaction on Ethereum or Base. On those two networks, the key is still hidden. If you have used this wallet on another network, or signed a message or an approval with it, the key may already be visible. That is okay. Exposed does not mean broken.",
       "exposed-eoa":
-        "This address has already sent a transaction, so its public key is visible. That is normal for a wallet that has been used. Nothing is broken, and there is no rush.",
+        "This address has already sent a transaction, so its public key is visible. That is normal for a wallet that has been used. Nothing is in danger, and there is no rush.",
       contract:
         "This address holds a program (a contract). The quick check cannot see its owners. Having code does not by itself make the funds quantum-safe.",
     },
@@ -283,7 +283,7 @@ export const en = {
     steps: [
       {
         title: "How public keys work",
-        body: "Your address is like a mailbox number. Anyone can see it. The key that opens it stays hidden until the wallet is used in a way that shows the key. Sending on Ethereum or Base is one way. A signed message, or a send on another network, can show it too. Seeing the key does not mean the wallet is broken.",
+        body: "Your address is like a mailbox number. Anyone can see it. The key that opens it stays hidden until the wallet is used in a way that shows the key. Sending on Ethereum or Base is one way. A signed message, or a send on another network, can show it too. Seeing the key does not mean the wallet is in danger.",
       },
       {
         title: "A real upgrade vs. a scam",
@@ -550,7 +550,7 @@ en.faq = {
         p("If it says your key is not visible, this address has not sent a transaction on those two. The check does not look at every place this wallet may have been used. That is okay. **Exposed does not mean broken.** There is no rush."),
         p("Think of your address as a mailbox number. People can see the number. The key that opens the mailbox stays hidden until you use the wallet in a way that shows the key. Sending on Ethereum or Base is one way. It is not the only way."),
         h3("Other networks"),
-        p("The same wallet address often works on other networks too. Examples are Arbitrum, Optimism, Polygon, BNB Chain, and Avalanche. If you sent a transaction on one of those, the key is already visible. That is normal for a wallet you have used. Nothing is broken."),
+        p("The same wallet address often works on other networks too. Examples are Arbitrum, Optimism, Polygon, BNB Chain, and Avalanche. If you sent a transaction on one of those, the key is already visible. That is normal for a wallet you have used. Nothing is in danger."),
         h3("Messages and approvals you signed"),
         p("Signing can show the key too, even if you never sent a transaction. A signature is like a stamp with your name pressed into it. Anyone who has that stamp can work out the public key. [Ethereum’s account guide](https://ethereum.org/developers/docs/accounts/) says other people can take a signature and derive the public key from it. That does not let them take your funds today."),
         p("On the network, a tool named [ecrecover](https://docs.soliditylang.org/en/latest/units-and-global-variables.html#mathematical-and-cryptographic-functions) uses the signature to recover the address that belongs to that public key."),
@@ -560,7 +560,7 @@ en.faq = {
           "Approving a token with a signed “permit” ([EIP-2612](https://eips.ethereum.org/EIPS/eip-2612)). The permit uses the token’s own counter, not the “transactions sent” counter this check reads. Someone else can submit it. Your address can still look unused.",
           "A Permit2 signature. [Permit2](https://developers.uniswap.org/docs/protocols/permit2/overview) is a contract many apps use so you can approve spending with a signature. That signature can show the key, even before anyone uses it on a network.",
         ]),
-        good("You do not need to remember these names. If this wallet has signed something, or has been used on another network, the key may already be visible. That is okay. Nothing is broken, and there is no rush. This site will never ask for your seed phrase or private key. You do not need either one to learn this."),
+        good("You do not need to remember these names. If this wallet has signed something, or has been used on another network, the key may already be visible. That is okay. Nothing is in danger, and there is no rush. This site will never ask for your seed phrase or private key. You do not need either one to learn this."),
       ],
     },
     {
