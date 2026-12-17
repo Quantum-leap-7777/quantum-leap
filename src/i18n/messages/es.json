@@ -38,7 +38,7 @@
   "footer.sourceEthereum": "Fundación Ethereum",
   "footer.sourceSafe": "Safe",
   "footer.sourceNist": "NIST FIPS 203",
-  "footer.legal": "De código abierto bajo la [licencia MIT](https://origin.cursor.com/git/chad-karl/quantum-leap). Este sitio no es consejo financiero, legal ni de seguridad. Nunca te pediremos tu frase de recuperación (seed phrase) ni tu clave privada (private key), y nunca tenemos tu dinero.",
+  "footer.legal": "De código abierto bajo la [licencia MIT](/license/). Este sitio no es consejo financiero, legal ni de seguridad. Nunca te pediremos tu frase de recuperación (seed phrase) ni tu clave privada (private key), y nunca tenemos tu dinero.",
   "notFound.title": "Página no encontrada",
   "notFound.body": "Esa página no está aquí. Si alguien te envió un enlace y dijo que era urgente, trátalo como las estafas de la [guía de seguridad](/safety/).",
   "notFound.home": "Volver a la comprobación rápida",
@@ -260,7 +260,7 @@
   "about.sections[3].blocks[0].items[1]": "La página «Mantenme a salvo mientras tanto», una guía de seguridad y estas preguntas frecuentes.",
   "about.sections[3].blocks[0].items[2]": "Una guía paso a paso que puedes dejar y retomar.",
   "about.sections[4].title": "Aviso",
-  "about.sections[4].blocks[0].text": "Este sitio no es consejo financiero, legal ni de seguridad. Es de código abierto bajo la [licencia MIT](https://origin.cursor.com/git/chad-karl/quantum-leap/blob/main/LICENSE). Nunca te pediremos tu frase de recuperación (seed phrase) ni tu clave privada (private key), y nunca tenemos tu dinero.",
+  "about.sections[4].blocks[0].text": "Este sitio no es consejo financiero, legal ni de seguridad. Es de código abierto bajo la [licencia MIT](/license/). Nunca te pediremos tu frase de recuperación (seed phrase) ni tu clave privada (private key), y nunca tenemos tu dinero.",
   "keep.metaTitle": "Mantenme a salvo mientras tanto",
   "keep.metaDescription": "Hábitos tranquilos mientras esperas cuentas seguras ante computadoras cuánticas: direcciones de un solo envío, no reutilizar una clave, billeteras inteligentes, desplegar antes de enviar fondos y estafas.",
   "keep.title": "Mantenme a salvo mientras tanto",
@@ -519,5 +519,9 @@
   "scam.secretTitle": "Para. Eso parece una frase de recuperación o una clave privada.",
   "scam.title": "Revisar un enlace o un mensaje",
   "scam.warningsTitle": "Hay señales de aviso",
-  "paths.statusGuide": "Solo una guía por ahora"
+  "paths.statusGuide": "Solo una guía por ahora",
+  "license.metaTitle": "Licencia MIT",
+  "license.metaDescription": "La licencia MIT del código de este sitio. El texto legal está en inglés.",
+  "license.title": "Licencia MIT",
+  "license.lead": "Esta es la licencia del código de este sitio. El texto legal se queda en inglés, para que las palabras no cambien."
 }

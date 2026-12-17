@@ -135,49 +135,49 @@
     {
       "code": "es",
       "hrefLang": "es",
-      "name": "Espa\u00f1ol",
+      "name": "Español",
       "dir": "ltr",
       "path": "/es/"
     },
     {
       "code": "zh",
       "hrefLang": "zh-Hans",
-      "name": "\u4e2d\u6587\uff08\u7b80\u4f53\uff09",
+      "name": "中文（简体）",
       "dir": "ltr",
       "path": "/zh/"
     },
     {
       "code": "hi",
       "hrefLang": "hi",
-      "name": "\u0939\u093f\u0928\u094d\u0926\u0940",
+      "name": "हिन्दी",
       "dir": "ltr",
       "path": "/hi/"
     },
     {
       "code": "ar",
       "hrefLang": "ar",
-      "name": "\u0627\u0644\u0639\u0631\u0628\u064a\u0629",
+      "name": "العربية",
       "dir": "rtl",
       "path": "/ar/"
     },
     {
       "code": "pt",
       "hrefLang": "pt-BR",
-      "name": "Portugu\u00eas (Brasil)",
+      "name": "Português (Brasil)",
       "dir": "ltr",
       "path": "/pt/"
     },
     {
       "code": "fr",
       "hrefLang": "fr",
-      "name": "Fran\u00e7ais",
+      "name": "Français",
       "dir": "ltr",
       "path": "/fr/"
     },
     {
       "code": "ja",
       "hrefLang": "ja",
-      "name": "\u65e5\u672c\u8a9e",
+      "name": "日本語",
       "dir": "ltr",
       "path": "/ja/"
     }
@@ -753,6 +753,50 @@
         {
           "hrefLang": "ja",
           "href": "/ja/about/"
+        }
+      ]
+    },
+    {
+      "id": "license",
+      "path": "/license/",
+      "title": "MIT license",
+      "status": "live",
+      "hreflang": [
+        {
+          "hrefLang": "en",
+          "href": "/license/"
+        },
+        {
+          "hrefLang": "x-default",
+          "href": "/license/"
+        },
+        {
+          "hrefLang": "es",
+          "href": "/es/license/"
+        },
+        {
+          "hrefLang": "zh-Hans",
+          "href": "/zh/license/"
+        },
+        {
+          "hrefLang": "hi",
+          "href": "/hi/license/"
+        },
+        {
+          "hrefLang": "ar",
+          "href": "/ar/license/"
+        },
+        {
+          "hrefLang": "pt-BR",
+          "href": "/pt/license/"
+        },
+        {
+          "hrefLang": "fr",
+          "href": "/fr/license/"
+        },
+        {
+          "hrefLang": "ja",
+          "href": "/ja/license/"
         }
       ]
     }

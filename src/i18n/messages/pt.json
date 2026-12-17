@@ -38,7 +38,7 @@
   "footer.sourceEthereum": "Fundação Ethereum",
   "footer.sourceSafe": "Safe",
   "footer.sourceNist": "NIST FIPS 203",
-  "footer.legal": "Código aberto, sob a [licença MIT](https://origin.cursor.com/git/chad-karl/quantum-leap). Este site não é conselho financeiro, jurídico nem de segurança. Nunca vamos pedir sua frase de recuperação (seed phrase) nem sua chave privada (private key), e o seu dinheiro não fica com a gente.",
+  "footer.legal": "Código aberto, sob a [licença MIT](/license/). Este site não é conselho financeiro, jurídico nem de segurança. Nunca vamos pedir sua frase de recuperação (seed phrase) nem sua chave privada (private key), e o seu dinheiro não fica com a gente.",
   "notFound.title": "Página não encontrada",
   "notFound.body": "Essa página não está aqui. Se alguém te mandou um link e disse que era urgente, trate como os golpes do [guia de segurança](/safety/).",
   "notFound.home": "Voltar para a verificação rápida",
@@ -260,7 +260,7 @@
   "about.sections[3].blocks[0].items[1]": "A página Me proteja enquanto isso, o guia de segurança e estas perguntas frequentes.",
   "about.sections[3].blocks[0].items[2]": "Um passo a passo que você pode deixar e retomar.",
   "about.sections[4].title": "Aviso",
-  "about.sections[4].blocks[0].text": "Este site não é conselho financeiro, jurídico nem de segurança. É código aberto, sob a [licença MIT](https://origin.cursor.com/git/chad-karl/quantum-leap/blob/main/LICENSE). Nunca vamos pedir sua frase de recuperação (seed phrase) nem sua chave privada (private key), e o seu dinheiro não fica com a gente.",
+  "about.sections[4].blocks[0].text": "Este site não é conselho financeiro, jurídico nem de segurança. É código aberto, sob a [licença MIT](/license/). Nunca vamos pedir sua frase de recuperação (seed phrase) nem sua chave privada (private key), e o seu dinheiro não fica com a gente.",
   "keep.metaTitle": "Me proteja enquanto isso",
   "keep.metaDescription": "Hábitos calmos enquanto você espera contas à prova de computadores quânticos: endereços de um envio só, não repetir a mesma chave, carteiras inteligentes, publicar antes de colocar dinheiro, e golpes.",
   "keep.title": "Me proteja enquanto isso",
@@ -519,5 +519,9 @@
   "scam.secretTitle": "Pare. Isso parece uma frase de recuperação ou uma chave privada.",
   "scam.title": "Conferir um link ou uma mensagem",
   "scam.warningsTitle": "Sinais de alerta encontrados",
-  "paths.statusGuide": "Só um guia por enquanto"
+  "paths.statusGuide": "Só um guia por enquanto",
+  "license.metaTitle": "Licença MIT",
+  "license.metaDescription": "A licença MIT do código deste site. O texto jurídico está em inglês.",
+  "license.title": "Licença MIT",
+  "license.lead": "Esta é a licença do código deste site. O texto jurídico fica em inglês, para as palavras não mudarem."
 }

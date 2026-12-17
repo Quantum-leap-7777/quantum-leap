@@ -38,7 +38,7 @@
   "footer.sourceEthereum": "مؤسسة Ethereum",
   "footer.sourceSafe": "Safe",
   "footer.sourceNist": "NIST FIPS 203",
-  "footer.legal": "مفتوح المصدر وفق [رخصة MIT](https://origin.cursor.com/git/chad-karl/quantum-leap). هذا الموقع ليس نصيحة مالية ولا قانونية ولا أمنية. لن نطلب منك أبداً عبارة الاسترداد (seed phrase) أو المفتاح الخاص (private key). ولا نحتفظ بأموالك أبداً.",
+  "footer.legal": "مفتوح المصدر وفق [رخصة MIT](/license/). هذا الموقع ليس نصيحة مالية ولا قانونية ولا أمنية. لن نطلب منك أبداً عبارة الاسترداد (seed phrase) أو المفتاح الخاص (private key). ولا نحتفظ بأموالك أبداً.",
   "notFound.title": "الصفحة غير موجودة",
   "notFound.body": "هذه الصفحة ليست هنا. إذا أرسل لك أحد رابطاً وقال إن الأمر مستعجل، فتعامل معه مثل الاحتيال الموضح في [دليل الأمان](/safety/).",
   "notFound.home": "العودة إلى الفحص السريع",
@@ -260,7 +260,7 @@
   "about.sections[3].blocks[0].items[1]": "صفحة للإبقاء آمناً أثناء الانتظار، ودليل أمان، وهذه الأسئلة الشائعة.",
   "about.sections[3].blocks[0].items[2]": "شرح يمكنك أن تتركه وتعود إليه.",
   "about.sections[4].title": "تنويه",
-  "about.sections[4].blocks[0].text": "هذا الموقع ليس نصيحة مالية ولا قانونية ولا أمنية. وهو مفتوح المصدر وفق [رخصة MIT](https://origin.cursor.com/git/chad-karl/quantum-leap/blob/main/LICENSE). لن نطلب منك أبداً عبارة الاسترداد (seed phrase) أو المفتاح الخاص (private key). ولا نحتفظ بأموالك أبداً.",
+  "about.sections[4].blocks[0].text": "هذا الموقع ليس نصيحة مالية ولا قانونية ولا أمنية. وهو مفتوح المصدر وفق [رخصة MIT](/license/). لن نطلب منك أبداً عبارة الاسترداد (seed phrase) أو المفتاح الخاص (private key). ولا نحتفظ بأموالك أبداً.",
   "keep.metaTitle": "أبقِني آمناً أثناء الانتظار",
   "keep.metaDescription": "عادات هادئة بينما تنتظر حسابات آمنة من الحواسيب الكمومية. عنوان يُرسل مرة واحدة. عدم تكرار المفتاح. المحافظ الذكية. النشر قبل الإيداع. والاحتيال.",
   "keep.title": "أبقِني آمناً أثناء الانتظار",
@@ -519,5 +519,9 @@
   "scam.secretTitle": "توقف. هذا يشبه عبارة الاسترداد أو المفتاح الخاص.",
   "scam.title": "افحص رابطاً أو رسالة",
   "scam.warningsTitle": "وُجدت علامات تحذير",
-  "paths.statusGuide": "دليل فقط في الوقت الحالي"
+  "paths.statusGuide": "دليل فقط في الوقت الحالي",
+  "license.metaTitle": "رخصة MIT",
+  "license.metaDescription": "رخصة MIT لكود هذا الموقع. النص القانوني بالإنجليزية.",
+  "license.title": "رخصة MIT",
+  "license.lead": "هذه رخصة كود هذا الموقع. يبقى النص القانوني بالإنجليزية حتى لا يتغير المعنى."
 }

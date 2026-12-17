@@ -49,19 +49,37 @@ Do not put a date on these pages, and do not promise that a tool is coming. If a
 
 ## 5. Set the real site address
 
-`NEXT_PUBLIC_SITE_URL` still uses the placeholder `https://quantum-safe-switch.example`. Set it to the real address before you build for the public. No trailing slash. That address is written into `robots.txt`, `sitemap.xml`, and the page description for search tools. See the Configuration section in the [README](../README.md).
+As of this checklist, `NEXT_PUBLIC_SITE_URL` is still unset. A build without it uses the placeholder `https://quantum-safe-switch.example`. Set it to the real address before you build for the public. No trailing slash. That address is written into `robots.txt`, `sitemap.xml`, and the page description for search tools. Do not launch while the placeholder is still in those files. See the Configuration section in the [README](../README.md).
 
 ## 6. The alerts line does not promise a date
 
 Keep me safe meanwhile, and the last step of Walk me through it, say "We may add alerts later." There is no email box, and the unused email labels are not in the copy. Nothing is stored. Before launch, replace that line with a real signup that only asks for an email address, or leave the line and do not collect addresses. It must never ask for a wallet, a seed phrase, or a private key.
 
-## 7. Go live
+## 7. Set the security headers on the host
+
+`next.config.mjs` does not set headers. A static export cannot send them. Set them on the host, for every path.
+
+A ready-to-copy example is [docs/examples/_headers](examples/_headers). It is not part of the export. Do not move it into `public/` until you mean for the host to apply it. Cloudflare Pages and Netlify read a file named `_headers` at the site root.
+
+The example sets:
+
+- **Content-Security-Policy.** `connect-src` allows only this site and the two public services the quick check calls: `https://ethereum-rpc.publicnode.com` and `https://mainnet.base.org`. `frame-ancestors` is `'none'`, so no other site can put this page in a frame. `default-src`, `style-src`, `img-src`, and `font-src` are `'self'`. Fonts are files on this site. The built pages have no inline style tags and no style attributes, so `style-src` does not need `'unsafe-inline'`.
+- **`script-src` is `'self' 'unsafe-inline'`.** Next writes inline scripts into every HTML file: the language script, the welcome script, and a set of flight-data scripts. The flight scripts are different on every page and change whenever the page text changes. A hash for each script would have to be rebuilt for all 8 languages after every edit, and it would still miss the next build. A nonce does not work here either. The HTML is already built, and a static host cannot stamp a new nonce into both the header and every script tag. `'unsafe-inline'` is what lets the pages run.
+- **X-Content-Type-Options:** `nosniff`
+- **Referrer-Policy:** `no-referrer`. A link the visitor follows does not send this site's address. `strict-origin` would send the site name only. `no-referrer` sends nothing, which fits a site that does not need to be identified.
+- **Permissions-Policy:** camera, microphone, location, payment, and USB are off.
+- **X-Frame-Options:** `DENY`, for browsers that ignore `frame-ancestors`.
+
+If `NEXT_PUBLIC_ETH_RPC_URL` or `NEXT_PUBLIC_BASE_RPC_URL` points at a different host, change `connect-src` to that host before launch. The example matches the default hosts in `src/lib/rpcHosts.ts`.
+
+## 8. Go live
 
 This is the last step. Do it only after the steps above are done.
 
 - Run `npm test`, `npm run typecheck`, and `npm run build`.
 - Check the safety banner on a page in every language.
 - Open `/qa/` and confirm the Ask button is either a real forum link or still disabled with no `href`.
+- Confirm the host is sending the headers from the example, including the content security policy.
 - Deploy the static `out/` folder to the host.
 
 Do not deploy before this checklist is done.

@@ -38,7 +38,7 @@
   "footer.sourceEthereum": "Fondation Ethereum",
   "footer.sourceSafe": "Safe",
   "footer.sourceNist": "NIST FIPS 203",
-  "footer.legal": "Code ouvert, sous la [licence MIT](https://origin.cursor.com/git/chad-karl/quantum-leap). Ce site ne donne pas de conseil financier, juridique ou de sécurité. Nous ne vous demanderons jamais votre phrase secrète de récupération (seed phrase) ni votre clé privée (private key), et nous ne détenons jamais vos fonds.",
+  "footer.legal": "Code ouvert, sous la [licence MIT](/license/). Ce site ne donne pas de conseil financier, juridique ou de sécurité. Nous ne vous demanderons jamais votre phrase secrète de récupération (seed phrase) ni votre clé privée (private key), et nous ne détenons jamais vos fonds.",
   "notFound.title": "Page introuvable",
   "notFound.body": "Cette page n'est pas ici. Si l'on vous a envoyé un lien en disant que c'était urgent, traitez-le comme les arnaques du [guide de sécurité](/safety/).",
   "notFound.home": "Retour à la vérification rapide",
@@ -260,7 +260,7 @@
   "about.sections[3].blocks[0].items[1]": "Une page pour rester prudent, un guide de sécurité, et cette FAQ.",
   "about.sections[3].blocks[0].items[2]": "Une visite guidée, à quitter et à reprendre quand vous voulez.",
   "about.sections[4].title": "Avertissement",
-  "about.sections[4].blocks[0].text": "Ce site ne donne pas de conseil financier, juridique ou de sécurité. Son code est ouvert, sous la [licence MIT](https://origin.cursor.com/git/chad-karl/quantum-leap/blob/main/LICENSE). Nous ne vous demanderons jamais votre phrase secrète de récupération (seed phrase) ni votre clé privée (private key), et nous ne détenons jamais vos fonds.",
+  "about.sections[4].blocks[0].text": "Ce site ne donne pas de conseil financier, juridique ou de sécurité. Son code est ouvert, sous la [licence MIT](/license/). Nous ne vous demanderons jamais votre phrase secrète de récupération (seed phrase) ni votre clé privée (private key), et nous ne détenons jamais vos fonds.",
   "keep.metaTitle": "Rester prudent en attendant",
   "keep.metaDescription": "Des habitudes calmes, en attendant des comptes résistants aux ordinateurs quantiques. Adresses à un seul envoi, clés non réutilisées, portefeuilles intelligents, déployer avant d'envoyer des fonds, et les arnaques.",
   "keep.title": "Rester prudent en attendant",
@@ -519,5 +519,9 @@
   "scam.secretTitle": "Arrêtez. Cela ressemble à une phrase secrète de récupération ou à une clé privée.",
   "scam.title": "Vérifier un lien ou un message",
   "scam.warningsTitle": "Des signes d'alerte ont été trouvés",
-  "paths.statusGuide": "Guide seulement pour l'instant"
+  "paths.statusGuide": "Guide seulement pour l'instant",
+  "license.metaTitle": "Licence MIT",
+  "license.metaDescription": "La licence MIT du code de ce site. Le texte juridique est en anglais.",
+  "license.title": "Licence MIT",
+  "license.lead": "Voici la licence du code de ce site. Le texte juridique reste en anglais, pour que les mots ne changent pas."
 }

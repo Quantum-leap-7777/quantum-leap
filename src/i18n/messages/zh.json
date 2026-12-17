@@ -38,7 +38,7 @@
   "footer.sourceEthereum": "Ethereum 基金会",
   "footer.sourceSafe": "Safe",
   "footer.sourceNist": "NIST FIPS 203",
-  "footer.legal": "本站按 [MIT 许可证](https://origin.cursor.com/git/chad-karl/quantum-leap) 开源。这里不提供财务、法律或安全方面的建议。我们永远不会向你要助记词（seed phrase）或私钥（private key），也从不替你保管资金。",
+  "footer.legal": "本站按 [MIT 许可证](/license/) 开源。这里不提供财务、法律或安全方面的建议。我们永远不会向你要助记词（seed phrase）或私钥（private key），也从不替你保管资金。",
   "notFound.title": "找不到这个页面",
   "notFound.body": "这里没有这个页面。如果有人发来链接，还说事情很急，就把它当成 [安全指南](/safety/) 里说的那种骗局。",
   "notFound.home": "返回快速查看",
@@ -260,7 +260,7 @@
   "about.sections[3].blocks[0].items[1]": "有一页「等待期间让我安心」，一份安全指南，还有这份常见问题。",
   "about.sections[3].blocks[0].items[2]": "有一段一步步的说明。可以离开，也可以再回来。",
   "about.sections[4].title": "声明",
-  "about.sections[4].blocks[0].text": "本站不提供财务、法律或安全方面的建议。它按 [MIT 许可证](https://origin.cursor.com/git/chad-karl/quantum-leap/blob/main/LICENSE) 开源。我们永远不会向你要助记词（seed phrase）或私钥（private key），也从不替你保管资金。",
+  "about.sections[4].blocks[0].text": "本站不提供财务、法律或安全方面的建议。它按 [MIT 许可证](/license/) 开源。我们永远不会向你要助记词（seed phrase）或私钥（private key），也从不替你保管资金。",
   "keep.metaTitle": "等待期间让我安心",
   "keep.metaDescription": "等待能防住量子计算机的账户时，可以保持的平静习惯。包括只发送一次的地址、不把一把钥匙到处用、智能钱包、先部署再打入资金，以及怎么看出骗局。",
   "keep.title": "等待期间让我安心",
@@ -519,5 +519,9 @@
   "scam.secretTitle": "停一下。这看起来像助记词或私钥。",
   "scam.title": "检查链接或消息",
   "scam.warningsTitle": "发现了危险迹象",
-  "paths.statusGuide": "目前只是指南"
+  "paths.statusGuide": "目前只是指南",
+  "license.metaTitle": "MIT 许可证",
+  "license.metaDescription": "本站代码的 MIT 许可证。法律文本是英文。",
+  "license.title": "MIT 许可证",
+  "license.lead": "这是本站代码的许可证。法律文本保留英文，免得意思被改掉。"
 }

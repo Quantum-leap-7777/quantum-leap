@@ -38,7 +38,7 @@
   "footer.sourceEthereum": "Ethereum財団",
   "footer.sourceSafe": "Safe",
   "footer.sourceNist": "NIST FIPS 203",
-  "footer.legal": "[MITライセンス](https://origin.cursor.com/git/chad-karl/quantum-leap)で、コードを公開しています。このサイトは、お金のこと、法律のこと、安全のことの専門の答えではありません。シードフレーズ（seed phrase）や秘密鍵（private key）の入力を求めることはありません。あなたのお金を預かることもありません。",
+  "footer.legal": "[MITライセンス](/license/)で、コードを公開しています。このサイトは、お金のこと、法律のこと、安全のことの専門の答えではありません。シードフレーズ（seed phrase）や秘密鍵（private key）の入力を求めることはありません。あなたのお金を預かることもありません。",
   "notFound.title": "ページが見つかりません",
   "notFound.body": "そのページは、ここにありません。人からリンクが来て、急いでと言われたら、[安全ガイド](/safety/)にある詐欺の話と同じように、気をつけてください。",
   "notFound.home": "かんたん確認へ戻る",
@@ -260,7 +260,7 @@
   "about.sections[3].blocks[0].items[1]": "待つあいだの安心のページ、安全ガイド、このよくある質問です。",
   "about.sections[3].blocks[0].items[2]": "離れても戻れる、順番の案内です。",
   "about.sections[4].title": "おことわり",
-  "about.sections[4].blocks[0].text": "このサイトは、お金のこと、法律のこと、安全のことの専門の答えではありません。[MITライセンス](https://origin.cursor.com/git/chad-karl/quantum-leap/blob/main/LICENSE)で、コードを公開しています。シードフレーズ（seed phrase）や秘密鍵（private key）の入力を求めることはありません。あなたのお金を預かることもありません。",
+  "about.sections[4].blocks[0].text": "このサイトは、お金のこと、法律のこと、安全のことの専門の答えではありません。[MITライセンス](/license/)で、コードを公開しています。シードフレーズ（seed phrase）や秘密鍵（private key）の入力を求めることはありません。あなたのお金を預かることもありません。",
   "keep.metaTitle": "待つあいだの安心",
   "keep.metaDescription": "量子に強いアカウントを待つあいだの、落ち着いた習慣です。1回だけ送るアドレス、鍵を使い回さないこと、スマートウォレット、お金を送る前に置くこと、詐欺についてです。",
   "keep.title": "待つあいだの安心",
@@ -519,5 +519,9 @@
   "scam.secretTitle": "止まってください。シードフレーズか秘密鍵に見えます。",
   "scam.title": "リンクやメッセージを確かめる",
   "scam.warningsTitle": "注意のサインが見つかりました",
-  "paths.statusGuide": "今はガイドだけ"
+  "paths.statusGuide": "今はガイドだけ",
+  "license.metaTitle": "MITライセンス",
+  "license.metaDescription": "このサイトのコードのMITライセンスです。法的な文章は英語です。",
+  "license.title": "MITライセンス",
+  "license.lead": "これは、このサイトのコードのライセンスです。法的な文章は英語のままです。意味がずれないようにするためです。"
 }

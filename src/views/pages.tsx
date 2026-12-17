@@ -99,6 +99,23 @@ export function AboutPage({ locale }: { locale: Locale }) {
   return <ArticleView article={getMessages(locale).about} locale={locale} />;
 }
 
+export function LicensePage({
+  locale,
+  text,
+}: {
+  locale: Locale;
+  text: string;
+}) {
+  const copy = getMessages(locale).license;
+  return (
+    <article className="page">
+      <h1>{copy.title}</h1>
+      <p className="lead">{copy.lead}</p>
+      <pre className="license-text">{text}</pre>
+    </article>
+  );
+}
+
 export function KeepPage({ locale }: { locale: Locale }) {
   const messages = getMessages(locale);
   return (

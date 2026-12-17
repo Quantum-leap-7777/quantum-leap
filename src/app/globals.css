@@ -964,6 +964,17 @@ code {
   color: var(--muted);
 }
 
+.license-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1rem;
+}
+
 .content-section {
   margin: 2rem 0;
 }

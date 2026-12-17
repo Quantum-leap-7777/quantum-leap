@@ -136,7 +136,14 @@ export const en = {
     sourceNist: "NIST FIPS 203",
     sourceCode: "Source code",
     legal:
-      "Open source under the [MIT license](https://origin.cursor.com/git/chad-karl/quantum-leap). This site is not financial, legal, or security advice. We will never ask for your seed phrase or private key, and we never hold your funds.",
+      "Open source under the [MIT license](/license/). This site is not financial, legal, or security advice. We will never ask for your seed phrase or private key, and we never hold your funds.",
+  },
+  license: {
+    metaTitle: "MIT license",
+    metaDescription:
+      "The MIT license for this site's code. The legal text is in English.",
+    title: "MIT license",
+    lead: "This is the license for the code of this site. The legal text stays in English, so the words do not change.",
   },
   qa: {
     metaTitle: "Questions & answers",
@@ -742,7 +749,7 @@ en.about = {
     {
       title: "Disclaimer",
       blocks: [
-        p("This site is not financial, legal, or security advice. It is open source under the [MIT license](https://origin.cursor.com/git/chad-karl/quantum-leap/blob/main/LICENSE). We will never ask for your seed phrase or private key, and we never hold your funds."),
+        p("This site is not financial, legal, or security advice. It is open source under the [MIT license](/license/). We will never ask for your seed phrase or private key, and we never hold your funds."),
       ],
     },
   ],

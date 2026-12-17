@@ -1,0 +1,26 @@
+# Example host headers for a static deploy of Quantum-Safe Switch.
+# Copy this file to the place your host reads (Cloudflare Pages and Netlify
+# use a file named _headers at the site root). Do not put it in public/.
+# Next copies public/ into the export, and some hosts would then apply it
+# before you have checked it. next.config.mjs sets no headers: a static
+# export cannot send them.
+#
+# script-src includes 'unsafe-inline' because Next writes many inline
+# scripts into each HTML file (the language boot script, the welcome boot
+# script, and the per-page flight data). Those flight scripts change on
+# every build and on every page, so a list of hashes would go stale on the
+# next edit. A static host also cannot add a fresh nonce to both the header
+# and the already-built HTML. See docs/LAUNCH-CHECKLIST.md.
+#
+# connect-src allows only this site and the two public services the quick
+# check calls. If NEXT_PUBLIC_ETH_RPC_URL or NEXT_PUBLIC_BASE_RPC_URL points
+# at a different host, change connect-src to match before launch.
+# style-src is 'self' because the built pages have no inline style tags
+# and no style attributes. Fonts are files on this site.
+
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://ethereum-rpc.publicnode.com https://mainnet.base.org; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  X-Frame-Options: DENY
