@@ -207,14 +207,14 @@ export const en = {
       {
         title: "I typed or shared my recovery words or private key",
         steps: [
-          "Stop typing. Close the page, chat, or app where you entered them.",
-          "Do not type those words anywhere else, including this site.",
-          "On a phone or computer you trust, open the wallet app you already use. Create a new wallet. Write the new recovery words on paper, and keep that paper offline.",
-          "Send what is left from the old wallet to the new wallet's address. Do this yourself. Do not let someone do it for you on a call.",
+          "Anyone who has your recovery words (your seed phrase) or your private key can move the funds right away. Move what is left to a new wallet, with new words, before you do anything else.",
+          "Stop typing. Close the page, chat, or app where you entered them. Do not type those words anywhere else, including this site.",
+          "On a phone or computer you trust, open the wallet app you already use. Create a new wallet. Write the new words on paper, and keep that paper offline.",
+          "Send what is left from the old wallet to the new wallet's address. Do it now, yourself. Do not let someone do it for you on a call.",
           "Treat the old wallet as unsafe. Do not use it again.",
         ],
         close:
-          "You can still move what is left. This site will never ask you for the old words, or the new ones.",
+          "You can still move what is left if you get there first. This site will never ask you for the old words, or the new ones.",
       },
       {
         title: "Someone is asking for my recovery words, key, or to verify or sync my wallet",
@@ -242,12 +242,13 @@ export const en = {
         title: "I lost my phone or computer",
         steps: [
           "If you still have your recovery words, the money is not stuck in the lost device. Those words restore the wallet on a new device.",
-          "Get a phone or computer you trust. Install the wallet app from the store you already use, not from a link in a message.",
-          "Restore the wallet with your recovery words, and only inside that app. Never type the words into a website.",
-          "If the lost device may be in someone else's hands, and the wallet was not locked, move the funds to a new wallet after you restore it.",
+          "Some wallets have no 12 or 24 words. A passkey wallet, such as Coinbase Smart Wallet, is one kind. Getting it back depends on the passkey saved with your Apple or Google account, or on a recovery method you already set up in that wallet. If the passkey lived only on the lost device, and you set up no other way back, this page cannot create one.",
+          "On another phone or computer you trust, sign in to that Apple or Google account. Then open the wallet and follow its own steps for a lost device. This site cannot sign you in, and it never asks for the passkey.",
+          "If this wallet used recovery words, install the app from the store you already use, not from a link in a message. Restore it only inside that app. Never type the words into a website.",
+          "If the lost device may be in someone else's hands, and the wallet was not locked, move the funds to a new wallet after you are back in.",
         ],
         close:
-          "A lost device is a problem. It is not the same as lost money, as long as the recovery words are still only yours.",
+          "A lost device is a problem. It is not the same as lost money, when the recovery words are still only yours, or when the passkey is still in your Apple or Google account.",
       },
       {
         title: "I signed something, or connected to a site I am unsure about",

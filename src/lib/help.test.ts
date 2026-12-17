@@ -83,19 +83,56 @@ describe("what to do if", () => {
     expect(english).toContain("Never type the words into a website");
     expect(english).toContain("Do not pay anyone who says they can get it back");
     expect(english).not.toMatch(/revoke\.cash|etherscan\.io|metamask/i);
+    expect(english.toLowerCase()).not.toContain("type your passkey");
+    expect(english.toLowerCase()).not.toContain("paste your seed");
     const home = readFileSync(new URL("../views/pages.tsx", import.meta.url), "utf8");
     expect(home).toContain('pathForLocale("/help/"');
     expect(home).toContain("m.home.helpLink");
   });
 
+  it("says shared words can move funds right away, before anything else", () => {
+    const section = getMessages("en").help.sections[0];
+    expect(section.steps[0]).toBe(
+      "Anyone who has your recovery words (your seed phrase) or your private key can move the funds right away. Move what is left to a new wallet, with new words, before you do anything else.",
+    );
+    expect(section.steps[1]).toContain("including this site");
+    expect(section.steps[3]).toContain("Do it now, yourself");
+    expect(section.close).toContain("never ask you for the old words");
+  });
+
+  it("covers a lost passkey wallet that has no 12 words", () => {
+    const section = getMessages("en").help.sections[3];
+    const blob = [...section.steps, section.close].join("\n");
+    expect(blob).toContain("Coinbase Smart Wallet");
+    expect(blob).toContain("no 12 or 24 words");
+    expect(blob).toContain("Apple or Google account");
+    expect(blob).toContain("follow its own steps");
+    expect(blob).toContain("never asks for the passkey");
+    expect(blob).toContain("Never type the words into a website");
+    expect(blob).toContain("this page cannot create one");
+    expect(section.close).toContain("passkey is still in your Apple or Google account");
+  });
+
   it("uses each locale's wallet words for recovery words and the private key", () => {
     for (const locale of LOCALES) {
       if (locale === "en") continue;
+      const help = getMessages(locale).help;
       const blob = helpBlob(locale);
       expect(blob, locale).toContain(RECOVERY[locale]);
       expect(blob, locale).toContain(PRIVATE_KEY[locale]);
       expect(blob, locale).toContain("seed phrase");
       expect(blob, locale).toContain("private key");
+      const shared = [...help.sections[0].steps, help.sections[0].close].join("\n");
+      expect(shared, locale).toContain(RECOVERY[locale]);
+      expect(shared, locale).toContain(PRIVATE_KEY[locale]);
+      const lost = [...help.sections[3].steps, help.sections[3].close].join("\n");
+      expect(lost, locale).toContain("Coinbase Smart Wallet");
+      expect(lost, locale).toContain("passkey");
+      expect(lost, locale).toContain("Apple");
+      expect(lost, locale).toContain("Google");
+      const header = readFileSync(new URL(`../i18n/messages/${locale}.ts`, import.meta.url), "utf8");
+      expect(header, locale).toContain("MACHINE-DRAFTED TRANSLATION");
+      expect(header, locale).toContain("Needs review by a native speaker");
     }
   });
 });
