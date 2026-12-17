@@ -157,6 +157,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://quantum-safe-switch.example/about/" />
   </url>
   <url>
+    <loc>https://quantum-safe-switch.example/working-group/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quantum-safe-switch.example/working-group/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://quantum-safe-switch.example/es/working-group/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://quantum-safe-switch.example/zh/working-group/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://quantum-safe-switch.example/hi/working-group/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://quantum-safe-switch.example/ar/working-group/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://quantum-safe-switch.example/pt/working-group/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://quantum-safe-switch.example/fr/working-group/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://quantum-safe-switch.example/ja/working-group/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quantum-safe-switch.example/working-group/" />
+  </url>
+  <url>
     <loc>https://quantum-safe-switch.example/license/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://quantum-safe-switch.example/license/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://quantum-safe-switch.example/es/license/" />

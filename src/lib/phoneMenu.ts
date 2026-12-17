@@ -10,6 +10,7 @@ export const PHONE_NAV = [
   { id: "faq", path: "/faq/", home: false },
   { id: "qa", path: "/qa/", home: false },
   { id: "about", path: "/about/", home: false },
+  { id: "working", path: "/working-group/", home: false },
 ] as const;
 
 export type PhoneNavId = (typeof PHONE_NAV)[number]["id"];

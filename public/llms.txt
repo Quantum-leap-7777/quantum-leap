@@ -28,6 +28,7 @@ Quantum-Safe Switch never asks for a seed phrase or private key, and it never ho
 - [FAQ](/faq/): a key may already be visible on another network or from a signature; passkey smart wallets are still elliptic-curve accounts; deploy a multisig before funding it; what hardware wallets do and do not protect.
 - [Questions & answers](/qa/): community page. Not open yet. The Ask control is a disabled button with no href. House rules stay on the page: be kind, helpers never message first or ask for a seed phrase, never share recovery words, help only in public, do not click stranger links, exposed does not mean broken, report anything that feels off.
 - [About](/about/): free, open source (MIT), nonprofit, official sources, disclaimer.
+- [Who's working on this](/working-group/): the 33 founding members of the Base Post-Quantum Working Group, each linked to that project's own site. A name on the list is not an endorsement. No project will direct-message you or ask for a seed phrase or private key for a migration. Read-only.
 - [MIT license](/license/): the license text for this site's code. The legal words stay in English. The link does not open a login page.
 
 ## Query interface

@@ -757,6 +757,50 @@
       ]
     },
     {
+      "id": "working-group",
+      "path": "/working-group/",
+      "title": "Who's working on this",
+      "status": "live",
+      "hreflang": [
+        {
+          "hrefLang": "en",
+          "href": "/working-group/"
+        },
+        {
+          "hrefLang": "x-default",
+          "href": "/working-group/"
+        },
+        {
+          "hrefLang": "es",
+          "href": "/es/working-group/"
+        },
+        {
+          "hrefLang": "zh-Hans",
+          "href": "/zh/working-group/"
+        },
+        {
+          "hrefLang": "hi",
+          "href": "/hi/working-group/"
+        },
+        {
+          "hrefLang": "ar",
+          "href": "/ar/working-group/"
+        },
+        {
+          "hrefLang": "pt-BR",
+          "href": "/pt/working-group/"
+        },
+        {
+          "hrefLang": "fr",
+          "href": "/fr/working-group/"
+        },
+        {
+          "hrefLang": "ja",
+          "href": "/ja/working-group/"
+        }
+      ]
+    },
+    {
       "id": "license",
       "path": "/license/",
       "title": "MIT license",

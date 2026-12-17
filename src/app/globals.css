@@ -974,6 +974,35 @@ code {
   color: var(--muted);
 }
 
+.member-list {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.member-list a,
+.member-list .member-plain {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding-block: 0.65rem;
+  padding-inline: 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.member-list a:hover {
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+}
+
 .license-text {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -2202,6 +2231,7 @@ html.intro-open .welcome-intro:not(.is-ready):not(:has(.welcome-slide:target)) .
   .phone-menu-panel nav,
   .lang-menu [role="listbox"],
   .site-footer ul,
+  .member-list,
   .walk-progress ol,
   .help-jumps ul,
   .scam-check {
@@ -2217,6 +2247,7 @@ html.intro-open .welcome-intro:not(.is-ready):not(:has(.welcome-slide:target)) .
   .machine-json summary,
   .walk-step-jump,
   .site-footer ul a,
+  .member-list a,
   .skip-link,
   .welcome-skip,
   .welcome-back,

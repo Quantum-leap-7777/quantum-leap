@@ -64,6 +64,7 @@ export const en = {
     faq: "FAQ",
     qa: "Questions & answers",
     about: "About",
+    working: "Who's working on this",
     more: "More",
     menu: "Menu",
   },
@@ -144,6 +145,17 @@ export const en = {
       "The MIT license for this site's code. The legal text is in English.",
     title: "MIT license",
     lead: "This is the license for the code of this site. The legal text stays in English, so the words do not change.",
+  },
+  working: {
+    metaTitle: "Who's working on this",
+    metaDescription:
+      "The 33 founding members of the Base Post-Quantum Working Group. A name on this list is not an endorsement.",
+    title: "Who's working on this",
+    lead: "On 17 December 2026, Base introduced a Post-Quantum Working Group of 33 founding members, working to bring post-quantum accounts to the Base ecosystem.",
+    announcement: "Read Base's announcement",
+    safety:
+      'Being listed here is not an endorsement. No project in this group will ever send you a direct message (a DM), or ask for your recovery words (seed phrase) or private key, for a "migration."',
+    listLabel: "Founding members",
   },
   qa: {
     metaTitle: "Questions & answers",
