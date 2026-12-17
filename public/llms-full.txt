@@ -117,6 +117,12 @@ Stable hooks for a browser-driving agent: `data-agent-role` values `address-inpu
 
 Base and Safe dates are targets, not commitments. Confirm anything important on base.org and safe.global.
 
+## What to do if something already went wrong
+
+Full page: `/help/`, in every locale. This is for a person who may be panicking now. It is not about the quantum migration, which is still not urgent. Six collapsed sections, native `details`/`summary`, so they work with no JavaScript. Anchors: `#recovery-words`, `#someone-asking`, `#scammed`, `#lost-device`, `#signed`, `#wrong-address`.
+
+If recovery words or a private key were typed or shared, the first step is to move funds to a new wallet from a device the person trusts, and to treat the old wallet as unsafe. If someone asks for those words, or to verify or sync a wallet, stop: nobody legitimate asks, and real support does not message first. A payment cannot be reversed. Do not pay a recovery service. United States reports go to https://reportfraud.ftc.gov/ and https://www.ic3.gov/. Elsewhere, local police. A lost device can be restored from recovery words. An unsure signature may be an approval; cancel it from Ethereum's own guide at https://ethereum.org/guides/how-to-revoke-token-access/, opened by the reader, not from a link in a message. A wrong address or network usually cannot be undone. The page never asks for a seed phrase or a private key, and it never holds funds. Read aloud speaks the lead and each situation title. An open section's steps are spoken too.
+
 ## Questions and answers
 
 Full page: `/qa/`, also at `/en/qa/`, `/es/qa/`, `/zh/qa/`, `/hi/qa/`, `/ar/qa/`, `/pt/qa/`, `/fr/qa/`, and `/ja/qa/`. The community forum is not open. "Ask the community" is a disabled button with `aria-disabled="true"` and no href. Until then, the page points to `/faq/` and `/paths/walk-me-through/`. House rules: be kind; real helpers never message first and never ask for recovery words, a seed phrase, or a private key; never share recovery words; help only in public posts; do not click links from strangers or connect a wallet or send money; exposed does not mean broken; report anything that feels off. Real helpers will have a visible badge and a public listing on this site, and they only reply in public.

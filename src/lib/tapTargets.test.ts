@@ -20,6 +20,8 @@ describe("phone tap targets", () => {
       ".site-footer ul a",
       ".skip-link",
       ".welcome-skip",
+      ".help-jumps a",
+      ".hero p > a:only-child",
       ".read-aloud-play",
     ]) {
       expect(phone, selector).toContain(selector);
@@ -37,6 +39,7 @@ describe("phone tap targets", () => {
       ".lang-menu [role=\"listbox\"]",
       ".site-footer ul",
       ".walk-progress ol",
+      ".help-jumps ul",
     ]) {
       expect(phone, group).toContain(group);
     }

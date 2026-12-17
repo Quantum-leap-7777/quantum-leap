@@ -3,6 +3,7 @@ import { isHomePath, pathForLocale, type Locale } from "../i18n/locales";
 /** Phone nav, in the same order as the footer links. */
 export const PHONE_NAV = [
   { id: "check", path: "/", home: true },
+  { id: "help", path: "/help/", home: false },
   { id: "paths", path: "/paths/", home: false },
   { id: "safety", path: "/safety/", home: false },
   { id: "faq", path: "/faq/", home: false },

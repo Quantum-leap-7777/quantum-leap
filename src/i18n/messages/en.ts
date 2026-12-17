@@ -59,6 +59,7 @@ export const en = {
     check: "Quick check",
     paths: "Choose your path",
     safety: "Safety guide",
+    help: "Get help",
     faq: "FAQ",
     qa: "Questions & answers",
     about: "About",
@@ -183,12 +184,92 @@ export const en = {
     looksBody:
       "Only Ethereum and Base. If this address has sent a transaction there, the public key is already visible. A signature, or a send on another network, can show the key too. That is okay. **Exposed does not mean broken.** There is no rush.",
     elsewhere: "Could my key be visible somewhere else?",
+    helpLink: "Something went wrong? Get help",
     pathsTitle: "Choose a path",
     pathsLead:
       "All five are ready to read. None of them moves money. You can change your mind.",
     scamTitle: "If someone is rushing you",
     scamBody:
       "A real upgrade does not need your seed phrase, and it does not happen in a chat window. Read the [safety guide](/safety/) before you click a link someone sent you.",
+  },
+  help: {
+    metaTitle: "What to do if…",
+    metaDescription:
+      "Calm, short steps if you shared your recovery words, someone is asking for them, you sent money to a scammer, you lost a device, you signed something, or you sent crypto to the wrong place.",
+    title: "What to do if…",
+    lead: "Take one breath. You are in the right place. Open only the line that matches what happened. This page never asks for your recovery words or your private key, and it cannot move money.",
+    jumpLabel: "What happened",
+    closing:
+      "Whatever happened, you can go one step at a time. This site will never ask for your recovery words (your seed phrase) or your private key.",
+    sections: [
+      {
+        title: "I typed or shared my recovery words or private key",
+        steps: [
+          "Stop typing. Close the page, chat, or app where you entered them.",
+          "Do not type those words anywhere else, including this site.",
+          "On a phone or computer you trust, open the wallet app you already use. Create a new wallet. Write the new recovery words on paper, and keep that paper offline.",
+          "Send what is left from the old wallet to the new wallet's address. Do this yourself. Do not let someone do it for you on a call.",
+          "Treat the old wallet as unsafe. Do not use it again.",
+        ],
+        close:
+          "You can still move what is left. This site will never ask you for the old words, or the new ones.",
+      },
+      {
+        title: "Someone is asking for my recovery words, key, or to verify or sync my wallet",
+        steps: [
+          "Stop. Do not reply, and do not open their link.",
+          "Nobody real ever needs your recovery words (your seed phrase) or your private key. Not support. Not a friend who works in crypto. Not this site.",
+          "Real support does not message you first. If you want the company, open its app or site the way you usually do, from a bookmark, or by typing the address.",
+          "Delete the message.",
+        ],
+        close: "You do not owe them a reply. Waiting is safe. Rushing is the trick.",
+      },
+      {
+        title: "I think I was scammed, or I sent money to a scammer",
+        steps: [
+          "Stop sending money. A payment on a blockchain cannot be undone.",
+          "Do not pay anyone who says they can get it back. That is a second scam. Real agencies do not charge you to file a report.",
+          "Keep what you have: the address you paid, the date, the amount, and screenshots of the chat.",
+          "If you are in the United States, report it to the FTC at [reportfraud.ftc.gov](https://reportfraud.ftc.gov/) and to the FBI's IC3 at [ic3.gov](https://www.ic3.gov/). Type those addresses yourself.",
+          "Outside the United States, tell your local police, and keep the same records.",
+        ],
+        close:
+          "The money may not come back. Writing it down and reporting it was still the useful thing. Being lied to is not your fault.",
+      },
+      {
+        title: "I lost my phone or computer",
+        steps: [
+          "If you still have your recovery words, the money is not stuck in the lost device. Those words restore the wallet on a new device.",
+          "Get a phone or computer you trust. Install the wallet app from the store you already use, not from a link in a message.",
+          "Restore the wallet with your recovery words, and only inside that app. Never type the words into a website.",
+          "If the lost device may be in someone else's hands, and the wallet was not locked, move the funds to a new wallet after you restore it.",
+        ],
+        close:
+          "A lost device is a problem. It is not the same as lost money, as long as the recovery words are still only yours.",
+      },
+      {
+        title: "I signed something, or connected to a site I am unsure about",
+        steps: [
+          "Close that site. Do not sign anything else it asks for.",
+          "Connecting a wallet shows the site your address. It does not hand over your recovery words. Signing can do more. It can let that site spend a token later, without asking again. That permission is called an approval.",
+          "Cancel approvals you do not recognize. Ethereum's own guide shows how, and it names the tools. Open it yourself: [Ethereum's guide to canceling access](https://ethereum.org/guides/how-to-revoke-token-access/). Do not open a cancel link from a chat or an email.",
+          "If you are still unsure, move the funds to a new wallet from a device you trust.",
+        ],
+        close:
+          "An approval can be canceled. Recovery words that were shared cannot be taken back. If you did not share those words, you can still limit this.",
+      },
+      {
+        title: "I sent crypto to the wrong address or the wrong network",
+        steps: [
+          "Check the address and the network once more, slowly. A payment that has already gone through cannot be pulled back.",
+          "If you sent it to an exchange, or to a company's account, contact that company through its official site. They may be able to help. A stranger in a chat cannot.",
+          "If you sent it to a person's address, only that person can send it back. Be careful of anyone else who offers to.",
+          "If you sent it on the wrong network, the same address may still hold it there. Ask the wallet or the exchange, on their real site, whether they can see it.",
+        ],
+        close:
+          "This is a painful mistake, and it happens to careful people. There is no rush to open a recovery link. Read this, then use a site you already trust.",
+      },
+    ],
   },
   checker: {
     title: "Quick check",

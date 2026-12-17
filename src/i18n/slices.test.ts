@@ -20,6 +20,7 @@ describe("each page carries only the strings it renders", () => {
     expect(payload).not.toContain("They help you read. They never need your secrets.");
     expect(payload).not.toContain("It does not name one product as the answer.");
     expect(payload).not.toContain("Seven short steps.");
+    expect(payload).not.toContain("Do not pay anyone who says they can get it back.");
   });
 
   it("gives the shell the safety promise and not the checker article", () => {

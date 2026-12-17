@@ -13,6 +13,7 @@ describe("phone menu", () => {
   it("lists every current destination, in footer order", () => {
     expect(phoneNavLinks("en").map((item) => item.href)).toEqual([
       "/",
+      "/help/",
       "/paths/",
       "/safety/",
       "/faq/",
@@ -21,6 +22,7 @@ describe("phone menu", () => {
     ]);
     expect(phoneNavLinks("es").map((item) => item.href)).toEqual([
       "/es/",
+      "/es/help/",
       "/es/paths/",
       "/es/safety/",
       "/es/faq/",
@@ -29,6 +31,7 @@ describe("phone menu", () => {
     ]);
     expect(PHONE_NAV.map((item) => item.id)).toEqual([
       "check",
+      "help",
       "paths",
       "safety",
       "faq",

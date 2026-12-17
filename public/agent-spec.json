@@ -536,6 +536,50 @@
       ]
     },
     {
+      "id": "help",
+      "path": "/help/",
+      "title": "What to do if…",
+      "status": "live",
+      "hreflang": [
+        {
+          "hrefLang": "en",
+          "href": "/help/"
+        },
+        {
+          "hrefLang": "x-default",
+          "href": "/help/"
+        },
+        {
+          "hrefLang": "es",
+          "href": "/es/help/"
+        },
+        {
+          "hrefLang": "zh-Hans",
+          "href": "/zh/help/"
+        },
+        {
+          "hrefLang": "hi",
+          "href": "/hi/help/"
+        },
+        {
+          "hrefLang": "ar",
+          "href": "/ar/help/"
+        },
+        {
+          "hrefLang": "pt-BR",
+          "href": "/pt/help/"
+        },
+        {
+          "hrefLang": "fr",
+          "href": "/fr/help/"
+        },
+        {
+          "hrefLang": "ja",
+          "href": "/ja/help/"
+        }
+      ]
+    },
+    {
       "id": "faq",
       "path": "/faq/",
       "title": "FAQ",

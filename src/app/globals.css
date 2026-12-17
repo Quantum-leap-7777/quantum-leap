@@ -1429,6 +1429,77 @@ code {
   margin: 0.3rem 0;
 }
 
+.help-jumps {
+  margin: 0 0 1.25rem;
+}
+
+.help-jump-label {
+  margin: 0 0 0.45rem;
+  font-weight: 700;
+  color: var(--accent-dark);
+}
+
+.help-jumps ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.help-jumps a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.help-jumps a:hover {
+  background: var(--card);
+}
+
+.help-item,
+.help-item summary {
+  scroll-margin-top: 5.5rem;
+}
+
+.help-item {
+  font-size: 1rem;
+}
+
+.help-steps {
+  margin: 0.2rem 0 0.8rem;
+  padding-inline-start: 1.35rem;
+}
+
+.help-steps li {
+  margin: 0.55rem 0;
+}
+
+.help-reassurance {
+  margin: 0.2rem 0 0.15rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radius);
+  background: var(--ok-bg);
+  color: var(--ok-ink);
+}
+
+.help-closing {
+  margin-top: 1.25rem;
+}
+
+.help-item:target {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
 .machine-json {
   margin-top: 1.25rem;
   border: 1px solid var(--line);
@@ -1643,7 +1714,9 @@ code {
 
   h2[id],
   h3[id],
-  .is-being-read {
+  .is-being-read,
+  .help-item,
+  .help-item summary {
     scroll-margin-top: 4.75rem;
   }
 
@@ -1745,7 +1818,7 @@ code {
   z-index: 40;
   inset-inline: 0;
   top: 100%;
-  max-height: min(70dvh, 26rem);
+  max-height: min(70dvh, 30rem);
   overflow: auto;
   padding: 0.4rem;
   background: var(--surface);
@@ -2005,7 +2078,8 @@ html.intro-open .welcome-intro:not(.is-ready):not(:has(.welcome-slide:target)) .
   .phone-menu-panel nav,
   .lang-menu [role="listbox"],
   .site-footer ul,
-  .walk-progress ol {
+  .walk-progress ol,
+  .help-jumps ul {
     gap: 0.5rem;
   }
 
@@ -2024,6 +2098,8 @@ html.intro-open .welcome-intro:not(.is-ready):not(:has(.welcome-slide:target)) .
   .read-aloud-play,
   .read-aloud-stop,
   .read-aloud-speed,
+  .help-jumps a,
+  .hero p > a:only-child,
   .section p > a:only-child,
   .page p > a:only-child,
   .callout p > a:only-child,
@@ -2056,6 +2132,7 @@ html.intro-open .welcome-intro:not(.is-ready):not(:has(.welcome-slide:target)) .
     margin: 0;
   }
 
+  .hero p > a:only-child,
   .section p > a:only-child,
   .page p > a:only-child,
   .callout p > a:only-child,

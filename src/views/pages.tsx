@@ -20,6 +20,9 @@ export function HomePage({ locale }: { locale: Locale }) {
         <p className="eyebrow">{m.home.eyebrow}</p>
         <h1>{m.home.title}</h1>
         <p className="lead">{m.home.lead}</p>
+        <p className="center">
+          <Link href={pathForLocale("/help/", locale)}>{m.home.helpLink}</Link>
+        </p>
       </section>
       <section className="section strip" aria-labelledby="strip-heading">
         <h2 id="strip-heading" className="center">
