@@ -2,18 +2,25 @@ import { createPublicClient, http } from "viem";
 import { base, mainnet } from "viem/chains";
 import { normalize } from "viem/ens";
 import type { ChainKey, ChainReader } from "./check";
+import {
+  BASE_RPC_URL,
+  DEFAULT_BASE_RPC_URL,
+  DEFAULT_ETH_RPC_URL,
+  ETH_RPC_URL,
+} from "./rpcHosts";
 
 /**
  * Public, keyless RPC endpoints. Both can be overridden at build time via
  * environment variables (see .env.example). Everything here is read-only.
+ * The addresses themselves live in rpcHosts.ts, which also fills the sentence
+ * shown next to the quick check.
  */
-export const DEFAULT_ETH_RPC_URL = "https://ethereum-rpc.publicnode.com";
-export const DEFAULT_BASE_RPC_URL = "https://mainnet.base.org";
-
-export const ETH_RPC_URL =
-  process.env.NEXT_PUBLIC_ETH_RPC_URL || DEFAULT_ETH_RPC_URL;
-export const BASE_RPC_URL =
-  process.env.NEXT_PUBLIC_BASE_RPC_URL || DEFAULT_BASE_RPC_URL;
+export {
+  BASE_RPC_URL,
+  DEFAULT_BASE_RPC_URL,
+  DEFAULT_ETH_RPC_URL,
+  ETH_RPC_URL,
+};
 
 function ethereumClient() {
   return createPublicClient({

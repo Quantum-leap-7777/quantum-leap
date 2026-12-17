@@ -320,6 +320,8 @@ export const en = {
     title: "Quick check",
     intro:
       "Paste a public address (it starts with 0x) or a name like name.eth. Those names are called ENS. We only read public information. We never ask for a seed phrase or a private key.",
+    rpcNote:
+      "To check, we ask two public services, {ethHost} and {baseHost}, about this address. Only the public address is sent. Nothing is saved.",
     label: "Address or a name like name.eth",
     placeholder: "0x… or name.eth",
     samplesLabel: "Try a sample",

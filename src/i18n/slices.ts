@@ -1,3 +1,4 @@
+import { BASE_RPC_URL, ETH_RPC_URL, hostFromRpcUrl } from "../lib/rpcHosts";
 import type { Messages } from "./messages/en";
 
 /**
@@ -38,10 +39,19 @@ export function chromeMessages(messages: Messages): ChromeMessages {
 export type CheckerCopy = {
   checker: Messages["checker"];
   samples: Messages["samples"];
+  /** Host the Ethereum lookup actually calls. Same value as ETH_RPC_URL. */
+  ethHost: string;
+  /** Host the Base lookup actually calls. Same value as BASE_RPC_URL. */
+  baseHost: string;
 };
 
 export function checkerCopy(messages: Messages): CheckerCopy {
-  return { checker: messages.checker, samples: messages.samples };
+  return {
+    checker: messages.checker,
+    samples: messages.samples,
+    ethHost: hostFromRpcUrl(ETH_RPC_URL),
+    baseHost: hostFromRpcUrl(BASE_RPC_URL),
+  };
 }
 
 export type PathCardCopy = {

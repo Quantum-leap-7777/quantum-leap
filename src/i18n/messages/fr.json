@@ -305,6 +305,7 @@
   "soon.org.title": "Pour les organisations",
   "soon.org.lead": "Pour une association, une DAO, une petite entreprise ou une équipe qui garde des fonds ensemble. C'est une page de planification. Elle ne déplace pas d'argent, et elle ne désigne pas un produit comme la réponse.",
   "checker.errorBadAddress": "Cela ressemble à une adresse, mais elle n’est pas valide. Une adresse, c’est 0x suivi de 40 lettres (a–f) et chiffres.",
+  "checker.rpcNote": "Pour vérifier, nous demandons à deux services publics, {ethHost} et {baseHost}, au sujet de cette adresse. Seule l'adresse publique est envoyée. Rien n'est enregistré.",
   "checker.note": "Nous regardons deux faits publics sur Ethereum et Base : combien de transactions cette adresse a envoyées, et si un programme habite à cette adresse. C'est tout.",
   "checker.sampleLead": "Vous hésitez ? Essayez un exemple public. Rien ne se connecte à votre portefeuille.",
   "checker.sampleNote": "Exemple public : {description} C’est la même vérification en lecture seule.",

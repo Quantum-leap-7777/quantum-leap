@@ -40,6 +40,8 @@ export function Walkthrough({
   statusLive,
   checker,
   samples,
+  ethHost,
+  baseHost,
   notify,
   statusSoon,
 }: {
@@ -47,6 +49,8 @@ export function Walkthrough({
   statusLive: string;
   checker: CheckerCopy["checker"];
   samples: CheckerCopy["samples"];
+  ethHost: string;
+  baseHost: string;
   notify: NotifyCopy["notify"];
   statusSoon: string;
 }) {
@@ -137,6 +141,8 @@ export function Walkthrough({
           walk={walk}
           checker={checker}
           samples={samples}
+          ethHost={ethHost}
+          baseHost={baseHost}
           notify={notify}
           statusSoon={statusSoon}
         />
@@ -176,6 +182,8 @@ function StepBody({
   walk,
   checker,
   samples,
+  ethHost,
+  baseHost,
   notify,
   statusSoon,
 }: {
@@ -186,6 +194,8 @@ function StepBody({
   walk: Messages["walk"];
   checker: CheckerCopy["checker"];
   samples: CheckerCopy["samples"];
+  ethHost: string;
+  baseHost: string;
   notify: NotifyCopy["notify"];
   statusSoon: string;
 }) {
@@ -198,7 +208,13 @@ function StepBody({
         <RichText locale={locale} text={copy.body} />
       </p>
       {stepId === "check" ? (
-        <AddressChecker onResult={onResult} checker={checker} samples={samples} />
+        <AddressChecker
+          onResult={onResult}
+          checker={checker}
+          samples={samples}
+          ethHost={ethHost}
+          baseHost={baseHost}
+        />
       ) : null}
       {stepId === "means" && "branches" in copy && copy.branches
         ? copy.branches.map((branch) => (

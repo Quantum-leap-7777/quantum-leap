@@ -33,6 +33,31 @@ function useCopy(): CheckerCopy & { locale: ReturnType<typeof useMessages>["loca
   return { locale, ...value };
 }
 
+/** Host names stay left-to-right inside an Arabic sentence, and do not break mid-name. */
+function ServiceNote({
+  template,
+  ethHost,
+  baseHost,
+}: {
+  template: string;
+  ethHost: string;
+  baseHost: string;
+}) {
+  const parts = template.split(/(\{ethHost\}|\{baseHost\})/);
+  return (
+    <p className="checker-services">
+      {parts.map((part, index) => {
+        if (part !== "{ethHost}" && part !== "{baseHost}") return <span key={index}>{part}</span>;
+        return (
+          <bdi key={index} dir="ltr">
+            {part === "{ethHost}" ? ethHost : baseHost}
+          </bdi>
+        );
+      })}
+    </p>
+  );
+}
+
 type CheckerState =
   | { phase: "idle" }
   | { phase: "loading" }
@@ -49,12 +74,14 @@ export function AddressChecker({
   onResult,
   checker,
   samples,
+  ethHost,
+  baseHost,
 }: {
   /** Called with the verdict after a successful read-only check. */
   onResult?: (kind: AccountKind) => void;
 } & CheckerCopy) {
   return (
-    <CheckerCopyContext.Provider value={{ checker, samples }}>
+    <CheckerCopyContext.Provider value={{ checker, samples, ethHost, baseHost }}>
       <CheckerForm onResult={onResult} />
     </CheckerCopyContext.Provider>
   );
@@ -68,7 +95,7 @@ function CheckerForm({
   const [input, setInput] = useState("");
   const [state, setState] = useState<CheckerState>({ phase: "idle" });
   const [activeSample, setActiveSample] = useState<SampleCheck | null>(null);
-  const { checker: copy, samples } = useCopy();
+  const { checker: copy, samples, ethHost, baseHost } = useCopy();
 
   useEffect(() => {
     // Static export has no server request object. The query string is read
@@ -149,6 +176,7 @@ function CheckerForm({
     <div className="card checker-card">
       <h2 id="check-heading">{copy.title}</h2>
       <p className="section-intro">{copy.intro}</p>
+      <ServiceNote template={copy.rpcNote} ethHost={ethHost} baseHost={baseHost} />
       <form
         className="checker-form"
         data-agent-role="check-form"

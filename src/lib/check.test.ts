@@ -275,6 +275,12 @@ describe("the first page does not import the RPC client", () => {
     const loader = readFileSync(new URL("./loadChains.ts", import.meta.url), "utf8");
     expect(check).not.toMatch(/from ["']viem["']/);
     expect(checker).not.toContain('from "@/lib/chains"');
+    expect(checker).not.toContain('from "@/lib/rpcHosts"');
+    expect(checker).not.toContain("ethereum-rpc.publicnode.com");
+    expect(checker).not.toContain("mainnet.base.org");
+    expect(checker).toContain("copy.rpcNote");
+    expect(checker).toContain('dir="ltr"');
+    expect(checker.indexOf("copy.rpcNote")).toBeLessThan(checker.indexOf("function ResultPanel"));
     expect(checker).not.toContain("from 'viem'");
     expect(checker).toContain("loadChains()");
     expect(loader).toContain('import("@/lib/chains")');
