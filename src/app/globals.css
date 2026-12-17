@@ -765,7 +765,8 @@ code {
   color: var(--ink);
 }
 
-.checker-services bdi {
+.checker-services bdi,
+.checker-secret bdi {
   unicode-bidi: isolate;
   white-space: nowrap;
 }
@@ -2160,6 +2161,7 @@ html.intro-open .welcome-intro:not(.is-ready):not(:has(.welcome-slide:target)) .
   .read-aloud-stop,
   .read-aloud-speed,
   .help-jumps a,
+  .checker-secret a,
   .scam-check .button,
   .hero p > a:only-child,
   .section p > a:only-child,
@@ -2179,6 +2181,7 @@ html.intro-open .welcome-intro:not(.is-ready):not(:has(.welcome-slide:target)) .
   .explainer summary,
   .machine-json summary,
   .site-footer ul a,
+  .checker-secret a,
   .brand {
     display: flex;
     align-items: center;

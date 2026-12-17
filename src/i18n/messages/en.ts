@@ -322,6 +322,10 @@ export const en = {
       "Paste a public address (it starts with 0x) or a name like name.eth. Those names are called ENS. We only read public information. We never ask for a seed phrase or a private key.",
     rpcNote:
       "To check, we ask two public services, {ethHost} and {baseHost}, about this address. Only the public address is sent. Nothing is saved.",
+    secretTitle: "That looks like a seed phrase or a private key.",
+    secretBody:
+      "Never paste these anywhere. This site never needs them. Nothing was sent, and the box has been cleared.",
+    secretLink: "What to do if you shared your recovery words",
     label: "Address or a name like name.eth",
     placeholder: "0x… or name.eth",
     samplesLabel: "Try a sample",

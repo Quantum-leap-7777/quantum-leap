@@ -234,8 +234,9 @@ describe("message checks", () => {
 describe("the checker stays on the device", () => {
   it("has no network and stores nothing", () => {
     const source = readFileSync(new URL("./scamCheck.ts", import.meta.url), "utf8");
+    const detector = readFileSync(new URL("./secrets.ts", import.meta.url), "utf8");
     const ui = readFileSync(new URL("../components/ScamChecker.tsx", import.meta.url), "utf8");
-    for (const file of [source, ui]) {
+    for (const file of [source, detector, ui]) {
       expect(file).not.toMatch(/\bfetch\s*\(/);
       expect(file).not.toContain("XMLHttpRequest");
       expect(file).not.toContain("WebSocket");

@@ -1,12 +1,13 @@
-import { BIP39_ENGLISH } from "./bip39English";
+import { looksLikeSecret } from "./secrets";
 
 /**
  * Browser-only warning signs for a pasted link or message.
  * No network, no storage, and no verdict that something is safe.
- * The address checker does not have a secret detector to reuse: it only
- * rejects a key or a phrase as "not an address." This is the check that
- * refuses them.
+ * A pasted seed phrase or private key is refused by looksLikeSecret,
+ * the same detector the quick check uses, before any other sign is scored.
  */
+
+export { looksLikeSecret };
 
 export const FINDING_CODES = [
   "notHttps",
@@ -106,48 +107,6 @@ const RISKY_WORDS = [
   "bonus",
 ];
 
-/** Words a sentence needs. A word list of 12 or 24 names does not. */
-const SENTENCE_WORDS = new Set([
-  "the",
-  "and",
-  "you",
-  "your",
-  "this",
-  "that",
-  "for",
-  "with",
-  "have",
-  "was",
-  "are",
-  "not",
-  "but",
-  "they",
-  "from",
-  "will",
-  "can",
-  "please",
-  "click",
-  "link",
-  "account",
-  "wallet",
-  "message",
-  "send",
-  "help",
-  "just",
-  "been",
-  "what",
-  "when",
-  "who",
-  "how",
-  "why",
-  "her",
-  "his",
-  "our",
-  "out",
-  "now",
-  "get",
-]);
-
 const SECRET_PHRASES = [
   "seed phrase",
   "seed words",
@@ -236,10 +195,6 @@ export function checkScam(raw: string): ScamResult {
   return { kind: "warnings", findings: unique };
 }
 
-export function looksLikeSecret(raw: string): boolean {
-  return hasPrivateKey(raw) || looksLikeSeed(raw);
-}
-
 /** Decode a punycode hostname so look-alike letters can be compared. */
 export function decodeHostName(hostname: string): string {
   return hostname
@@ -255,33 +210,6 @@ function siteHost(): string {
   } catch {
     return "quantum-safe-switch.example";
   }
-}
-
-function hasPrivateKey(text: string): boolean {
-  return /(?:^|[^0-9a-fA-F])(?:0x|0X)?[0-9a-fA-F]{64}(?![0-9a-fA-F])/.test(text);
-}
-
-function looksLikeSeed(text: string): boolean {
-  const chunks = [text, ...text.split(/\n+/)];
-  if (chunks.some((chunk) => isSeedChunk(chunk.trim()))) return true;
-  // A real phrase pasted into a longer note is still a phrase.
-  const words = text.toLowerCase().split(/[^a-z]+/).filter((word) => word.length >= 3);
-  for (const size of [12, 24]) {
-    for (let index = 0; index + size <= words.length; index += 1) {
-      const window = words.slice(index, index + size);
-      if (window.every((word) => BIP39_ENGLISH.has(word))) return true;
-    }
-  }
-  return false;
-}
-
-function isSeedChunk(chunk: string): boolean {
-  if (!chunk || /[^a-zA-Z\s]/.test(chunk)) return false;
-  const words = chunk.toLowerCase().split(/\s+/);
-  if (words.length !== 12 && words.length !== 24) return false;
-  if (!words.every((word) => /^[a-z]{3,8}$/.test(word))) return false;
-  if (words.every((word) => BIP39_ENGLISH.has(word))) return true;
-  return words.every((word) => !SENTENCE_WORDS.has(word));
 }
 
 function asksForSecret(text: string): boolean {

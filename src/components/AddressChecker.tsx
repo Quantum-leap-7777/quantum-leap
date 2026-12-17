@@ -5,15 +5,16 @@ import { Explainer } from "@/components/Explainer";
 import { RichText } from "@/i18n/RichText";
 import { useMessages } from "@/i18n/MessagesProvider";
 import type { CheckerCopy } from "@/i18n/slices";
+import { pathForLocale } from "@/i18n/locales";
 import { getAddressFromQuery, resultToAgentJson } from "@/lib/agent";
 import {
   CHAIN_LABELS,
   checkAddress,
-  parseInput,
   type AccountKind,
   type CheckResult,
   type ChainStatus,
 } from "@/lib/check";
+import { planCheck, urlWithoutAddressParam } from "@/lib/checkPlan";
 import { loadChains } from "@/lib/loadChains";
 import { SAMPLE_CHECKS, type SampleCheck } from "@/lib/samples";
 import { attemptCopy, copyButtonLabel } from "@/lib/copyText";
@@ -31,6 +32,24 @@ function useCopy(): CheckerCopy & { locale: ReturnType<typeof useMessages>["loca
   if (!value) throw new Error("AddressChecker is missing its copy");
   const { locale } = useMessages();
   return { locale, ...value };
+}
+
+/** English wallet terms stay left-to-right inside an Arabic sentence. */
+function SecretLine({ text }: { text: string }) {
+  const parts = text.split(/(\(seed phrase\)|\(private key\))/);
+  return (
+    <>
+      {parts.map((part, index) =>
+        part === "(seed phrase)" || part === "(private key)" ? (
+          <bdi key={index} dir="ltr">
+            {part}
+          </bdi>
+        ) : (
+          <span key={index}>{part}</span>
+        ),
+      )}
+    </>
+  );
 }
 
 /** Host names stay left-to-right inside an Arabic sentence, and do not break mid-name. */
@@ -61,6 +80,7 @@ function ServiceNote({
 type CheckerState =
   | { phase: "idle" }
   | { phase: "loading" }
+  | { phase: "secret" }
   | { phase: "error"; message: string }
   | {
       phase: "done";
@@ -95,33 +115,41 @@ function CheckerForm({
   const [input, setInput] = useState("");
   const [state, setState] = useState<CheckerState>({ phase: "idle" });
   const [activeSample, setActiveSample] = useState<SampleCheck | null>(null);
-  const { checker: copy, samples, ethHost, baseHost } = useCopy();
+  const { locale, checker: copy, samples, ethHost, baseHost } = useCopy();
 
   useEffect(() => {
     // Static export has no server request object. The query string is read
     // once in the browser so /?address=<addr-or-ens> runs the check on open.
+    // A secret in that link is refused inside runCheck and removed from the URL.
     const fromQuery = getAddressFromQuery(window.location.search);
     if (!fromQuery) return;
-    setInput(fromQuery);
-    void runCheck(fromQuery);
+    void runCheck(fromQuery, { fromQuery: true });
     // runCheck is stable for this mount: it only calls setState and imports.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  async function runCheck(raw: string) {
-    const parsed = parseInput(raw);
-    if (parsed.type === "empty") {
-      setState({
-        phase: "error",
-        message: copy.errorEmpty,
-      });
+  async function runCheck(raw: string, options?: { fromQuery?: boolean }) {
+    // The word list loads with the check, not with the first paint.
+    const { looksLikeSecret } = await import("@/lib/secrets");
+    const plan = planCheck(raw, looksLikeSecret);
+    if (plan.action === "refuse") {
+      setInput("");
+      setActiveSample(null);
+      setState({ phase: "secret" });
+      const next = urlWithoutAddressParam(window.location.href);
+      const current = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+      if (next !== current) window.history.replaceState(window.history.state, "", next);
       return;
     }
-    if (parsed.type === "invalid") {
-      const badAddress = raw.trim().toLowerCase().startsWith("0x");
+    if (options?.fromQuery) setInput(raw.trim());
+    if (plan.action === "empty") {
+      setState({ phase: "error", message: copy.errorEmpty });
+      return;
+    }
+    if (plan.action === "invalid") {
       setState({
         phase: "error",
-        message: badAddress ? copy.errorBadAddress : copy.errorInvalid,
+        message: plan.badAddress ? copy.errorBadAddress : copy.errorInvalid,
       });
       return;
     }
@@ -131,27 +159,21 @@ function CheckerForm({
       const { makeChainReaders, resolveEnsName } = await loadChains();
       let address: `0x${string}`;
       let ensName: string | undefined;
-      if (parsed.type === "ens") {
-        const resolved = await resolveEnsName(parsed.name);
+      if (plan.kind === "ens") {
+        const resolved = await resolveEnsName(plan.name);
         if (!resolved) {
-          setState({
-            phase: "error",
-            message: copy.errorEns,
-          });
+          setState({ phase: "error", message: copy.errorEns });
           return;
         }
         address = resolved;
-        ensName = parsed.name;
+        ensName = plan.name;
       } else {
-        address = parsed.address;
+        address = plan.address;
       }
 
       const result = await checkAddress(address, makeChainReaders());
       if (result.overall === "unknown") {
-        setState({
-          phase: "error",
-          message: copy.errorUnknown,
-        });
+        setState({ phase: "error", message: copy.errorUnknown });
         return;
       }
       setState({
@@ -220,6 +242,22 @@ function CheckerForm({
           {loading ? copy.working : copy.submit}
         </button>
       </form>
+
+      {state.phase === "secret" && (
+        <div className="callout danger checker-secret" role="alert" data-agent-role="secret-warning">
+          <h3>
+            <SecretLine text={copy.secretTitle} />
+          </h3>
+          <p>
+            <SecretLine text={copy.secretBody} />
+          </p>
+          <p>
+            <a href={pathForLocale("/help/#recovery-words", locale)}>
+              <SecretLine text={copy.secretLink} />
+            </a>
+          </p>
+        </div>
+      )}
 
       <div className="checker-samples">
         <p className="checker-samples-label">{copy.sampleLead}</p>

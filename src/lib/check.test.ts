@@ -276,6 +276,8 @@ describe("the first page does not import the RPC client", () => {
     expect(check).not.toMatch(/from ["']viem["']/);
     expect(checker).not.toContain('from "@/lib/chains"');
     expect(checker).not.toContain('from "@/lib/rpcHosts"');
+    expect(checker).not.toContain('from "@/lib/secrets"');
+    expect(checker).not.toContain("bip39English");
     expect(checker).not.toContain("ethereum-rpc.publicnode.com");
     expect(checker).not.toContain("mainnet.base.org");
     expect(checker).toContain("copy.rpcNote");
@@ -283,6 +285,21 @@ describe("the first page does not import the RPC client", () => {
     expect(checker.indexOf("copy.rpcNote")).toBeLessThan(checker.indexOf("function ResultPanel"));
     expect(checker).not.toContain("from 'viem'");
     expect(checker).toContain("loadChains()");
+    expect(checker).not.toMatch(/\bfetch\s*\(/);
+    const run = checker.slice(checker.indexOf("async function runCheck"), checker.indexOf("const loading"));
+    expect(run).toContain('import("@/lib/secrets")');
+    expect(run.indexOf('import("@/lib/secrets")')).toBeLessThan(run.indexOf("loadChains()"));
+    expect(run).toContain('setInput("")');
+    expect(run.indexOf('setInput("")')).toBeLessThan(run.indexOf("loadChains()"));
+    expect(run).toContain("history.replaceState");
+    expect(run.indexOf("history.replaceState")).toBeLessThan(run.indexOf("loadChains()"));
+    expect(checker).toContain('pathForLocale("/help/#recovery-words"');
+    expect(checker).toContain("copy.secretBody");
+    expect(checker).toContain('"(seed phrase)"');
+    expect(checker).toContain('"(private key)"');
+    expect(checker.indexOf("data-agent-role=\"secret-warning\"")).toBeLessThan(
+      checker.indexOf("checker-samples"),
+    );
     expect(loader).toContain('import("@/lib/chains")');
   });
 });

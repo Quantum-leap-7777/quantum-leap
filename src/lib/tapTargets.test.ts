@@ -21,6 +21,7 @@ describe("phone tap targets", () => {
       ".skip-link",
       ".welcome-skip",
       ".help-jumps a",
+      ".checker-secret a",
       ".scam-check .button",
       ".hero p > a:only-child",
       ".read-aloud-play",
