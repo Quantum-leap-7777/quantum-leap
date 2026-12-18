@@ -1,13 +1,26 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { MIGRATION_EXAMPLE, checkScam, type FindingCode, type ScamResult } from "@/lib/scamCheck";
+import {
+  arriveEmpty,
+  clearBox,
+  editBox,
+  isShownExample,
+  showExample,
+  type CheckBox,
+} from "@/lib/checkBox";
+
+const MESSAGE_EXAMPLES = [MIGRATION_EXAMPLE];
 
 export type ScamCheckerCopy = {
   label: string;
+  steps: readonly string[];
   placeholder: string;
   button: string;
+  clearButton: string;
+  exampleNote: string;
   empty: string;
   warningsTitle: string;
   clearTitle: string;
@@ -24,6 +37,7 @@ export type ScamCheckerCopy = {
 
 /**
  * The check runs in the browser. Nothing is sent, and nothing is stored.
+ * The box starts empty, and a restored page clears it again.
  * A seed phrase or a private key is cleared and is not checked further.
  */
 export function ScamChecker({
@@ -35,23 +49,52 @@ export function ScamChecker({
   helpHref: string;
   secretHref: string;
 }) {
-  const [text, setText] = useState("");
-  const [result, setResult] = useState<ScamResult | null>(null);
+  const [box, setBox] = useState<CheckBox<ScamResult>>(() => arriveEmpty());
+  const field = useRef<HTMLTextAreaElement>(null);
+  const example = isShownExample(box.text, MESSAGE_EXAMPLES);
+
+  useEffect(() => {
+    function reset() {
+      setBox(arriveEmpty());
+      if (field.current) field.current.value = "";
+    }
+    reset();
+    window.addEventListener("pageshow", reset);
+    return () => window.removeEventListener("pageshow", reset);
+  }, []);
 
   function onCheck() {
-    const outcome = checkScam(text);
-    if (outcome.kind === "secret") setText("");
-    setResult(outcome);
+    const outcome = checkScam(box.text);
+    if (outcome.kind === "secret") {
+      setBox({ text: "", result: outcome });
+      return;
+    }
+    setBox({ text: box.text, result: outcome });
   }
 
   return (
     <div className="scam-check">
+      <ol className="scam-steps">
+        {copy.steps.map((step) => (
+          <li key={step}>{step}</li>
+        ))}
+      </ol>
       <label htmlFor="scam-input">{copy.label}</label>
+      {example ? <p className="example-note">{copy.exampleNote}</p> : null}
       <textarea
         id="scam-input"
+        ref={field}
+        name="qss-link-paste"
         className="checker-input scam-input"
-        value={text}
-        onChange={(event) => setText(event.target.value)}
+        value={box.text}
+        onChange={(event) => {
+          const next = event.target.value;
+          if (checkScam(next).kind === "secret") {
+            setBox({ text: "", result: { kind: "secret" } });
+            return;
+          }
+          setBox((current) => editBox(current, next, MESSAGE_EXAMPLES));
+        }}
         placeholder={copy.placeholder}
         rows={4}
         autoComplete="off"
@@ -59,23 +102,33 @@ export function ScamChecker({
         autoCapitalize="off"
         spellCheck={false}
       />
-      <button type="button" className="button" onClick={onCheck}>
-        {copy.button}
-      </button>
+      <div className="scam-actions">
+        <button type="button" className="button" onClick={onCheck}>
+          {copy.button}
+        </button>
+        {box.text ? (
+          <button type="button" className="button button-quiet" onClick={() => setBox(clearBox())}>
+            {copy.clearButton}
+          </button>
+        ) : null}
+      </div>
       <div className="sign-examples">
         <button
           type="button"
           className="sample-chip"
-          onClick={() => {
-            setText(MIGRATION_EXAMPLE);
-            setResult(checkScam(MIGRATION_EXAMPLE));
-          }}
+          onClick={() => setBox(showExample(MIGRATION_EXAMPLE, checkScam(MIGRATION_EXAMPLE)))}
         >
           {copy.exampleMark}: {copy.exampleMigration}
         </button>
       </div>
-      {result ? (
-        <ScamResultView result={result} copy={copy} helpHref={helpHref} secretHref={secretHref} />
+      {box.result ? (
+        <ScamResultView
+          result={box.result}
+          copy={copy}
+          helpHref={helpHref}
+          secretHref={secretHref}
+          example={example}
+        />
       ) : null}
     </div>
   );
@@ -86,11 +139,13 @@ function ScamResultView({
   copy,
   helpHref,
   secretHref,
+  example,
 }: {
   result: ScamResult;
   copy: ScamCheckerCopy;
   helpHref: string;
   secretHref: string;
+  example: boolean;
 }) {
   if (result.kind === "secret") {
     return (
@@ -116,6 +171,7 @@ function ScamResultView({
   if (result.kind === "clear") {
     return (
       <div className="callout neutral" role="status">
+        {example ? <p className="example-note">{copy.exampleNote}</p> : null}
         <h2>{copy.clearTitle}</h2>
         <p>{copy.clearBody}</p>
         <Habit copy={copy} helpHref={helpHref} />
@@ -125,6 +181,7 @@ function ScamResultView({
 
   return (
     <div className="callout warn" role="status">
+      {example ? <p className="example-note">{copy.exampleNote}</p> : null}
       <h2>{copy.warningsTitle}</h2>
       <ul className="scam-findings">
         {result.findings.map((finding) => (

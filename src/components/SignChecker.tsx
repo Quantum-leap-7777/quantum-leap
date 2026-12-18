@@ -1,8 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { FindingCode } from "@/lib/scamCheck";
+import {
+  arriveEmpty,
+  clearBox,
+  editBox,
+  isShownExample,
+  showExample,
+  type CheckBox,
+} from "@/lib/checkBox";
 import {
   AMOUNT_UNLIMITED,
   SIGN_EXAMPLES,
@@ -14,10 +22,19 @@ import {
   type SignSummary,
 } from "@/lib/signExplain";
 
+const SIGN_EXAMPLE_TEXTS = [
+  SIGN_EXAMPLES.unlimitedApprove,
+  SIGN_EXAMPLES.nftAll,
+  SIGN_EXAMPLES.permit,
+];
+
 export type SignCheckerCopy = {
   label: string;
   placeholder: string;
   button: string;
+  steps: readonly string[];
+  clearButton: string;
+  exampleNote: string;
   examplesLabel: string;
   exampleApprove: string;
   exampleNft: string;
@@ -57,38 +74,58 @@ export function SignChecker({
   helpHref: string;
   secretHref: string;
 }) {
-  const [text, setText] = useState("");
-  const [result, setResult] = useState<SignResult | null>(null);
+  const [box, setBox] = useState<CheckBox<SignResult>>(() => arriveEmpty());
+  const field = useRef<HTMLTextAreaElement>(null);
+  const example = isShownExample(box.text, SIGN_EXAMPLE_TEXTS);
+
+  useEffect(() => {
+    function reset() {
+      setBox(arriveEmpty());
+      if (field.current) field.current.value = "";
+    }
+    reset();
+    window.addEventListener("pageshow", reset);
+    return () => window.removeEventListener("pageshow", reset);
+  }, []);
 
   function read(next: string) {
     if (refuseSignPaste(next)) {
-      setText("");
-      setResult({ kind: "secret" });
+      setBox({ text: "", result: { kind: "secret" } });
       return;
     }
-    setText(next);
-    setResult(explainSign(next));
+    setBox(showExample(next, explainSign(next)));
   }
 
   function onCheck() {
-    read(text);
+    if (refuseSignPaste(box.text)) {
+      setBox({ text: "", result: { kind: "secret" } });
+      return;
+    }
+    setBox({ text: box.text, result: explainSign(box.text) });
   }
 
   return (
     <div className="scam-check sign-check">
+      <ol className="scam-steps">
+        {copy.steps.map((step) => (
+          <li key={step}>{step}</li>
+        ))}
+      </ol>
       <label htmlFor="sign-input">{copy.label}</label>
+      {example ? <p className="example-note">{copy.exampleNote}</p> : null}
       <textarea
         id="sign-input"
+        ref={field}
+        name="qss-sign-paste"
         className="checker-input scam-input"
-        value={text}
+        value={box.text}
         onChange={(event) => {
           const next = event.target.value;
           if (refuseSignPaste(next)) {
-            setText("");
-            setResult({ kind: "secret" });
+            setBox({ text: "", result: { kind: "secret" } });
             return;
           }
-          setText(next);
+          setBox((current) => editBox(current, next, SIGN_EXAMPLE_TEXTS));
         }}
         placeholder={copy.placeholder}
         rows={4}
@@ -97,9 +134,16 @@ export function SignChecker({
         autoCapitalize="off"
         spellCheck={false}
       />
-      <button type="button" className="button" onClick={onCheck}>
-        {copy.button}
-      </button>
+      <div className="scam-actions">
+        <button type="button" className="button" onClick={onCheck}>
+          {copy.button}
+        </button>
+        {box.text ? (
+          <button type="button" className="button button-quiet" onClick={() => setBox(clearBox())}>
+            {copy.clearButton}
+          </button>
+        ) : null}
+      </div>
       <div className="sign-examples" aria-label={copy.examplesLabel}>
         <ExampleButton
           mark={secret.exampleMark}
@@ -117,13 +161,14 @@ export function SignChecker({
           onPick={() => read(SIGN_EXAMPLES.permit)}
         />
       </div>
-      {result ? (
+      {box.result ? (
         <SignResultView
-          result={result}
+          result={box.result}
           copy={copy}
           secret={secret}
           helpHref={helpHref}
           secretHref={secretHref}
+          example={example}
         />
       ) : null}
     </div>
@@ -152,12 +197,14 @@ function SignResultView({
   secret,
   helpHref,
   secretHref,
+  example,
 }: {
   result: SignResult;
   copy: SignCheckerCopy;
   secret: SecretCopy;
   helpHref: string;
   secretHref: string;
+  example: boolean;
 }) {
   if (result.kind === "secret") {
     return (
@@ -186,6 +233,7 @@ function SignResultView({
   if (result.kind === "malformed") {
     return (
       <div className="callout warn" role="status">
+        {example ? <p className="example-note">{copy.exampleNote}</p> : null}
         <h2>{copy.caution}</h2>
         <p>{copy.summaries.incomplete}</p>
       </div>
@@ -195,6 +243,7 @@ function SignResultView({
   if (result.kind === "message") {
     return (
       <div className="callout warn" role="status">
+        {example ? <p className="example-note">{copy.exampleNote}</p> : null}
         <h2>{copy.caution}</h2>
         <p>{copy.summaries.notSigning}</p>
         <ul className="scam-findings">
@@ -220,6 +269,7 @@ function SignResultView({
 
   return (
     <div className={`callout ${toneClass}`} role="status">
+      {example ? <p className="example-note">{copy.exampleNote}</p> : null}
       <h2>{toneLabel}</h2>
       <p>{copy.summaries[result.summary]}</p>
       {result.facts.length > 0 ? (

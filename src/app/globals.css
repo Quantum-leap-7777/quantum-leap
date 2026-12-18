@@ -1607,6 +1607,42 @@ textarea.checker-input {
   align-self: flex-start;
 }
 
+.scam-steps {
+  margin: 0;
+  padding-inline-start: 1.3rem;
+}
+
+.scam-steps li {
+  margin: 0.35rem 0;
+}
+
+.example-note {
+  margin: 0;
+  padding: 0.55rem 0.85rem;
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.scam-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.button.button-quiet {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1.5px solid var(--line);
+}
+
+.button.button-quiet:hover {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
 .scam-findings,
 .scam-checklist {
   margin: 0.4rem 0 0.8rem;
@@ -2301,6 +2337,7 @@ html.intro-open .welcome-intro:not(.is-ready):not(:has(.welcome-slide:target)) .
   .walk-progress ol,
   .help-jumps ul,
   .scam-check,
+  .scam-actions,
   .sign-examples {
     gap: 0.5rem;
   }

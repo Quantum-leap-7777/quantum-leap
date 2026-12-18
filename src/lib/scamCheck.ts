@@ -216,9 +216,13 @@ const DEEPFAKE =
 const SIGN_CLAIM =
   /\bsign\b[\s\S]{0,40}\b(?:claim|airdrop|refund|reward)\b|\b(?:claim|airdrop|refund|reward)\b[\s\S]{0,40}\bsign\b/i;
 
-/** A clearly marked example for the message checker. Not a real message. */
+/**
+ * A clearly marked sample, not a real alert.
+ * It does not open with a shout such as "URGENT", so a glance cannot
+ * mistake the example for a warning from this site.
+ */
 export const MIGRATION_EXAMPLE =
-  "URGENT: post-quantum migration. This is official support. Upgrade your wallet now or you will lose your funds. Connect your wallet and sign to claim your refund.";
+  "Sample fake message: Please upgrade your wallet today for a post-quantum migration. This is support. Connect your wallet and sign to claim your refund.";
 
 export function officialDomains(): readonly string[] {
   return [...NAMED_OFFICIAL, siteHost()];

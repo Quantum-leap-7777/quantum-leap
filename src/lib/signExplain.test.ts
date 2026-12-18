@@ -352,7 +352,12 @@ describe("the signing check stays local and never says safe", () => {
       expect(file).not.toContain("ethers");
     }
     expect(ui).toContain("refuseSignPaste");
-    expect(ui).toContain('setText("")');
+    expect(ui).toContain("arriveEmpty");
+    expect(ui).toContain("clearBox");
+    expect(ui).toContain('autoComplete="off"');
+    expect(ui).toContain("pageshow");
+    expect(ui).toContain("exampleNote");
+    expect(ui).toContain("clearButton");
   });
 
   it("keeps every English signing sentence free of a safe or verified verdict", () => {

@@ -45,6 +45,7 @@ describe("phone tap targets", () => {
       ".walk-progress ol",
       ".help-jumps ul",
       ".scam-check",
+      ".scam-actions",
       ".sign-examples",
     ]) {
       expect(phone, group).toContain(group);

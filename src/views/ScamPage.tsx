@@ -22,7 +22,12 @@ export function ScamPage({ locale }: { locale: Locale }) {
       <h2>{scam.sign.title}</h2>
       <p>{scam.sign.lead}</p>
       <SignChecker
-        copy={{ ...scam.sign, reasons: scam.reasons }}
+        copy={{
+          ...scam.sign,
+          reasons: scam.reasons,
+          clearButton: scam.clearButton,
+          exampleNote: scam.exampleNote,
+        }}
         secret={{
           secretTitle: scam.secretTitle,
           secretBody: scam.secretBody,

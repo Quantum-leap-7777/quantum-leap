@@ -301,10 +301,18 @@ export const en = {
     lead: "Paste a link, a message, or what your wallet is asking you to sign. The check stays on this device. Nothing is sent anywhere, and nothing is stored. A quiet result is not a promise.",
     messageTitle: "A link or a message",
     label: "Link or message",
-    placeholder: "Paste a web address or a message",
+    steps: [
+      "Copy the suspicious link, email, or text message. Never copy your seed phrase or private key.",
+      "Paste it in the box below.",
+      "Tap Check this to spot common scam tricks. Nothing leaves your device.",
+    ],
+    placeholder:
+      "1) Copy the suspicious link, email, or text (never your seed phrase or private key). 2) Paste it here. 3) Tap Check this. Nothing leaves your device.",
     button: "Check this",
+    clearButton: "Clear",
+    exampleNote: "Example only — not a real alert. Tap Clear to check your own.",
     exampleMark: "Example",
-    exampleMigration: "Urgent migration message",
+    exampleMigration: "Fake migration message",
     noscript:
       "This check needs JavaScript turned on. It reads the link or the signing request on this device only. Nothing is sent. The tips below work without JavaScript, and so do the safety guide and the help page.",
     empty: "Paste a link or a message first.",
@@ -351,7 +359,13 @@ export const en = {
       title: "Before you sign",
       lead: "Paste what your wallet is asking you to sign. This page reads it here. Nothing is sent, and it only spells out what we can see.",
       label: "Signing request",
-      placeholder: "Paste a signing request, typed data, or 0x data",
+      steps: [
+        "In your wallet prompt, copy the signing text, JSON, or 0x... data. Never copy your seed phrase or private key.",
+        "Paste it in the box below.",
+        "Tap Explain this to see what signing would let someone do, in plain words. Nothing leaves your device.",
+      ],
+      placeholder:
+        "1) Copy the signing text, JSON, or 0x... data (never your seed phrase or private key). 2) Paste it here. 3) Tap Explain this. Nothing leaves your device.",
       button: "Explain this",
       examplesLabel: "Try an example",
       exampleApprove: "Unlimited token approval",
