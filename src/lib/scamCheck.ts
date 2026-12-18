@@ -23,6 +23,9 @@ export const FINDING_CODES = [
   "urgency",
   "prize",
   "supportFirst",
+  "quantumMigration",
+  "deepfake",
+  "signClaim",
   "moveFunds",
   "remoteApp",
 ] as const;
@@ -34,6 +37,9 @@ export const CHECKLIST_ORDER: readonly FindingCode[] = [
   "asksSecret",
   "verifyWallet",
   "supportFirst",
+  "quantumMigration",
+  "deepfake",
+  "signClaim",
   "urgency",
   "prize",
   "moveFunds",
@@ -202,7 +208,17 @@ const MOVE_FUNDS =
 const REMOTE =
   /\b(?:anydesk|teamviewer|share your screen|screen share|remote access|install (?:this|the|our) (?:app|software|program)|download (?:this|the|our) (?:app|software|file))\b/i;
 const VERIFY_WALLET =
-  /\b(?:verify|sync|validate|confirm)\b(?:\W+\w+){0,5}\W+\bwallet\b|\bwallet\b(?:\W+\w+){0,5}\W+\b(?:verify|sync|validate)\b/i;
+  /\b(?:verify|sync|validate|confirm|connect)\b(?:\W+\w+){0,5}\W+\bwallet\b|\bwallet\b(?:\W+\w+){0,5}\W+\b(?:verify|sync|validate|connect)\b/i;
+const QUANTUM_MIGRATION =
+  /\b(?:post[-\s]?quantum|quantum)\b[\s\S]{0,48}\b(?:migrat\w*|upgrade|update)\b|\b(?:migrat\w*|upgrade|update)\b[\s\S]{0,48}\b(?:post[-\s]?quantum|quantum)\b|\b(?:upgrade|migrate) your wallet(?: now)?\b|\bquantum migration\b/i;
+const DEEPFAKE =
+  /\b(?:deepfakes?|deep fakes?|voice clones?|voice-clone|cloned voice|synthetic voice|ai voice)\b|\bfamily emergency\b|\b(?:this is|it's|it is) your (?:son|daughter|mom|dad|mother|father|boss|manager)\b|\byour (?:boss|manager) (?:asked|needs|wants)\b/i;
+const SIGN_CLAIM =
+  /\bsign\b[\s\S]{0,40}\b(?:claim|airdrop|refund|reward)\b|\b(?:claim|airdrop|refund|reward)\b[\s\S]{0,40}\bsign\b/i;
+
+/** A clearly marked example for the message checker. Not a real message. */
+export const MIGRATION_EXAMPLE =
+  "URGENT: post-quantum migration. This is official support. Upgrade your wallet now or you will lose your funds. Connect your wallet and sign to claim your refund.";
 
 export function officialDomains(): readonly string[] {
   return [...NAMED_OFFICIAL, siteHost()];
@@ -250,6 +266,9 @@ function messageFindings(text: string): Finding[] {
   if (URGENCY.test(text)) findings.push({ code: "urgency" });
   if (PRIZE.test(text)) findings.push({ code: "prize" });
   if (SUPPORT.test(text)) findings.push({ code: "supportFirst" });
+  if (QUANTUM_MIGRATION.test(text)) findings.push({ code: "quantumMigration" });
+  if (DEEPFAKE.test(text)) findings.push({ code: "deepfake" });
+  if (SIGN_CLAIM.test(text)) findings.push({ code: "signClaim" });
   if (MOVE_FUNDS.test(text)) findings.push({ code: "moveFunds" });
   if (REMOTE.test(text)) findings.push({ code: "remoteApp" });
   return findings;

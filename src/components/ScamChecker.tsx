@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { checkScam, type FindingCode, type ScamResult } from "@/lib/scamCheck";
+import { MIGRATION_EXAMPLE, checkScam, type FindingCode, type ScamResult } from "@/lib/scamCheck";
 
 export type ScamCheckerCopy = {
   label: string;
@@ -18,6 +18,8 @@ export type ScamCheckerCopy = {
   habit: string;
   helpLink: string;
   reasons: Record<FindingCode, string>;
+  exampleMark: string;
+  exampleMigration: string;
 };
 
 /**
@@ -60,6 +62,18 @@ export function ScamChecker({
       <button type="button" className="button" onClick={onCheck}>
         {copy.button}
       </button>
+      <div className="sign-examples">
+        <button
+          type="button"
+          className="sample-chip"
+          onClick={() => {
+            setText(MIGRATION_EXAMPLE);
+            setResult(checkScam(MIGRATION_EXAMPLE));
+          }}
+        >
+          {copy.exampleMark}: {copy.exampleMigration}
+        </button>
+      </div>
       {result ? (
         <ScamResultView result={result} copy={copy} helpHref={helpHref} secretHref={secretHref} />
       ) : null}

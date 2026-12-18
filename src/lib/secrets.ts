@@ -55,6 +55,11 @@ export function looksLikeSecret(raw: string): boolean {
   return hasPrivateKey(raw) || looksLikeSeed(raw);
 }
 
+/** Seed phrases only. The signing box uses this, then its own private-key rule. */
+export function looksLikeSeedPhrase(raw: string): boolean {
+  return looksLikeSeed(raw);
+}
+
 function hasPrivateKey(text: string): boolean {
   return /(?:^|[^0-9a-fA-F])(?:0x|0X)?[0-9a-fA-F]{64}(?![0-9a-fA-F])/.test(text);
 }

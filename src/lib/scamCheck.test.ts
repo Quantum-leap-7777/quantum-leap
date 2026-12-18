@@ -229,7 +229,7 @@ describe("message checks", () => {
     expect(codes(checkScam("اكتب عبارة الاسترداد هنا"))).toContain("asksSecret");
   });
 
-  it("flags a request to verify, sync, or validate a wallet", () => {
+  it("flags a request to verify, sync, validate, or connect a wallet", () => {
     expect(codes(checkScam("Please verify your wallet to continue."))).toContain(
       "verifyWallet",
     );
@@ -237,6 +237,28 @@ describe("message checks", () => {
     expect(codes(checkScam("Validate the wallet before it expires."))).toContain(
       "verifyWallet",
     );
+    expect(codes(checkScam("Please connect your wallet to finish support."))).toContain(
+      "verifyWallet",
+    );
+  });
+
+  it("flags a fake quantum migration, a copied voice, and a sign-to-claim trap", () => {
+    expect(
+      codes(
+        checkScam(
+          "URGENT: post-quantum migration. Upgrade your wallet now or you will lose your funds.",
+        ),
+      ),
+    ).toEqual(expect.arrayContaining(["quantumMigration", "urgency"]));
+    expect(codes(checkScam("This is a voice clone of your boss. Send the crypto now."))).toContain(
+      "deepfake",
+    );
+    expect(codes(checkScam("Sign this message to claim your airdrop refund."))).toContain(
+      "signClaim",
+    );
+    expect(checkScam("The guide explains post-quantum accounts in plain words.")).toEqual({
+      kind: "clear",
+    });
   });
 
   it("flags urgency and threats", () => {
@@ -315,6 +337,8 @@ describe("the checker stays on the device", () => {
     expect(blob).not.toMatch(/\bverified\b/);
     expect(blob).not.toMatch(/\bsafe\b/);
     expect(en.scam.habit).toContain("bookmark");
+    expect(en.scam.habit.toLowerCase()).toContain("do not sign");
+    expect(en.scam.title).toBe("Check before you click or sign");
     expect(en.scam.secretBody).toContain("seed phrase");
     expect(en.scam.secretBody).toContain("private key");
   });

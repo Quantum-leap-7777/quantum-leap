@@ -205,7 +205,7 @@ export const en = {
       "Only Ethereum and Base. If this address has sent a transaction there, the public key is already visible. A signature, or a send on another network, can show the key too. That is okay. **Exposed does not mean broken.** There is no rush.",
     elsewhere: "Could my key be visible somewhere else?",
     helpLink: "Something went wrong? Get help",
-    scamLink: "Got a weird link or message? Check it",
+    scamLink: "Got a weird link, message, or signing request? Check it",
     pathsTitle: "Choose a path",
     pathsLead:
       "Two are ready to use now. Three are guides only for now. None of them moves money.",
@@ -294,16 +294,19 @@ export const en = {
     ],
   },
   scam: {
-    metaTitle: "Check a link or message",
+    metaTitle: "Check before you click or sign",
     metaDescription:
-      "Paste a web address or a message. The check stays on your device and looks for common tricks. It cannot promise a link is okay to open.",
-    title: "Check a link or message",
-    lead: "Paste a web address, or the words of a message someone sent you. The check stays on this device. Nothing is sent anywhere, and nothing is stored. A quiet result is not a promise.",
+      "Paste a link, a message, or a wallet signing request. The check stays on your device. It cannot promise that something is okay to open or sign.",
+    title: "Check before you click or sign",
+    lead: "Paste a link, a message, or what your wallet is asking you to sign. The check stays on this device. Nothing is sent anywhere, and nothing is stored. A quiet result is not a promise.",
+    messageTitle: "A link or a message",
     label: "Link or message",
     placeholder: "Paste a web address or a message",
     button: "Check this",
+    exampleMark: "Example",
+    exampleMigration: "Urgent migration message",
     noscript:
-      "This check needs JavaScript turned on. It reads the link on this device only. Nothing is sent. The tips below work without JavaScript, and so do the safety guide and the help page.",
+      "This check needs JavaScript turned on. It reads the link or the signing request on this device only. Nothing is sent. The tips below work without JavaScript, and so do the safety guide and the help page.",
     empty: "Paste a link or a message first.",
     warningsTitle: "Warning signs found",
     clearTitle: "No common warning signs found, but stay careful",
@@ -311,9 +314,10 @@ export const en = {
       "This only looks for common tricks. It cannot promise the link is okay to open. When you are unsure, do not click.",
     secretTitle: "Stop. That looks like recovery words or a private key.",
     secretBody:
-      "Never paste your recovery words (your seed phrase) or your private key anywhere, including this page. The box has been cleared, and they were not checked. If you already shared them, use a device you trust.",
+      "Never paste your recovery words (your seed phrase) or your private key anywhere, including this page. The box has been cleared, and they were not checked. Nothing was sent. If you already shared them, use a device you trust.",
     secretLink: "What to do if you shared your recovery words",
-    habit: "Open sites from your own bookmark, or by typing the address yourself.",
+    habit:
+      "Open sites from your own bookmark, or by typing the address yourself. Do not sign while someone is rushing you.",
     helpLink: "What to do if something went wrong",
     checklistTitle: "Red flags you can spot yourself",
     reasons: {
@@ -327,13 +331,96 @@ export const en = {
       riskyWord: "The address uses a pushy word such as verify, claim, airdrop, or bonus.",
       asksSecret:
         "It asks for your recovery words (your seed phrase) or your private key. Nobody real ever needs those.",
-      verifyWallet: "It asks you to verify, sync, or validate a wallet. That is a common trick.",
-      urgency: "It rushes you, or it threatens your account. Rushing is the trick.",
+      verifyWallet:
+        "It asks you to verify, sync, validate, or connect a wallet. That is a common trick. Hang up, and open the app you already use.",
+      urgency:
+        "It rushes you, or it threatens your account. Rushing is the trick. Do not sign while someone is rushing you.",
       prize: "It offers a prize, an airdrop, or money that grows. Unexpected money is bait.",
       supportFirst: "It says it is support. Real support does not write to you first.",
+      quantumMigration:
+        "It says you must migrate or upgrade your wallet now because of quantum computers. A real upgrade is not a surprise message. Hang up, then check the project's own site yourself.",
+      deepfake:
+        "A familiar voice, or a message from family or a boss, can be copied. Call them back on a number you already know, and do not send anything during this conversation.",
+      signClaim:
+        "It asks you to sign in order to claim an airdrop, a refund, or a prize. A signature can let someone move your tokens. Do not sign to claim something.",
       moveFunds:
         "It tells you to move your funds to another wallet. A stranger should not choose that wallet.",
       remoteApp: "It asks you to install an app or share your screen. That can hand over your device.",
+    },
+    sign: {
+      title: "Before you sign",
+      lead: "Paste the signing request from your wallet, typed data, or a 0x transaction. This page reads it here. Nothing is sent. It cannot tell you to sign. It only spells out what we can see.",
+      label: "Signing request",
+      placeholder: "Paste a signing request, typed data, or 0x data",
+      button: "Explain this",
+      examplesLabel: "Try an example",
+      exampleApprove: "Unlimited token approval",
+      exampleNft: "NFT collection access",
+      examplePermit: "Gasless permit signature",
+      empty: "Paste a signing request first.",
+      high: "High risk",
+      caution: "Caution",
+      note: "Take a moment",
+      noscript:
+        "Reading a signing request needs JavaScript. It stays on this device. Nothing is sent. The list below still explains signing requests that can empty a wallet. If you cannot read what a signature does, do not sign it.",
+      staticTitle: "Signing requests you can refuse yourself",
+      static: [
+        "An unlimited token approval lets another address spend all of that token in your wallet, without asking you again.",
+        "Allowing an address to manage a whole NFT collection lets it move every item in that collection.",
+        "A permit signature can let someone move tokens later, even though you did not pay a fee for that step.",
+        "A raw hash has no readable meaning. Signing it can authorize almost anything.",
+      ],
+      summaries: {
+        approveUnlimited:
+          "This lets that address spend ALL of this token in your wallet without asking you again.",
+        approveRevoke: "This sets spending permission back to zero. That is a revoke.",
+        approveLimited:
+          "This lets that address spend up to the amount shown of this token, without asking you again.",
+        increaseUnlimited:
+          "This raises spending permission with no ceiling. That address could spend ALL of this token.",
+        increaseZero: "This adds nothing to the spending permission.",
+        increaseLimited: "This raises how much that address may spend of this token.",
+        nftOn: "This lets that address move EVERY item in this NFT collection.",
+        nftOff: "This turns off that address's permission to move the collection.",
+        transfer: "This sends tokens to the address shown.",
+        transferFrom: "This moves tokens from one address to another. The receiver is shown below.",
+        permit:
+          "An off-chain signature can still let someone move tokens later, without you paying a fee.",
+        permitUnlimited:
+          "This signature lets that address spend ALL of this token later, without asking you again, and without you paying a fee.",
+        typedData:
+          "This is a typed signature. An off-chain signature can still let someone act later, without you paying a fee. Read the name and the contract below.",
+        blind:
+          "This is a raw hash with no readable meaning. Signing it can authorize almost anything. Do not sign it unless you made the request yourself in an app you opened. If this is a private key, do not paste it anywhere. Nothing was sent.",
+        unknown:
+          "We don't recognize this contract action yet. Don't sign unless you started it yourself from an app you trust.",
+        incomplete:
+          "This signing request is incomplete, so we cannot read what it would do. Don't sign something you cannot read.",
+        messageSign:
+          "This asks you to sign a message. Read every word. If the words are a jumble you cannot read, do not sign.",
+        notSigning:
+          "This does not look like a signing request. If it is a message, use the checker above. Don't sign something you cannot read.",
+      },
+      facts: {
+        spender: "Spender",
+        operator: "Operator",
+        recipient: "Receiver",
+        from: "From",
+        amount: "Amount",
+        deadline: "Deadline",
+        domain: "App name",
+        contract: "Contract",
+        type: "Signature type",
+        selector: "Action code",
+        message: "Message",
+      },
+      flags: {
+        unlimited: "This amount is unlimited.",
+        farDeadline: "The deadline is very far away, so this permission can last a long time.",
+        missingDeadline: "No deadline is shown, so this may not expire.",
+        offChain:
+          "This is not a transaction you send yourself. Someone else can use the signature later.",
+      },
     },
   },
   checker: {
