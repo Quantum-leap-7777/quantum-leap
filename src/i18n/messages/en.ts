@@ -349,7 +349,7 @@ export const en = {
     },
     sign: {
       title: "Before you sign",
-      lead: "Paste the signing request from your wallet, typed data, or a 0x transaction. This page reads it here. Nothing is sent. It cannot tell you to sign. It only spells out what we can see.",
+      lead: "Paste what your wallet is asking you to sign. This page reads it here. Nothing is sent, and it only spells out what we can see.",
       label: "Signing request",
       placeholder: "Paste a signing request, typed data, or 0x data",
       button: "Explain this",
@@ -361,6 +361,7 @@ export const en = {
       high: "High risk",
       caution: "Caution",
       note: "Take a moment",
+      unlimitedAmount: "Unlimited (all of this token)",
       noscript:
         "Reading a signing request needs JavaScript. It stays on this device. Nothing is sent. The list below still explains signing requests that can empty a wallet. If you cannot read what a signature does, do not sign it.",
       staticTitle: "Signing requests you can refuse yourself",

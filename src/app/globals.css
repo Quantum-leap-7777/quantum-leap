@@ -1593,6 +1593,16 @@ code {
   resize: vertical;
 }
 
+/* Multi-line boxes stay rounded rectangles. A pill radius turns a tall box into a circle and clips the first line.
+   The single-line checker uses flex-basis for width; that same basis would stretch a column into a huge box. */
+textarea.checker-input {
+  flex: 0 0 auto;
+  width: 100%;
+  border-radius: var(--radius);
+  padding: 0.9rem 1rem;
+  line-height: 1.5;
+}
+
 .scam-check .button {
   align-self: flex-start;
 }
@@ -1625,6 +1635,21 @@ code {
   gap: 0.5rem;
 }
 
+.sign-check .sign-examples {
+  flex-wrap: nowrap;
+}
+
+.sign-check .sign-examples .sample-chip {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0.45rem 0.5rem;
+  font-size: 0.82rem;
+  line-height: 1.25;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
 .sign-facts {
   margin: 0.6rem 0 0;
 }
@@ -1640,6 +1665,10 @@ code {
 .sign-facts dd {
   margin: 0.1rem 0 0;
   overflow-wrap: anywhere;
+}
+
+.sign-check .callout {
+  margin: 0.35rem 0 0;
 }
 
 .sign-static {

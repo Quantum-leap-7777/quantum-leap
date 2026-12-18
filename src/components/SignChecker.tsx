@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import type { FindingCode } from "@/lib/scamCheck";
 import {
+  AMOUNT_UNLIMITED,
   SIGN_EXAMPLES,
   explainSign,
   refuseSignPaste,
@@ -25,6 +26,7 @@ export type SignCheckerCopy = {
   high: string;
   caution: string;
   note: string;
+  unlimitedAmount: string;
   summaries: Record<SignSummary, string>;
   facts: Record<SignFactCode, string>;
   flags: Record<SignFlag, string>;
@@ -89,7 +91,7 @@ export function SignChecker({
           setText(next);
         }}
         placeholder={copy.placeholder}
-        rows={6}
+        rows={4}
         autoComplete="off"
         autoCorrect="off"
         autoCapitalize="off"
@@ -98,8 +100,7 @@ export function SignChecker({
       <button type="button" className="button" onClick={onCheck}>
         {copy.button}
       </button>
-      <p className="sign-examples-label">{copy.examplesLabel}</p>
-      <div className="sign-examples">
+      <div className="sign-examples" aria-label={copy.examplesLabel}>
         <ExampleButton
           mark={secret.exampleMark}
           label={copy.exampleApprove}
@@ -227,16 +228,21 @@ function SignResultView({
             <div key={`${fact.code}:${fact.value}`}>
               <dt>{copy.facts[fact.code]}</dt>
               <dd>
-                <bdi dir="ltr">{fact.value}</bdi>
+                {fact.code === "amount" && fact.value === AMOUNT_UNLIMITED ? (
+                  copy.unlimitedAmount
+                ) : (
+                  <bdi dir="ltr">{fact.value}</bdi>
+                )}
               </dd>
             </div>
           ))}
         </dl>
       ) : null}
-      {result.flags.map((flag) => (
-        <p key={flag}>{copy.flags[flag]}</p>
-      ))}
-      <p>{secret.habit}</p>
+      {result.flags
+        .filter((flag) => flag !== "unlimited")
+        .map((flag) => (
+          <p key={flag}>{copy.flags[flag]}</p>
+        ))}
     </div>
   );
 }

@@ -53,7 +53,7 @@ export function ScamChecker({
         value={text}
         onChange={(event) => setText(event.target.value)}
         placeholder={copy.placeholder}
-        rows={6}
+        rows={4}
         autoComplete="off"
         autoCorrect="off"
         autoCapitalize="off"

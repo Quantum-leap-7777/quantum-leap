@@ -11,6 +11,8 @@ import { checkScam, type Finding } from "./scamCheck";
  */
 
 export const UNLIMITED_FLOOR = 1n << 128n;
+/** Fact value used in place of a huge integer, so the page can show a plain label. */
+export const AMOUNT_UNLIMITED = "unlimited";
 export const MAX_UINT256 = (1n << 256n) - 1n;
 /** 1 January 2100, 00:00 UTC. A fixed line, so the check does not depend on today. */
 export const FAR_DEADLINE = 4102444800n;
@@ -265,7 +267,7 @@ function explainTyped(typed: Record<string, unknown>): SignResult {
   const amount = findAmount(message);
   const flags: SignFlag[] = ["offChain"];
   if (amount !== null) {
-    facts.push({ code: "amount", value: amount.toString() });
+    facts.push(amountFact(amount));
     if (isUnlimited(amount)) flags.push("unlimited");
   }
 
@@ -329,10 +331,7 @@ function explainAllowance(name: string, words: bigint[]): SignResult {
   if (words.length < 2) return incomplete("0x" + (name === "approve" ? "095ea7b3" : "39509351"));
   const spender = addressFromWord(words[0]);
   const amount = words[1];
-  const facts: SignFact[] = [
-    { code: "spender", value: spender },
-    { code: "amount", value: amount.toString() },
-  ];
+  const facts: SignFact[] = [{ code: "spender", value: spender }, amountFact(amount)];
   if (name === "approve" && amount === 0n) {
     return { kind: "explained", tone: "note", summary: "approveRevoke", facts, flags: [] };
   }
@@ -374,7 +373,7 @@ function explainTransfer(words: bigint[]): SignResult {
     summary: "transfer",
     facts: [
       { code: "recipient", value: addressFromWord(words[0]) },
-      { code: "amount", value: words[1].toString() },
+      amountFact(words[1]),
     ],
     flags: [],
   };
@@ -389,7 +388,7 @@ function explainTransferFrom(words: bigint[]): SignResult {
     facts: [
       { code: "from", value: addressFromWord(words[0]) },
       { code: "recipient", value: addressFromWord(words[1]) },
-      { code: "amount", value: words[2].toString() },
+      amountFact(words[2]),
     ],
     flags: [],
   };
@@ -411,7 +410,7 @@ function explainPermitCall(words: bigint[]): SignResult {
     facts: [
       { code: "from", value: addressFromWord(words[0]) },
       { code: "spender", value: addressFromWord(words[1]) },
-      { code: "amount", value: amount.toString() },
+      amountFact(amount),
       { code: "deadline", value: formatDeadline(deadline) },
     ],
     flags,
@@ -453,6 +452,13 @@ function addressFromWord(word: bigint): string {
 
 function isUnlimited(amount: bigint): boolean {
   return amount >= UNLIMITED_FLOOR;
+}
+
+function amountFact(amount: bigint): SignFact {
+  return {
+    code: "amount",
+    value: isUnlimited(amount) ? AMOUNT_UNLIMITED : amount.toString(),
+  };
 }
 
 function formatDeadline(value: bigint): string {

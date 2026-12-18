@@ -4,6 +4,7 @@ import { en } from "../i18n/messages/en";
 import { homeClientPayload } from "../i18n/slices";
 import { checkScam } from "./scamCheck";
 import {
+  AMOUNT_UNLIMITED,
   FAR_DEADLINE,
   MAX_UINT256,
   SIGN_EXAMPLES,
@@ -68,7 +69,7 @@ describe("before you sign decodes calldata", () => {
     expect(result.facts).toEqual(
       expect.arrayContaining([
         { code: "spender", value: SPENDER },
-        { code: "amount", value: MAX_UINT256.toString() },
+        { code: "amount", value: AMOUNT_UNLIMITED },
       ]),
     );
     assertNeverSafe(result);
@@ -365,6 +366,13 @@ describe("the signing check stays local and never says safe", () => {
     expect(en.scam.sign.summaries.unknown.toLowerCase()).toContain("don't sign");
     expect(en.scam.sign.high).toBe("High risk");
     expect(en.scam.sign.caution).toBe("Caution");
+    expect(en.scam.sign.unlimitedAmount).toBe("Unlimited (all of this token)");
+    expect(JSON.stringify(explainSign(SIGN_EXAMPLES.unlimitedApprove))).not.toContain(
+      MAX_UINT256.toString(),
+    );
+    const css = readFileSync(new URL("../app/globals.css", import.meta.url), "utf8");
+    expect(css).toMatch(/textarea\.checker-input\s*\{[^}]*border-radius:\s*var\(--radius\)/);
+    expect(css).toMatch(/textarea\.checker-input\s*\{[^}]*flex:\s*0 0 auto/);
     const payload = JSON.stringify(homeClientPayload(en));
     expect(payload).not.toContain(en.scam.sign.title);
     expect(payload).not.toContain(en.scam.sign.summaries.approveUnlimited);
