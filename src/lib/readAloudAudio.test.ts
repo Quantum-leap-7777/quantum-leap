@@ -1,0 +1,183 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { LOCALES } from "../i18n/locales";
+import { ROUTES } from "./site";
+import {
+  AUDIO_MANIFEST_URL,
+  AUDIO_ROUTE_KEYS,
+  audioPageFromPath,
+  clipForPage,
+  createClipSession,
+  fetchAudioManifest,
+  manifestKey,
+  parseAudioManifest,
+  playbackChoice,
+  type AudioLike,
+} from "./readAloudAudio";
+
+describe("recorded read-aloud clips", () => {
+  it("maps every public route, including the newer pages, in every locale", () => {
+    expect(Object.keys(AUDIO_ROUTE_KEYS).sort()).toEqual([...ROUTES].sort());
+    expect(audioPageFromPath("/")).toEqual({ locale: "en", routeKey: "home" });
+    expect(audioPageFromPath("/field-guide/")).toEqual({ locale: "en", routeKey: "field-guide" });
+    expect(audioPageFromPath("/check-link/")).toEqual({ locale: "en", routeKey: "check-link" });
+    expect(audioPageFromPath("/verify/")).toEqual({ locale: "en", routeKey: "verify" });
+    expect(audioPageFromPath("/working-group/")).toEqual({ locale: "en", routeKey: "working-group" });
+    for (const locale of LOCALES) {
+      if (locale === "en") continue;
+      expect(audioPageFromPath(`/${locale}/field-guide/`)).toEqual({
+        locale,
+        routeKey: "field-guide",
+      });
+      expect(audioPageFromPath(`/${locale}/verify/`)).toEqual({ locale, routeKey: "verify" });
+    }
+    expect(audioPageFromPath("/not-a-page/")).toBeNull();
+  });
+
+  it("ships an empty manifest and ignores a path that is not a local clip", () => {
+    const shipped = JSON.parse(
+      readFileSync(new URL("../../public/audio/manifest.json", import.meta.url), "utf8"),
+    );
+    expect(shipped).toEqual({});
+    expect(parseAudioManifest(shipped)).toEqual({});
+    expect(
+      parseAudioManifest({
+        "en/home": "/audio/en/home.mp3",
+        "es/verify": "https://example.com/verify.mp3",
+        "en/faq": "/audio/en/faq.exe",
+      }),
+    ).toEqual({ "en/home": "/audio/en/home.mp3" });
+    expect(clipForPage({}, "en", "home")).toBeNull();
+    expect(clipForPage({ "en/home": "/audio/en/home.mp3" }, "en", "home")).toBe("/audio/en/home.mp3");
+    expect(manifestKey("ar", "field-guide")).toBe("ar/field-guide");
+  });
+
+  it("uses the device voice until a clip is listed for this locale and page", () => {
+    expect(playbackChoice(null, "/")).toEqual({ kind: "speech" });
+    expect(playbackChoice({}, "/field-guide/")).toEqual({ kind: "speech" });
+    expect(playbackChoice({ "en/home": "/audio/en/home.mp3" }, "/verify/")).toEqual({
+      kind: "speech",
+    });
+    expect(playbackChoice({ "en/home": "/audio/en/home.mp3" }, "/")).toEqual({
+      kind: "clip",
+      src: "/audio/en/home.mp3",
+    });
+    expect(
+      playbackChoice({ "ar/field-guide": "/audio/ar/field-guide.mp3" }, "/ar/field-guide/"),
+    ).toEqual({ kind: "clip", src: "/audio/ar/field-guide.mp3" });
+    expect(playbackChoice({ "es/verify": "/audio/es/verify.opus" }, "/es/verify/")).toEqual({
+      kind: "clip",
+      src: "/audio/es/verify.opus",
+    });
+  });
+
+  it("fetches the manifest only when asked, and treats a failed fetch as no clip", async () => {
+    const calls: string[] = [];
+    const manifest = await fetchAudioManifest(async (url) => {
+      calls.push(url);
+      return {
+        ok: true,
+        json: async () => ({ "en/home": "/audio/en/home.mp3" }),
+      };
+    });
+    expect(calls).toEqual([AUDIO_MANIFEST_URL]);
+    expect(manifest).toEqual({ "en/home": "/audio/en/home.mp3" });
+    expect(await fetchAudioManifest(async () => ({ ok: false, json: async () => ({}) }))).toEqual({});
+    expect(
+      await fetchAudioManifest(async () => {
+        throw new Error("offline");
+      }),
+    ).toEqual({});
+  });
+
+  it("plays, pauses, resumes, changes speed, and stops a clip", async () => {
+    const audio = fakeAudio();
+    const phases: string[] = [];
+    const session = createClipSession({
+      audio,
+      rate: 0.95,
+      onPhase: (phase) => phases.push(phase),
+      onError: () => phases.push("error"),
+    });
+    session.play();
+    await Promise.resolve();
+    expect(audio.played).toBe(1);
+    expect(audio.playbackRate).toBe(0.95);
+    expect(session.phase()).toBe("playing");
+    session.pause();
+    expect(audio.paused).toBe(true);
+    expect(session.phase()).toBe("paused");
+    session.resume();
+    await Promise.resolve();
+    expect(session.phase()).toBe("playing");
+    session.setRate(1.1);
+    expect(audio.playbackRate).toBe(1.1);
+    session.stop();
+    expect(audio.currentTime).toBe(0);
+    expect(session.phase()).toBe("idle");
+    expect(phases).toEqual(["playing", "paused", "playing", "idle"]);
+  });
+
+  it("falls back when the clip cannot play", async () => {
+    const audio = fakeAudio();
+    audio.fail = true;
+    let fellBack = 0;
+    const session = createClipSession({
+      audio,
+      rate: 1,
+      onPhase: () => {},
+      onError: () => {
+        fellBack += 1;
+      },
+    });
+    session.play();
+    await Promise.resolve();
+    await Promise.resolve();
+    audio.onerror?.(new Event("error"));
+    expect(fellBack).toBe(1);
+    expect(session.phase()).toBe("idle");
+  });
+
+  it("keeps the manifest fetch out of the first page load", () => {
+    const reader = readFileSync(new URL("../components/ReadAloud.tsx", import.meta.url), "utf8");
+    const chrome = readFileSync(new URL("../components/SiteChrome.tsx", import.meta.url), "utf8");
+    expect(chrome).toContain('dynamic(() => import("@/components/ReadAloud"))');
+    expect(chrome).not.toContain("manifest.json");
+    expect(reader).toContain("onPointerDown={warmManifest}");
+    expect(reader).toContain("fetchAudioManifest");
+    expect(reader).toContain("startClip");
+    expect(reader).toContain("playbackChoice");
+    expect(reader).toContain("startReading()");
+    expect(reader).toContain("onError");
+    expect(reader).not.toContain("useEffect(() => {\n    warmManifest");
+    const effects = reader.slice(
+      reader.indexOf("  useEffect(() => {"),
+      reader.indexOf("  const controls = readerControlState"),
+    );
+    expect(effects).not.toContain("fetchAudioManifest");
+    expect(effects).not.toContain("/audio/manifest.json");
+    expect(reader).toContain("function warmManifest");
+  });
+});
+
+function fakeAudio(): AudioLike & { played: number; paused: boolean; fail: boolean } {
+  const audio = {
+    playbackRate: 1,
+    currentTime: 0,
+    played: 0,
+    paused: true,
+    fail: false,
+    onended: null as ((event: Event) => void) | null,
+    onerror: null as ((event: Event) => void) | null,
+    play() {
+      audio.played += 1;
+      audio.paused = false;
+      if (audio.fail) return Promise.reject(new Error("missing clip"));
+      return Promise.resolve();
+    },
+    pause() {
+      audio.paused = true;
+    },
+  };
+  return audio;
+}

@@ -3,20 +3,43 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useMessages } from "@/i18n/MessagesProvider";
+import { readAloudUi } from "@/lib/readAloudCopy";
 import {
+  createClipSession,
+  fetchAudioManifest,
+  playbackChoice,
+  type AudioManifest,
+  type ClipSession,
+} from "@/lib/readAloudAudio";
+import {
+  DEFAULT_SPEED,
   SPEECH_RATE_KEY,
+  SPEECH_VOICE_KEY,
   SPEEDS,
   VOICE_LANG,
+  bannerPlan,
+  chooseVoice,
+  chunkWindow,
   collectPageReading,
   createReadSession,
-  maxChunkChars,
+  isIosDevice,
+  matchLockedVoice,
   nextSpeechSpeed,
+  paneVisibilityKey,
   parseSpeechSpeed,
-  pickVoice,
   piecesFromSegments,
   playLabelKey,
   readerControlState,
+  readingFollowAction,
   scrollBehavior,
+  sequencePlace,
+  shouldKeepLockedVoice,
+  shouldOfferVoiceDownload,
+  spokenSentence,
+  voiceStorageId,
+  voicesForLocale,
+  withBannerSpeech,
+  type FollowAction,
   type Playback,
   type ReadNode,
   type ReadSession,
@@ -27,26 +50,60 @@ import {
 } from "@/lib/readAloud";
 
 /**
- * Reads the safety promise and the main content with the device voice.
- * Loaded as its own chunk. Hidden when speechSynthesis is missing.
+ * Reads the page with a recorded clip when the manifest has one, and
+ * otherwise with the device voice. The manifest is fetched on the first tap,
+ * never on page load. Loaded as its own chunk.
+ * A slide or a route change cancels the previous speech. If reading was
+ * playing, the new view starts. If it was paused or stopped, it stays quiet.
  */
 export default function ReadAloud() {
   const { locale, messages } = useMessages();
   const copy = messages.read;
+  const ui = readAloudUi(locale);
   const pathname = usePathname();
   const noteId = useId();
   const [voice, setVoice] = useState<VoiceSupport>("pending");
   const [asked, setAsked] = useState(false);
   const [phase, setPhase] = useState<Playback>("idle");
-  const [speed, setSpeed] = useState<SpeechSpeed>(DEFAULT_SPEED_SAFE);
+  const [speed, setSpeed] = useState<SpeechSpeed>(DEFAULT_SPEED);
   const [status, setStatus] = useState("");
+  const [catalog, setCatalog] = useState<VoiceLike[]>([]);
+  const [storedVoice, setStoredVoice] = useState<string | null>(null);
+  const [apple, setApple] = useState(false);
   const sessionRef = useRef<ReadSession | null>(null);
+  const clipRef = useRef<ClipSession | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const manifestRef = useRef<AudioManifest | null>(null);
+  const manifestWait = useRef<Promise<void> | null>(null);
+  const pathnameRef = useRef(pathname);
+  pathnameRef.current = pathname;
+  /** True after the banner has been spoken in this listening session. Play from idle clears it. */
+  const bannerHeardRef = useRef(false);
   const voiceRef = useRef<VoiceLike | null>(null);
+  const phaseRef = useRef<Playback>("idle");
+  const followRoute = useRef<FollowAction>("keep");
+  const startRef = useRef<() => boolean>(() => false);
   const copyRef = useRef(copy);
+  const localeRef = useRef(locale);
+  const speedRef = useRef(speed);
+  const storedRef = useRef<string | null>(null);
   copyRef.current = copy;
+  localeRef.current = locale;
+  speedRef.current = speed;
+  storedRef.current = storedVoice;
 
   useEffect(() => {
-    setSpeed(parseSpeechSpeed(readStoredSpeed()));
+    setSpeed(parseSpeechSpeed(readStored(SPEECH_RATE_KEY)));
+    const saved = readStored(SPEECH_VOICE_KEY);
+    storedRef.current = saved;
+    setStoredVoice(saved);
+    setApple(
+      isIosDevice({
+        userAgent: navigator.userAgent,
+        platform: navigator.platform,
+        maxTouchPoints: navigator.maxTouchPoints,
+      }),
+    );
   }, []);
 
   useEffect(() => {
@@ -55,12 +112,14 @@ export default function ReadAloud() {
       setVoice("missing");
       return;
     }
-    voiceRef.current = null;
     setVoice("pending");
     let settled = false;
     const apply = () => {
-      const match = pickVoice(synth.getVoices(), locale);
-      if (synth.getVoices().length === 0) return;
+      const list = synth.getVoices();
+      if (list.length === 0) return;
+      setCatalog(list);
+      if (shouldKeepLockedVoice(sessionRef.current?.phase() ?? "idle")) return;
+      const match = chooseVoice(list, locale, storedRef.current);
       settled = true;
       voiceRef.current = match;
       setVoice(match ? "ready" : "none");
@@ -68,7 +127,7 @@ export default function ReadAloud() {
     apply();
     synth.addEventListener("voiceschanged", apply);
     const giveUp = window.setTimeout(() => {
-      if (!settled) voiceRef.current = null;
+      if (!settled && !voiceRef.current) voiceRef.current = null;
     }, 1200);
     return () => {
       synth.removeEventListener("voiceschanged", apply);
@@ -77,24 +136,83 @@ export default function ReadAloud() {
   }, [locale]);
 
   useEffect(() => {
-    const stop = () => sessionRef.current?.stop();
+    const stopQuiet = () => {
+      followRoute.current = "keep";
+      stopClip();
+      sessionRef.current?.stop();
+      phaseRef.current = "idle";
+    };
     const onHide = () => {
-      if (document.hidden) stop();
+      if (document.hidden) stopQuiet();
     };
     document.addEventListener("visibilitychange", onHide);
-    window.addEventListener("pagehide", stop);
+    window.addEventListener("pagehide", stopQuiet);
+
+    const pending = followRoute.current;
+    followRoute.current = "keep";
+    let frame = 0;
+    if (pending === "restart") {
+      const started = startRef.current();
+      if (!started) {
+        frame = window.requestAnimationFrame(() => {
+          if (phaseRef.current === "idle") startRef.current();
+        });
+      }
+    }
+
     return () => {
+      if (frame) window.cancelAnimationFrame(frame);
       document.removeEventListener("visibilitychange", onHide);
-      window.removeEventListener("pagehide", stop);
-      stop();
+      window.removeEventListener("pagehide", stopQuiet);
+      followRoute.current = readingFollowAction(phaseRef.current, true);
+      stopClip();
+      sessionRef.current?.stop();
+      phaseRef.current = "idle";
     };
   }, [pathname, locale]);
 
-  const controls = readerControlState({ phase, voice, asked });
-  if (controls.hidden) return null;
+  useEffect(() => {
+    const root = document.getElementById("main") ?? document.body;
+    let key = paneVisibilityKey(paneSnapshot());
+    const onMutate = () => {
+      const next = paneVisibilityKey(paneSnapshot());
+      if (next === key) return;
+      const action = readingFollowAction(phaseRef.current, true);
+      key = next;
+      if (action === "keep") return;
+      stopClip();
+      sessionRef.current?.stop();
+      phaseRef.current = "idle";
+      if (action === "restart") startRef.current();
+    };
+    const observer = new MutationObserver(onMutate);
+    observer.observe(root, {
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["hidden", "aria-hidden"],
+    });
+    return () => observer.disconnect();
+  }, [pathname, locale]);
 
-  const labelKey = playLabelKey(phase);
-  const label = copy[labelKey];
+  useEffect(() => {
+    const onRole = (event: Event) => {
+      const target = event.target;
+      if (!(target instanceof HTMLInputElement) || target.name !== "field-role") return;
+      const action = readingFollowAction(phaseRef.current, true);
+      if (action === "keep") return;
+      stopClip();
+      sessionRef.current?.stop();
+      phaseRef.current = "idle";
+      if (action === "restart") startRef.current();
+    };
+    document.addEventListener("change", onRole);
+    return () => document.removeEventListener("change", onRole);
+  }, [pathname, locale]);
+
+  const controls = readerControlState({ phase, voice, asked });
+  const ranked = voicesForLocale(catalog, locale);
+  const selected = chooseVoice(ranked, locale, storedVoice);
+  const showTip = apple && shouldOfferVoiceDownload(catalog, locale);
 
   function highlight(node: ReadNode | null) {
     document.querySelectorAll(".is-being-read").forEach((el) => {
@@ -111,71 +229,187 @@ export default function ReadAloud() {
   }
 
   function rememberStatus(next: Playback) {
+    phaseRef.current = next;
     setPhase(next);
     const words = copyRef.current;
     setStatus(next === "playing" ? words.reading : next === "paused" ? words.paused : words.stopped);
   }
 
-  function onPlay() {
-    if (controls.playDisabled) return;
-    if (phase === "playing") {
-      sessionRef.current?.pause();
-      return;
-    }
-    if (phase === "paused") {
-      sessionRef.current?.resume();
-      return;
-    }
+  function startReading(): boolean {
     const synth = window.speechSynthesis;
-    if (!synth) return;
-    let chosen = voiceRef.current ?? pickVoice(synth.getVoices(), locale);
+    if (!synth) {
+      phaseRef.current = "idle";
+      setPhase("idle");
+      return false;
+    }
+    const list = typeof synth.getVoices === "function" ? synth.getVoices() : [];
+    const chosen =
+      (list.length > 0 ? chooseVoice(list, localeRef.current, storedRef.current) : null) ??
+      voiceRef.current;
     if (!chosen) {
       voiceRef.current = null;
       setAsked(true);
-      setVoice("none");
-      return;
+      setVoice(list.length === 0 ? "pending" : "none");
+      phaseRef.current = "idle";
+      setPhase("idle");
+      return false;
     }
     voiceRef.current = chosen;
-    if (voice !== "ready") setVoice("ready");
-    const segments = collectPageReading(
-      document.querySelector(".safety-banner"),
+    if (list.length > 0) setCatalog(list);
+    setVoice("ready");
+    const localeNow = localeRef.current;
+    const words = copyRef.current;
+    const limits = chunkWindow(localeNow);
+    const place = sequencePlace(readingSequence());
+    const plan = bannerPlan(!bannerHeardRef.current, place.isLast);
+    const page = collectPageReading(
+      plan.opening ? document.querySelector(".safety-banner") : null,
       document.getElementById("main"),
-      { addressPhrase: copy.address, curiousLead: copy.curiousLead },
+      {
+        addressPhrase: words.address,
+        curiousLead: words.curiousLead,
+        locale: localeNow,
+        skipNode: cssHidden,
+      },
     );
+    const reminder = spokenSentence(readAloudUi(localeNow).reminder, localeNow);
+    const segments = withBannerSpeech(page, plan, null, {
+      text: reminder,
+      node: { nodeType: 3, nodeName: "#text", nodeValue: reminder },
+    });
+    const pieces = piecesFromSegments(segments, limits.max, limits.min);
+    if (pieces.length === 0) {
+      phaseRef.current = "idle";
+      setPhase("idle");
+      return false;
+    }
     const session = createReadSession({
       synth: browserSynth(synth),
       createUtterance: (text) => ({
         text,
         lang: "",
         rate: 1,
+        pitch: 1,
         voice: null,
         onend: null,
         onerror: null,
       }),
-      pieces: piecesFromSegments(segments, maxChunkChars(locale)),
+      pieces,
       voice: chosen,
-      lang: VOICE_LANG[locale],
-      rate: SPEEDS[speed],
+      lang: chosen.lang || VOICE_LANG[localeNow],
+      rate: SPEEDS[speedRef.current],
       onSegment: (index) => highlight(index < 0 ? null : (segments[index]?.node ?? null)),
       onPhase: rememberStatus,
     });
     sessionRef.current = session;
+    try {
+      session.play();
+    } catch {
+      session.stop();
+      phaseRef.current = "idle";
+      setPhase("idle");
+      return false;
+    }
+    const started = session.phase() === "playing";
+    if (started) bannerHeardRef.current = true;
+    return started;
+  }
+
+  function warmManifest() {
+    if (manifestRef.current || manifestWait.current) return;
+    manifestWait.current = fetchAudioManifest((url) => fetch(url)).then((manifest) => {
+      manifestRef.current = manifest;
+    });
+  }
+
+  function stopClip() {
+    const clip = clipRef.current;
+    clipRef.current = null;
+    clip?.stop();
+    const audio = audioRef.current;
+    audioRef.current = null;
+    if (audio) {
+      audio.pause();
+      audio.removeAttribute("src");
+    }
+  }
+
+  function startClip(src: string): boolean {
+    stopClip();
+    sessionRef.current?.stop();
+    const audio = new Audio(src);
+    audioRef.current = audio;
+    const session = createClipSession({
+      audio,
+      rate: SPEEDS[speedRef.current],
+      onPhase: rememberStatus,
+      onError: () => {
+        stopClip();
+        if (!startReading()) {
+          setAsked(true);
+          rememberStatus("idle");
+        }
+      },
+    });
+    clipRef.current = session;
     session.play();
+    return true;
+  }
+
+  function startListening(): boolean {
+    warmManifest();
+    const choice = playbackChoice(manifestRef.current, pathnameRef.current);
+    if (choice.kind === "clip") return startClip(choice.src);
+    return startReading();
+  }
+
+  startRef.current = startListening;
+
+  if (controls.hidden) return null;
+
+  const labelKey = playLabelKey(phase);
+  const label = copy[labelKey];
+
+  function onPlay() {
+    if (controls.playDisabled) return;
+    if (phase === "playing") {
+      if (clipRef.current) clipRef.current.pause();
+      else sessionRef.current?.pause();
+      return;
+    }
+    if (phase === "paused") {
+      if (clipRef.current) clipRef.current.resume();
+      else sessionRef.current?.resume();
+      return;
+    }
+    bannerHeardRef.current = false;
+    startListening();
   }
 
   function onStop() {
     if (controls.stopDisabled) return;
+    if (clipRef.current) stopClip();
     sessionRef.current?.stop();
+    rememberStatus("idle");
   }
 
   function onSpeed(next: SpeechSpeed) {
     setSpeed(next);
-    try {
-      localStorage.setItem(SPEECH_RATE_KEY, next);
-    } catch {
-      // The page still reads if storage is blocked. The choice lasts for this visit.
-    }
+    writeStored(SPEECH_RATE_KEY, next);
+    clipRef.current?.setRate(SPEEDS[next]);
     sessionRef.current?.setRate(SPEEDS[next]);
+  }
+
+  function onVoice(nextId: string) {
+    storedRef.current = nextId;
+    setStoredVoice(nextId);
+    writeStored(SPEECH_VOICE_KEY, nextId);
+    const synth = window.speechSynthesis;
+    const list = synth && typeof synth.getVoices === "function" ? synth.getVoices() : catalog;
+    const next = chooseVoice(list, locale, nextId);
+    if (!next) return;
+    voiceRef.current = next;
+    sessionRef.current?.setVoice(next);
   }
 
   return (
@@ -186,11 +420,29 @@ export default function ReadAloud() {
         aria-pressed={controls.playPressed}
         aria-disabled={controls.playDisabled}
         aria-describedby={controls.showNoVoice ? noteId : undefined}
+        onPointerDown={warmManifest}
         onClick={onPlay}
       >
         {phase === "playing" ? <PauseIcon /> : <SpeakerIcon />}
         <span>{label}</span>
       </button>
+      {selected ? (
+        <select
+          className="read-aloud-voice"
+          aria-label={ui.voice}
+          value={voiceStorageId(selected)}
+          onChange={(event) => onVoice(event.target.value)}
+        >
+          {ranked.map((item) => {
+            const id = voiceStorageId(item);
+            return (
+              <option key={id} value={id}>
+                {item.name?.trim() || item.lang}
+              </option>
+            );
+          })}
+        </select>
+      ) : null}
       {controls.showExtras ? (
         <>
           <button type="button" className="read-aloud-stop" onClick={onStop}>
@@ -212,6 +464,7 @@ export default function ReadAloud() {
           {copy.noVoice} {copy.noVoiceHint}
         </p>
       ) : null}
+      {showTip ? <p className="read-aloud-tip">{ui.tip}</p> : null}
       <p className="visually-hidden" aria-live="polite" aria-atomic="true">
         {status}
       </p>
@@ -219,16 +472,19 @@ export default function ReadAloud() {
   );
 }
 
-const DEFAULT_SPEED_SAFE: SpeechSpeed = "slower";
-
 function browserSynth(synth: SpeechSynthesis) {
   return {
     speak(item: UtteranceLike) {
       const utterance = new SpeechSynthesisUtterance(item.text);
-      utterance.lang = item.lang;
+      const locked = item.voice;
+      const live = typeof synth.getVoices === "function" ? synth.getVoices() : [];
+      const voice = locked ? matchLockedVoice(locked, live) : null;
+      utterance.lang = voice?.lang || item.lang;
       utterance.rate = item.rate;
+      utterance.pitch = item.pitch ?? 1;
+      utterance.volume = 1;
       try {
-        utterance.voice = (item.voice as SpeechSynthesisVoice | null) ?? null;
+        utterance.voice = (voice as SpeechSynthesisVoice | null) ?? null;
       } catch {
         // Some browsers only accept a voice object from their own list.
         // The utterance language still keeps us off a different language.
@@ -238,21 +494,68 @@ function browserSynth(synth: SpeechSynthesis) {
       synth.speak(utterance);
     },
     cancel: () => synth.cancel(),
-    pause: () => synth.pause(),
-    resume: () => synth.resume(),
+    resume: () => {
+      try {
+        synth.resume();
+      } catch {
+        // The flag clear is a workaround. Reading still starts from speak().
+      }
+    },
   };
 }
 
-function readStoredSpeed(): string | null {
+function readingSequence(): {
+  introOpen: boolean;
+  slides: { hidden: boolean }[];
+  steps: { hidden: boolean }[];
+} {
+  const intro = document.querySelector(".welcome-intro");
+  const introOpen = Boolean(
+    intro && !intro.hasAttribute("hidden") && intro.getAttribute("aria-hidden") !== "true",
+  );
+  const flags = (selector: string) =>
+    [...document.querySelectorAll(selector)].map((node) => ({
+      hidden: node.hasAttribute("hidden") || node.getAttribute("aria-hidden") === "true",
+    }));
+  return {
+    introOpen,
+    slides: flags(".welcome-slide"),
+    steps: flags(".walk-step"),
+  };
+}
+
+function paneSnapshot(): { id: string; hidden: boolean }[] {
+  const nodes = document.querySelectorAll(".welcome-slide, .walk-step, .welcome-intro, .page-body");
+  return [...nodes].map((node) => ({
+    id: node.id || node.getAttribute("class")?.split(/\s+/)[0] || "pane",
+    hidden: node.hasAttribute("hidden") || node.getAttribute("aria-hidden") === "true",
+  }));
+}
+
+function readStored(key: string): string | null {
   try {
-    return localStorage.getItem(SPEECH_RATE_KEY);
+    return localStorage.getItem(key);
   } catch {
     return null;
   }
 }
 
+function writeStored(key: string, value: string) {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // The page still reads if storage is blocked. The choice lasts for this visit.
+  }
+}
+
 function isElement(node: ReadNode): node is ReadNode & HTMLElement {
   return node.nodeType === 1 && "classList" in node;
+}
+
+function cssHidden(node: ReadNode): boolean {
+  if (!isElement(node) || typeof window.getComputedStyle !== "function") return false;
+  const style = window.getComputedStyle(node);
+  return style.display === "none" || style.visibility === "hidden";
 }
 
 function SpeakerIcon() {

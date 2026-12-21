@@ -132,7 +132,9 @@ describe("the three guide-only paths", () => {
       .map((segment) => segment.text)
       .join("\n");
     expect(opened).toContain("1.5.0");
-    expect(opened).toContain("Hegotá");
+    expect(opened).toContain("heh go tah");
+    expect(opened).not.toContain("Hegotá");
+    expect(curious && curious.kind === "curious" && curious.text).toContain("Hegotá");
   });
 
   it("uses the 17 December Hegotá schedule and the EIP-8151 note in every locale", () => {

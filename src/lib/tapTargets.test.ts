@@ -29,6 +29,7 @@ describe("phone tap targets", () => {
       ".verify-check .button",
       ".hero p > a:only-child",
       ".read-aloud-play",
+      ".read-aloud-voice",
     ]) {
       expect(phone, selector).toContain(selector);
     }
