@@ -1,1 +1,19 @@
-{}
+{
+  "en/home": "/audio/en/home.mp3",
+  "en/paths": "/audio/en/paths.mp3",
+  "en/paths-do-it-myself": "/audio/en/paths-do-it-myself.mp3",
+  "en/paths-walk-me-through": "/audio/en/paths-walk-me-through.mp3",
+  "en/paths-keep-me-safe": "/audio/en/paths-keep-me-safe.mp3",
+  "en/paths-bring-someone": "/audio/en/paths-bring-someone.mp3",
+  "en/paths-organizations": "/audio/en/paths-organizations.mp3",
+  "en/safety": "/audio/en/safety.mp3",
+  "en/field-guide": "/audio/en/field-guide.mp3",
+  "en/help": "/audio/en/help.mp3",
+  "en/check-link": "/audio/en/check-link.mp3",
+  "en/verify": "/audio/en/verify.mp3",
+  "en/faq": "/audio/en/faq.mp3",
+  "en/qa": "/audio/en/qa.mp3",
+  "en/about": "/audio/en/about.mp3",
+  "en/working-group": "/audio/en/working-group.mp3",
+  "en/license": "/audio/en/license.mp3"
+}

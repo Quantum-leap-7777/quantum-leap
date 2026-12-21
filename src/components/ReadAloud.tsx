@@ -335,10 +335,13 @@ export default function ReadAloud() {
   }
 
   function startClip(src: string): boolean {
-    stopClip();
+    const previous = clipRef.current;
+    clipRef.current = null;
+    previous?.stop();
     sessionRef.current?.stop();
-    const audio = new Audio(src);
+    const audio = audioRef.current ?? new Audio();
     audioRef.current = audio;
+    audio.src = src;
     const session = createClipSession({
       audio,
       rate: SPEEDS[speedRef.current],
@@ -356,14 +359,22 @@ export default function ReadAloud() {
     return true;
   }
 
-  function startListening(): boolean {
+  async function startListening(): Promise<boolean> {
     warmManifest();
+    if (manifestWait.current) await manifestWait.current;
     const choice = playbackChoice(manifestRef.current, pathnameRef.current);
-    if (choice.kind === "clip") return startClip(choice.src);
+    if (choice.kind === "clip" && clipFitsCurrentView()) return startClip(choice.src);
+    const started = startReading();
+    if (started) return true;
+    await new Promise<void>((resolve) => window.requestAnimationFrame(() => resolve()));
+    if (phaseRef.current !== "idle") return false;
     return startReading();
   }
 
-  startRef.current = startListening;
+  startRef.current = () => {
+    void startListening();
+    return true;
+  };
 
   if (controls.hidden) return null;
 
@@ -383,7 +394,10 @@ export default function ReadAloud() {
       return;
     }
     bannerHeardRef.current = false;
-    startListening();
+    const primed = audioRef.current ?? new Audio();
+    audioRef.current = primed;
+    void primed.play().catch(() => {});
+    void startListening();
   }
 
   function onStop() {
@@ -550,6 +564,15 @@ function writeStored(key: string, value: string) {
 
 function isElement(node: ReadNode): node is ReadNode & HTMLElement {
   return node.nodeType === 1 && "classList" in node;
+}
+
+/** A page clip is the whole page. Slides, steps, and a narrowed field-guide role stay on the device voice. */
+function clipFitsCurrentView(): boolean {
+  const place = sequencePlace(readingSequence());
+  if (place.count > 1) return false;
+  const role = document.querySelector('input[name="field-role"]:checked');
+  if (role instanceof HTMLInputElement && role.id !== "field-role-all") return false;
+  return true;
 }
 
 function cssHidden(node: ReadNode): boolean {

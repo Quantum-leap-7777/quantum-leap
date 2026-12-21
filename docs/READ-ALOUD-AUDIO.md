@@ -2,11 +2,7 @@
 
 The reader checks `public/audio/manifest.json` only after someone taps **Read this to me**. The first page load does not fetch the manifest or any audio file.
 
-The manifest starts empty:
-
-```json
-{}
-```
+English clips live in `public/audio/en/`. Other languages still use the device voice until their clips are added.
 
 When a clip is ready, add one line per language and page:
 
@@ -25,6 +21,6 @@ Route keys:
 - `paths`, `paths-do-it-myself`, `paths-walk-me-through`, `paths-keep-me-safe`, `paths-bring-someone`, `paths-organizations`
 - `safety`, `field-guide`, `help`, `check-link`, `verify`, `faq`, `qa`, `about`, `working-group`, `license`
 
-`node scripts/generate-read-aloud-audio.mjs` prints those keys. After `npm run build`, `node scripts/generate-read-aloud-audio.mjs --extract` writes the page text under `tmp/read-aloud-text/`. The safety promise is spoken at the start of a listening session, and the closing reminder is spoken on the last page, slide, or step. The visible safety banner stays on the page either way. Drop the files in and update the manifest. The player does not need another change.
+`node scripts/generate-read-aloud-audio.mjs` prints those keys. After `npm run build`, `node scripts/generate-read-aloud-audio.mjs --extract` writes a rough page dump under `tmp/read-aloud-text/`. `node scripts/generate-en-read-aloud.mjs` records the English clips with the same spoken rules as the reader: the safety line on Home, the closing reminder on each page, and no raw URLs. The visible safety banner stays on the page either way. A welcome slide, a walk-through step, or a narrowed field-guide role still uses the device voice, so the reading can follow that view.
 
-The tap starts the manifest check. If that check has already finished and a clip is listed, the clip plays. If the check is still in flight, the device voice starts in the same tap so the reading is not lost. A later tap can use the clip. If a clip is missing, or the file fails to load, the page uses the device voice.
+The tap starts the manifest check. When that check finds a clip for the current page, the clip plays. If no clip is listed, or the file fails to load, the page uses the device voice.
