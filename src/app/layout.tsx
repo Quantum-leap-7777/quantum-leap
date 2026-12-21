@@ -1,8 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { BgPreview } from "@/components/BgPreview";
+import { OceanBackground } from "@/components/OceanBackground";
 import { localeBootScript } from "@/i18n/locales";
-import { bgPreviewBootScript } from "@/lib/bgPreview";
 import { introBootScript } from "@/lib/welcomeIntro";
 import { SITE_URL } from "@/lib/site";
 
@@ -49,7 +48,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#F4F7FB",
+  themeColor: "#071226",
 };
 
 export default function RootLayout({
@@ -62,7 +61,6 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: localeBootScript() }} />
         <script dangerouslySetInnerHTML={{ __html: introBootScript() }} />
-        <script dangerouslySetInnerHTML={{ __html: bgPreviewBootScript() }} />
       </head>
       <body>
         <script
@@ -71,8 +69,8 @@ export default function RootLayout({
             __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
           }}
         />
+        <OceanBackground />
         {children}
-        <BgPreview />
       </body>
     </html>
   );

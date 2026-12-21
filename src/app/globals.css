@@ -96,7 +96,7 @@
 
 html {
   scroll-behavior: smooth;
-  background: var(--bg);
+  background: #071226;
   overflow-x: clip;
 }
 
@@ -104,62 +104,13 @@ body {
   margin: 0;
   font-family: var(--font);
   background: transparent;
-  color: var(--ink);
+  color: #e2ecff;
   line-height: 1.6;
   font-size: 1rem;
   -webkit-font-smoothing: antialiased;
   isolation: isolate;
   overflow-x: clip;
-}
-
-/* Soft blue mist behind the page. Transform and opacity only, so the drift stays smooth. */
-body::before,
-body::after {
-  content: "";
-  position: fixed;
-  inset: -18%;
-  z-index: -1;
-  pointer-events: none;
-  overflow: hidden;
-  will-change: transform, opacity;
-}
-
-body::before {
-  background:
-    radial-gradient(ellipse 52% 42% at 18% 12%, rgba(201, 228, 246, 0.95), transparent 68%),
-    radial-gradient(ellipse 46% 38% at 86% 22%, rgba(183, 214, 238, 0.7), transparent 70%);
-  animation: gentle-drift-a 36s ease-in-out infinite;
-}
-
-body::after {
-  background:
-    radial-gradient(ellipse 48% 40% at 72% 78%, rgba(212, 235, 248, 0.9), transparent 68%),
-    radial-gradient(ellipse 40% 34% at 12% 70%, rgba(229, 243, 252, 0.95), transparent 72%);
-  animation: gentle-drift-b 44s ease-in-out infinite;
-}
-
-@keyframes gentle-drift-a {
-  0%,
-  100% {
-    transform: translate3d(-3%, -2%, 0) scale(1);
-    opacity: 0.72;
-  }
-  50% {
-    transform: translate3d(4%, 3%, 0) scale(1.06);
-    opacity: 0.92;
-  }
-}
-
-@keyframes gentle-drift-b {
-  0%,
-  100% {
-    transform: translate3d(3%, 2%, 0) scale(1.04);
-    opacity: 0.58;
-  }
-  50% {
-    transform: translate3d(-4%, -3%, 0) scale(1);
-    opacity: 0.8;
-  }
+  text-shadow: 0 1px 8px rgba(7, 18, 38, 0.72);
 }
 
 :lang(hi) {
@@ -236,13 +187,13 @@ p {
 }
 
 a {
-  color: var(--accent-ink);
+  color: #bae6fd;
   text-decoration-thickness: 1px;
   text-underline-offset: 2px;
 }
 
 a:hover {
-  color: var(--accent-dark);
+  color: #93c5fd;
 }
 
 code {
@@ -1542,17 +1493,32 @@ strong {
   html,
   body {
     background: #fff;
+    color: #12142c;
+    text-shadow: none;
   }
 
-  body::before,
-  body::after,
-  .bg-stage,
-  .bg-stage * {
-    display: none;
-    animation: none;
+  h1,
+  h2,
+  h3,
+  a,
+  .hero p.lead,
+  .page .lead,
+  .page-wide .lead,
+  .section-intro,
+  .eyebrow,
+  .read-aloud-note,
+  .walk-count {
+    color: #12142c;
+    text-shadow: none;
   }
 
-  .bg-switch {
+  a,
+  a:hover {
+    color: #123a66;
+  }
+
+  .ocean-bg,
+  .ocean-bg * {
     display: none;
   }
 }
@@ -2510,341 +2476,93 @@ html:not(.js) .walk-nav {
     animation: none;
   }
 
-  body::before,
-  body::after {
-    animation: none;
-    transform: none;
-    opacity: 0.8;
-    will-change: auto;
+  .ocean-bg video {
+    display: none;
   }
 
-  .bg-stage,
-  .bg-stage * {
-    animation: none !important;
-    will-change: auto;
+  .ocean-bg {
+    background-color: #071226;
+    background-image: url("/video/moonlit-ocean-poster.jpg");
+    background-size: cover;
+    background-position: center;
   }
 }
 
 @media (forced-colors: active) {
-  body::before,
-  body::after,
-  .bg-stage {
-    animation: none;
+  .ocean-bg {
+    display: none;
     background: none;
   }
 
-  .bg-stage {
-    display: none;
+  body,
+  h1,
+  h2,
+  h3,
+  a {
+    color: CanvasText;
+    text-shadow: none;
   }
 }
 
-/* Temporary background preview. Mist stays on the body layers. The other scenes live in .bg-stage. */
-.bg-stage {
+/* Moonlit ocean sits behind every page. The veil keeps text readable while the moon and waves stay visible. */
+.ocean-bg {
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
   overflow: hidden;
+  background: #071226;
 }
 
-.bg-scene {
-  display: none;
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-}
-
-html[data-bg="water"] .bg-scene-water,
-html[data-bg="cosmos"] .bg-scene-cosmos,
-html[data-bg="nature"] .bg-scene-nature {
-  display: block;
-}
-
-html[data-bg="water"] body::before,
-html[data-bg="water"] body::after,
-html[data-bg="cosmos"] body::before,
-html[data-bg="cosmos"] body::after,
-html[data-bg="nature"] body::before,
-html[data-bg="nature"] body::after {
-  display: none;
-  animation: none;
-}
-
-html[data-bg="water"] {
-  background: #e7f3fb;
-}
-
-html[data-bg="nature"] {
-  background: #f3f7f1;
-}
-
-html[data-bg="cosmos"] {
-  background: #10182c;
-}
-
-.bg-water-glow,
-.bg-water-caustic,
-.bg-cosmos-nebula,
-.bg-nature-sun {
-  position: absolute;
-  pointer-events: none;
-  will-change: transform, opacity;
-}
-
-.bg-water-glow {
-  inset: -12%;
-  background:
-    radial-gradient(ellipse 50% 36% at 20% 18%, rgba(201, 228, 246, 0.95), transparent 70%),
-    radial-gradient(ellipse 42% 30% at 82% 28%, rgba(183, 214, 238, 0.7), transparent 72%);
-  animation: bg-water-breathe 38s ease-in-out infinite;
-}
-
-.bg-water-caustic {
-  width: 58%;
-  height: 34%;
-  border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.55), rgba(183, 214, 238, 0.18) 46%, transparent 72%);
-}
-
-.bg-water-caustic-a {
-  top: 18%;
-  inset-inline-start: -8%;
-  animation: bg-water-drift-a 34s ease-in-out infinite;
-}
-
-.bg-water-caustic-b {
-  top: 42%;
-  inset-inline-end: -10%;
-  animation: bg-water-drift-b 42s ease-in-out infinite;
-}
-
-.bg-water-waves {
-  position: absolute;
-  left: -8%;
-  width: 116%;
-  height: 42%;
-  bottom: -4%;
-  will-change: transform;
-}
-
-.bg-water-waves-back {
-  animation: bg-water-wave-a 40s ease-in-out infinite;
-}
-
-.bg-water-waves-front {
-  animation: bg-water-wave-b 32s ease-in-out infinite;
-}
-
-.bg-cosmos-nebula-a {
-  inset: -10%;
-  background:
-    radial-gradient(ellipse 46% 34% at 18% 22%, rgba(92, 122, 196, 0.38), transparent 70%),
-    radial-gradient(ellipse 40% 30% at 78% 68%, rgba(72, 92, 168, 0.32), transparent 72%);
-  animation: bg-cosmos-drift 44s ease-in-out infinite;
-}
-
-.bg-cosmos-nebula-b {
-  inset: -8%;
-  background: radial-gradient(ellipse 36% 28% at 70% 18%, rgba(168, 186, 230, 0.22), transparent 70%);
-  animation: bg-cosmos-drift-b 36s ease-in-out infinite;
-}
-
-.bg-cosmos-stars {
+.ocean-bg video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  will-change: transform, opacity;
+  object-fit: cover;
+  object-position: center;
 }
 
-.bg-cosmos-stars-far {
-  animation: bg-star-twinkle-far 14s ease-in-out infinite;
+/* After the base shorthand above, which would otherwise clear the poster. */
+@media (prefers-reduced-motion: reduce) {
+  .ocean-bg video {
+    display: none;
+  }
+
+  .ocean-bg {
+    background-color: #071226;
+    background-image: url("/video/moonlit-ocean-poster.jpg");
+    background-size: cover;
+    background-position: center;
+  }
 }
 
-.bg-cosmos-stars-near {
-  animation: bg-star-drift 40s ease-in-out infinite, bg-star-twinkle-near 12s ease-in-out infinite;
-}
-
-.bg-cosmos-moon {
+.ocean-bg::after {
+  content: "";
   position: absolute;
-  top: 10.75rem;
-  inset-inline-end: 0.85rem;
-  width: 4.4rem;
-  height: 4.4rem;
-  filter: drop-shadow(0 0 16px rgba(246, 239, 212, 0.55));
-  animation: bg-moon-glow 28s ease-in-out infinite;
-  will-change: transform, opacity;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(7, 18, 38, 0.78) 0%, rgba(7, 18, 38, 0.72) 40%, rgba(7, 18, 38, 0.58) 68%, rgba(7, 18, 38, 0.7) 100%);
 }
 
-.bg-nature-sun {
-  top: -8%;
-  inset-inline-end: -6%;
-  width: 58%;
-  height: 42%;
-  background: radial-gradient(ellipse at center, rgba(255, 236, 186, 0.72), rgba(255, 244, 214, 0.2) 48%, transparent 72%);
-  animation: bg-nature-sun 36s ease-in-out infinite;
+h1,
+h2,
+h3 {
+  color: #f8fbff;
 }
 
-.bg-nature-hills {
-  position: absolute;
-  left: -6%;
-  bottom: -2%;
-  width: 112%;
-  height: 38%;
-  will-change: transform;
-  animation: bg-nature-hills 42s ease-in-out infinite;
+.hero p.lead,
+.page > .lead,
+.page-wide > .lead,
+.section > .section-intro,
+.eyebrow,
+.read-aloud-note,
+.walk-count,
+.checker-examples {
+  color: #e2ecff;
 }
 
-.bg-nature-mote {
-  position: absolute;
-  width: 1.15rem;
-  height: 1.15rem;
-  will-change: transform, opacity;
-}
-
-.bg-nature-mote-a {
-  top: 28%;
-  inset-inline-start: 12%;
-  animation: bg-nature-mote-a 34s ease-in-out infinite;
-}
-
-.bg-nature-mote-b {
-  top: 46%;
-  inset-inline-end: 16%;
-  width: 0.95rem;
-  height: 0.95rem;
-  animation: bg-nature-mote-b 40s ease-in-out infinite;
-}
-
-.bg-nature-mote-c {
-  top: 36%;
-  inset-inline-start: 62%;
-  width: 0.55rem;
-  height: 0.55rem;
-  animation: bg-nature-mote-c 30s ease-in-out infinite;
-}
-
-@keyframes bg-water-breathe {
-  0%,
-  100% { transform: translate3d(-2%, -1%, 0) scale(1); opacity: 0.78; }
-  50% { transform: translate3d(3%, 2%, 0) scale(1.05); opacity: 0.95; }
-}
-
-@keyframes bg-water-drift-a {
-  0%,
-  100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.45; }
-  50% { transform: translate3d(8%, 6%, 0) scale(1.08); opacity: 0.7; }
-}
-
-@keyframes bg-water-drift-b {
-  0%,
-  100% { transform: translate3d(0, 0, 0) scale(1.04); opacity: 0.35; }
-  50% { transform: translate3d(-7%, -5%, 0) scale(1); opacity: 0.62; }
-}
-
-@keyframes bg-water-wave-a {
-  0%,
-  100% { transform: translate3d(-2%, 0, 0); }
-  50% { transform: translate3d(3%, 1.5%, 0); }
-}
-
-@keyframes bg-water-wave-b {
-  0%,
-  100% { transform: translate3d(2%, 1%, 0); }
-  50% { transform: translate3d(-3%, -1%, 0); }
-}
-
-@keyframes bg-cosmos-drift {
-  0%,
-  100% { transform: translate3d(-2%, -1%, 0) scale(1); opacity: 0.7; }
-  50% { transform: translate3d(3%, 2%, 0) scale(1.06); opacity: 0.95; }
-}
-
-@keyframes bg-cosmos-drift-b {
-  0%,
-  100% { transform: translate3d(2%, 1%, 0); opacity: 0.55; }
-  50% { transform: translate3d(-3%, -2%, 0); opacity: 0.85; }
-}
-
-@keyframes bg-star-drift {
-  0%,
-  100% { transform: translate3d(0, 0, 0); }
-  50% { transform: translate3d(-1.5%, 1%, 0); }
-}
-
-@keyframes bg-star-twinkle-far {
-  0%,
-  100% { opacity: 0.45; }
-  50% { opacity: 0.8; }
-}
-
-@keyframes bg-star-twinkle-near {
-  0%,
-  100% { opacity: 0.55; }
-  50% { opacity: 0.95; }
-}
-
-@keyframes bg-moon-glow {
-  0%,
-  100% { transform: translate3d(0, 0, 0); opacity: 0.88; }
-  50% { transform: translate3d(0, 1.5%, 0); opacity: 1; }
-}
-
-@keyframes bg-nature-sun {
-  0%,
-  100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.8; }
-  50% { transform: translate3d(-2%, 2%, 0) scale(1.05); opacity: 1; }
-}
-
-@keyframes bg-nature-hills {
-  0%,
-  100% { transform: translate3d(-1.5%, 0, 0); }
-  50% { transform: translate3d(1.5%, 1%, 0); }
-}
-
-@keyframes bg-nature-mote-a {
-  0%,
-  100% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0.35; }
-  50% { transform: translate3d(18%, 22%, 0) rotate(12deg); opacity: 0.7; }
-}
-
-@keyframes bg-nature-mote-b {
-  0%,
-  100% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0.3; }
-  50% { transform: translate3d(-16%, 18%, 0) rotate(-10deg); opacity: 0.62; }
-}
-
-@keyframes bg-nature-mote-c {
-  0%,
-  100% { transform: translate3d(0, 0, 0); opacity: 0.28; }
-  50% { transform: translate3d(10%, 26%, 0); opacity: 0.6; }
-}
-
-/* Cosmos keeps navy text on solid surfaces, and light ink on the open night sky. */
-html[data-bg="cosmos"] body {
-  color: #f4f7ff;
-}
-
-html[data-bg="cosmos"] a {
-  color: #d4ecff;
-}
-
-html[data-bg="cosmos"] a:hover {
-  color: #ffffff;
-}
-
-html[data-bg="cosmos"] .hero p.lead,
-html[data-bg="cosmos"] .page .lead,
-html[data-bg="cosmos"] .page-wide .lead,
-html[data-bg="cosmos"] .section-intro,
-html[data-bg="cosmos"] .read-aloud-note,
-html[data-bg="cosmos"] .eyebrow,
-html[data-bg="cosmos"] .checker-examples,
-html[data-bg="cosmos"] .hero .eyebrow {
-  color: #d7e3f6;
-}
-
-html[data-bg="cosmos"] :is(
+:is(
   .safety-banner,
   .translation-notice,
   .site-header,
@@ -2864,19 +2582,12 @@ html[data-bg="cosmos"] :is(
   .example-chip,
   .sample-chip,
   .sample-note,
-  .welcome-intro,
-  .bg-switch,
   .skip-link,
   .nav-more-panel,
   .phone-menu-panel,
-  .lang-menu,
   .phone-menu-button,
+  .lang-menu,
   .lang-button,
-  .button.secondary,
-  .button.ask-placeholder,
-  .button.button-quiet,
-  code,
-  .is-being-read,
   .result,
   .checker-noscript,
   .checker-error,
@@ -2884,14 +2595,9 @@ html[data-bg="cosmos"] :is(
   .soon-banner,
   .notify-input,
   .notify-confirmation,
-  .qa-promises li,
+  .notify-card,
   .qa-helpers,
-  .member-list a,
-  .member-list .member-plain,
   .license-text,
-  .help-jumps a,
-  .field-jumps a,
-  .field-role-filter label,
   .field-audience,
   .help-reassurance,
   .example-note,
@@ -2899,13 +2605,26 @@ html[data-bg="cosmos"] :is(
   .walk-live,
   .walk-step-jump,
   .walk-branch,
-  .caption-video,
-  .key-visual-box
+  .key-visual-box,
+  .status-badge,
+  code,
+  .is-being-read
 ) {
   color: var(--ink);
+  text-shadow: none;
 }
 
-html[data-bg="cosmos"] :is(
+.member-list a,
+.member-list .member-plain,
+.help-jumps a,
+.field-jumps a,
+.field-role-filter label,
+.qa-promises li {
+  color: var(--ink);
+  text-shadow: none;
+}
+
+:is(
   .safety-banner,
   .translation-notice,
   .site-header,
@@ -2914,108 +2633,133 @@ html[data-bg="cosmos"] :is(
   .mini-card,
   .path-card,
   .callout,
-  .pill,
-  .mini-guide-panel,
   .explainer,
-  .welcome-intro,
+  .mini-guide-panel,
+  .mini-guide-toggle,
   .nav-more-panel,
   .phone-menu-panel,
   .lang-menu,
   .result,
   .machine-json,
   .walk-branch,
-  .caption-video
+  .license-text,
+  .notify-card,
+  .soon-banner,
+  .sample-note,
+  .help-reassurance,
+  .example-note
+) :is(h1, h2, h3, p, li, summary, label, span) {
+  color: inherit;
+  text-shadow: none;
+}
+
+:is(
+  .safety-banner,
+  .translation-notice,
+  .site-header,
+  .site-footer,
+  .card,
+  .mini-card,
+  .path-card,
+  .callout,
+  .explainer,
+  .mini-guide-panel,
+  .nav-more-panel,
+  .phone-menu-panel,
+  .lang-menu,
+  .result,
+  .machine-json,
+  .walk-branch,
+  .license-text,
+  .notify-card,
+  .help-jumps,
+  .field-jumps,
+  .member-list
 ) a {
   color: var(--accent-ink);
 }
 
-html[data-bg="cosmos"] .site-footer,
-html[data-bg="cosmos"] .translation-notice,
-html[data-bg="cosmos"] .pill,
-html[data-bg="cosmos"] .mini-card p,
-html[data-bg="cosmos"] .path-card p,
-html[data-bg="cosmos"] .section-intro .card {
+:is(
+  .safety-banner,
+  .translation-notice,
+  .site-header,
+  .site-footer,
+  .card,
+  .mini-card,
+  .path-card,
+  .callout,
+  .explainer,
+  .mini-guide-panel,
+  .nav-more-panel,
+  .phone-menu-panel,
+  .lang-menu,
+  .result,
+  .member-list
+) a:hover {
+  color: var(--accent-dark);
+}
+
+.safety-banner,
+.safety-banner strong {
+  color: var(--banner-ink);
+  text-shadow: none;
+}
+
+.site-footer,
+.translation-notice,
+.pill,
+.mini-card p,
+.path-card p,
+.section-intro {
   color: var(--muted);
 }
 
-html[data-bg="cosmos"] .safety-banner {
-  color: var(--banner-ink);
+.section > .section-intro,
+.hero p.lead,
+.page > .lead,
+.page-wide > .lead,
+.read-aloud-note,
+.eyebrow,
+.walk-count {
+  color: #e2ecff;
 }
 
-html[data-bg="cosmos"] .button,
-html[data-bg="cosmos"] a.button {
+button.button,
+a.button,
+a.button:hover,
+button.button:hover {
   color: var(--on-accent);
+  text-shadow: none;
 }
 
-html[data-bg="cosmos"] .path-card,
-html[data-bg="cosmos"] .path-card:hover {
-  color: var(--ink);
+button.button.secondary,
+a.button.secondary,
+button.button.button-quiet,
+button.button.ask-placeholder,
+.read-aloud-play,
+.read-aloud-stop,
+.read-aloud-speed {
+  color: var(--accent-ink);
+  text-shadow: none;
 }
 
-html[data-bg="cosmos"] .read-aloud-play {
+.button.secondary:hover {
   color: var(--accent-ink);
 }
 
-html[data-bg="cosmos"] .read-aloud-play[aria-pressed="true"] {
+.read-aloud-play[aria-pressed="true"],
+.walk-step-jump[aria-current="step"] {
   color: var(--on-accent);
 }
 
-html[data-bg="cosmos"] .is-being-read {
+.path-card,
+.path-card:hover {
   color: var(--ink);
+  text-shadow: none;
 }
 
-.bg-switch {
-  position: fixed;
-  z-index: 70;
-  left: 50%;
-  bottom: calc(0.7rem + env(safe-area-inset-bottom, 0px));
-  transform: translate3d(-50%, 0, 0);
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  max-width: calc(100vw - 1rem);
-  padding: 0.28rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.94);
-  box-shadow: var(--shadow);
-}
-
-.bg-switch button {
-  min-height: 48px;
-  min-width: 48px;
-  padding: 0.35rem 0.7rem;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--ink);
-  font-family: var(--font);
-  font-size: 0.92rem;
-  font-weight: 700;
-  line-height: 1;
-  cursor: pointer;
-}
-
-.bg-switch button[aria-pressed="true"] {
-  background: var(--accent);
-  color: var(--on-accent);
-}
-
-html:not(.js) .bg-switch,
-html.intro-open .bg-switch {
-  display: none;
-}
-
-html.js .site-main {
-  padding-bottom: calc(6.75rem + env(safe-area-inset-bottom, 0px));
-}
-
-html.js .hero {
-  margin-bottom: 5.25rem;
-}
-
-.site-footer {
-  padding-bottom: 5.5rem;
+.path-card .path-cta {
+  color: var(--accent-ink);
 }
 
 /* First visit: one slide, and the app waits. The safety banner stays. */
@@ -3064,7 +2808,7 @@ html.intro-open .welcome-intro:not(.is-ready):not(:has(.welcome-slide:target)) .
   justify-content: center;
   min-height: 48px;
   padding: 0.35rem 0.85rem;
-  color: var(--accent-ink);
+  color: #bae6fd;
   font-weight: 600;
   text-decoration: underline;
   border-radius: var(--button-radius);
