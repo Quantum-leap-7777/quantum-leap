@@ -7,6 +7,7 @@ import { ROUTES } from "./site";
 
 const AREA_IDS = ["ai", "majors", "stocks", "fx", "memes"] as const;
 const AUDIENCE_IDS = ["people", "traders", "business"] as const;
+const AREA_SHORT_EN = ["AI", "Majors", "Stocks", "FX", "Memes"] as const;
 
 const RECOVERY: Record<Exclude<Locale, "en">, string> = {
   es: "frase de recuperación",
@@ -50,7 +51,10 @@ describe("ecosystem field guide", () => {
     expect(page).not.toContain("dangerouslySetInnerHTML");
     expect(page).toContain("<nav");
     expect(page).toContain('href={`#${area.id}`}');
-    expect(page).toContain('href={`#${area.id}-${audience.id}`}');
+    expect(page).toContain("{area.short}");
+    expect(page).toContain('id={`${area.id}-${audience.id}`}');
+    expect(page).not.toContain("field-role-links");
+    expect(page).not.toContain('href={`#${area.id}-${audience.id}`}');
     expect(route).toContain('locale="en"');
     expect(localeRoute).toContain("FieldGuidePage");
     expect(ROUTES).toContain("/field-guide/");
@@ -65,7 +69,11 @@ describe("ecosystem field guide", () => {
       expect(guide.audiences.map((item) => item.id), locale).toEqual([...AUDIENCE_IDS]);
       expect(guide.title.length, locale).toBeGreaterThan(3);
       expect(guide.lead.length, locale).toBeGreaterThan(20);
+      expect(guide.allRoles.length, locale).toBeGreaterThan(2);
+      expect(guide.areas.map((area) => area.short), locale).toHaveLength(AREA_IDS.length);
       for (const area of guide.areas) {
+        expect(area.short.length, `${locale} ${area.id}`).toBeGreaterThan(1);
+        expect(area.short.length, `${locale} ${area.id}`).toBeLessThan(area.title.length);
         expect(area.title.length, `${locale} ${area.id}`).toBeGreaterThan(2);
         expect(area.lead.length, `${locale} ${area.id}`).toBeGreaterThan(20);
         expect(area.audiences.map((item) => item.id), `${locale} ${area.id}`).toEqual([
@@ -113,6 +121,41 @@ describe("ecosystem field guide", () => {
     expect(english.lead).toContain("**This page never asks for your recovery words (your seed phrase) or your private key.**");
     expect(english.areas[0].lead).toContain("**Never share your recovery words (your seed phrase), your private key, or a login with an AI tool or a bot.**");
     expect(english.areas[4].lead).toContain("**Never sign a blind approve or setApprovalForAll prompt");
+    expect(english.areas.map((area) => area.short)).toEqual([...AREA_SHORT_EN]);
+    expect(english.allRoles).toBe("All roles");
+  });
+
+  it("filters roles with CSS radios, defaults to every role, and adds no client script", () => {
+    const page = source("../views/FieldGuidePage.tsx");
+    const css = source("../app/globals.css");
+    expect(page.startsWith('"use client"')).toBe(false);
+    expect(page).toContain('type="radio"');
+    expect(page).toContain('name="field-role"');
+    expect(page).toContain('id="field-role-all"');
+    expect(page).toContain("defaultChecked");
+    expect(page).toContain("copy.allRoles");
+    expect(page).toContain('data-read="skip"');
+    expect(page).toContain("field-audience-${audience.id}");
+    for (const id of AUDIENCE_IDS) {
+      expect(page).toContain(`field-role-\${audience.id}`);
+      expect(css).toContain(`#field-role-${id}:checked`);
+      expect(css).toContain(`.field-audience-${id}`);
+    }
+    expect(css).toContain(".field-guide:has(#field-role-people:checked)");
+    expect(css).toContain(".field-guide:has(#field-role-traders:checked)");
+    expect(css).toContain(".field-guide:has(#field-role-business:checked)");
+    expect(css).toContain("display: none");
+    expect(css).toContain(".field-role-filter input:checked + label");
+    for (const locale of LOCALES) {
+      const guide = getMessages(locale).fieldGuide;
+      expect(guide.allRoles, locale).not.toBe(guide.audiences[0].title);
+      if (locale !== "en") {
+        expect(guide.allRoles, locale).not.toBe("All roles");
+        for (const [index, area] of guide.areas.entries()) {
+          expect(area.short, `${locale} ${area.id}`).not.toBe(AREA_SHORT_EN[index]);
+        }
+      }
+    }
   });
 
   it("never calls a coin, a link, or a person safe, and never asks for secrets", () => {

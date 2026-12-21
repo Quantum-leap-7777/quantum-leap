@@ -750,5 +750,11 @@
   "fieldGuide.areas[4].audiences[2].tips[1]": "Si l'équipe trade pour elle-même, cela reste dans son propre portefeuille, pas dans la trésorerie.",
   "fieldGuide.areas[4].audiences[2].tips[2]": "Deux personnes examinent tout nouveau jeton que l'on demande à l'entreprise d'accepter en paiement.",
   "fieldGuide.areas[4].audiences[2].tips[3]": "Traitez un lien de réclamation envoyé à l'équipe comme de l'hameçonnage jusqu'à ce que quelqu'un le vérifie dans [Vérifier un lien](/check-link/).",
-  "fieldGuide.closing": "Ce guide ne peut pas promettre comment finira une monnaie, une action ou un paiement. Il peut vous aider à ralentir. **Nous ne vous demanderons jamais votre phrase secrète de récupération (seed phrase) ni votre clé privée (private key), et nous ne détenons jamais vos fonds.** Si quelque chose a déjà mal tourné, commencez par [Que faire si…](/help/)."
+  "fieldGuide.closing": "Ce guide ne peut pas promettre comment finira une monnaie, une action ou un paiement. Il peut vous aider à ralentir. **Nous ne vous demanderons jamais votre phrase secrète de récupération (seed phrase) ni votre clé privée (private key), et nous ne détenons jamais vos fonds.** Si quelque chose a déjà mal tourné, commencez par [Que faire si…](/help/).",
+  "fieldGuide.allRoles": "Tous les rôles",
+  "fieldGuide.areas[0].short": "IA",
+  "fieldGuide.areas[1].short": "Principales",
+  "fieldGuide.areas[2].short": "Actions",
+  "fieldGuide.areas[3].short": "Change",
+  "fieldGuide.areas[4].short": "Mèmes"
 }

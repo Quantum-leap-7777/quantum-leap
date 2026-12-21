@@ -750,5 +750,11 @@
   "fieldGuide.areas[4].audiences[2].tips[1]": "Si el personal opera por su cuenta, eso va en su propia billetera, no en la tesorería.",
   "fieldGuide.areas[4].audiences[2].tips[2]": "Dos personas revisan cualquier token nuevo que pidan aceptar como pago.",
   "fieldGuide.areas[4].audiences[2].tips[3]": "Trata un enlace de reclamo enviado al equipo como phishing hasta que alguien lo revise en [Revisar un enlace](/check-link/).",
-  "fieldGuide.closing": "Esta guía no puede prometer cómo saldrá una moneda, una acción o un pago. Sí puede ayudarte a ir despacio. **Nunca te pediremos tu frase de recuperación (seed phrase) ni tu clave privada (private key), y nunca tenemos tu dinero.** Si algo ya salió mal, empieza en [Qué hacer si…](/help/)."
+  "fieldGuide.closing": "Esta guía no puede prometer cómo saldrá una moneda, una acción o un pago. Sí puede ayudarte a ir despacio. **Nunca te pediremos tu frase de recuperación (seed phrase) ni tu clave privada (private key), y nunca tenemos tu dinero.** Si algo ya salió mal, empieza en [Qué hacer si…](/help/).",
+  "fieldGuide.allRoles": "Todos los papeles",
+  "fieldGuide.areas[0].short": "IA",
+  "fieldGuide.areas[1].short": "Grandes",
+  "fieldGuide.areas[2].short": "Acciones",
+  "fieldGuide.areas[3].short": "Divisas",
+  "fieldGuide.areas[4].short": "Memecoins"
 }

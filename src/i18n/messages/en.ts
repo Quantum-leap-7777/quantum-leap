@@ -805,6 +805,7 @@ export const en = {
     lead: "Five areas, and three roles inside each one. Pick the line that sounds like you. **This page never asks for your recovery words (your seed phrase) or your private key.**",
     areasLabel: "Five areas",
     rolesLabel: "Three roles",
+    allRoles: "All roles",
     audiences: [
       { id: "people", title: "Regular people and payments" },
       { id: "traders", title: "Traders" },
@@ -814,6 +815,7 @@ export const en = {
       {
         id: "ai",
         title: "AI and money",
+        short: "AI",
         lead: "An AI tool can write a message, copy a voice, or open a link. **Never share your recovery words (your seed phrase), your private key, or a login with an AI tool or a bot.**",
         audiences: [
           {
@@ -848,6 +850,7 @@ export const en = {
       {
         id: "majors",
         title: "Bitcoin, Ether, Solana, and other major networks",
+        short: "Majors",
         lead: "Large networks use public addresses. The secret that controls an address stays with you. **A real upgrade is announced ahead of time. It does not arrive as an urgent message.**",
         audiences: [
           {
@@ -882,6 +885,7 @@ export const en = {
       {
         id: "stocks",
         title: "Brokerage accounts and tokenized stocks",
+        short: "Stocks",
         lead: "A brokerage account and a token that claims to be a stock are different things. **Never share a 2FA code, recovery words, or a private key with someone who offers to help you buy.**",
         audiences: [
           {
@@ -916,6 +920,7 @@ export const en = {
       {
         id: "fx",
         title: "Currency exchange, stablecoins, and payments across borders",
+        short: "FX",
         lead: "A stablecoin payment and a bank wire can both go to the wrong place. **Copy a stablecoin contract address from the issuer’s official site, and match the network before you send.**",
         audiences: [
           {
@@ -950,6 +955,7 @@ export const en = {
       {
         id: "memes",
         title: "Memecoins and fast-moving community tokens",
+        short: "Memes",
         lead: "A funny name can hide a contract that will not let you sell. **Never sign a blind approve or setApprovalForAll prompt for a claim, an airdrop, or a new token.**",
         audiences: [
           {

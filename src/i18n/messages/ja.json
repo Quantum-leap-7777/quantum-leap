@@ -750,5 +750,11 @@
   "fieldGuide.areas[4].audiences[2].tips[1]": "職員が個人で取引するなら、それは本人のウォレットであり、会社の資金ではありません。",
   "fieldGuide.areas[4].audiences[2].tips[2]": "会社が支払いとして受け取るよう求められた新しいトークンは、二人が確認します。",
   "fieldGuide.areas[4].audiences[2].tips[3]": "チームに届いた受け取りリンクは、だれかが[リンクを確かめる](/check-link/)で確かめるまで、偽の連絡として扱ってください。",
-  "fieldGuide.closing": "この案内は、コインや株式や支払いがどうなるかを約束できません。ゆっくり進む助けにはなります。**このサイトがシードフレーズ（seed phrase）や秘密鍵（private key）の入力を求めることはありません。あなたのお金を預かることもありません。**すでにうまくいかなかったなら、[もしこうなったら…](/help/)から始めてください。"
+  "fieldGuide.closing": "この案内は、コインや株式や支払いがどうなるかを約束できません。ゆっくり進む助けにはなります。**このサイトがシードフレーズ（seed phrase）や秘密鍵（private key）の入力を求めることはありません。あなたのお金を預かることもありません。**すでにうまくいかなかったなら、[もしこうなったら…](/help/)から始めてください。",
+  "fieldGuide.allRoles": "すべての立場",
+  "fieldGuide.areas[0].short": "人工知能",
+  "fieldGuide.areas[1].short": "主要",
+  "fieldGuide.areas[2].short": "株式",
+  "fieldGuide.areas[3].short": "為替",
+  "fieldGuide.areas[4].short": "ミーム"
 }

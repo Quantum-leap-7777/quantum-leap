@@ -7,8 +7,9 @@ export const FIELD_AREA_IDS = ["ai", "majors", "stocks", "fx", "memes"] as const
 export const FIELD_AUDIENCE_IDS = ["people", "traders", "business"] as const;
 
 /**
- * Plain guidance for five areas and three roles. Ordinary HTML, so it stays
- * on the page when JavaScript is off. Jump lists are nav, which the reader skips.
+ * Plain guidance for five areas and three roles. Ordinary HTML and CSS radios,
+ * so the jumps and the role filter still work when JavaScript is off.
+ * The jump nav and the role filter are skipped by the reader.
  */
 export function FieldGuidePage({ locale }: { locale: Locale }) {
   const copy = getMessages(locale).fieldGuide;
@@ -25,28 +26,24 @@ export function FieldGuidePage({ locale }: { locale: Locale }) {
         <ul>
           {copy.areas.map((area) => (
             <li key={area.id}>
-              <a href={`#${area.id}`}>{area.title}</a>
+              <a href={`#${area.id}`}>{area.short}</a>
             </li>
           ))}
         </ul>
       </nav>
-      <nav className="field-jumps" aria-label={copy.rolesLabel}>
-        <p className="field-jump-label">{copy.rolesLabel}</p>
-        <ul className="field-roles">
+      <fieldset className="field-role-filter" data-read="skip">
+        <legend className="field-jump-label">{copy.rolesLabel}</legend>
+        <div className="field-role-pills">
+          <input type="radio" name="field-role" id="field-role-all" defaultChecked />
+          <label htmlFor="field-role-all">{copy.allRoles}</label>
           {copy.audiences.map((audience) => (
-            <li key={audience.id}>
-              <p className="field-role-name">{audience.title}</p>
-              <p className="field-role-links">
-                {copy.areas.map((area) => (
-                  <a key={area.id} href={`#${area.id}-${audience.id}`}>
-                    {area.title}
-                  </a>
-                ))}
-              </p>
-            </li>
+            <span key={audience.id} className="field-role-choice">
+              <input type="radio" name="field-role" id={`field-role-${audience.id}`} />
+              <label htmlFor={`field-role-${audience.id}`}>{audience.title}</label>
+            </span>
           ))}
-        </ul>
-      </nav>
+        </div>
+      </fieldset>
       {copy.areas.map((area) => (
         <section className="field-area" id={area.id} key={area.id}>
           <h2>{area.title}</h2>
@@ -54,7 +51,11 @@ export function FieldGuidePage({ locale }: { locale: Locale }) {
             <RichText locale={locale} text={area.lead} />
           </p>
           {area.audiences.map((audience) => (
-            <section className="field-audience" id={`${area.id}-${audience.id}`} key={audience.id}>
+            <section
+              className={`field-audience field-audience-${audience.id}`}
+              id={`${area.id}-${audience.id}`}
+              key={audience.id}
+            >
               <h3>{audienceTitle[audience.id]}</h3>
               <ul>
                 {audience.tips.map((tip) => (

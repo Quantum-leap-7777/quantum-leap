@@ -1561,32 +1561,98 @@ strong {
   margin: 0;
   padding: 0;
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   gap: 0.5rem;
 }
 
 .field-jumps a {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   min-height: 48px;
-  padding: 0.45rem 0.85rem;
+  min-width: 48px;
+  padding: 0.35rem 0.8rem;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 999px;
   background: var(--surface);
   color: var(--ink);
   text-decoration: none;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .field-jumps a:hover {
   background: var(--card);
 }
 
-.field-role-links {
+.field-role-filter {
+  border: 0;
+  margin: 0 0 1rem;
+  padding: 0;
+  min-inline-size: 0;
+}
+
+.field-role-filter legend {
+  padding: 0;
+  margin: 0 0 0.45rem;
+}
+
+.field-role-pills {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin: 0;
+}
+
+.field-role-choice {
+  display: contents;
+}
+
+.field-role-filter input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.field-role-filter label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  min-width: 48px;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.field-role-filter label:hover {
+  background: var(--card);
+}
+
+.field-role-filter input:checked + label {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.field-role-filter input:focus-visible + label {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.field-guide:has(#field-role-people:checked) .field-audience:not(.field-audience-people),
+.field-guide:has(#field-role-traders:checked) .field-audience:not(.field-audience-traders),
+.field-guide:has(#field-role-business:checked) .field-audience:not(.field-audience-business) {
+  display: none;
 }
 
 .field-area,
@@ -1595,7 +1661,7 @@ strong {
 }
 
 .field-area {
-  margin-top: 1.5rem;
+  margin-top: 1.1rem;
 }
 
 .field-audience {
@@ -2465,7 +2531,7 @@ html.intro-open .welcome-intro:not(.is-ready):not(:has(.welcome-slide:target)) .
   .walk-progress ol,
   .help-jumps ul,
   .field-jumps ul,
-  .field-role-links,
+  .field-role-pills,
   .scam-check,
   .scam-actions,
   .verify-check,
@@ -2491,6 +2557,7 @@ html.intro-open .welcome-intro:not(.is-ready):not(:has(.welcome-slide:target)) .
   .read-aloud-speed,
   .help-jumps a,
   .field-jumps a,
+  .field-role-filter label,
   .checker-secret a,
   .scam-check .button,
   .verify-check .button,

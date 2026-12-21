@@ -750,5 +750,11 @@
   "fieldGuide.areas[4].audiences[2].tips[1]": "员工若自己交易，应使用他们自己的钱包，而不是资金库。",
   "fieldGuide.areas[4].audiences[2].tips[2]": "企业若被要求接受一种新代币作为付款，由两个人审核。",
   "fieldGuide.areas[4].audiences[2].tips[3]": "发给团队的领取链接，在有人到 [检查链接](/check-link/) 核对之前，都当作钓鱼。",
-  "fieldGuide.closing": "这份指南不能承诺一种币、一只股票或一笔付款会怎样。它可以帮助你慢下来。**我们永远不会向你要助记词（seed phrase）或私钥（private key），也从不替你保管资金。**如果事情已经出错，从 [如果遇到这些事……](/help/) 开始。"
+  "fieldGuide.closing": "这份指南不能承诺一种币、一只股票或一笔付款会怎样。它可以帮助你慢下来。**我们永远不会向你要助记词（seed phrase）或私钥（private key），也从不替你保管资金。**如果事情已经出错，从 [如果遇到这些事……](/help/) 开始。",
+  "fieldGuide.allRoles": "全部身份",
+  "fieldGuide.areas[0].short": "人工智能",
+  "fieldGuide.areas[1].short": "主流",
+  "fieldGuide.areas[2].short": "股票",
+  "fieldGuide.areas[3].short": "外汇",
+  "fieldGuide.areas[4].short": "迷因"
 }
