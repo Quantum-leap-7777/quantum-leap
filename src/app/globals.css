@@ -978,6 +978,27 @@ strong {
   margin: 0 auto;
 }
 
+.caption-video {
+  max-width: 46rem;
+  margin: 0 auto 1.6rem;
+}
+
+.caption-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--card);
+  border-radius: var(--radius);
+}
+
+.caption-video .caption-transcript {
+  margin-top: 0.85rem;
+}
+
+.help-page .caption-video {
+  margin-top: 1.6rem;
+}
+
 .page-wide {
   max-width: 60rem;
   margin: 0 auto;

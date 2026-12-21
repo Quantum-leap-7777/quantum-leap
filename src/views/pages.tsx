@@ -4,6 +4,7 @@ import { getMessages } from "@/i18n/messages";
 import type { Locale } from "@/i18n/locales";
 import { pathForLocale } from "@/i18n/locales";
 import { checkerCopy, notifyCopy, pathCardCopy, walkClientPayload } from "@/i18n/slices";
+import { CaptionedIntro } from "@/components/CaptionedIntro";
 import { AddressChecker } from "@/components/AddressChecker";
 import { AskCommunityButton } from "@/components/AskCommunityButton";
 import { MiniGuide } from "@/components/MiniGuide";
@@ -24,6 +25,11 @@ export function HomePage({ locale }: { locale: Locale }) {
         </p>
         <p className="center">
           <Link href={pathForLocale("/help/", locale)}>{m.home.helpLink}</Link>
+        </p>
+        <p className="center">
+          <Link href={`${pathForLocale("/paths/walk-me-through/", locale)}#watch`}>
+            {m.home.videoLink}
+          </Link>
         </p>
         <p className="center">
           <Link href={pathForLocale("/check-link/", locale)}>{m.home.scamLink}</Link>
@@ -144,7 +150,12 @@ export function KeepPage({ locale }: { locale: Locale }) {
 }
 
 export function WalkPage({ locale }: { locale: Locale }) {
-  return <Walkthrough {...walkClientPayload(getMessages(locale))} />;
+  return (
+    <>
+      <CaptionedIntro locale={locale} />
+      <Walkthrough {...walkClientPayload(getMessages(locale))} />
+    </>
+  );
 }
 
 export function QuestionsPage({ locale }: { locale: Locale }) {

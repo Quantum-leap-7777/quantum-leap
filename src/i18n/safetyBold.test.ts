@@ -21,6 +21,7 @@ function markedStrings(locale: Locale): string[] {
   const m = getMessages(locale);
   return [
     m.home.lead,
+    m.video.cards[4],
     m.home.fieldBody,
     m.home.scamBody,
     m.intro.slides[2].body[1],
@@ -115,6 +116,7 @@ describe("bold safety tips", () => {
       "../views/ScamPage.tsx",
       "../views/VerifyPage.tsx",
       "../views/HelpPage.tsx",
+      "../components/CaptionedIntro.tsx",
       "./ArticleView.tsx",
     ];
     for (const file of files) {
@@ -127,6 +129,7 @@ describe("bold safety tips", () => {
     expect(source("../components/SignChecker.tsx")).toContain("<RichText text={step}");
     expect(source("../components/WelcomeIntro.tsx")).toContain("<RichText text={paragraph}");
     expect(source("../views/HelpPage.tsx")).toContain("<RichText text={step}");
+    expect(source("../components/CaptionedIntro.tsx")).toContain("<RichText text={card}");
     expect(source("../views/pages.tsx")).toContain("text={m.home.lead}");
     expect(source("../components/AddressChecker.tsx")).toContain("text={copy.intro}");
     expect(source("../components/AddressChecker.tsx")).toContain("<strong key={index}>");

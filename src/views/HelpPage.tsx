@@ -1,3 +1,4 @@
+import { CaptionedIntro } from "@/components/CaptionedIntro";
 import { RichText } from "@/i18n/RichText";
 import { getMessages } from "@/i18n/messages";
 import type { Locale } from "@/i18n/locales";
@@ -61,6 +62,7 @@ export function HelpPage({ locale }: { locale: Locale }) {
       <p className="help-closing">
         <RichText text={help.closing} locale={locale} />
       </p>
+      <CaptionedIntro locale={locale} />
     </article>
   );
 }
