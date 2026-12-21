@@ -28,7 +28,7 @@ Traditional Chinese is not a language on the site yet. The language menu says it
 
 ## 3. Ethereum's Hegotá scope update
 
-The December 17, 2026 ACDE #251 scope update is done. On that call, Ethereum core developers scheduled Hegotá's post-quantum changes. A final spec freeze is targeted for December 29, 2026. The Ethereum Foundation is targeting the first quarter of 2027 for Hegotá. There is still no confirmed mainnet date. If a date is still a target, say that it is a target. Do not guess a mainnet date.
+The December 17, 2026 ACDE #251 scope update is done. On that call, Ethereum core developers scheduled Hegotá's post-quantum changes. A final spec freeze is targeted for December 29, 2026. The Ethereum Foundation is targeting the first quarter of 2027 for Hegotá. There is still no confirmed mainnet date. If a date is still a target, say that it is a target. Do not guess a mainnet date. A December 21, 2026 research note describes a planned direction, not a live change: an existing wallet could keep the same address and switch to a post-quantum key in one transaction. Say that this is planned, and that it is not live today.
 
 ## 4. Keep the five paths honest
 

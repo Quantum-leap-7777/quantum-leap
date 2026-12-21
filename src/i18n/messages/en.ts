@@ -619,7 +619,7 @@ export const en = {
       },
       {
         title: "What to do later",
-        body: "Quantum-safe accounts are not ready on Ethereum or Base yet. When they are, moving will be a planned step, announced on official sites. You do not need a new product today.",
+        body: "Quantum-safe accounts are not ready on Ethereum or Base yet. When they are, moving will be a planned step, announced on official sites. You do not need a new product today. On Ethereum, the planned Hegotá upgrade is meant to let an existing wallet keep the same address and switch to a post-quantum key in one transaction. That plan is not live today.",
       },
       {
         title: "You did it",
@@ -1048,6 +1048,7 @@ en.faq = {
       blocks: [
         p("Not today. A hardware wallet keeps a key offline, which helps against theft and malware. The key is still a today’s-math key. The coins live on chains that have not moved to post-quantum accounts."),
         p("When networks support quantum-safe accounts, moving will likely mean two steps: a firmware or app update from the vendor, and a new account type the chain actually accepts. Both are plans until those updates and the network changes exist. Do not treat a product announcement as a finished migration."),
+        p("On Ethereum, the planned Hegotá upgrade is aimed at letting an existing wallet keep the same address, balances, NFTs, ENS names, and app positions, and switch to a post-quantum key in one transaction. The upgrade is targeted for the first quarter of 2027, with spec details targeted to freeze on 29 December 2026. This is a planned direction. It is not live today."),
         h3("What the vendors have actually published"),
         p("Check claims like these only on the vendor’s own site, opened from a bookmark or typed by you. A post, email, or “updated firmware” from anywhere else is not that source."),
         ul([
@@ -1196,6 +1197,7 @@ en.keep = {
       title: "6. Where news will show up",
       blocks: [
         p("This site does not email you and does not track you. Check back here, or watch the public repository."),
+        p("Ethereum’s planned Hegotá upgrade is targeted for the first quarter of 2027, and the spec details are targeted to freeze on 29 December 2026. It is not live today. The planned direction is that an existing wallet can keep its exact same address, balances, NFTs, ENS names, and app positions by switching to a post-quantum key in one transaction, instead of moving everything out to a new wallet. Switching before the old keys break still matters, because the old key authorizes the switch."),
         signup,
       ],
     },
@@ -1241,6 +1243,7 @@ en.soon.doItMyself = {
           "Watch for official updates from your wallet and from the network. Check this site too. Official news does not arrive as a surprise message.",
           "When a real quantum-safe option exists, move calmly in your wallet’s own app. Never through a link someone sends you. You can wait.",
         ]),
+        p("Ethereum’s planned Hegotá upgrade is targeted for the first quarter of 2027. The spec details are targeted to freeze on 29 December 2026. This is a planned direction, ahead of that freeze target. It is not live today. The plan is that an existing wallet can keep its exact same address, balances, NFTs, ENS names, and app positions. The switch to a post-quantum key, called leanSPHINCS, is meant to happen in one single atomic transaction, instead of moving everything out to a new wallet. In that one transaction, the old key and the new post-quantum key sign together. The old ECDSA key is then permanently turned off. If anything fails, the whole step rolls back, so you cannot lock yourself out. Early post-quantum signatures are larger, about 6.7 kB, until a later block-level compression. Switching before the old keys break still matters, because the old key authorizes the switch."),
         curious(
           "Today’s wallets sign with elliptic-curve math, often called ECDSA. Post-quantum signatures are a different family. NIST has published FIPS 203, 204, and 205 for that family. Your wallet does not use them yet. [Base’s December 2026 note](https://www.base.org/blog/post-quantum-roadmap) says Base is targeting the first quarter of 2027 for post-quantum signatures and account migration, and the first half of 2027 for the rest of its stack. Those are targets. The detailed spec was not published in that note. On 17 December 2026, Ethereum core developers scheduled Hegotá’s post-quantum changes. A final spec freeze is targeted for 29 December 2026. The Ethereum Foundation is targeting Q1 2027 for Hegotá, with no confirmed mainnet date yet. This site will update when the plans settle.",
         ),
@@ -1406,6 +1409,7 @@ en.soon.org = {
           "Anyone who asks a signer for recovery words “to set up the new account.”",
           "A claim that a smarter wallet is already quantum-safe. Today’s smart accounts still use today’s math.",
           "For app, wallet, and payment teams: under Hegotá’s EIP-8151, once an account retires its old key, signature checks that rely only on ecRecover can stop working for that account. That includes older token permit and payment signatures such as ERC-2612 and ERC-3009. **Plan to support contract signature checks, called EIP-1271, as well.**",
+          "For app, wallet, and payment teams: Ethereum’s planned Hegotá upgrade also describes a one-transaction switch for an ordinary wallet account. The plan uses frame transactions from EIP-8141, turns the old ECDSA key off with EIP-7851, and stores the new key in a shared Keystore. The default account is 0x8141. For older contracts that check signatures only with ecRecover, the plan adds EIP-8565, called VOUCH, alongside EIP-8151 and ERC-1271. This is still a planned direction, ahead of the 29 December 2026 spec-freeze target. It is not live today.",
         ]),
         p("Read the [safety guide](/safety/) and the [FAQ on passkeys](/faq/#passkeys) before the team signs anything new. For business payments, vendor notes, and treasury habits, read the [field guide](/field-guide/)."),
       ],

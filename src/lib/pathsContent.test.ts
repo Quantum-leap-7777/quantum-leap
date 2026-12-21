@@ -151,7 +151,7 @@ describe("the three guide-only paths", () => {
     for (const locale of LOCALES) {
       const messages = MESSAGES[locale];
       const curious = [
-        messages.soon.doItMyself.sections[2].blocks[1],
+        messages.soon.doItMyself.sections[2].blocks[2],
         messages.soon.org.sections[2].blocks[1],
       ];
       for (const block of curious) {
@@ -172,15 +172,53 @@ describe("the three guide-only paths", () => {
       expect(note, locale).toContain("ERC-3009");
       expect(note, locale).toContain("EIP-1271");
       expect(note, locale).toContain("**");
+      const planned = watch.kind === "ul" ? watch.items[4] : "";
+      expect(planned, locale).toContain("EIP-8141");
+      expect(planned, locale).toContain("EIP-7851");
+      expect(planned, locale).toContain("0x8141");
+      expect(planned, locale).toContain("EIP-8565");
+      expect(planned, locale).toContain("VOUCH");
+      expect(planned, locale).toContain("EIP-8151");
+      expect(planned, locale).toContain("ERC-1271");
+      expect(planned, locale).toContain("29");
+      expect(planned, locale).toContain("2026");
+      expect(planned.toLowerCase(), locale).not.toMatch(/\bsafe\b/);
+      const takeaway = messages.soon.doItMyself.sections[2].blocks[1];
+      expect(takeaway.kind, locale).toBe("p");
+      const takeawayText = takeaway.kind === "p" ? takeaway.text : "";
+      for (const fact of [
+        "Hegotá",
+        "leanSPHINCS",
+        "6.7",
+        "2027",
+        "29",
+        "2026",
+        "ECDSA",
+        "ENS",
+        "NFT",
+      ]) {
+        expect(takeawayText, locale).toContain(fact);
+      }
+      expect(takeawayText.toLowerCase(), locale).not.toMatch(/\bsafe\b/);
       if (locale !== "en") {
         expect(note, locale).not.toBe(
           MESSAGES.en.soon.org.sections[3].blocks[0].kind === "ul"
             ? MESSAGES.en.soon.org.sections[3].blocks[0].items[3]
             : "",
         );
+        expect(planned, locale).not.toBe(
+          MESSAGES.en.soon.org.sections[3].blocks[0].kind === "ul"
+            ? MESSAGES.en.soon.org.sections[3].blocks[0].items[4]
+            : "",
+        );
+        expect(takeawayText, locale).not.toBe(
+          MESSAGES.en.soon.doItMyself.sections[2].blocks[1].kind === "p"
+            ? MESSAGES.en.soon.doItMyself.sections[2].blocks[1].text
+            : "",
+        );
       }
     }
-    expect(MESSAGES.en.soon.doItMyself.sections[2].blocks[1]).toMatchObject({
+    expect(MESSAGES.en.soon.doItMyself.sections[2].blocks[2]).toMatchObject({
       kind: "curious",
       text: expect.stringContaining(
         "On 17 December 2026, Ethereum core developers scheduled Hegotá’s post-quantum changes. A final spec freeze is targeted for 29 December 2026. The Ethereum Foundation is targeting Q1 2027 for Hegotá, with no confirmed mainnet date yet.",
