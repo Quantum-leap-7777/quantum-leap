@@ -186,20 +186,24 @@ describe("the three guide-only paths", () => {
       const takeaway = messages.soon.doItMyself.sections[2].blocks[1];
       expect(takeaway.kind, locale).toBe("p");
       const takeawayText = takeaway.kind === "p" ? takeaway.text : "";
-      for (const fact of [
-        "Hegotá",
+      expect(takeawayText, locale).toContain("Hegotá");
+      expect(takeawayText, locale).toContain("2027");
+      for (const jargon of [
         "leanSPHINCS",
-        "6.7",
-        "2027",
-        "29",
-        "2026",
         "ECDSA",
+        "6.7",
         "ENS",
-        "NFT",
+        "EIP-",
+        "atomic",
       ]) {
-        expect(takeawayText, locale).toContain(fact);
+        expect(takeawayText, locale).not.toContain(jargon);
       }
       expect(takeawayText.toLowerCase(), locale).not.toMatch(/\bsafe\b/);
+      const curiousDetail = messages.soon.doItMyself.sections[2].blocks[2];
+      const curiousText = curiousDetail.kind === "curious" ? curiousDetail.text : "";
+      expect(curiousText, locale).toContain("leanSPHINCS");
+      expect(curiousText, locale).toContain("6.7");
+      expect(curiousText, locale).toContain("ECDSA");
       if (locale !== "en") {
         expect(note, locale).not.toBe(
           MESSAGES.en.soon.org.sections[3].blocks[0].kind === "ul"
