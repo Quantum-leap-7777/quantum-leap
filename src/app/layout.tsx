@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { BgPreview } from "@/components/BgPreview";
 import { localeBootScript } from "@/i18n/locales";
+import { bgPreviewBootScript } from "@/lib/bgPreview";
 import { introBootScript } from "@/lib/welcomeIntro";
 import { SITE_URL } from "@/lib/site";
 
@@ -60,6 +62,7 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: localeBootScript() }} />
         <script dangerouslySetInnerHTML={{ __html: introBootScript() }} />
+        <script dangerouslySetInnerHTML={{ __html: bgPreviewBootScript() }} />
       </head>
       <body>
         <script
@@ -69,6 +72,7 @@ export default function RootLayout({
           }}
         />
         {children}
+        <BgPreview />
       </body>
     </html>
   );
