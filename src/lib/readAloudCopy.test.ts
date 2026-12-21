@@ -21,6 +21,20 @@ describe("read aloud voice copy", () => {
   it("keeps the English tip on the checked iPhone path", () => {
     expect(readAloudUi("en").tip).toBe(ENGLISH_TIP);
     expect(readAloudUi("en").voice).toBe("Voice");
+    expect(readAloudUi("en").siteVoice).toBe("Ava (Site voice)");
+  });
+
+  it("names the recorded site voice first in every language", () => {
+    expect(readAloudUi("es").siteVoice).toBe("Dalia (Voz del sitio)");
+    expect(readAloudUi("zh").siteVoice).toBe("Xiaoxiao（网站语音）");
+    expect(readAloudUi("hi").siteVoice).toBe("Swara (साइट आवाज़)");
+    expect(readAloudUi("ar").siteVoice).toBe("Zariyah (صوت الموقع)");
+    expect(readAloudUi("pt").siteVoice).toBe("Francisca (Voz do site)");
+    expect(readAloudUi("fr").siteVoice).toBe("Denise (Voix du site)");
+    expect(readAloudUi("ja").siteVoice).toBe("Nanami（サイト音声）");
+    for (const locale of LOCALES) {
+      expect(readAloudUi(locale).siteVoice.length).toBeGreaterThan(0);
+    }
   });
 
   it("has a short voice label and the same menu names in every language", () => {

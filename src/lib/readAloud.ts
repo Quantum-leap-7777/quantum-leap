@@ -11,6 +11,9 @@ export const SPEECH_RATE_KEY = "qss-speech-rate";
 /** The visitor's chosen voiceURI, or lang::name when the device has no URI. */
 export const SPEECH_VOICE_KEY = "qss-voice";
 
+/** Picker value for the recorded clip. Not a device voice id. */
+export const SITE_VOICE_ID = "__site__";
+
 /**
  * Rates near 1 stay smooth on iOS. A bigger stretch (the old 0.8 / 1.2)
  * makes Safari time-stretch the voice, which sounds warbly.
@@ -251,6 +254,49 @@ export function voiceStorageId(voice: VoiceLike): string {
   const uri = voice.voiceURI?.trim();
   if (uri) return uri;
   return `${voice.lang}::${voice.name?.trim() ?? ""}`;
+}
+
+/**
+ * Play the recorded clip unless the visitor saved a device voice that is still installed.
+ * No saved choice, the site voice, or a missing saved voice all use the clip.
+ * An empty device list does not cancel a saved device voice: voices may still be loading.
+ */
+export function usesSiteVoice(
+  storedId: string | null | undefined,
+  availableIds: readonly string[],
+): boolean {
+  if (!storedId || storedId === SITE_VOICE_ID) return true;
+  if (availableIds.length === 0) return false;
+  return !availableIds.includes(storedId);
+}
+
+export type ReadingMode = "idle" | "clip" | "speech";
+
+export type VoiceSwitchPlan =
+  | "save"
+  | "start-speech"
+  | "restart-speech"
+  | "start-clip"
+  | "idle"
+  | "set-speech-voice";
+
+/** What a voice-picker change should do to the reading that is already underway. */
+export function voiceSwitchPlan(input: {
+  nextSite: boolean;
+  phase: Playback;
+  mode: ReadingMode;
+}): VoiceSwitchPlan {
+  if (input.phase === "idle" || input.mode === "idle") return "save";
+  if (input.nextSite) {
+    if (input.mode === "speech" && input.phase === "playing") return "start-clip";
+    if (input.mode === "speech" && input.phase === "paused") return "idle";
+    return "save";
+  }
+  if (input.mode === "clip" && input.phase === "playing") return "start-speech";
+  if (input.mode === "clip" && input.phase === "paused") return "idle";
+  if (input.mode === "speech" && input.phase === "playing") return "restart-speech";
+  if (input.mode === "speech" && input.phase === "paused") return "set-speech-voice";
+  return "save";
 }
 
 /**

@@ -5,6 +5,7 @@ import {
   SPEEDS,
   chunkText,
   chunkWindow,
+  SITE_VOICE_ID,
   SPEECH_VOICE_KEY,
   applyReadingFollow,
   bannerPlan,
@@ -32,6 +33,8 @@ import {
   shouldOfferVoiceDownload,
   speakableText,
   speechErrorStopsPlayback,
+  usesSiteVoice,
+  voiceSwitchPlan,
   withBannerSpeech,
   voiceStorageId,
   voiceTier,
@@ -800,6 +803,54 @@ function listeningSession() {
     },
   };
 }
+
+describe("site voice and the voice picker", () => {
+  it("defaults to the site voice and plays the recorded clip", () => {
+    expect(SITE_VOICE_ID).toBe("__site__");
+    expect(usesSiteVoice(null, ["samantha"])).toBe(true);
+    expect(usesSiteVoice(SITE_VOICE_ID, ["samantha"])).toBe(true);
+    expect(usesSiteVoice("gone", ["samantha"])).toBe(true);
+    expect(usesSiteVoice("samantha", ["samantha"])).toBe(false);
+    expect(usesSiteVoice("samantha", [])).toBe(false);
+    const reader = readFileSync(new URL("../components/ReadAloud.tsx", import.meta.url), "utf8");
+    expect(reader).toContain("SITE_VOICE_ID");
+    expect(reader).toContain("ui.siteVoice");
+    expect(reader).toContain("usesSiteVoice(storedRef.current, deviceIds)");
+    const start = reader.slice(reader.indexOf("function startListening"), reader.indexOf("function onPlay"));
+    expect(start.indexOf("startClip(src)")).toBeGreaterThan(-1);
+    expect(start.indexOf("usesSiteVoice")).toBeLessThan(start.indexOf("startClip(src)"));
+    expect(start).toContain("startReading()");
+  });
+
+  it("switches a playing clip to the chosen device voice, and Play keeps that voice", () => {
+    expect(voiceSwitchPlan({ nextSite: false, phase: "playing", mode: "clip" })).toBe("start-speech");
+    expect(voiceSwitchPlan({ nextSite: false, phase: "paused", mode: "clip" })).toBe("idle");
+    expect(voiceSwitchPlan({ nextSite: false, phase: "playing", mode: "speech" })).toBe("restart-speech");
+    expect(usesSiteVoice("samantha", ["samantha", "fred"])).toBe(false);
+    const reader = readFileSync(new URL("../components/ReadAloud.tsx", import.meta.url), "utf8");
+    const change = reader.slice(reader.indexOf("function onVoice"), reader.indexOf('<div className="read-aloud"'));
+    expect(change).toContain('plan === "start-speech"');
+    expect(change).toContain("stopClip()");
+    expect(change).toContain("startReading()");
+    expect(change).not.toContain("await");
+    const play = reader.slice(reader.indexOf("function startListening"), reader.indexOf("function onPlay"));
+    expect(play).toContain("usesSiteVoice");
+    expect(play.indexOf("startReading()")).toBeGreaterThan(play.indexOf("usesSiteVoice"));
+  });
+
+  it("switches back to the site voice by stopping speech and starting the clip in the same turn", () => {
+    expect(voiceSwitchPlan({ nextSite: true, phase: "playing", mode: "speech" })).toBe("start-clip");
+    expect(voiceSwitchPlan({ nextSite: true, phase: "paused", mode: "speech" })).toBe("idle");
+    expect(voiceSwitchPlan({ nextSite: true, phase: "idle", mode: "idle" })).toBe("save");
+    const reader = readFileSync(new URL("../components/ReadAloud.tsx", import.meta.url), "utf8");
+    const change = reader.slice(reader.indexOf("function onVoice"), reader.indexOf('<div className="read-aloud"'));
+    expect(change).toContain('plan === "start-clip"');
+    expect(change).toContain("sessionRef.current?.stop()");
+    expect(change).toContain("startClip(src)");
+    expect(change).not.toContain("await");
+    expect(change).not.toContain("fetch(");
+  });
+});
 
 function logFollow(phase: "idle" | "playing" | "paused", contentChanged: boolean) {
   let cancel = 0;

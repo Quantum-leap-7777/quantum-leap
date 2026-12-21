@@ -12,6 +12,7 @@ import {
 import {
   DEFAULT_SPEED,
   SPEECH_RATE_KEY,
+  SITE_VOICE_ID,
   SPEECH_VOICE_KEY,
   SPEEDS,
   VOICE_LANG,
@@ -34,7 +35,9 @@ import {
   shouldKeepLockedVoice,
   shouldOfferVoiceDownload,
   spokenSentence,
+  usesSiteVoice,
   voiceStorageId,
+  voiceSwitchPlan,
   voicesForLocale,
   withBannerSpeech,
   type FollowAction,
@@ -207,7 +210,15 @@ export default function ReadAloud() {
 
   const controls = readerControlState({ phase, voice, asked });
   const ranked = voicesForLocale(catalog, locale);
-  const selected = chooseVoice(ranked, locale, storedVoice);
+  const deviceIds = ranked.map(voiceStorageId);
+  const pageClip = clipUrlForPath(pathname);
+  const siteSelected = Boolean(pageClip) && usesSiteVoice(storedVoice, deviceIds);
+  const selected = chooseVoice(
+    ranked,
+    locale,
+    siteSelected ? null : storedVoice,
+  );
+  const showPicker = Boolean(pageClip) || ranked.length > 0;
   const showTip = apple && shouldOfferVoiceDownload(catalog, locale);
 
   function highlight(node: ReadNode | null) {
@@ -314,13 +325,17 @@ export default function ReadAloud() {
   function stopClip() {
     const clip = clipRef.current;
     clipRef.current = null;
-    clip?.stop();
     const audio = audioRef.current;
     audioRef.current = null;
     if (audio) {
+      // Clearing src can fire an error. That must not fall back to the device
+      // voice after the visitor already chose a different reading.
+      audio.onerror = null;
+      audio.onended = null;
       audio.pause();
-      audio.removeAttribute("src");
     }
+    clip?.stop();
+    if (audio) audio.removeAttribute("src");
   }
 
   function startClip(src: string): boolean {
@@ -354,7 +369,10 @@ export default function ReadAloud() {
 
   function startListening(): boolean {
     const src = clipUrlForPath(pathnameRef.current);
-    if (src && clipFitsCurrentView()) return startClip(src);
+    const synth = window.speechSynthesis;
+    const list = synth && typeof synth.getVoices === "function" ? synth.getVoices() : [];
+    const deviceIds = voicesForLocale(list, localeRef.current).map(voiceStorageId);
+    if (src && clipFitsCurrentView() && usesSiteVoice(storedRef.current, deviceIds)) return startClip(src);
     const started = startReading();
     if (started) return true;
     window.requestAnimationFrame(() => {
@@ -406,10 +424,44 @@ export default function ReadAloud() {
     writeStored(SPEECH_VOICE_KEY, nextId);
     const synth = window.speechSynthesis;
     const list = synth && typeof synth.getVoices === "function" ? synth.getVoices() : catalog;
-    const next = chooseVoice(list, locale, nextId);
-    if (!next) return;
-    voiceRef.current = next;
-    sessionRef.current?.setVoice(next);
+    const nextSite = nextId === SITE_VOICE_ID;
+    if (!nextSite) {
+      const next = chooseVoice(list, locale, nextId);
+      if (next) voiceRef.current = next;
+    }
+    const mode = clipRef.current ? "clip" : sessionRef.current ? "speech" : "idle";
+    const plan = voiceSwitchPlan({ nextSite, phase: phaseRef.current, mode });
+    if (plan === "save") return;
+    if (plan === "set-speech-voice") {
+      const next = chooseVoice(list, locale, nextId);
+      if (next) sessionRef.current?.setVoice(next);
+      return;
+    }
+    if (plan === "restart-speech") {
+      const next = chooseVoice(list, locale, nextId);
+      if (next) sessionRef.current?.setVoice(next);
+      return;
+    }
+    if (plan === "idle") {
+      if (clipRef.current) stopClip();
+      sessionRef.current?.stop();
+      rememberStatus("idle");
+      return;
+    }
+    if (plan === "start-speech") {
+      stopClip();
+      bannerHeardRef.current = false;
+      startReading();
+      return;
+    }
+    if (plan === "start-clip") {
+      sessionRef.current?.stop();
+      sessionRef.current = null;
+      bannerHeardRef.current = false;
+      const src = clipUrlForPath(pathnameRef.current);
+      if (src && clipFitsCurrentView()) startClip(src);
+      else startReading();
+    }
   }
 
   return (
@@ -425,13 +477,14 @@ export default function ReadAloud() {
         {phase === "playing" ? <PauseIcon /> : <SpeakerIcon />}
         <span>{label}</span>
       </button>
-      {selected ? (
+      {showPicker ? (
         <select
           className="read-aloud-voice"
           aria-label={ui.voice}
-          value={voiceStorageId(selected)}
+          value={siteSelected ? SITE_VOICE_ID : selected ? voiceStorageId(selected) : SITE_VOICE_ID}
           onChange={(event) => onVoice(event.target.value)}
         >
+          {pageClip ? <option value={SITE_VOICE_ID}>{ui.siteVoice}</option> : null}
           {ranked.map((item) => {
             const id = voiceStorageId(item);
             return (
