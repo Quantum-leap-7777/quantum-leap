@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { RichText } from "@/i18n/RichText";
+import { useMessages } from "@/i18n/MessagesProvider";
 import {
   VERIFY_EXAMPLES,
   anyVerifyText,
@@ -56,6 +58,7 @@ export function VerifyChecker({
   copy: VerifyCheckerCopy;
   secretHref: string;
 }) {
+  const { locale } = useMessages();
   const [fields, setFields] = useState<VerifyFields>(() => emptyVerifyFields());
   const [result, setResult] = useState<VerifyResult | null>(null);
   const messageField = useRef<HTMLTextAreaElement>(null);
@@ -107,7 +110,9 @@ export function VerifyChecker({
     <div className="verify-check">
       <ol className="scam-steps">
         {copy.steps.map((step) => (
-          <li key={step}>{step}</li>
+          <li key={step}>
+            <RichText text={step} locale={locale} />
+          </li>
         ))}
       </ol>
       {example ? <p className="example-note">{copy.exampleNote}</p> : null}
@@ -199,11 +204,15 @@ function VerifyResultView({
   secretHref: string;
   example: boolean;
 }) {
+  const { locale } = useMessages();
+
   if (result.kind === "secret") {
     return (
       <div className="callout danger" role="status">
         <h2>{copy.secretTitle}</h2>
-        <p>{copy.secretBody}</p>
+        <p>
+          <RichText text={copy.secretBody} locale={locale} />
+        </p>
         <p>
           <Link href={secretHref}>{copy.secretLink}</Link>
         </p>

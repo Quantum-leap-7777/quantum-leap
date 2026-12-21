@@ -93,7 +93,7 @@ describe("what to do if", () => {
   it("says shared words can move funds right away, before anything else", () => {
     const section = getMessages("en").help.sections[0];
     expect(section.steps[0]).toBe(
-      "Anyone who has your recovery words (your seed phrase) or your private key can move the funds right away. Move what is left to a new wallet, with new words, before you do anything else.",
+      "Anyone who has your recovery words (your seed phrase) or your private key can move the funds right away. **Move what is left to a new wallet, with new words, before you do anything else.**",
     );
     expect(section.steps[1]).toContain("including this site");
     expect(section.steps[3]).toContain("Do it now, yourself");

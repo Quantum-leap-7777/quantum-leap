@@ -1,4 +1,5 @@
 import { VerifyChecker } from "@/components/VerifyChecker";
+import { RichText } from "@/i18n/RichText";
 import { getMessages } from "@/i18n/messages";
 import { pathForLocale, type Locale } from "@/i18n/locales";
 
@@ -9,7 +10,9 @@ export function VerifyPage({ locale }: { locale: Locale }) {
   return (
     <article className="page verify-page">
       <h1>{copy.title}</h1>
-      <p className="lead">{copy.lead}</p>
+      <p className="lead">
+        <RichText locale={locale} text={copy.lead} />
+      </p>
       <VerifyChecker copy={copy} secretHref={secretHref} />
       <noscript>
         <p className="checker-noscript">{copy.noscript}</p>
@@ -18,16 +21,22 @@ export function VerifyPage({ locale }: { locale: Locale }) {
       {copy.guide.map((section) => (
         <section key={section.title}>
           <h3>{section.title}</h3>
-          <p>{section.body}</p>
+          <p>
+            <RichText locale={locale} text={section.body} />
+          </p>
         </section>
       ))}
       <h3>{copy.checklistTitle}</h3>
       <ul className="scam-checklist">
         {copy.checklist.map((item) => (
-          <li key={item}>{item}</li>
+          <li key={item}>
+            <RichText locale={locale} text={item} />
+          </li>
         ))}
       </ul>
-      <p>{copy.caveat}</p>
+      <p>
+        <RichText locale={locale} text={copy.caveat} />
+      </p>
     </article>
   );
 }

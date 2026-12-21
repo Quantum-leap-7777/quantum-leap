@@ -35,7 +35,7 @@ function useCopy(): CheckerCopy & { locale: ReturnType<typeof useMessages>["loca
 }
 
 /** English wallet terms stay left-to-right inside an Arabic sentence. */
-function SecretLine({ text }: { text: string }) {
+function SecretBits({ text }: { text: string }) {
   const parts = text.split(/(\(seed phrase\)|\(private key\))/);
   return (
     <>
@@ -48,6 +48,21 @@ function SecretLine({ text }: { text: string }) {
           <span key={index}>{part}</span>
         ),
       )}
+    </>
+  );
+}
+
+function SecretLine({ text }: { text: string }) {
+  const chunks = text.split(/(\*\*[^*]+\*\*)/g);
+  return (
+    <>
+      {chunks.map((chunk, index) => {
+        if (chunk === "") return null;
+        const strong = chunk.startsWith("**") && chunk.endsWith("**") && chunk.length >= 4;
+        const inner = strong ? chunk.slice(2, -2) : chunk;
+        const body = <SecretBits text={inner} />;
+        return strong ? <strong key={index}>{body}</strong> : <span key={index}>{body}</span>;
+      })}
     </>
   );
 }
@@ -197,7 +212,9 @@ function CheckerForm({
   return (
     <div className="card checker-card">
       <h2 id="check-heading">{copy.title}</h2>
-      <p className="section-intro">{copy.intro}</p>
+      <p className="section-intro">
+        <RichText locale={locale} text={copy.intro} />
+      </p>
       <ServiceNote template={copy.rpcNote} ethHost={ethHost} baseHost={baseHost} />
       <noscript>
         <p className="checker-noscript">{copy.noscript}</p>

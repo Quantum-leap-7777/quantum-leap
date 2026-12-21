@@ -88,24 +88,27 @@ for (const [locale, pack] of Object.entries(packs)) {
     path.resolve("src/i18n/messages", `${locale}.json`),
     "utf8",
   );
-  const source = path.join("node_modules/@fontsource", pack, "400.css");
-  let sheet = fs.readFileSync(source, "utf8");
-  sheet = sheet.replace(/, url\(\.\/files\/[^)]+\.woff\) format\('woff'\)/g, "");
-  sheet = sheet.replaceAll("url(./files/", "url(/fonts/files/");
-  const blocks = sheet.match(/\/\*[^*]*\*\/\s*@font-face\s*\{[^}]+\}/g) ?? [];
   let text = "";
-  for (const block of blocks) {
-    const range = block.match(/unicode-range:\s*([^;]+)/);
-    if (!range || !rangeHits(range[1], messages)) continue;
-    const file = block.match(/url\(\/fonts\/files\/([^)]+\.woff2)\)/);
-    if (file) {
-      const to = path.join(filesDir, file[1]);
-      if (!fs.existsSync(to)) {
-        fs.copyFileSync(path.join("node_modules/@fontsource", pack, "files", file[1]), to);
-        copied += 1;
+  // 400 paints body text. 700 paints <strong>, including the safety banner.
+  for (const weight of ["400", "700"]) {
+    const source = path.join("node_modules/@fontsource", pack, `${weight}.css`);
+    let sheet = fs.readFileSync(source, "utf8");
+    sheet = sheet.replace(/, url\(\.\/files\/[^)]+\.woff\) format\('woff'\)/g, "");
+    sheet = sheet.replaceAll("url(./files/", "url(/fonts/files/");
+    const blocks = sheet.match(/\/\*[^*]*\*\/\s*@font-face\s*\{[^}]+\}/g) ?? [];
+    for (const block of blocks) {
+      const range = block.match(/unicode-range:\s*([^;]+)/);
+      if (!range || !rangeHits(range[1], messages)) continue;
+      const file = block.match(/url\(\/fonts\/files\/([^)]+\.woff2)\)/);
+      if (file) {
+        const to = path.join(filesDir, file[1]);
+        if (!fs.existsSync(to)) {
+          fs.copyFileSync(path.join("node_modules/@fontsource", pack, "files", file[1]), to);
+          copied += 1;
+        }
       }
+      text += `${block}\n`;
     }
-    text += `${block}\n`;
   }
   css[locale] = text;
 }

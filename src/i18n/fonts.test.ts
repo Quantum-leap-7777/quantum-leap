@@ -49,9 +49,11 @@ describe("locale font stylesheets", () => {
     expect(script).not.toContain("noto-sans-jp");
     expect(script).not.toContain("noto-sans-sc");
     expect(script).toContain("m-plus-rounded-1c");
-    expect(script).toContain('pack, "400.css"');
+    expect(script).toContain('`${weight}.css`');
+    expect(script).toContain('"400"');
+    expect(script).toContain('"700"');
     expect(script).toContain("rangeHits");
-    expect(script).not.toContain("700.css");
+    expect(script).not.toContain("noto-sans-jp");
   });
 
   it("draws headings in the rounded face and leaves the banner and check result in the body face", () => {

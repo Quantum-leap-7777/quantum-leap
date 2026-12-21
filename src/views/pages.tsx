@@ -19,7 +19,9 @@ export function HomePage({ locale }: { locale: Locale }) {
       <section className="hero">
         <p className="eyebrow">{m.home.eyebrow}</p>
         <h1>{m.home.title}</h1>
-        <p className="lead">{m.home.lead}</p>
+        <p className="lead">
+          <RichText locale={locale} text={m.home.lead} />
+        </p>
         <p className="center">
           <Link href={pathForLocale("/help/", locale)}>{m.home.helpLink}</Link>
         </p>
@@ -150,7 +152,9 @@ export function QuestionsPage({ locale }: { locale: Locale }) {
         <ol className="qa-promises">
           {copy.promises.map((promise) => (
             <li key={promise}>
-              <p>{promise}</p>
+              <p>
+                <RichText locale={locale} text={promise} />
+              </p>
             </li>
           ))}
         </ol>

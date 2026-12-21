@@ -106,7 +106,7 @@ export const en = {
         title: "What a blockchain is for",
         body: [
           "A blockchain is a shared record, copied on thousands of computers, so nobody can quietly change it.",
-          "Your wallet’s secret key proves what is yours. Never share your recovery words.",
+          "Your wallet’s secret key proves what is yours. **Never share your recovery words.**",
         ],
       },
       {
@@ -122,7 +122,7 @@ export const en = {
         title: "What this site does",
         body: [
           "This site is a free, read-only check, with simple steps.",
-          "It never asks for your recovery words or keys, and it never holds money.",
+          "**It never asks for your recovery words or keys, and it never holds money.**",
         ],
       },
     ],
@@ -138,7 +138,7 @@ export const en = {
     sourceNist: "NIST FIPS 203",
     sourceCode: "Source code",
     legal:
-      "Open source under the [MIT license](/license/). This site is not financial, legal, or security advice. We will never ask for your seed phrase or private key, and we never hold your funds.",
+      "Open source under the [MIT license](/license/). This site is not financial, legal, or security advice. **We will never ask for your seed phrase or private key, and we never hold your funds.**",
   },
   license: {
     metaTitle: "MIT license",
@@ -174,8 +174,8 @@ export const en = {
       "These house rules stay pinned at the top. They are how we keep this place kind and safe.",
     promises: [
       "Be kind. No question is too basic.",
-      "Real helpers never message you first, and they never ask for your recovery words, seed phrase, or private key.",
-      "Never share your recovery words with anyone, here or anywhere.",
+      "**Real helpers never message you first, and they never ask for your recovery words, seed phrase, or private key.**",
+      "**Never share your recovery words with anyone, here or anywhere.**",
       "We only help in public posts, so everyone can check the advice.",
       "Don't click links from strangers. We will never ask you to connect your wallet or send money.",
       "Exposed does not mean broken. Take your time.",
@@ -194,7 +194,7 @@ export const en = {
   home: {
     eyebrow: "A calm first step",
     title: "See if a wallet key has been shown. Nothing moves.",
-    lead: "Quantum-Safe Switch is a free guide for people who have never used crypto, and for people who have. It looks at a public address on Ethereum and Base. It does not connect a wallet, and it never asks for a seed phrase.",
+    lead: "Quantum-Safe Switch is a free guide for people who have never used crypto, and for people who have. It looks at a public address on Ethereum and Base. It does not connect a wallet, and **it never asks for a seed phrase.**",
     stripTitle: "In about 30 seconds",
     strip: [
       "Paste a public address, or try a sample.",
@@ -212,23 +212,23 @@ export const en = {
       "Two are ready to use now. Three are guides only for now. None of them moves money.",
     scamTitle: "If someone is rushing you",
     scamBody:
-      "A real upgrade does not need your seed phrase, and it does not happen in a chat window. Read the [safety guide](/safety/) before you click a link someone sent you.",
+      "**A real upgrade does not need your seed phrase, and it does not happen in a chat window.** Read the [safety guide](/safety/) before you click a link someone sent you.",
   },
   help: {
     metaTitle: "What to do if…",
     metaDescription:
       "Calm, short steps if you shared your recovery words, someone is asking for them, you sent money to a scammer, you lost a device, you signed something, or you sent crypto to the wrong place.",
     title: "What to do if…",
-    lead: "Take one breath. You are in the right place. Open only the line that matches what happened. This page never asks for your recovery words or your private key, and it cannot move money.",
+    lead: "Take one breath. You are in the right place. Open only the line that matches what happened. **This page never asks for your recovery words or your private key**, and it cannot move money.",
     jumpLabel: "What happened",
     closing:
-      "Whatever happened, you can go one step at a time. This site will never ask for your recovery words (your seed phrase) or your private key.",
+      "Whatever happened, you can go one step at a time. **This site will never ask for your recovery words (your seed phrase) or your private key.**",
     sections: [
       {
         title: "I typed or shared my recovery words or private key",
         steps: [
-          "Anyone who has your recovery words (your seed phrase) or your private key can move the funds right away. Move what is left to a new wallet, with new words, before you do anything else.",
-          "Stop typing. Close the page, chat, or app where you entered them. Do not type those words anywhere else, including this site.",
+          "Anyone who has your recovery words (your seed phrase) or your private key can move the funds right away. **Move what is left to a new wallet, with new words, before you do anything else.**",
+          "Stop typing. Close the page, chat, or app where you entered them. **Do not type those words anywhere else, including this site.**",
           "On a phone or computer you trust, open the wallet app you already use. Create a new wallet. Write the new words on paper, and keep that paper offline.",
           "Send what is left from the old wallet to the new wallet's address. Do it now, yourself. Do not let someone do it for you on a call.",
           "Treat the old wallet as unsafe. Do not use it again.",
@@ -240,7 +240,7 @@ export const en = {
         title: "Someone is asking for my recovery words, key, or to verify or sync my wallet",
         steps: [
           "Stop. Do not reply, and do not open their link.",
-          "Nobody real ever needs your recovery words (your seed phrase) or your private key. Not support. Not a friend who works in crypto. Not this site.",
+          "**Nobody real ever needs your recovery words (your seed phrase) or your private key.** Not support. Not a friend who works in crypto. Not this site.",
           "Real support does not message you first. If you want the company, open its app or site the way you usually do, from a bookmark, or by typing the address.",
           "Delete the message.",
         ],
@@ -250,7 +250,7 @@ export const en = {
         title: "I think I was scammed, or I sent money to a scammer",
         steps: [
           "Stop sending money. A payment on a blockchain cannot be undone.",
-          "Do not pay anyone who says they can get it back. That is a second scam. Real agencies do not charge you to file a report.",
+          "**Do not pay anyone who says they can get it back.** That is a second scam. Real agencies do not charge you to file a report.",
           "Keep what you have: the address you paid, the date, the amount, and screenshots of the chat.",
           "If you are in the United States, report it to the FTC at [reportfraud.ftc.gov](https://reportfraud.ftc.gov/) and to the FBI's IC3 at [ic3.gov](https://www.ic3.gov/). Type those addresses yourself.",
           "Outside the United States, tell your local police, and keep the same records.",
@@ -264,7 +264,7 @@ export const en = {
           "If you still have your recovery words, the money is not stuck in the lost device. Those words restore the wallet on a new device.",
           "Some wallets have no 12 or 24 words. A passkey wallet, such as Coinbase Smart Wallet, is one kind. Getting it back depends on the passkey saved with your Apple or Google account, or on a recovery method you already set up in that wallet. If the passkey lived only on the lost device, and you set up no other way back, this page cannot create one.",
           "On another phone or computer you trust, sign in to that Apple or Google account. Then open the wallet and follow its own steps for a lost device. This site cannot sign you in, and it never asks for the passkey.",
-          "If this wallet used recovery words, install the app from the store you already use, not from a link in a message. Restore it only inside that app. Never type the words into a website.",
+          "If this wallet used recovery words, install the app from the store you already use, not from a link in a message. Restore it only inside that app. **Never type the words into a website.**",
           "If the lost device may be in someone else's hands, and the wallet was not locked, move the funds to a new wallet after you are back in.",
         ],
         close:
@@ -275,7 +275,7 @@ export const en = {
         steps: [
           "Close that site. Do not sign anything else it asks for.",
           "Connecting a wallet shows the site your address. It does not hand over your recovery words. Signing can do more. It can let that site spend a token later, without asking again. That permission is called an approval.",
-          "Cancel approvals you do not recognize. Ethereum's own guide shows how, and it names the tools. Open it yourself: [Ethereum's guide to canceling access](https://ethereum.org/guides/how-to-revoke-token-access/). Do not open a cancel link from a chat or an email.",
+          "Cancel approvals you do not recognize. Ethereum's own guide shows how, and it names the tools. Open it yourself: [Ethereum's guide to canceling access](https://ethereum.org/guides/how-to-revoke-token-access/). **Do not open a cancel link from a chat or an email.**",
           "If you are still unsure, move the funds to a new wallet from a device you trust.",
         ],
         close:
@@ -303,7 +303,7 @@ export const en = {
     messageTitle: "A link or a message",
     label: "Link or message",
     steps: [
-      "Copy the suspicious link, email, or text message. Never copy your seed phrase or private key.",
+      "Copy the suspicious link, email, or text message. **Never copy your seed phrase or private key.**",
       "Paste it in the box below.",
       "Tap Check this to spot common scam tricks. Nothing leaves your device.",
     ],
@@ -323,10 +323,10 @@ export const en = {
       "This only looks for common tricks. It cannot promise the link is okay to open. When you are unsure, do not click.",
     secretTitle: "Stop. That looks like recovery words or a private key.",
     secretBody:
-      "Never paste your recovery words (your seed phrase) or your private key anywhere, including this page. The box has been cleared, and they were not checked. Nothing was sent. If you already shared them, use a device you trust.",
+      "**Never paste your recovery words (your seed phrase) or your private key anywhere, including this page.** The box has been cleared, and they were not checked. Nothing was sent. If you already shared them, use a device you trust.",
     secretLink: "What to do if you shared your recovery words",
     habit:
-      "Open sites from your own bookmark, or by typing the address yourself. Do not sign while someone is rushing you.",
+      "Open sites from your own bookmark, or by typing the address yourself. **Do not sign while someone is rushing you.**",
     helpLink: "What to do if something went wrong",
     checklistTitle: "Red flags you can spot yourself",
     reasons: {
@@ -339,29 +339,29 @@ export const en = {
       longSubdomain: "A very long name sits in front of the site, which can hide the real one.",
       riskyWord: "The address uses a pushy word such as verify, claim, airdrop, or bonus.",
       asksSecret:
-        "It asks for your recovery words (your seed phrase) or your private key. Nobody real ever needs those.",
+        "It asks for your recovery words (your seed phrase) or your private key. **Nobody real ever needs those.**",
       verifyWallet:
-        "It asks you to verify, sync, validate, or connect a wallet. That is a common trick. Hang up, and open the app you already use.",
+        "It asks you to verify, sync, validate, or connect a wallet. That is a common trick. **Hang up, and open the app you already use.**",
       urgency:
-        "It rushes you, or it threatens your account. Rushing is the trick. Do not sign while someone is rushing you.",
+        "It rushes you, or it threatens your account. Rushing is the trick. **Do not sign while someone is rushing you.**",
       prize: "It offers a prize, an airdrop, or money that grows. Unexpected money is bait.",
       supportFirst: "It says it is support. Real support does not write to you first.",
       quantumMigration:
-        "It says you must migrate or upgrade your wallet now because of quantum computers. A real upgrade is not a surprise message. Hang up, then check the project's own site yourself.",
+        "It says you must migrate or upgrade your wallet now because of quantum computers. A real upgrade is not a surprise message. **Hang up, then check the project's own site yourself.**",
       deepfake:
-        "A familiar voice, or a message from family or a boss, can be copied. Call them back on a number you already know, and do not send anything during this conversation.",
+        "A familiar voice, or a message from family or a boss, can be copied. **Call them back on a number you already know**, and do not send anything during this conversation.",
       signClaim:
         "It asks you to sign in order to claim an airdrop, a refund, or a prize. A signature can let someone move your tokens. Do not sign to claim something.",
       moveFunds:
         "It tells you to move your funds to another wallet. A stranger should not choose that wallet.",
-      remoteApp: "It asks you to install an app or share your screen. That can hand over your device.",
+      remoteApp: "**It asks you to install an app or share your screen.** That can hand over your device.",
     },
     sign: {
       title: "Before you sign",
       lead: "Paste what your wallet is asking you to sign. This page reads it here. Nothing is sent, and it only spells out what we can see.",
       label: "Signing request",
       steps: [
-        "In your wallet prompt, copy the signing text, JSON, or 0x... data. Never copy your seed phrase or private key.",
+        "In your wallet prompt, copy the signing text, JSON, or 0x... data. **Never copy your seed phrase or private key.**",
         "Paste it in the box below.",
         "Tap Explain this to see what signing would let someone do, in plain words. Nothing leaves your device.",
       ],
@@ -442,14 +442,14 @@ export const en = {
   checker: {
     title: "Quick check",
     intro:
-      "Paste a public address (it starts with 0x) or a name like name.eth. Those names are called ENS. We only read public information. We never ask for a seed phrase or a private key.",
+      "Paste a public address (it starts with 0x) or a name like name.eth. Those names are called ENS. We only read public information. **We never ask for a seed phrase or a private key.**",
     rpcNote:
       "To check, we ask two public services, {ethHost} and {baseHost}, about this address. Only the public address is sent. Nothing is saved.",
     noscript:
       "This check needs JavaScript turned on. It only sends the public address. Nothing else is sent, and nothing is saved. The safety guide, the help page, and the scam tips all work without it.",
     secretTitle: "That looks like a seed phrase or a private key.",
     secretBody:
-      "Never paste these anywhere. This site never needs them. Nothing was sent, and the box has been cleared.",
+      "**Never paste these anywhere.** This site never needs them. Nothing was sent, and the box has been cleared.",
     secretLink: "What to do if you shared your recovery words",
     label: "Address or a name like name.eth",
     placeholder: "0x… or name.eth",
@@ -669,13 +669,13 @@ export const en = {
     metaDescription:
       "How to tell a real migration from a fake one, and why this site will never ask for a seed phrase.",
     title: "Safety guide",
-    lead: "The most common trick is urgency. A real change does not need your seed phrase, and it does not happen because a stranger is in a hurry.",
+    lead: "The most common trick is urgency. **A real change does not need your seed phrase, and it does not happen because a stranger is in a hurry.**",
     sections: [
       {
         id: "never",
         title: "What we will never ask for",
         blocks: [
-          p("Your seed phrase (the 12 or 24 words) and your private key stay yours. No website needs them to look at a public address, including this one."),
+          p("**Your seed phrase (the 12 or 24 words) and your private key stay yours.** No website needs them to look at a public address, including this one."),
           p("We never hold your funds. The quick check only reads public information that anyone can look up."),
           danger("**Never type a seed phrase into a website, including this one.** If a page, email, or chat asks for it, it is a scam."),
         ],
@@ -688,10 +688,10 @@ export const en = {
           ul([
             "A countdown, or “your funds will be frozen.”",
             "A link you did not look up yourself.",
-            "A request for your seed phrase, private key, or a remote-control app.",
+            "**A request for your seed phrase, private key, or a remote-control app.**",
             "A stranger who wants to “do it for you” in a call.",
           ]),
-          p("Close the tab. Open the official site from a bookmark or by typing it. [Base](https://base.org), [Ethereum](https://ethereum.org), and [Safe](https://safe.global) are the homes to start from."),
+          p("**Close the tab. Open the official site from a bookmark or by typing it.** [Base](https://base.org), [Ethereum](https://ethereum.org), and [Safe](https://safe.global) are the homes to start from."),
         ],
       },
       {
@@ -710,8 +710,8 @@ export const en = {
         title: "If you think you've been targeted",
         blocks: [
           ol([
-            "Stop. Do not type a seed phrase anywhere.",
-            "Do not install software from the message.",
+            "**Stop. Do not type a seed phrase anywhere.**",
+            "**Do not install software from the message.**",
             "Open your wallet the way you usually do, from the app you already trust.",
             "If funds moved and you did not do it, contact the wallet vendor through their official site. This site cannot reverse a transaction.",
           ]),
@@ -735,8 +735,8 @@ export const en = {
     title: "Is this really them?",
     lead: "A signature can show that one wallet signed these exact words. It cannot, by itself, prove that the wallet belongs to the person or charity you have in mind.",
     steps: [
-      "Copy the exact message and the 0x... signature code the person or organization published. Never paste a seed phrase or private key.",
-      "Optionally paste the public 0x... address from their official website, not from the same DM or post.",
+      "Copy the exact message and the 0x... signature code the person or organization published. **Never paste a seed phrase or private key.**",
+      "Optionally paste the public 0x... address **from their official website, not from the same DM or post.**",
       "Tap Check signature to check it on this device. Nothing leaves your device.",
     ],
     messageLabel: "Exact message",
@@ -773,7 +773,7 @@ export const en = {
       "This offline check reads a standard wallet signature. An organization that uses a smart-contract wallet or a multisig checks signatures a different way, on the network itself.",
     secretTitle: "Stop. That looks like recovery words or a private key.",
     secretBody:
-      "Never paste your recovery words (your seed phrase) or your private key anywhere, including this page. That field has been cleared, and it was not checked. Nothing was sent. If you already shared them, use a device you trust.",
+      "**Never paste your recovery words (your seed phrase) or your private key anywhere, including this page.** That field has been cleared, and it was not checked. Nothing was sent. If you already shared them, use a device you trust.",
     secretLink: "What to do if you shared your recovery words",
     noscript:
       "Checking a signature needs JavaScript turned on. The check stays on this device. Nothing is sent. The guide below still explains how to tell whether a person or charity is real, and it works without JavaScript.",
@@ -790,8 +790,8 @@ export const en = {
     ],
     checklistTitle: "A calm checklist",
     checklist: [
-      "Open the official site from your own bookmark, or by typing the address yourself.",
-      "Copy the published wallet address from that site, not from the DM or the post that asked you to trust it.",
+      "**Open the official site from your own bookmark, or by typing the address yourself.**",
+      "**Copy the published wallet address from that site, not from the DM or the post that asked you to trust it.**",
       "Compare the address character by character.",
       "Today's signatures use math that a future quantum computer could break. Post-quantum upgrades matter so signatures can stay trustworthy over the long term. A real upgrade is announced ahead of time. It does not arrive as a surprise message.",
     ],
@@ -932,7 +932,7 @@ en.about = {
     {
       title: "Disclaimer",
       blocks: [
-        p("This site is not financial, legal, or security advice. It is open source under the [MIT license](/license/). We will never ask for your seed phrase or private key, and we never hold your funds."),
+        p("This site is not financial, legal, or security advice. It is open source under the [MIT license](/license/). **We will never ask for your seed phrase or private key, and we never hold your funds.**"),
       ],
     },
   ],
@@ -1026,7 +1026,7 @@ en.soon.doItMyself = {
         ol([
           "Check your address with the [quick check](/). Write down the result in your own words. A visible key is not an emergency.",
           "Write down which wallets you use, and which networks they touch. Keep that list away from your recovery words.",
-          "Keep your recovery words offline and private. Do not type them into a website, including this one. Do not read them to anyone.",
+          "Keep your recovery words offline and private. **Do not type them into a website, including this one.** Do not read them to anyone.",
           "Watch for official updates from your wallet and from the network. Check this site too. Official news does not arrive as a surprise message.",
           "When a real quantum-safe option exists, move calmly in your wallet’s own app. Never through a link someone sends you. You can wait.",
         ]),
@@ -1040,12 +1040,12 @@ en.soon.doItMyself = {
       title: "What to watch out for",
       blocks: [
         danger(
-          "Nobody legitimate will message you to “upgrade” your wallet. Nobody legitimate will ask for your recovery words or your private key.",
+          "**Nobody legitimate will message you to “upgrade” your wallet. Nobody legitimate will ask for your recovery words or your private key.**",
         ),
         ul([
           "A countdown, or “your funds will be frozen tonight.”",
           "A link in a chat, an email, or a text.",
-          "Someone who wants to screen-share or control your device.",
+          "**Someone who wants to screen-share or control your device.**",
         ]),
         p("Close it. Open your wallet the way you usually do. The [safety guide](/safety/) says more."),
       ],
@@ -1111,11 +1111,11 @@ en.soon.bring = {
       title: "Safety rules for both of you",
       blocks: [
         danger(
-          "The helper never needs your recovery words or your private key. You stay in control. Do this on your own device. Stop if anything feels rushed.",
+          "**The helper never needs your recovery words or your private key.** You stay in control. Do this on your own device. Stop if anything feels rushed.",
         ),
         ul([
           "The helper does not install software for you from a message.",
-          "The helper does not ask you to screen-share your wallet.",
+          "**The helper does not ask you to screen-share your wallet.**",
           "If a third person messages either of you to “finish the upgrade,” ignore them.",
         ]),
       ],
@@ -1174,7 +1174,7 @@ en.soon.org = {
       title: "The steps",
       blocks: [
         ol([
-          "List the wallets and the networks. Write who can move funds from each one. Do not collect recovery words.",
+          "List the wallets and the networks. Write who can move funds from each one. **Do not collect recovery words.**",
           "Where several people must agree, prefer a shared account. A multisig is one kind: several people sign, and no one person holds the only key.",
           "Plan a rehearsal. Walk through the steps on a practice network, or with an amount the team can afford to lose. Do it on a calm day, not during a scare.",
           "Assign who watches for updates from the networks you use, and from this site. They share what they find in an ordinary meeting.",

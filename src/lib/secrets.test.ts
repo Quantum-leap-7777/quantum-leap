@@ -122,7 +122,7 @@ describe("the quick-check warning", () => {
   it("uses the calm English sentence", () => {
     expect(en.checker.secretTitle).toBe("That looks like a seed phrase or a private key.");
     expect(en.checker.secretBody).toBe(
-      "Never paste these anywhere. This site never needs them. Nothing was sent, and the box has been cleared.",
+      "**Never paste these anywhere.** This site never needs them. Nothing was sent, and the box has been cleared.",
     );
     expect(en.checker.secretLink).toBe("What to do if you shared your recovery words");
     expect(en.checker.secretBody.toLowerCase()).not.toMatch(/\bsafe\b/);

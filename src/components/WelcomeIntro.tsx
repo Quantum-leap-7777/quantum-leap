@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { WelcomeArt } from "@/components/WelcomeArt";
+import { RichText } from "@/i18n/RichText";
 import { useMessages } from "@/i18n/MessagesProvider";
 import { dirFor } from "@/i18n/locales";
 import { INTRO_EVENT, introKeyAction, introMove, introSwipe } from "@/lib/welcomeIntro";
@@ -122,7 +123,9 @@ export function WelcomeIntro({ children }: { children: React.ReactNode }) {
                 {slide.title}
               </h1>
               {slide.body.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
+                <p key={paragraph}>
+                  <RichText text={paragraph} locale={locale} />
+                </p>
               ))}
               <div className="welcome-controls" data-read="skip">
                 <a className="welcome-skip" href="#main" data-intro-dismiss="">

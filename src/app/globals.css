@@ -244,7 +244,13 @@ code {
   font-weight: 600;
 }
 
-/* Body fonts ship weight 400 only, so bold text stays that face. */
+/* Keep the body face on bold safety tips. Arabic and Devanagari ship a real 700.
+   Chinese and Japanese body text uses the system face, which already has a bold. */
+strong {
+  font-family: var(--font);
+  font-weight: 700;
+}
+
 :lang(ja),
 :lang(zh),
 :lang(ar),

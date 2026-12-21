@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { RichText } from "@/i18n/RichText";
+import { useMessages } from "@/i18n/MessagesProvider";
 import type { FindingCode } from "@/lib/scamCheck";
 import {
   arriveEmpty,
@@ -74,6 +76,7 @@ export function SignChecker({
   helpHref: string;
   secretHref: string;
 }) {
+  const { locale } = useMessages();
   const [box, setBox] = useState<CheckBox<SignResult>>(() => arriveEmpty());
   const field = useRef<HTMLTextAreaElement>(null);
   const example = isShownExample(box.text, SIGN_EXAMPLE_TEXTS);
@@ -108,7 +111,9 @@ export function SignChecker({
     <div className="scam-check sign-check">
       <ol className="scam-steps">
         {copy.steps.map((step) => (
-          <li key={step}>{step}</li>
+          <li key={step}>
+            <RichText text={step} locale={locale} />
+          </li>
         ))}
       </ol>
       <label htmlFor="sign-input">{copy.label}</label>
@@ -206,15 +211,21 @@ function SignResultView({
   secretHref: string;
   example: boolean;
 }) {
+  const { locale } = useMessages();
+
   if (result.kind === "secret") {
     return (
       <div className="callout danger" role="status">
         <h2>{secret.secretTitle}</h2>
-        <p>{secret.secretBody}</p>
+        <p>
+          <RichText text={secret.secretBody} locale={locale} />
+        </p>
         <p>
           <Link href={secretHref}>{secret.secretLink}</Link>
         </p>
-        <p>{secret.habit}</p>
+        <p>
+          <RichText text={secret.habit} locale={locale} />
+        </p>
         <p>
           <Link href={helpHref}>{secret.helpLink}</Link>
         </p>
@@ -254,11 +265,15 @@ function SignResultView({
                   <bdi dir="ltr">{finding.target}</bdi>
                 </span>
               ) : null}
-              <span>{copy.reasons[finding.code]}</span>
+              <span>
+                <RichText text={copy.reasons[finding.code]} locale={locale} />
+              </span>
             </li>
           ))}
         </ul>
-        <p>{secret.habit}</p>
+        <p>
+          <RichText text={secret.habit} locale={locale} />
+        </p>
       </div>
     );
   }

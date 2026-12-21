@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { RichText } from "@/i18n/RichText";
+import { useMessages } from "@/i18n/MessagesProvider";
 import { MIGRATION_EXAMPLE, checkScam, type FindingCode, type ScamResult } from "@/lib/scamCheck";
 import {
   arriveEmpty,
@@ -49,6 +51,7 @@ export function ScamChecker({
   helpHref: string;
   secretHref: string;
 }) {
+  const { locale } = useMessages();
   const [box, setBox] = useState<CheckBox<ScamResult>>(() => arriveEmpty());
   const field = useRef<HTMLTextAreaElement>(null);
   const example = isShownExample(box.text, MESSAGE_EXAMPLES);
@@ -76,7 +79,9 @@ export function ScamChecker({
     <div className="scam-check">
       <ol className="scam-steps">
         {copy.steps.map((step) => (
-          <li key={step}>{step}</li>
+          <li key={step}>
+            <RichText text={step} locale={locale} />
+          </li>
         ))}
       </ol>
       <label htmlFor="scam-input">{copy.label}</label>
@@ -147,11 +152,15 @@ function ScamResultView({
   secretHref: string;
   example: boolean;
 }) {
+  const { locale } = useMessages();
+
   if (result.kind === "secret") {
     return (
       <div className="callout danger" role="status">
         <h2>{copy.secretTitle}</h2>
-        <p>{copy.secretBody}</p>
+        <p>
+          <RichText text={copy.secretBody} locale={locale} />
+        </p>
         <p>
           <Link href={secretHref}>{copy.secretLink}</Link>
         </p>
@@ -187,7 +196,9 @@ function ScamResultView({
         {result.findings.map((finding) => (
           <li key={`${finding.code}:${finding.target ?? ""}`}>
             {finding.target ? <span className="scam-target">{finding.target}</span> : null}
-            <span>{copy.reasons[finding.code]}</span>
+            <span>
+              <RichText text={copy.reasons[finding.code]} locale={locale} />
+            </span>
           </li>
         ))}
       </ul>
@@ -197,9 +208,12 @@ function ScamResultView({
 }
 
 function Habit({ copy, helpHref }: { copy: ScamCheckerCopy; helpHref: string }) {
+  const { locale } = useMessages();
   return (
     <>
-      <p>{copy.habit}</p>
+      <p>
+        <RichText text={copy.habit} locale={locale} />
+      </p>
       <p>
         <Link href={helpHref}>{copy.helpLink}</Link>
       </p>
