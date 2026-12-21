@@ -54,6 +54,9 @@ function markedStrings(locale: Locale): string[] {
     m.footer.legal,
     m.qa.promises[1],
     m.qa.promises[2],
+    m.soon.org.sections[3].blocks[0].kind === "ul"
+      ? m.soon.org.sections[3].blocks[0].items[3]
+      : "",
   ];
 }
 

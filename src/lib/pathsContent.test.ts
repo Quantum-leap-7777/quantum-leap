@@ -134,6 +134,65 @@ describe("the three guide-only paths", () => {
     expect(opened).toContain("1.5.0");
     expect(opened).toContain("Hegotá");
   });
+
+  it("uses the 17 December Hegotá schedule and the EIP-8151 note in every locale", () => {
+    const stale = [
+      "still setting its scope",
+      "todavía estaba definiendo su alcance",
+      "仍在确定范围",
+      "अभी अपना दायरा तय कर रहा था",
+      "ما تزال تحدد نطاقها",
+      "ainda estava definindo o escopo",
+      "définissait encore son périmètre",
+      "範囲をまだ決めていました",
+    ];
+    for (const locale of LOCALES) {
+      const messages = MESSAGES[locale];
+      const curious = [
+        messages.soon.doItMyself.sections[2].blocks[1],
+        messages.soon.org.sections[2].blocks[1],
+      ];
+      for (const block of curious) {
+        expect(block.kind, locale).toBe("curious");
+        const text = block.kind === "curious" ? block.text : "";
+        expect(text, locale).toContain("Hegotá");
+        expect(text, locale).toContain("29");
+        expect(text, locale).toContain("2026");
+        expect(text, locale).toContain("2027");
+        for (const phrase of stale) expect(text, locale).not.toContain(phrase);
+      }
+      const watch = messages.soon.org.sections[3].blocks[0];
+      expect(watch.kind, locale).toBe("ul");
+      const note = watch.kind === "ul" ? watch.items[3] : "";
+      expect(note, locale).toContain("EIP-8151");
+      expect(note, locale).toContain("ecRecover");
+      expect(note, locale).toContain("ERC-2612");
+      expect(note, locale).toContain("ERC-3009");
+      expect(note, locale).toContain("EIP-1271");
+      expect(note, locale).toContain("**");
+      if (locale !== "en") {
+        expect(note, locale).not.toBe(
+          MESSAGES.en.soon.org.sections[3].blocks[0].kind === "ul"
+            ? MESSAGES.en.soon.org.sections[3].blocks[0].items[3]
+            : "",
+        );
+      }
+    }
+    expect(MESSAGES.en.soon.doItMyself.sections[2].blocks[1]).toMatchObject({
+      kind: "curious",
+      text: expect.stringContaining(
+        "On 17 December 2026, Ethereum core developers scheduled Hegotá’s post-quantum changes. A final spec freeze is targeted for 29 December 2026. The Ethereum Foundation is targeting Q1 2027 for Hegotá, with no confirmed mainnet date yet.",
+      ),
+    });
+    const checklist = readFileSync(
+      new URL("../../docs/LAUNCH-CHECKLIST.md", import.meta.url),
+      "utf8",
+    );
+    expect(checklist).toContain("ACDE #251");
+    expect(checklist).toContain("December 29, 2026");
+    expect(checklist).toMatch(/scope update is done/i);
+    expect(checklist).not.toMatch(/scope is due on December 17/i);
+  });
 });
 
 describe("one story about the five paths", () => {

@@ -1242,7 +1242,7 @@ en.soon.doItMyself = {
           "When a real quantum-safe option exists, move calmly in your wallet’s own app. Never through a link someone sends you. You can wait.",
         ]),
         curious(
-          "Today’s wallets sign with elliptic-curve math, often called ECDSA. Post-quantum signatures are a different family. NIST has published FIPS 203, 204, and 205 for that family. Your wallet does not use them yet. [Base’s December 2026 note](https://www.base.org/blog/post-quantum-roadmap) says Base is targeting the first quarter of 2027 for post-quantum signatures and account migration, and the first half of 2027 for the rest of its stack. Those are targets. The detailed spec was not published in that note. Ethereum’s Hegotá upgrade was still setting its scope on 17 December 2026, and it has no mainnet date. This site will update when the plans settle.",
+          "Today’s wallets sign with elliptic-curve math, often called ECDSA. Post-quantum signatures are a different family. NIST has published FIPS 203, 204, and 205 for that family. Your wallet does not use them yet. [Base’s December 2026 note](https://www.base.org/blog/post-quantum-roadmap) says Base is targeting the first quarter of 2027 for post-quantum signatures and account migration, and the first half of 2027 for the rest of its stack. Those are targets. The detailed spec was not published in that note. On 17 December 2026, Ethereum core developers scheduled Hegotá’s post-quantum changes. A final spec freeze is targeted for 29 December 2026. The Ethereum Foundation is targeting Q1 2027 for Hegotá, with no confirmed mainnet date yet. This site will update when the plans settle.",
         ),
       ],
     },
@@ -1393,7 +1393,7 @@ en.soon.org = {
           "Write a calm plan for the day real post-quantum options exist: who decides, who signs, which official app you will open, and how you will ignore surprise messages.",
         ]),
         curious(
-          "Safe is one example of a shared account, not the only one. Safe contracts version 1.5.0 is a current version of that software ([Safe’s release](https://github.com/safe-fndn/safe-smart-account/releases/tag/v1.5.0)). It still uses today’s signatures. It is not post-quantum. [Base’s December 2026 note](https://www.base.org/blog/post-quantum-roadmap) targets the first quarter of 2027 for post-quantum signatures and account migration on Base, and the first half of 2027 for the rest of Base’s stack. Ethereum’s Hegotá upgrade was still setting its scope on 17 December 2026. There is no mainnet date. This site will update when the plans settle.",
+          "Safe is one example of a shared account, not the only one. Safe contracts version 1.5.0 is a current version of that software ([Safe’s release](https://github.com/safe-fndn/safe-smart-account/releases/tag/v1.5.0)). It still uses today’s signatures. It is not post-quantum. [Base’s December 2026 note](https://www.base.org/blog/post-quantum-roadmap) targets the first quarter of 2027 for post-quantum signatures and account migration on Base, and the first half of 2027 for the rest of Base’s stack. On 17 December 2026, Ethereum core developers scheduled Hegotá’s post-quantum changes. A final spec freeze is targeted for 29 December 2026. The Ethereum Foundation is targeting Q1 2027 for Hegotá, with no confirmed mainnet date yet. This site will update when the plans settle.",
         ),
       ],
     },
@@ -1405,6 +1405,7 @@ en.soon.org = {
           "A vendor who says the team must migrate this week.",
           "Anyone who asks a signer for recovery words “to set up the new account.”",
           "A claim that a smarter wallet is already quantum-safe. Today’s smart accounts still use today’s math.",
+          "For app, wallet, and payment teams: under Hegotá’s EIP-8151, once an account retires its old key, signature checks that rely only on ecRecover can stop working for that account. That includes older token permit and payment signatures such as ERC-2612 and ERC-3009. **Plan to support contract signature checks, called EIP-1271, as well.**",
         ]),
         p("Read the [safety guide](/safety/) and the [FAQ on passkeys](/faq/#passkeys) before the team signs anything new. For business payments, vendor notes, and treasury habits, read the [field guide](/field-guide/)."),
       ],

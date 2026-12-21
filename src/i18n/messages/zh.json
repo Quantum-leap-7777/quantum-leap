@@ -364,7 +364,7 @@
   "soon.doItMyself.sections[2].blocks[0].items[2]": "把助记词留在离线的地方，并且保密。**不要把它们打进任何网站，包括这个网站。**不要念给任何人听。",
   "soon.doItMyself.sections[2].blocks[0].items[3]": "留意钱包和网络的正式消息。也回来看这个网站。正式消息不会突然出现在一条私信里。",
   "soon.doItMyself.sections[2].blocks[0].items[4]": "等真正抗量子的办法出现时，在你钱包自己的应用里平静地移动。不要点别人发来的链接。你可以等。",
-  "soon.doItMyself.sections[2].blocks[1].text": "今天的钱包用椭圆曲线数学签名，常叫 ECDSA。抗量子签名是另一类。NIST 为这一类发布了 FIPS 203、204 和 205。你的钱包现在还不用它们。[Base 2026 年 12 月的说明](https://www.base.org/blog/post-quantum-roadmap)说，Base 把抗量子签名和账户迁移的目标放在 2027 年第一季度，其余部分放在 2027 年上半年。这些是目标。那篇说明没有公布详细规格。Ethereum的 Hegotá 升级在 2026 年 12 月 17 日仍在确定范围，而且没有主网日期。计划定下来以后，这个网站会更新。",
+  "soon.doItMyself.sections[2].blocks[1].text": "今天的钱包用椭圆曲线数学签名，常叫 ECDSA。抗量子签名是另一类。NIST 为这一类发布了 FIPS 203、204 和 205。你的钱包现在还不用它们。[Base 2026 年 12 月的说明](https://www.base.org/blog/post-quantum-roadmap)说，Base 把抗量子签名和账户迁移的目标放在 2027 年第一季度，其余部分放在 2027 年上半年。这些是目标。那篇说明没有公布详细规格。2026 年 12 月 17 日，以太坊核心开发者排定了 Hegotá 的抗量子改动。最终规格冻结的目标日期是 2026 年 12 月 29 日。以太坊基金会把 Hegotá 的目标放在 2027 年第一季度，目前还没有确认的主网日期。计划定下来以后，这个网站会更新。",
   "soon.doItMyself.sections[3].title": "要留意什么",
   "soon.doItMyself.sections[3].blocks[0].text": "**正经的人不会发消息让你「升级」钱包。正经的人不会向你要助记词或私钥。**",
   "soon.doItMyself.sections[3].blocks[1].items[0]": "一个倒计时，或者「你的资金今晚会被冻结」。",
@@ -416,7 +416,7 @@
   "soon.org.sections[2].blocks[0].items[2]": "安排一次演练。在练习网络上走一遍，或者只用团队赔得起的一小笔。选平静的一天，不要在惊吓当中做。",
   "soon.org.sections[2].blocks[0].items[3]": "指定谁留意你们所用网络的更新，以及这个网站。他们在平常的会议上说出看到的内容。",
   "soon.org.sections[2].blocks[0].items[4]": "为真正出现抗量子办法的那一天写下平静的计划：谁决定，谁签名，打开哪一个官方应用，以及怎样不理睬突然的消息。",
-  "soon.org.sections[2].blocks[1].text": "Safe 是共享账户的一个例子，不是唯一的例子。Safe 合约 1.5.0 版是这个软件现在的一个版本（[Safe 的发布说明](https://github.com/safe-fndn/safe-smart-account/releases/tag/v1.5.0)）。它仍然使用今天的签名。它不是抗量子的。[Base 2026 年 12 月的说明](https://www.base.org/blog/post-quantum-roadmap)把 Base 上的抗量子签名和账户迁移放在 2027 年第一季度，把 Base 其余部分放在 2027 年上半年。Ethereum的 Hegotá 升级在 2026 年 12 月 17 日仍在确定范围。没有主网日期。计划定下来以后，这个网站会更新。",
+  "soon.org.sections[2].blocks[1].text": "Safe 是共享账户的一个例子，不是唯一的例子。Safe 合约 1.5.0 版是这个软件现在的一个版本（[Safe 的发布说明](https://github.com/safe-fndn/safe-smart-account/releases/tag/v1.5.0)）。它仍然使用今天的签名。它不是抗量子的。[Base 2026 年 12 月的说明](https://www.base.org/blog/post-quantum-roadmap)把 Base 上的抗量子签名和账户迁移放在 2027 年第一季度，把 Base 其余部分放在 2027 年上半年。2026 年 12 月 17 日，以太坊核心开发者排定了 Hegotá 的抗量子改动。最终规格冻结的目标日期是 2026 年 12 月 29 日。以太坊基金会把 Hegotá 的目标放在 2027 年第一季度，目前还没有确认的主网日期。计划定下来以后，这个网站会更新。",
   "soon.org.sections[3].title": "要留意什么",
   "soon.org.sections[3].blocks[0].items[0]": "有供应商说团队这周必须迁移。",
   "soon.org.sections[3].blocks[0].items[1]": "有人向签名人要助记词，「用来建新账户」。",
@@ -767,5 +767,6 @@
   "scam.reasons.memeTrap": "它像是蜜罐、假的领取，或一种能买却卖不掉的币。**不要为领取而签名，也不要连接存放积蓄的钱包。**",
   "verify.fieldNote": "企业核对供应商或资金库的说明、交易的人阅读项目公告，或任何人核对公益机构的消息，都可以用这一页。关于人工智能、主流网络、股票、跨境付款和迷因币的日常习惯，请读[实用指南](/field-guide/)。",
   "safety.sections[1].blocks[3].text": "如果你使用人工智能工具，交易股票、货币或迷因币，或为企业付款，[实用指南](/field-guide/)里每种情况都有白话说明。",
-  "soon.bring.sections[4].blocks[1].items[3]": "如果你们有人使用人工智能工具或做交易，一起读[实用指南](/field-guide/)。它绝不会要助记词。"
+  "soon.bring.sections[4].blocks[1].items[3]": "如果你们有人使用人工智能工具或做交易，一起读[实用指南](/field-guide/)。它绝不会要助记词。",
+  "soon.org.sections[3].blocks[0].items[3]": "给应用、钱包和支付团队：在 Hegotá 的 EIP-8151 下，账户停用旧密钥之后，只靠 ecRecover 的签名检查，可能对这个账户失效。这包括较旧的代币许可和支付签名，例如 ERC-2612 和 ERC-3009。**请同时支持合约签名检查，也就是 EIP-1271。**"
 }

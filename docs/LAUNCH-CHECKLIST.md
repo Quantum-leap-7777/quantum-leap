@@ -26,9 +26,9 @@ Start with Arabic and Japanese. On those two, read the safety banner and the che
 
 Traditional Chinese is not a language on the site yet. The language menu says it is planned. Browsers set to Traditional Chinese still get English.
 
-## 3. Update the words after Ethereum's Hegotá scope
+## 3. Ethereum's Hegotá scope update
 
-Ethereum's Hegotá scope is due on December 17, 2026. After it is published, read it and update the pages that talk about what is changing and when. Do not guess dates. If a date is still a target, say that it is a target.
+The December 17, 2026 ACDE #251 scope update is done. On that call, Ethereum core developers scheduled Hegotá's post-quantum changes. A final spec freeze is targeted for December 29, 2026. The Ethereum Foundation is targeting the first quarter of 2027 for Hegotá. There is still no confirmed mainnet date. If a date is still a target, say that it is a target. Do not guess a mainnet date.
 
 ## 4. Keep the five paths honest
 
