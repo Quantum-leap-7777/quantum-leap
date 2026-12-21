@@ -140,20 +140,18 @@ export function routeClipAction(phase: Playback): "restart" | "reset" {
 
 /**
  * Stop the clip that is loaded now.
- * Keep the element. A later play() on the same element stays unlocked on iPhone.
+ * Keep the element and its source. Clearing the source, or calling load()
+ * with an empty source, makes iPhone Safari fire a late error on the next clip.
  */
-export function haltClipAudio(audio: AudioLike, clearSrc: boolean): void {
+export function haltClipAudio(audio: AudioLike): void {
+  audio.onended = null;
+  audio.onerror = null;
   audio.pause();
   try {
     audio.currentTime = 0;
   } catch {
     // Some browsers reject a seek before the clip has metadata.
   }
-  if (!clearSrc) return;
-  audio.onended = null;
-  audio.onerror = null;
-  audio.src = "";
-  audio.load?.();
 }
 
 /** Point this same element at a clip and start it. startAt seeks a walk-through step. */
@@ -187,7 +185,7 @@ export function applyRecordedRouteChange(options: {
   onPhase: (phase: Playback) => void;
 }): "restart" | "reset" {
   const action = routeClipAction(options.phase);
-  haltClipAudio(options.audio, action !== "restart");
+  haltClipAudio(options.audio);
   options.onPhase("idle");
   if (action !== "restart" || !options.nextSrc) return action;
   options.onPhase("playing");
@@ -251,6 +249,8 @@ export function createClipSession(options: {
 
   function fail() {
     if (failed || phase === "idle") return;
+    // An empty source is a stop, not a missing clip.
+    if (!options.audio.src) return;
     failed = true;
     setPhase("idle");
     options.onError();
@@ -299,8 +299,14 @@ export function createClipSession(options: {
       start();
     },
     stop() {
+      options.audio.onended = null;
+      options.audio.onerror = null;
       options.audio.pause();
-      options.audio.currentTime = 0;
+      try {
+        options.audio.currentTime = 0;
+      } catch {
+        // The element may not have metadata yet.
+      }
       if (phase !== "idle") setPhase("idle");
     },
     setRate(next: number) {

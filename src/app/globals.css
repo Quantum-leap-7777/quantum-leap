@@ -416,8 +416,7 @@ strong {
 
 .read-aloud-play,
 .read-aloud-stop,
-.read-aloud-speed,
-.read-aloud-voice {
+.read-aloud-speed {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -477,14 +476,7 @@ strong {
   border-color: var(--accent-line);
 }
 
-.read-aloud-voice {
-  background: var(--surface);
-  color: var(--ink);
-  border: 1.5px solid var(--line);
-}
-
-.read-aloud-note,
-.read-aloud-tip {
+.read-aloud-note {
   flex-basis: 100%;
   margin: 0.15rem 0 0;
   color: var(--muted);
@@ -2586,7 +2578,6 @@ html.intro-open .welcome-intro:not(.is-ready):not(:has(.welcome-slide:target)) .
   .read-aloud-play,
   .read-aloud-stop,
   .read-aloud-speed,
-  .read-aloud-voice,
   .help-jumps a,
   .field-jumps a,
   .field-role-filter label,

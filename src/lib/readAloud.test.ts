@@ -806,14 +806,26 @@ function listeningSession() {
 }
 
 describe("recorded clip hides the device voice menu", () => {
-  it("hides the voice select and the iPhone voice tip when a recorded clip is available", () => {
+  it("never renders a voice selector or the iPhone voice tip", () => {
     const reader = readFileSync(new URL("../components/ReadAloud.tsx", import.meta.url), "utf8");
-    expect(reader).toContain("const clipPreferred = Boolean(pageClip) && !narrowedRole && !clipFailed");
-    expect(reader).toContain("const showPicker = !clipPreferred && ranked.length > 0");
-    expect(reader).toContain("const showTip = !clipPreferred && apple && shouldOfferVoiceDownload");
-    expect(reader).toContain("{showPicker ? (");
-    expect(reader).toContain("{showTip ? <p className=\"read-aloud-tip\">");
-    expect(reader).not.toContain("ui.siteVoice");
+    expect(reader).not.toContain("<select");
+    expect(reader).not.toContain("read-aloud-voice");
+    expect(reader).not.toContain("read-aloud-tip");
+    expect(reader).not.toContain("showPicker");
+    expect(reader).not.toContain("showTip");
+    expect(reader).not.toContain("onVoice");
+    expect(reader).not.toContain("SITE_VOICE_ID");
+    expect(reader).not.toContain("SPEECH_VOICE_KEY");
+    expect(reader).not.toContain("__site__");
+    expect(reader).toContain("read-aloud-play");
+    expect(reader).toContain("read-aloud-stop");
+    expect(reader).toContain("read-aloud-speed");
+    const halt = readFileSync(new URL("./readAloudAudio.ts", import.meta.url), "utf8");
+    const stop = halt.slice(halt.indexOf("export function haltClipAudio"), halt.indexOf("export function swapClipAudio"));
+    expect(stop).toContain("audio.pause()");
+    expect(stop).toContain("audio.currentTime = 0");
+    expect(stop).not.toContain("audio.src");
+    expect(stop).not.toContain(".load");
   });
 
   it("plays the recorded clip on tap even if a phone voice was saved earlier", () => {

@@ -29,7 +29,8 @@ describe("phone tap targets", () => {
       ".verify-check .button",
       ".hero p > a:only-child",
       ".read-aloud-play",
-      ".read-aloud-voice",
+      ".read-aloud-stop",
+      ".read-aloud-speed",
     ]) {
       expect(phone, selector).toContain(selector);
     }

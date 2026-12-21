@@ -208,6 +208,7 @@ describe("recorded read-aloud clips", () => {
 
   it("falls back when the clip cannot play", async () => {
     const audio = fakeAudio();
+    audio.src = "/audio/en/home.mp3";
     audio.fail = true;
     let fellBack = 0;
     const session = createClipSession({
@@ -270,7 +271,8 @@ describe("recorded read-aloud clips", () => {
     expect(action).toBe("reset");
     expect(audio.paused).toBe(true);
     expect(audio.currentTime).toBe(0);
-    expect(audio.src).toBe("");
+    expect(audio.src).toBe("/audio/en/home.mp3");
+    expect(audio.onerror).toBeNull();
     expect(phases).toEqual(["idle"]);
     await swapClipAudio(audio, "/audio/en/help.mp3", 0.95, 0);
     expect(audio.src).toBe("/audio/en/help.mp3");
@@ -303,9 +305,11 @@ describe("recorded read-aloud clips", () => {
     await swapClipAudio(audio, "/audio/fr/faq.mp3", 1, 0);
     expect(audio.paused).toBe(false);
     expect(audio.src).toBe("/audio/fr/faq.mp3");
-    haltClipAudio(audio, true);
-    expect(audio.src).toBe("");
+    haltClipAudio(audio);
+    expect(audio.src).toBe("/audio/fr/faq.mp3");
+    expect(audio.paused).toBe(true);
     expect(audio.currentTime).toBe(0);
+    expect(audio.onerror).toBeNull();
   });
 
   it("keeps audio unloaded until the tap, and starts the clip without waiting on the manifest", () => {
