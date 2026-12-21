@@ -1607,6 +1607,50 @@ textarea.checker-input {
   align-self: flex-start;
 }
 
+.verify-check {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.75rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.verify-check label {
+  font-weight: 700;
+}
+
+/* Message, signature, and address stay rounded rectangles. A pill radius clips a tall box. */
+.verify-check textarea.checker-input,
+.verify-check input.checker-input {
+  flex: 0 0 auto;
+  width: 100%;
+  border-radius: var(--radius);
+  padding: 0.9rem 1rem;
+  line-height: 1.5;
+}
+
+.verify-check textarea.verify-message {
+  min-height: 9rem;
+  font-family: var(--font);
+  resize: vertical;
+}
+
+.verify-check textarea.verify-signature {
+  min-height: 6.5rem;
+  font-family: var(--mono);
+  resize: vertical;
+  overflow-wrap: anywhere;
+}
+
+.verify-check input.verify-address {
+  min-height: 48px;
+  font-family: var(--mono);
+}
+
+.verify-check .button {
+  align-self: flex-start;
+}
+
 .scam-steps {
   margin: 0;
   padding-inline-start: 1.3rem;
@@ -2338,6 +2382,7 @@ html.intro-open .welcome-intro:not(.is-ready):not(:has(.welcome-slide:target)) .
   .help-jumps ul,
   .scam-check,
   .scam-actions,
+  .verify-check,
   .sign-examples {
     gap: 0.5rem;
   }
@@ -2361,6 +2406,7 @@ html.intro-open .welcome-intro:not(.is-ready):not(:has(.welcome-slide:target)) .
   .help-jumps a,
   .checker-secret a,
   .scam-check .button,
+  .verify-check .button,
   .hero p > a:only-child,
   .section p > a:only-child,
   .page p > a:only-child,

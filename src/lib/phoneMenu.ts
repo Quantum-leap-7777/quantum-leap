@@ -5,6 +5,7 @@ export const PHONE_NAV = [
   { id: "check", path: "/", home: true },
   { id: "help", path: "/help/", home: false },
   { id: "link", path: "/check-link/", home: false },
+  { id: "verify", path: "/verify/", home: false },
   { id: "paths", path: "/paths/", home: false },
   { id: "safety", path: "/safety/", home: false },
   { id: "faq", path: "/faq/", home: false },

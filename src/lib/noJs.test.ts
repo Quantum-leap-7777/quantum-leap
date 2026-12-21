@@ -13,6 +13,9 @@ const SCAM_NOSCRIPT =
 const SIGN_NOSCRIPT =
   "Reading a signing request needs JavaScript. It stays on this device. Nothing is sent. The list below still explains signing requests that can empty a wallet. If you cannot read what a signature does, do not sign it.";
 
+const VERIFY_NOSCRIPT =
+  "Checking a signature needs JavaScript turned on. The check stays on this device. Nothing is sent. The guide below still explains how to tell whether a person or charity is real, and it works without JavaScript.";
+
 function source(path: string): string {
   return readFileSync(new URL(path, import.meta.url), "utf8");
 }
@@ -70,30 +73,40 @@ describe("pages that work without JavaScript", () => {
     expect(MESSAGES.en.checker.noscript).toBe(CHECKER_NOSCRIPT);
     expect(MESSAGES.en.scam.noscript).toBe(SCAM_NOSCRIPT);
     expect(MESSAGES.en.scam.sign.noscript).toBe(SIGN_NOSCRIPT);
+    expect(MESSAGES.en.verify.noscript).toBe(VERIFY_NOSCRIPT);
     expect(MESSAGES.en.checker.noscript.toLowerCase()).not.toMatch(/\bverified\b|\bguarantee/);
     expect(MESSAGES.en.scam.noscript.toLowerCase()).not.toMatch(/\bsafe\b|\bverified\b/);
     expect(MESSAGES.en.scam.sign.noscript.toLowerCase()).not.toMatch(/\bsafe\b|\bverified\b/);
+    expect(MESSAGES.en.verify.noscript.toLowerCase()).not.toMatch(/\bsafe\b|\bverified\b/);
     const checker = source("../components/AddressChecker.tsx");
     const scam = source("../views/ScamPage.tsx");
+    const verify = source("../views/VerifyPage.tsx");
     expect(checker).toContain("<noscript>");
     expect(checker).toContain("{copy.noscript}");
     expect(scam).toContain("<noscript>");
     expect(scam).toContain("{scam.noscript}");
     expect(scam).toContain("{scam.sign.noscript}");
     expect(scam).toContain("scam.sign.static");
+    expect(verify).toContain("<noscript>");
+    expect(verify).toContain("{copy.noscript}");
+    expect(verify).toContain("copy.guide");
+    expect(verify).toContain("copy.checklist");
     for (const locale of LOCALES) {
       if (locale === "en") continue;
       const messages = MESSAGES[locale];
       expect(messages.checker.noscript, locale).not.toBe(CHECKER_NOSCRIPT);
       expect(messages.scam.noscript, locale).not.toBe(SCAM_NOSCRIPT);
       expect(messages.scam.sign.noscript, locale).not.toBe(SIGN_NOSCRIPT);
+      expect(messages.verify.noscript, locale).not.toBe(VERIFY_NOSCRIPT);
       const marker = locale === "ar" ? "جافاسكريبت" : "JavaScript";
       expect(messages.checker.noscript, locale).toContain(marker);
       expect(messages.scam.noscript, locale).toContain(marker);
       expect(messages.scam.sign.noscript, locale).toContain(marker);
+      expect(messages.verify.noscript, locale).toContain(marker);
       expect(messages.checker.noscript.length, locale).toBeGreaterThan(40);
       expect(messages.scam.noscript.length, locale).toBeGreaterThan(40);
       expect(messages.scam.sign.noscript.length, locale).toBeGreaterThan(40);
+      expect(messages.verify.noscript.length, locale).toBeGreaterThan(40);
       const header = source(`../i18n/messages/${locale}.ts`);
       expect(header, locale).toContain("MACHINE-DRAFTED TRANSLATION");
       expect(header, locale).toContain("Needs review by a native speaker");

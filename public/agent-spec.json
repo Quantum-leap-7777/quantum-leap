@@ -624,6 +624,50 @@
       ]
     },
     {
+      "id": "verify",
+      "path": "/verify/",
+      "title": "Is this really them?",
+      "status": "live",
+      "hreflang": [
+        {
+          "hrefLang": "en",
+          "href": "/verify/"
+        },
+        {
+          "hrefLang": "x-default",
+          "href": "/verify/"
+        },
+        {
+          "hrefLang": "es",
+          "href": "/es/verify/"
+        },
+        {
+          "hrefLang": "zh-Hans",
+          "href": "/zh/verify/"
+        },
+        {
+          "hrefLang": "hi",
+          "href": "/hi/verify/"
+        },
+        {
+          "hrefLang": "ar",
+          "href": "/ar/verify/"
+        },
+        {
+          "hrefLang": "pt-BR",
+          "href": "/pt/verify/"
+        },
+        {
+          "hrefLang": "fr",
+          "href": "/fr/verify/"
+        },
+        {
+          "hrefLang": "ja",
+          "href": "/ja/verify/"
+        }
+      ]
+    },
+    {
       "id": "faq",
       "path": "/faq/",
       "title": "FAQ",

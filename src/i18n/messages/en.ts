@@ -61,6 +61,7 @@ export const en = {
     safety: "Safety guide",
     help: "Get help",
     link: "Check a link",
+    verify: "Is this really them?",
     faq: "FAQ",
     qa: "Questions & answers",
     about: "About",
@@ -726,6 +727,74 @@ export const en = {
     doItMyself: {} as ArticleContent,
     bring: {} as ArticleContent,
     org: {} as ArticleContent,
+  },
+  verify: {
+    metaTitle: "Is this really them?",
+    metaDescription:
+      "Paste a published message, its signature code, and optionally an official wallet address. The check stays on this device. A matching signature does not prove who someone is.",
+    title: "Is this really them?",
+    lead: "A signature can show that one wallet signed these exact words. It cannot, by itself, prove that the wallet belongs to the person or charity you have in mind.",
+    steps: [
+      "Copy the exact message and the 0x... signature code the person or organization published. Never paste a seed phrase or private key.",
+      "Optionally paste the public 0x... address from their official website, not from the same DM or post.",
+      "Tap Check signature to check it on this device. Nothing leaves your device.",
+    ],
+    messageLabel: "Exact message",
+    messagePlaceholder: "Paste the exact message that was signed.",
+    signatureLabel: "Signature code (0x...)",
+    signaturePlaceholder: "Paste the 0x signature code.",
+    addressLabel: "Official wallet address (optional)",
+    addressPlaceholder: "Paste the 0x address from their official website.",
+    button: "Check signature",
+    clearButton: "Clear",
+    exampleNote: "Example only — not a real proof. Tap Clear to check your own.",
+    examplesLabel: "Try an example",
+    exampleMark: "Example",
+    exampleMatch: "Matching signed note",
+    exampleEdited: "Edited message (mismatch)",
+    empty: "Paste the exact message and the signature code first.",
+    badAddress:
+      "That official address is not a wallet address. A wallet address starts with 0x and then has 40 letters and numbers.",
+    matchTitle: "Signature matches this address",
+    matchBody:
+      "This confirms that this wallet address signed these exact words. Still double-check from an independent official website that this address truly belongs to the person or organization.",
+    mismatchTitle: "Signature does NOT match",
+    mismatchBody:
+      "The address that signed is not the official address you pasted. Either the message was changed, even by one character, or a different wallet signed it. Do not trust it.",
+    expectedLabel: "Official address you pasted",
+    signedLabel: "Address that signed",
+    recoveredTitle: "Signed by this address",
+    recoveredBody:
+      "Compare this address character by character with the address on the person's or charity's official site. Do not compare it only with the DM or the post that sent it.",
+    invalidTitle: "This is not a valid signature",
+    invalidBody:
+      "A personal message signature for Ethereum or Base is 0x plus 130 letters and numbers. This text is not that shape, or it is damaged, so no address can be read from it.",
+    caveat:
+      "This offline check reads a standard wallet signature. An organization that uses a smart-contract wallet or a multisig checks signatures a different way, on the network itself.",
+    secretTitle: "Stop. That looks like recovery words or a private key.",
+    secretBody:
+      "Never paste your recovery words (your seed phrase) or your private key anywhere, including this page. That field has been cleared, and it was not checked. Nothing was sent. If you already shared them, use a device you trust.",
+    secretLink: "What to do if you shared your recovery words",
+    noscript:
+      "Checking a signature needs JavaScript turned on. The check stays on this device. Nothing is sent. The guide below still explains how to tell whether a person or charity is real, and it works without JavaScript.",
+    guideTitle: "How to check if a person or charity is real",
+    guide: [
+      {
+        title: "Why a screenshot or a DM is not enough",
+        body: "A copied profile, a screenshot, or a familiar voice can be made to look real. An AI voice clone or a deepfake can sound like someone you know. A DM can come from an account that only looks like the real one. Treat a screenshot, a forwarded message, or a voice note as a claim, not as proof.",
+      },
+      {
+        title: "How a signature works",
+        body: "A signature is like a wax seal on a letter. The seal is tied to the exact words and to one wallet. If even one letter changes, the seal no longer matches. Anyone can check the seal without holding the key. The seal shows which wallet signed. It does not, by itself, show that the wallet belongs to the person named in the message.",
+      },
+    ],
+    checklistTitle: "A calm checklist",
+    checklist: [
+      "Open the official site from your own bookmark, or by typing the address yourself.",
+      "Copy the published wallet address from that site, not from the DM or the post that asked you to trust it.",
+      "Compare the address character by character.",
+      "Today's signatures use math that a future quantum computer could break. Post-quantum upgrades matter so signatures can stay trustworthy over the long term. A real upgrade is announced ahead of time. It does not arrive as a surprise message.",
+    ],
   },
 };
 

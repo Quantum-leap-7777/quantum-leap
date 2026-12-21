@@ -24,6 +24,7 @@ describe("phone tap targets", () => {
       ".help-jumps a",
       ".checker-secret a",
       ".scam-check .button",
+      ".verify-check .button",
       ".hero p > a:only-child",
       ".read-aloud-play",
     ]) {
@@ -46,6 +47,7 @@ describe("phone tap targets", () => {
       ".help-jumps ul",
       ".scam-check",
       ".scam-actions",
+      ".verify-check",
       ".sign-examples",
     ]) {
       expect(phone, group).toContain(group);
