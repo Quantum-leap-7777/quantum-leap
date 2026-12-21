@@ -35,6 +35,13 @@ export function manifestKey(locale: Locale, routeKey: string): string {
   return `${locale}/${routeKey}`;
 }
 
+/** Clip path for a known page. Built from the route map so playback does not wait on the manifest. */
+export function clipUrlForPath(pathname: string): string | null {
+  const page = audioPageFromPath(pathname);
+  if (!page) return null;
+  return `/audio/${page.locale}/${page.routeKey}.mp3`;
+}
+
 /** Turn a Next pathname into the locale and the route key used by the manifest. */
 export function audioPageFromPath(pathname: string): { locale: Locale; routeKey: string } | null {
   const clean = pathname.split("?")[0]?.split("#")[0] ?? "/";
@@ -103,6 +110,8 @@ export async function fetchAudioManifest(
 }
 
 export type AudioLike = {
+  src: string;
+  preload: string;
   playbackRate: number;
   currentTime: number;
   play: () => Promise<void>;
@@ -110,6 +119,29 @@ export type AudioLike = {
   onended: ((event: Event) => void) | null;
   onerror: ((event: Event) => void) | null;
 };
+
+/**
+ * Point the element at the clip and start it in the same turn.
+ * Call this from the tap handler before the handler yields, or iPhone Safari
+ * treats the later play() as outside the user gesture.
+ */
+export function beginClipPlayback(audio: AudioLike, src: string, rate: number): Promise<void> {
+  const current = audio.src || "";
+  if (src && current !== src && !current.endsWith(src)) audio.src = src;
+  audio.preload = "auto";
+  audio.playbackRate = rate;
+  return audio.play();
+}
+
+/** iPhone Safari rejects play() with this when the tap gesture has already expired. */
+export function isAutoplayDenied(error: unknown): boolean {
+  return Boolean(
+    error &&
+      typeof error === "object" &&
+      "name" in error &&
+      (error as { name?: unknown }).name === "NotAllowedError",
+  );
+}
 
 export type ClipSession = {
   play: () => void;
@@ -158,12 +190,17 @@ export function createClipSession(options: {
   function start() {
     options.audio.playbackRate = rate;
     setPhase("playing");
-    void options.audio
-      .play()
+    void beginClipPlayback(options.audio, options.audio.src, rate)
       .then(() => {
         if (phase === "playing") options.audio.playbackRate = rate;
       })
-      .catch(() => {
+      .catch((error: unknown) => {
+        // A denied autoplay is not a missing file. Falling back would hide
+        // the iPhone gesture bug behind the device voice.
+        if (isAutoplayDenied(error)) {
+          if (phase !== "idle") setPhase("idle");
+          return;
+        }
         fail();
       });
   }

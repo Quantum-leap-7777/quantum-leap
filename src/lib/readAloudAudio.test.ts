@@ -6,9 +6,12 @@ import {
   AUDIO_MANIFEST_URL,
   AUDIO_ROUTE_KEYS,
   audioPageFromPath,
+  beginClipPlayback,
   clipForPage,
+  clipUrlForPath,
   createClipSession,
   fetchAudioManifest,
+  isAutoplayDenied,
   manifestKey,
   parseAudioManifest,
   playbackChoice,
@@ -32,6 +35,14 @@ describe("recorded read-aloud clips", () => {
       expect(audioPageFromPath(`/${locale}/verify/`)).toEqual({ locale, routeKey: "verify" });
     }
     expect(audioPageFromPath("/not-a-page/")).toBeNull();
+    expect(clipUrlForPath("/")).toBe("/audio/en/home.mp3");
+    expect(clipUrlForPath("/paths/walk-me-through/")).toBe("/audio/en/paths-walk-me-through.mp3");
+    for (const locale of LOCALES) {
+      expect(clipUrlForPath(locale === "en" ? "/paths/walk-me-through/" : `/${locale}/paths/walk-me-through/`)).toBe(
+        `/audio/${locale}/paths-walk-me-through.mp3`,
+      );
+    }
+    expect(clipUrlForPath("/not-a-page/")).toBeNull();
   });
 
   it("lists a clip for every page in every locale and ignores a path that is not a local clip", () => {
@@ -127,6 +138,44 @@ describe("recorded read-aloud clips", () => {
     expect(phases).toEqual(["playing", "paused", "playing", "idle"]);
   });
 
+  it("starts the recorded clip in the same turn as the tap, before any fetch can finish", async () => {
+    const audio = fakeAudio();
+    let fetchFinished = false;
+    const manifestFetch = Promise.resolve().then(() => {
+      fetchFinished = true;
+    });
+    const started = beginClipPlayback(audio, "/audio/en/paths-walk-me-through.mp3", 0.95);
+    expect(audio.played).toBe(1);
+    expect(audio.src).toBe("/audio/en/paths-walk-me-through.mp3");
+    expect(audio.preload).toBe("auto");
+    expect(audio.playbackRate).toBe(0.95);
+    expect(fetchFinished).toBe(false);
+    await started;
+    await manifestFetch;
+    expect(fetchFinished).toBe(true);
+  });
+
+  it("does not treat an iPhone autoplay denial as a missing clip", async () => {
+    const audio = fakeAudio();
+    audio.deny = true;
+    let fellBack = 0;
+    const session = createClipSession({
+      audio,
+      rate: 1,
+      onPhase: () => {},
+      onError: () => {
+        fellBack += 1;
+      },
+    });
+    session.play();
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(fellBack).toBe(0);
+    expect(session.phase()).toBe("idle");
+    expect(isAutoplayDenied({ name: "NotAllowedError" })).toBe(true);
+    expect(isAutoplayDenied({ name: "NotSupportedError" })).toBe(false);
+  });
+
   it("falls back when the clip cannot play", async () => {
     const audio = fakeAudio();
     audio.fail = true;
@@ -147,42 +196,58 @@ describe("recorded read-aloud clips", () => {
     expect(session.phase()).toBe("idle");
   });
 
-  it("keeps the manifest fetch out of the first page load", () => {
+  it("keeps audio unloaded until the tap, and starts the clip without waiting on the manifest", () => {
     const reader = readFileSync(new URL("../components/ReadAloud.tsx", import.meta.url), "utf8");
     const chrome = readFileSync(new URL("../components/SiteChrome.tsx", import.meta.url), "utf8");
     expect(chrome).toContain('dynamic(() => import("@/components/ReadAloud"))');
     expect(chrome).not.toContain("manifest.json");
-    expect(reader).toContain("onPointerDown={warmManifest}");
-    expect(reader).toContain("fetchAudioManifest");
+    expect(reader).toContain("clipUrlForPath");
     expect(reader).toContain("startClip");
-    expect(reader).toContain("playbackChoice");
     expect(reader).toContain("startReading()");
     expect(reader).toContain("clipFitsCurrentView");
-    expect(reader).toContain("await manifestWait.current");
+    expect(reader).toContain('audio.preload = "auto"');
     expect(reader).toContain("onError");
-    expect(reader).not.toContain("useEffect(() => {\n    warmManifest");
+    expect(reader).not.toContain("fetchAudioManifest");
+    expect(reader).not.toContain("await manifestWait");
+    expect(reader).not.toContain("manifest.json");
+    expect(reader).not.toContain("place.count > 1");
+    expect(reader).not.toContain("new Audio();\n    audioRef.current = primed");
+    const play = reader.slice(reader.indexOf("function onPlay"), reader.indexOf("function onStop"));
+    expect(play).toContain("startListening()");
+    expect(play).not.toContain("await");
+    expect(play).not.toContain("fetch(");
+    const start = reader.slice(reader.indexOf("function startClip"), reader.indexOf("function startListening"));
+    expect(start).toContain("audio.src = src");
+    expect(start).toContain('audio.preload = "auto"');
+    expect(start).toContain("audio.playbackRate");
+    expect(start).toContain("session.play()");
+    expect(start).not.toContain("await");
     const effects = reader.slice(
       reader.indexOf("  useEffect(() => {"),
       reader.indexOf("  const controls = readerControlState"),
     );
     expect(effects).not.toContain("fetchAudioManifest");
-    expect(effects).not.toContain("/audio/manifest.json");
-    expect(reader).toContain("function warmManifest");
+    expect(effects).not.toContain("/audio/");
+    expect(effects).not.toContain(".mp3");
   });
 });
 
-function fakeAudio(): AudioLike & { played: number; paused: boolean; fail: boolean } {
+function fakeAudio(): AudioLike & { played: number; paused: boolean; fail: boolean; deny: boolean } {
   const audio = {
+    src: "",
+    preload: "none",
     playbackRate: 1,
     currentTime: 0,
     played: 0,
     paused: true,
     fail: false,
+    deny: false,
     onended: null as ((event: Event) => void) | null,
     onerror: null as ((event: Event) => void) | null,
     play() {
       audio.played += 1;
       audio.paused = false;
+      if (audio.deny) return Promise.reject(Object.assign(new Error("denied"), { name: "NotAllowedError" }));
       if (audio.fail) return Promise.reject(new Error("missing clip"));
       return Promise.resolve();
     },

@@ -5,10 +5,8 @@ import { usePathname } from "next/navigation";
 import { useMessages } from "@/i18n/MessagesProvider";
 import { readAloudUi } from "@/lib/readAloudCopy";
 import {
+  clipUrlForPath,
   createClipSession,
-  fetchAudioManifest,
-  playbackChoice,
-  type AudioManifest,
   type ClipSession,
 } from "@/lib/readAloudAudio";
 import {
@@ -50,9 +48,9 @@ import {
 } from "@/lib/readAloud";
 
 /**
- * Reads the page with a recorded clip when the manifest has one, and
- * otherwise with the device voice. The manifest is fetched on the first tap,
- * never on page load. Loaded as its own chunk.
+ * Reads the page with the recorded clip for this route, and otherwise with
+ * the device voice. The clip URL is chosen on the tap, and the audio file
+ * loads only then. Loaded as its own chunk.
  * A slide or a route change cancels the previous speech. If reading was
  * playing, the new view starts. If it was paused or stopped, it stays quiet.
  */
@@ -73,8 +71,6 @@ export default function ReadAloud() {
   const sessionRef = useRef<ReadSession | null>(null);
   const clipRef = useRef<ClipSession | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  const manifestRef = useRef<AudioManifest | null>(null);
-  const manifestWait = useRef<Promise<void> | null>(null);
   const pathnameRef = useRef(pathname);
   pathnameRef.current = pathname;
   /** True after the banner has been spoken in this listening session. Play from idle clears it. */
@@ -315,13 +311,6 @@ export default function ReadAloud() {
     return started;
   }
 
-  function warmManifest() {
-    if (manifestRef.current || manifestWait.current) return;
-    manifestWait.current = fetchAudioManifest((url) => fetch(url)).then((manifest) => {
-      manifestRef.current = manifest;
-    });
-  }
-
   function stopClip() {
     const clip = clipRef.current;
     clipRef.current = null;
@@ -341,7 +330,11 @@ export default function ReadAloud() {
     sessionRef.current?.stop();
     const audio = audioRef.current ?? new Audio();
     audioRef.current = audio;
-    audio.src = src;
+    // Set the source and start playback before returning to the click handler.
+    // iPhone Safari drops the user gesture once the tap handler yields.
+    if (audio.getAttribute("src") !== src) audio.src = src;
+    audio.preload = "auto";
+    audio.playbackRate = SPEEDS[speedRef.current];
     const session = createClipSession({
       audio,
       rate: SPEEDS[speedRef.current],
@@ -359,22 +352,18 @@ export default function ReadAloud() {
     return true;
   }
 
-  async function startListening(): Promise<boolean> {
-    warmManifest();
-    if (manifestWait.current) await manifestWait.current;
-    const choice = playbackChoice(manifestRef.current, pathnameRef.current);
-    if (choice.kind === "clip" && clipFitsCurrentView()) return startClip(choice.src);
+  function startListening(): boolean {
+    const src = clipUrlForPath(pathnameRef.current);
+    if (src && clipFitsCurrentView()) return startClip(src);
     const started = startReading();
     if (started) return true;
-    await new Promise<void>((resolve) => window.requestAnimationFrame(() => resolve()));
-    if (phaseRef.current !== "idle") return false;
-    return startReading();
+    window.requestAnimationFrame(() => {
+      if (phaseRef.current === "idle") startReading();
+    });
+    return false;
   }
 
-  startRef.current = () => {
-    void startListening();
-    return true;
-  };
+  startRef.current = () => startListening();
 
   if (controls.hidden) return null;
 
@@ -394,10 +383,7 @@ export default function ReadAloud() {
       return;
     }
     bannerHeardRef.current = false;
-    const primed = audioRef.current ?? new Audio();
-    audioRef.current = primed;
-    void primed.play().catch(() => {});
-    void startListening();
+    startListening();
   }
 
   function onStop() {
@@ -434,7 +420,6 @@ export default function ReadAloud() {
         aria-pressed={controls.playPressed}
         aria-disabled={controls.playDisabled}
         aria-describedby={controls.showNoVoice ? noteId : undefined}
-        onPointerDown={warmManifest}
         onClick={onPlay}
       >
         {phase === "playing" ? <PauseIcon /> : <SpeakerIcon />}
@@ -566,10 +551,8 @@ function isElement(node: ReadNode): node is ReadNode & HTMLElement {
   return node.nodeType === 1 && "classList" in node;
 }
 
-/** A page clip is the whole page. Slides, steps, and a narrowed field-guide role stay on the device voice. */
+/** A narrowed field-guide role changes the visible text, so that view stays on the device voice. */
 function clipFitsCurrentView(): boolean {
-  const place = sequencePlace(readingSequence());
-  if (place.count > 1) return false;
   const role = document.querySelector('input[name="field-role"]:checked');
   if (role instanceof HTMLInputElement && role.id !== "field-role-all") return false;
   return true;
