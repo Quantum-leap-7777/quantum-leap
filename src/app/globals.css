@@ -1545,6 +1545,84 @@ strong {
   background: var(--card);
 }
 
+.field-jumps {
+  margin: 0 0 1.25rem;
+}
+
+.field-jump-label,
+.field-role-name {
+  margin: 0 0 0.45rem;
+  font-weight: 700;
+  color: var(--accent-dark);
+}
+
+.field-jumps ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.field-jumps a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.field-jumps a:hover {
+  background: var(--card);
+}
+
+.field-role-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.field-area,
+.field-audience {
+  scroll-margin-top: 5.5rem;
+}
+
+.field-area {
+  margin-top: 1.5rem;
+}
+
+.field-audience {
+  margin-top: 0.9rem;
+  padding: 0.85rem 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.field-audience h3 {
+  margin-bottom: 0.35rem;
+}
+
+.field-audience ul {
+  margin: 0;
+  padding-inline-start: 1.2rem;
+}
+
+.field-audience li {
+  margin: 0.45rem 0;
+}
+
+.field-closing {
+  margin-top: 1.25rem;
+}
+
 .help-item,
 .help-item summary {
   scroll-margin-top: 5.5rem;
@@ -2386,6 +2464,8 @@ html.intro-open .welcome-intro:not(.is-ready):not(:has(.welcome-slide:target)) .
   .member-list,
   .walk-progress ol,
   .help-jumps ul,
+  .field-jumps ul,
+  .field-role-links,
   .scam-check,
   .scam-actions,
   .verify-check,
@@ -2410,6 +2490,7 @@ html.intro-open .welcome-intro:not(.is-ready):not(:has(.welcome-slide:target)) .
   .read-aloud-stop,
   .read-aloud-speed,
   .help-jumps a,
+  .field-jumps a,
   .checker-secret a,
   .scam-check .button,
   .verify-check .button,

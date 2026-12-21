@@ -62,6 +62,7 @@ export const en = {
     help: "Get help",
     link: "Check a link",
     verify: "Is this really them?",
+    field: "Field guide",
     faq: "FAQ",
     qa: "Questions & answers",
     about: "About",
@@ -795,6 +796,194 @@ export const en = {
       "Compare the address character by character.",
       "Today's signatures use math that a future quantum computer could break. Post-quantum upgrades matter so signatures can stay trustworthy over the long term. A real upgrade is announced ahead of time. It does not arrive as a surprise message.",
     ],
+  },
+  fieldGuide: {
+    metaTitle: "Field guide",
+    metaDescription:
+      "Plain steps for AI tools, major networks, stocks, currency payments, and memecoins. Written for everyday payments, traders, and businesses.",
+    title: "Field guide",
+    lead: "Five areas, and three roles inside each one. Pick the line that sounds like you. **This page never asks for your recovery words (your seed phrase) or your private key.**",
+    areasLabel: "Five areas",
+    rolesLabel: "Three roles",
+    audiences: [
+      { id: "people", title: "Regular people and payments" },
+      { id: "traders", title: "Traders" },
+      { id: "business", title: "Businesses" },
+    ],
+    areas: [
+      {
+        id: "ai",
+        title: "AI and money",
+        lead: "An AI tool can write a message, copy a voice, or open a link. **Never share your recovery words (your seed phrase), your private key, or a login with an AI tool or a bot.**",
+        audiences: [
+          {
+            id: "people",
+            tips: [
+              "**Never paste recovery words, a private key, or a login into a chat with an AI.** A real helper does not need them.",
+              "A familiar voice or face on a call can be copied. **Hang up and call back on a number you already know.**",
+              "Treat a link from an AI chat like a link from a stranger. Check it on [Check a link](/check-link/) before you open it or sign.",
+              "If a message claims to be from a person or a charity, check the signature on [Is this really them?](/verify/). A match shows which wallet signed. It does not prove who owns that wallet.",
+            ],
+          },
+          {
+            id: "traders",
+            tips: [
+              "**Never give an AI agent an unlimited approval or unlimited spending.** Keep each approval small, and cancel ones you do not use.",
+              "A fake “AI auto-trading” offer often asks you to connect a wallet or send funds first. **Do not connect a wallet, and do not send.**",
+              "A bot that messages you first is not your trading desk. Open the app you already use.",
+              "Before you sign, paste the request into [Check a link](/check-link/) and read what it would allow.",
+            ],
+          },
+          {
+            id: "business",
+            tips: [
+              "**Two people should approve any payment an AI tool suggests.** One person, or one bot, should not move the treasury alone.",
+              "Keep operating wallets apart from reserves. An assistant may see the operating wallet. It should not hold the reserve keys.",
+              "A cloned voice can sound like a manager. **Hang up and confirm the payment on a channel the team already uses.**",
+              "If an invoice or a wallet address arrives by email or chat, **check it on a channel you already trust before anyone pays.**",
+            ],
+          },
+        ],
+      },
+      {
+        id: "majors",
+        title: "Bitcoin, Ether, Solana, and other major networks",
+        lead: "Large networks use public addresses. The secret that controls an address stays with you. **A real upgrade is announced ahead of time. It does not arrive as an urgent message.**",
+        audiences: [
+          {
+            id: "people",
+            tips: [
+              "A phone wallet is handy for small payments. **Keep savings on a hardware wallet, or in a wallet you do not use for daily clicks.**",
+              "A look-alike address can match the first and last characters of one you know. **Compare the whole address, and send a small test amount first.**",
+              "Address poisoning leaves a similar address in your history. Copy the address from the person or the bill, not from an old transaction.",
+              "If someone rushes a “quantum migration” or a “validator upgrade,” stop. Read the [safety guide](/safety/).",
+            ],
+          },
+          {
+            id: "traders",
+            tips: [
+              "**Keep approvals minimal.** Approve only the amount you mean to use, then cancel the rest.",
+              "Use a separate wallet for trading. Do not keep long-term holdings in the wallet that signs every day.",
+              "A new token or pool can copy a famous name. Check the contract on the network’s own explorer, opened from a bookmark.",
+              "Impersonator bots show up in trading chats. **Nobody real needs your recovery words (your seed phrase) or your private key.**",
+            ],
+          },
+          {
+            id: "business",
+            tips: [
+              "**Use a multisig, or approval from two people, before reserves move.**",
+              "Keep the operating wallet small. Move out of reserves only what the week needs.",
+              "Confirm a new vendor address by calling a number you already have, not by replying to the message that brought the address.",
+              "A surprise note to upgrade the treasury now is a reason to pause, not to sign.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "stocks",
+        title: "Brokerage accounts and tokenized stocks",
+        lead: "A brokerage account and a token that claims to be a stock are different things. **Never share a 2FA code, recovery words, or a private key with someone who offers to help you buy.**",
+        audiences: [
+          {
+            id: "people",
+            tips: [
+              "Fake pre-IPO offers and “tokenized stock” messages often arrive in a chat. **If you cannot find the issuer on the regulator’s own site, do not buy.**",
+              "Open your brokerage from your own bookmark. Do not use a link in a text or an email.",
+              "A SIM swap can steal the phone number that receives your codes. Ask your carrier for a port lock, and use an authenticator app when the broker offers one.",
+              "If money already went to a fake offer, start at [What to do if…](/help/). **Do not pay a second person who says they can get it back.**",
+            ],
+          },
+          {
+            id: "traders",
+            tips: [
+              "A token with a stock’s name is not the share itself unless the issuer says so on its official site.",
+              "**Check the issuer and the regulator before you trade a tokenized stock.** A screenshot of a chart is not proof.",
+              "Keep the trading wallet apart from the account that holds long-term savings.",
+              "Do not sign a wallet prompt just because a ticker looks familiar. Read it on [Check a link](/check-link/) first.",
+            ],
+          },
+          {
+            id: "business",
+            tips: [
+              "Company brokerage accounts need named people, not a shared password.",
+              "**Require two approvals before a large purchase or a withdrawal.**",
+              "Phishing aimed at finance staff often looks like a broker or a regulator. Call the number on the official site.",
+              "Do not let anyone paste a 2FA code into a chat, including a chat with an AI tool.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "fx",
+        title: "Currency exchange, stablecoins, and payments across borders",
+        lead: "A stablecoin payment and a bank wire can both go to the wrong place. **Copy a stablecoin contract address from the issuer’s official site, and match the network before you send.**",
+        audiences: [
+          {
+            id: "people",
+            tips: [
+              "Some networks need a memo or a tag. **If the official instructions ask for a memo, include it.** A missing memo can lose the payment.",
+              "Check the fee and the official rail before you wire or convert. A stranger’s better rate in a chat is not a bank.",
+              "Romance and investment chats that move to crypto are a common trap. **Do not send money to someone you have not met, to unlock a profit.**",
+              "An offer of currency arbitrage with a promised profit is a reason to stop. Walk away, and do not send a deposit.",
+            ],
+          },
+          {
+            id: "traders",
+            tips: [
+              "Confirm the stablecoin contract and the chain. The same ticker on another network can be a different token.",
+              "Send a small test amount before a large conversion.",
+              "A bot that promises a locked currency profit and asks you to connect a wallet is not an exchange.",
+              "**Never approve a contract you have not checked.** Read the prompt on [Check a link](/check-link/).",
+            ],
+          },
+          {
+            id: "business",
+            tips: [
+              "Write the approved stablecoin, network, and memo in the payment procedure. Staff should not take those details from an email alone.",
+              "**A second person checks the address and the network before a cross-border payment leaves.**",
+              "Keep operating funds apart from reserves, including stablecoin balances.",
+              "If a vendor changes bank or wallet details, confirm on a phone number you already had.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "memes",
+        title: "Memecoins and fast-moving community tokens",
+        lead: "A funny name can hide a contract that will not let you sell. **Never sign a blind approve or setApprovalForAll prompt for a claim, an airdrop, or a new token.**",
+        audiences: [
+          {
+            id: "people",
+            tips: [
+              "A look-alike ticker can copy a popular coin. **Check the contract address, not just the name.**",
+              "An airdrop or claim link can drain a wallet. Do not connect a wallet that holds your savings.",
+              "**Keep a small separate play wallet, apart from the wallet that holds your main savings.**",
+              "If a site asks for recovery words to claim a prize, leave. See [What to do if…](/help/).",
+            ],
+          },
+          {
+            id: "traders",
+            tips: [
+              "A honeypot lets you buy and then blocks the sale. Try a tiny buy and a tiny sell before a larger trade.",
+              "Impersonator bots post fake contracts under a launch announcement. Open the project’s official site yourself.",
+              "Keep approvals short. Cancel an approval when the trade is done.",
+              "**Do not keep meme trades in the same wallet as rent, payroll, or savings.**",
+            ],
+          },
+          {
+            id: "business",
+            tips: [
+              "Do not chase a memecoin with the operating wallet or the reserve wallet.",
+              "If staff trade personally, that belongs in their own wallet, not the treasury.",
+              "Two people review any new token the business is asked to accept as payment.",
+              "Treat a claim link sent to the team as phishing until someone checks it on [Check a link](/check-link/).",
+            ],
+          },
+        ],
+      },
+    ],
+    closing:
+      "This guide cannot promise how a coin, a stock, or a payment will turn out. It can help you slow down. **We will never ask for your recovery words (your seed phrase) or your private key, and we never hold your funds.** If something already went wrong, start at [What to do if…](/help/).",
   },
 };
 

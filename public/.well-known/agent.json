@@ -536,6 +536,50 @@
       ]
     },
     {
+      "id": "field-guide",
+      "path": "/field-guide/",
+      "title": "Field guide",
+      "status": "live",
+      "hreflang": [
+        {
+          "hrefLang": "en",
+          "href": "/field-guide/"
+        },
+        {
+          "hrefLang": "x-default",
+          "href": "/field-guide/"
+        },
+        {
+          "hrefLang": "es",
+          "href": "/es/field-guide/"
+        },
+        {
+          "hrefLang": "zh-Hans",
+          "href": "/zh/field-guide/"
+        },
+        {
+          "hrefLang": "hi",
+          "href": "/hi/field-guide/"
+        },
+        {
+          "hrefLang": "ar",
+          "href": "/ar/field-guide/"
+        },
+        {
+          "hrefLang": "pt-BR",
+          "href": "/pt/field-guide/"
+        },
+        {
+          "hrefLang": "fr",
+          "href": "/fr/field-guide/"
+        },
+        {
+          "hrefLang": "ja",
+          "href": "/ja/field-guide/"
+        }
+      ]
+    },
+    {
       "id": "help",
       "path": "/help/",
       "title": "What to do if…",

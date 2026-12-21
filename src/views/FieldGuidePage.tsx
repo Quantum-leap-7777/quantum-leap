@@ -1,0 +1,75 @@
+import { RichText } from "@/i18n/RichText";
+import { getMessages } from "@/i18n/messages";
+import type { Locale } from "@/i18n/locales";
+
+/** Stable anchors. The same id in every language, so a shared link still lands. */
+export const FIELD_AREA_IDS = ["ai", "majors", "stocks", "fx", "memes"] as const;
+export const FIELD_AUDIENCE_IDS = ["people", "traders", "business"] as const;
+
+/**
+ * Plain guidance for five areas and three roles. Ordinary HTML, so it stays
+ * on the page when JavaScript is off. Jump lists are nav, which the reader skips.
+ */
+export function FieldGuidePage({ locale }: { locale: Locale }) {
+  const copy = getMessages(locale).fieldGuide;
+  const audienceTitle = Object.fromEntries(copy.audiences.map((item) => [item.id, item.title]));
+
+  return (
+    <article className="page field-guide">
+      <h1>{copy.title}</h1>
+      <p className="lead">
+        <RichText locale={locale} text={copy.lead} />
+      </p>
+      <nav className="field-jumps" aria-label={copy.areasLabel}>
+        <p className="field-jump-label">{copy.areasLabel}</p>
+        <ul>
+          {copy.areas.map((area) => (
+            <li key={area.id}>
+              <a href={`#${area.id}`}>{area.title}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <nav className="field-jumps" aria-label={copy.rolesLabel}>
+        <p className="field-jump-label">{copy.rolesLabel}</p>
+        <ul className="field-roles">
+          {copy.audiences.map((audience) => (
+            <li key={audience.id}>
+              <p className="field-role-name">{audience.title}</p>
+              <p className="field-role-links">
+                {copy.areas.map((area) => (
+                  <a key={area.id} href={`#${area.id}-${audience.id}`}>
+                    {area.title}
+                  </a>
+                ))}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      {copy.areas.map((area) => (
+        <section className="field-area" id={area.id} key={area.id}>
+          <h2>{area.title}</h2>
+          <p>
+            <RichText locale={locale} text={area.lead} />
+          </p>
+          {area.audiences.map((audience) => (
+            <section className="field-audience" id={`${area.id}-${audience.id}`} key={audience.id}>
+              <h3>{audienceTitle[audience.id]}</h3>
+              <ul>
+                {audience.tips.map((tip) => (
+                  <li key={tip}>
+                    <RichText locale={locale} text={tip} />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </section>
+      ))}
+      <p className="field-closing">
+        <RichText locale={locale} text={copy.closing} />
+      </p>
+    </article>
+  );
+}
