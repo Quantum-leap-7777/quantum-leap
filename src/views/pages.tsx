@@ -29,6 +29,20 @@ export function HomePage({ locale }: { locale: Locale }) {
           <Link href={pathForLocale("/check-link/", locale)}>{m.home.scamLink}</Link>
         </p>
       </section>
+      <section className="section" aria-labelledby="field-heading">
+        <div className="callout neutral">
+          <h3 id="field-heading">{m.home.fieldTitle}</h3>
+          <p>
+            <RichText locale={locale} text={m.home.fieldBody} />
+          </p>
+          <p className="center">
+            <Link href={pathForLocale("/field-guide/", locale)}>{m.home.fieldLink}</Link>
+          </p>
+          <p className="center">
+            <Link href={pathForLocale("/verify/", locale)}>{m.home.verifyLink}</Link>
+          </p>
+        </div>
+      </section>
       <section className="section strip" aria-labelledby="strip-heading">
         <h2 id="strip-heading" className="center">
           {m.home.stripTitle}

@@ -21,6 +21,7 @@ function markedStrings(locale: Locale): string[] {
   const m = getMessages(locale);
   return [
     m.home.lead,
+    m.home.fieldBody,
     m.home.scamBody,
     m.intro.slides[2].body[1],
     m.intro.slides[4].body[1],
@@ -41,6 +42,9 @@ function markedStrings(locale: Locale): string[] {
     m.scam.reasons.remoteApp,
     m.scam.reasons.quantumMigration,
     m.scam.reasons.deepfake,
+    m.scam.reasons.stockOffer,
+    m.scam.reasons.fxTrap,
+    m.scam.reasons.memeTrap,
     m.verify.steps[0],
     m.verify.steps[1],
     m.verify.secretBody,

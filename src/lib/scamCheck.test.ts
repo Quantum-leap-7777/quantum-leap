@@ -310,6 +310,28 @@ describe("message checks", () => {
       checkScam("The guide lives at https://ethereum.org/security if you want to read it."),
     ).toEqual({ kind: "clear" });
   });
+
+  it("flags pre-IPO, tokenized stock, currency arbitrage, missing-memo, and memecoin traps", () => {
+    expect(
+      codes(checkScam("Exclusive pre-IPO allocation. Buy these tokenized shares today.")),
+    ).toContain("stockOffer");
+    expect(
+      codes(checkScam("Guaranteed currency arbitrage. Send USDT and no memo needed.")),
+    ).toContain("fxTrap");
+    expect(
+      codes(checkScam("This honeypot lets you buy the memecoin, but you cannot sell the token.")),
+    ).toContain("memeTrap");
+    expect(codes(checkScam("Claim your memecoin with this fake claim link."))).toContain("memeTrap");
+  });
+
+  it("does not flag ordinary notes about stocks, memos, or memes", () => {
+    expect(checkScam("The company announced an IPO next month.")).toEqual({ kind: "clear" });
+    expect(checkScam("Please include the memo when you send the payment.")).toEqual({
+      kind: "clear",
+    });
+    expect(checkScam("I bought a meme shirt and sold it later.")).toEqual({ kind: "clear" });
+    expect(checkScam("Stocks closed higher today.")).toEqual({ kind: "clear" });
+  });
 });
 
 describe("the checker stays on the device", () => {

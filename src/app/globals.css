@@ -1061,6 +1061,7 @@ strong {
   border-color: var(--line);
 }
 
+.callout h2,
 .callout h3 {
   margin-top: 0;
 }

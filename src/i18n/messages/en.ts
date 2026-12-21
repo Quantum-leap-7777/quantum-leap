@@ -208,6 +208,11 @@ export const en = {
     elsewhere: "Could my key be visible somewhere else?",
     helpLink: "Something went wrong? Get help",
     scamLink: "Got a weird link, message, or signing request? Check it",
+    fieldTitle: "Field guide",
+    fieldBody:
+      "Five areas: AI, major networks, stocks, currency payments, and memecoins. Three roles: everyday payments, traders, and businesses. **This guide never asks for your recovery words (your seed phrase) or your private key.**",
+    fieldLink: "Open the field guide",
+    verifyLink: "Is this really them?",
     pathsTitle: "Choose a path",
     pathsLead:
       "Two are ready to use now. Three are guides only for now. None of them moves money.",
@@ -301,6 +306,8 @@ export const en = {
       "Paste a link, a message, or a wallet signing request. The check stays on your device. It cannot promise that something is okay to open or sign.",
     title: "Check before you click or sign",
     lead: "Paste a link, a message, or what your wallet is asking you to sign. The check stays on this device. Nothing is sent anywhere, and nothing is stored. A quiet result is not a promise.",
+    fieldNote:
+      "If the message is about stocks, a currency payment, or a memecoin, the [field guide](/field-guide/) has a short note for [stocks](/field-guide/#stocks), [currency payments](/field-guide/#fx), and [memecoins](/field-guide/#memes). The same page covers AI tools, major networks, and business payments.",
     messageTitle: "A link or a message",
     label: "Link or message",
     steps: [
@@ -356,6 +363,12 @@ export const en = {
       moveFunds:
         "It tells you to move your funds to another wallet. A stranger should not choose that wallet.",
       remoteApp: "**It asks you to install an app or share your screen.** That can hand over your device.",
+      stockOffer:
+        "It offers pre-IPO shares or a tokenized stock. **Do not buy because a chat says the shares are reserved for you.**",
+      fxTrap:
+        "It promises a currency profit, or it says a memo is not needed. **Check the official contract, the network, and any memo before you send.**",
+      memeTrap:
+        "It looks like a honeypot, a fake claim, or a coin you can buy and cannot sell. **Do not sign a claim, and do not connect the wallet that holds your savings.**",
     },
     sign: {
       title: "Before you sign",
@@ -602,7 +615,7 @@ export const en = {
       },
       {
         title: "What to do now",
-        body: "Nothing urgent. Keep using wallets you already trust. Ignore messages that demand a seed phrase. The [keep me safe](/paths/keep-me-safe/) page lists calm habits for the wait.",
+        body: "Nothing urgent. Keep using wallets you already trust. Ignore messages that demand a seed phrase. The [keep me safe](/paths/keep-me-safe/) page lists calm habits for the wait. If you use an AI tool, trade, or send business payments, the [field guide](/field-guide/) has a short note for that.",
       },
       {
         title: "What to do later",
@@ -693,6 +706,7 @@ export const en = {
             "A stranger who wants to “do it for you” in a call.",
           ]),
           p("**Close the tab. Open the official site from a bookmark or by typing it.** [Base](https://base.org), [Ethereum](https://ethereum.org), and [Safe](https://safe.global) are the homes to start from."),
+          p("If you use an AI tool, trade stocks, currency, or memecoins, or send business payments, the [field guide](/field-guide/) has plain notes for each."),
         ],
       },
       {
@@ -735,6 +749,8 @@ export const en = {
       "Paste a published message, its signature code, and optionally an official wallet address. The check stays on this device. A matching signature does not prove who someone is.",
     title: "Is this really them?",
     lead: "A signature can show that one wallet signed these exact words. It cannot, by itself, prove that the wallet belongs to the person or charity you have in mind.",
+    fieldNote:
+      "A business checking a vendor or treasury note, a trader reading a project announcement, or anyone checking a charity message can use this page. For everyday habits across AI, major networks, stocks, currency payments, and memecoins, read the [field guide](/field-guide/).",
     steps: [
       "Copy the exact message and the 0x... signature code the person or organization published. **Never paste a seed phrase or private key.**",
       "Optionally paste the public 0x... address **from their official website, not from the same DM or post.**",
@@ -1173,7 +1189,7 @@ en.keep = {
     {
       title: "5. Treat urgency as a scam signal",
       blocks: [
-        p("Nobody legitimate needs your seed phrase to “quantum-proof” a wallet. If a message rushes you, stop and read the [safety guide](/safety/)."),
+        p("Nobody legitimate needs your seed phrase to “quantum-proof” a wallet. If a message rushes you, stop and read the [safety guide](/safety/). If you trade stocks, currency, or memecoins, or you send payments for a business, the [field guide](/field-guide/) has plain notes for that."),
       ],
     },
     {
@@ -1242,7 +1258,7 @@ en.soon.doItMyself = {
           "A link in a chat, an email, or a text.",
           "**Someone who wants to screen-share or control your device.**",
         ]),
-        p("Close it. Open your wallet the way you usually do. The [safety guide](/safety/) says more."),
+        p("Close it. Open your wallet the way you usually do. The [safety guide](/safety/) says more. The [field guide](/field-guide/) covers AI tools, stocks, currency payments, and memecoins."),
       ],
     },
   ],
@@ -1312,6 +1328,7 @@ en.soon.bring = {
           "The helper does not install software for you from a message.",
           "**The helper does not ask you to screen-share your wallet.**",
           "If a third person messages either of you to “finish the upgrade,” ignore them.",
+          "If either of you uses an AI tool or trades, read the [field guide](/field-guide/) together. It never asks for recovery words.",
         ]),
       ],
     },
@@ -1389,7 +1406,7 @@ en.soon.org = {
           "Anyone who asks a signer for recovery words “to set up the new account.”",
           "A claim that a smarter wallet is already quantum-safe. Today’s smart accounts still use today’s math.",
         ]),
-        p("Read the [safety guide](/safety/) and the [FAQ on passkeys](/faq/#passkeys) before the team signs anything new."),
+        p("Read the [safety guide](/safety/) and the [FAQ on passkeys](/faq/#passkeys) before the team signs anything new. For business payments, vendor notes, and treasury habits, read the [field guide](/field-guide/)."),
       ],
     },
   ],

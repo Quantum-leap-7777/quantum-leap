@@ -17,6 +17,9 @@ export function ScamPage({ locale }: { locale: Locale }) {
       <p className="lead">
         <RichText locale={locale} text={scam.lead} />
       </p>
+      <p>
+        <RichText locale={locale} text={scam.fieldNote} />
+      </p>
       <h2>{scam.messageTitle}</h2>
       <ScamChecker copy={scam} helpHref={helpHref} secretHref={secretHref} />
       <noscript>

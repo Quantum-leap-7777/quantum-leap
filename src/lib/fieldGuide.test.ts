@@ -179,6 +179,45 @@ describe("ecosystem field guide", () => {
     }
   });
 
+  it("links home, check a link, verify, and the path guides to the field guide", () => {
+    const home = source("../views/pages.tsx");
+    const scam = source("../views/ScamPage.tsx");
+    const verify = source("../views/VerifyPage.tsx");
+    expect(home).toContain('pathForLocale("/field-guide/"');
+    expect(home).toContain("m.home.fieldLink");
+    expect(home).toContain('pathForLocale("/verify/"');
+    expect(home).toContain('pathForLocale("/check-link/"');
+    expect(scam).toContain("scam.fieldNote");
+    expect(verify).toContain("copy.fieldNote");
+    for (const locale of LOCALES) {
+      const messages = getMessages(locale);
+      expect(messages.home.fieldBody, locale).toContain("**");
+      expect(messages.scam.fieldNote, locale).toContain("/field-guide/");
+      expect(messages.scam.fieldNote, locale).toContain("/field-guide/#stocks");
+      expect(messages.scam.fieldNote, locale).toContain("/field-guide/#fx");
+      expect(messages.scam.fieldNote, locale).toContain("/field-guide/#memes");
+      expect(messages.verify.fieldNote, locale).toContain("/field-guide/");
+      expect(messages.safety.sections[1].blocks[3], locale).toMatchObject({
+        kind: "p",
+      });
+      const safety = messages.safety.sections[1].blocks[3];
+      expect(safety.kind === "p" ? safety.text : "", locale).toContain("/field-guide/");
+      expect(messages.walk.steps[4].body, locale).toContain("/field-guide/");
+      expect(messages.keep.sections[4].blocks[0], locale).toMatchObject({ kind: "p" });
+      const keep = messages.keep.sections[4].blocks[0];
+      expect(keep.kind === "p" ? keep.text : "", locale).toContain("/field-guide/");
+      expect(JSON.stringify(messages.soon.org), locale).toContain("/field-guide/");
+      expect(JSON.stringify(messages.soon.doItMyself), locale).toContain("/field-guide/");
+      expect(JSON.stringify(messages.soon.bring), locale).toContain("/field-guide/");
+      if (locale !== "en") {
+        expect(messages.home.fieldLink, locale).not.toBe("Open the field guide");
+        expect(messages.scam.reasons.stockOffer, locale).not.toBe(
+          getMessages("en").scam.reasons.stockOffer,
+        );
+      }
+    }
+  });
+
   it("puts the field guide in the menu and the footer", () => {
     const header = source("../components/SiteHeader.tsx");
     const footer = source("../components/SiteFooter.tsx");

@@ -13,6 +13,9 @@ export function VerifyPage({ locale }: { locale: Locale }) {
       <p className="lead">
         <RichText locale={locale} text={copy.lead} />
       </p>
+      <p>
+        <RichText locale={locale} text={copy.fieldNote} />
+      </p>
       <VerifyChecker copy={copy} secretHref={secretHref} />
       <noscript>
         <p className="checker-noscript">{copy.noscript}</p>

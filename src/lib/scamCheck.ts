@@ -28,6 +28,9 @@ export const FINDING_CODES = [
   "signClaim",
   "moveFunds",
   "remoteApp",
+  "stockOffer",
+  "fxTrap",
+  "memeTrap",
 ] as const;
 
 export type FindingCode = (typeof FINDING_CODES)[number];
@@ -40,6 +43,9 @@ export const CHECKLIST_ORDER: readonly FindingCode[] = [
   "quantumMigration",
   "deepfake",
   "signClaim",
+  "stockOffer",
+  "fxTrap",
+  "memeTrap",
   "urgency",
   "prize",
   "moveFunds",
@@ -215,6 +221,12 @@ const DEEPFAKE =
   /\b(?:deepfakes?|deep fakes?|voice clones?|voice-clone|cloned voice|synthetic voice|ai voice)\b|\bfamily emergency\b|\b(?:this is|it's|it is) your (?:son|daughter|mom|dad|mother|father|boss|manager)\b|\byour (?:boss|manager) (?:asked|needs|wants)\b/i;
 const SIGN_CLAIM =
   /\bsign\b[\s\S]{0,40}\b(?:claim|airdrop|refund|reward)\b|\b(?:claim|airdrop|refund|reward)\b[\s\S]{0,40}\bsign\b/i;
+const STOCK_OFFER =
+  /\bpre[-\s]?ipo\b|\btokeni[sz]ed stocks?\b|\btokeni[sz]ed shares?\b|\b(?:buy|buying) (?:shares|stocks?) before (?:the )?ipo\b/i;
+const FX_TRAP =
+  /\b(?:currency|fx|forex) arbitrage\b|\bguaranteed\b[\s\S]{0,48}\b(?:arbitrage|fx profit|forex profit|currency profit)\b|\b(?:no memo (?:is )?(?:needed|required)|memo (?:is )?not (?:needed|required)|skip the memo|you do not need a memo|you don't need a memo)\b/i;
+const MEME_TRAP =
+  /\bhoney\s?pots?\b|\bfake (?:claim|airdrop)\b|\bclaim (?:your |the )?(?:meme\s?coins?|memecoins?)\b|\b(?:cannot|can't|can not|unable to) sell\b[\s\S]{0,48}\b(?:meme\s?coins?|memecoins?|tokens?|coins?)\b|\b(?:meme\s?coins?|memecoins?|tokens?)\b[\s\S]{0,48}\b(?:cannot|can't|can not|unable to) sell\b/i;
 
 /**
  * A clearly marked sample, not a real alert.
@@ -275,6 +287,9 @@ function messageFindings(text: string): Finding[] {
   if (SIGN_CLAIM.test(text)) findings.push({ code: "signClaim" });
   if (MOVE_FUNDS.test(text)) findings.push({ code: "moveFunds" });
   if (REMOTE.test(text)) findings.push({ code: "remoteApp" });
+  if (STOCK_OFFER.test(text)) findings.push({ code: "stockOffer" });
+  if (FX_TRAP.test(text)) findings.push({ code: "fxTrap" });
+  if (MEME_TRAP.test(text)) findings.push({ code: "memeTrap" });
   return findings;
 }
 
