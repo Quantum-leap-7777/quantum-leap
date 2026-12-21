@@ -42,6 +42,18 @@ export function clipUrlForPath(pathname: string): string | null {
   return `/audio/${page.locale}/${page.routeKey}.mp3`;
 }
 
+/** Welcome slides are their own clips. The home clip is the page behind the intro. */
+export function introClipUrl(locale: string, slide: number): string | null {
+  if (!isLocale(locale) || !Number.isInteger(slide) || slide < 1 || slide > 5) return null;
+  return `/audio/${locale}/intro-${slide}.mp3`;
+}
+
+/** Home mini-guide steps are their own clips. The home clip does not include the tour. */
+export function miniClipUrl(locale: string, step: number): string | null {
+  if (!isLocale(locale) || !Number.isInteger(step) || step < 1 || step > 3) return null;
+  return `/audio/${locale}/mini-${step}.mp3`;
+}
+
 /** Turn a Next pathname into the locale and the route key used by the manifest. */
 export function audioPageFromPath(pathname: string): { locale: Locale; routeKey: string } | null {
   const clean = pathname.split("?")[0]?.split("#")[0] ?? "/";
@@ -116,9 +128,75 @@ export type AudioLike = {
   currentTime: number;
   play: () => Promise<void>;
   pause: () => void;
+  load?: () => void;
   onended: ((event: Event) => void) | null;
   onerror: ((event: Event) => void) | null;
 };
+
+/** Playing continues onto the next page. Paused or idle starts that page fresh. */
+export function routeClipAction(phase: Playback): "restart" | "reset" {
+  return phase === "playing" ? "restart" : "reset";
+}
+
+/**
+ * Stop the clip that is loaded now.
+ * Keep the element. A later play() on the same element stays unlocked on iPhone.
+ */
+export function haltClipAudio(audio: AudioLike, clearSrc: boolean): void {
+  audio.pause();
+  try {
+    audio.currentTime = 0;
+  } catch {
+    // Some browsers reject a seek before the clip has metadata.
+  }
+  if (!clearSrc) return;
+  audio.onended = null;
+  audio.onerror = null;
+  audio.src = "";
+  audio.load?.();
+}
+
+/** Point this same element at a clip and start it. startAt seeks a walk-through step. */
+export function swapClipAudio(
+  audio: AudioLike,
+  src: string,
+  rate: number,
+  startAt = 0,
+): Promise<void> {
+  const current = audio.src || "";
+  if (src && current !== src && !current.endsWith(src)) audio.src = src;
+  audio.preload = "auto";
+  audio.playbackRate = rate;
+  try {
+    audio.currentTime = startAt;
+  } catch {
+    // The seek is retried once metadata is ready.
+  }
+  return audio.play();
+}
+
+/**
+ * Leave the previous page and, if it was playing, start the next page's clip
+ * on the same element. A rejected play() stays idle. It does not call speech.
+ */
+export function applyRecordedRouteChange(options: {
+  audio: AudioLike;
+  phase: Playback;
+  nextSrc: string | null;
+  rate: number;
+  onPhase: (phase: Playback) => void;
+}): "restart" | "reset" {
+  const action = routeClipAction(options.phase);
+  haltClipAudio(options.audio, action !== "restart");
+  options.onPhase("idle");
+  if (action !== "restart" || !options.nextSrc) return action;
+  options.onPhase("playing");
+  void swapClipAudio(options.audio, options.nextSrc, options.rate, 0).catch(() => {
+    // Navigation is not a tap. Stay idle with the new clip ready, and do not speak.
+    options.onPhase("idle");
+  });
+  return action;
+}
 
 /**
  * Point the element at the clip and start it in the same turn.

@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { LOCALES } from "../i18n/locales";
+import { WALK_CUES, walkCueStart } from "./walkCues";
 import { ROUTES } from "./site";
 import {
   AUDIO_MANIFEST_URL,
@@ -8,8 +9,14 @@ import {
   audioPageFromPath,
   beginClipPlayback,
   clipForPage,
+  applyRecordedRouteChange,
   clipUrlForPath,
   createClipSession,
+  haltClipAudio,
+  introClipUrl,
+  miniClipUrl,
+  routeClipAction,
+  swapClipAudio,
   fetchAudioManifest,
   isAutoplayDenied,
   manifestKey,
@@ -43,6 +50,29 @@ describe("recorded read-aloud clips", () => {
       );
     }
     expect(clipUrlForPath("/not-a-page/")).toBeNull();
+    expect(introClipUrl("en", 2)).toBe("/audio/en/intro-2.mp3");
+    expect(introClipUrl("ar", 5)).toBe("/audio/ar/intro-5.mp3");
+    expect(introClipUrl("en", 0)).toBeNull();
+    expect(miniClipUrl("es", 3)).toBe("/audio/es/mini-3.mp3");
+    expect(miniClipUrl("en", 4)).toBeNull();
+    for (const locale of LOCALES) {
+      expect(walkCueStart(locale, 1)).toBe(0);
+      const cues = WALK_CUES[locale];
+      expect(cues).toHaveLength(7);
+      expect(cues?.[0]).toBe(0);
+      for (let step = 2; step <= 7; step += 1) {
+        const at = walkCueStart(locale, step);
+        expect(at).toBeGreaterThan(walkCueStart(locale, step - 1) ?? 0);
+      }
+      for (let slide = 1; slide <= 5; slide += 1) {
+        const file = readFileSync(new URL(`../../public${introClipUrl(locale, slide)}`, import.meta.url));
+        expect(file.byteLength).toBeGreaterThan(1000);
+      }
+      for (let step = 1; step <= 3; step += 1) {
+        const file = readFileSync(new URL(`../../public${miniClipUrl(locale, step)}`, import.meta.url));
+        expect(file.byteLength).toBeGreaterThan(1000);
+      }
+    }
   });
 
   it("lists a clip for every page in every locale and ignores a path that is not a local clip", () => {
@@ -196,6 +226,88 @@ describe("recorded read-aloud clips", () => {
     expect(session.phase()).toBe("idle");
   });
 
+  it("playing on page 1 and opening page 2 starts page 2 on the same audio element", async () => {
+    const audio = fakeAudio();
+    const phases: string[] = [];
+    audio.src = "/audio/en/home.mp3";
+    await audio.play();
+    audio.currentTime = 4;
+    expect(routeClipAction("playing")).toBe("restart");
+    const action = applyRecordedRouteChange({
+      audio,
+      phase: "playing",
+      nextSrc: "/audio/en/help.mp3",
+      rate: 0.95,
+      onPhase: (phase) => phases.push(phase),
+    });
+    await Promise.resolve();
+    expect(action).toBe("restart");
+    expect(audio.paused).toBe(false);
+    expect(audio.src).toBe("/audio/en/help.mp3");
+    expect(audio.currentTime).toBe(0);
+    expect(audio.playbackRate).toBe(0.95);
+    expect(phases).toEqual(["idle", "playing"]);
+    const reader = readFileSync(new URL("../components/ReadAloud.tsx", import.meta.url), "utf8");
+    expect(reader).toContain("audioRef.current ?? new Audio()");
+    expect(reader).toContain("startRef.current(false)");
+    expect(reader).not.toContain("audioRef.current = null");
+  });
+
+  it("pausing on page 1 and opening page 2 makes Play start page 2 from the beginning", async () => {
+    const audio = fakeAudio();
+    const phases: string[] = [];
+    audio.src = "/audio/en/home.mp3";
+    await audio.play();
+    audio.pause();
+    audio.currentTime = 3;
+    const action = applyRecordedRouteChange({
+      audio,
+      phase: "paused",
+      nextSrc: "/audio/en/help.mp3",
+      rate: 0.95,
+      onPhase: (phase) => phases.push(phase),
+    });
+    expect(action).toBe("reset");
+    expect(audio.paused).toBe(true);
+    expect(audio.currentTime).toBe(0);
+    expect(audio.src).toBe("");
+    expect(phases).toEqual(["idle"]);
+    await swapClipAudio(audio, "/audio/en/help.mp3", 0.95, 0);
+    expect(audio.src).toBe("/audio/en/help.mp3");
+    expect(audio.src).not.toContain("home.mp3");
+    expect(audio.currentTime).toBe(0);
+    expect(audio.paused).toBe(false);
+  });
+
+  it("a blocked autoplay on navigation stays idle and Play then starts page 2", async () => {
+    const audio = fakeAudio();
+    const phases: string[] = [];
+    let spoke = 0;
+    audio.src = "/audio/en/home.mp3";
+    await audio.play();
+    audio.deny = true;
+    applyRecordedRouteChange({
+      audio,
+      phase: "playing",
+      nextSrc: "/audio/fr/faq.mp3",
+      rate: 1,
+      onPhase: (phase) => phases.push(phase),
+    });
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(spoke).toBe(0);
+    expect(phases.at(-1)).toBe("idle");
+    expect(audio.src).toBe("/audio/fr/faq.mp3");
+    expect(audio.currentTime).toBe(0);
+    audio.deny = false;
+    await swapClipAudio(audio, "/audio/fr/faq.mp3", 1, 0);
+    expect(audio.paused).toBe(false);
+    expect(audio.src).toBe("/audio/fr/faq.mp3");
+    haltClipAudio(audio, true);
+    expect(audio.src).toBe("");
+    expect(audio.currentTime).toBe(0);
+  });
+
   it("keeps audio unloaded until the tap, and starts the clip without waiting on the manifest", () => {
     const reader = readFileSync(new URL("../components/ReadAloud.tsx", import.meta.url), "utf8");
     const chrome = readFileSync(new URL("../components/SiteChrome.tsx", import.meta.url), "utf8");
@@ -247,6 +359,7 @@ function fakeAudio(): AudioLike & { played: number; paused: boolean; fail: boole
     play() {
       audio.played += 1;
       audio.paused = false;
+      if (audio.currentTime < 0) audio.currentTime = 0;
       if (audio.deny) return Promise.reject(Object.assign(new Error("denied"), { name: "NotAllowedError" }));
       if (audio.fail) return Promise.reject(new Error("missing clip"));
       return Promise.resolve();

@@ -7,8 +7,13 @@ import { readAloudUi } from "@/lib/readAloudCopy";
 import {
   clipUrlForPath,
   createClipSession,
+  haltClipAudio,
+  introClipUrl,
+  miniClipUrl,
+  routeClipAction,
   type ClipSession,
 } from "@/lib/readAloudAudio";
+import { walkCueStart } from "@/lib/walkCues";
 import {
   DEFAULT_SPEED,
   SPEECH_RATE_KEY,
@@ -53,8 +58,9 @@ import {
  * Reads the page with the recorded clip for this route, and otherwise with
  * the device voice. The clip URL is chosen on the tap, and the audio file
  * loads only then. Loaded as its own chunk.
- * A slide or a route change cancels the previous speech. If reading was
- * playing, the new view starts. If it was paused or stopped, it stays quiet.
+ * A slide or a route change stops the previous clip on the same audio element.
+ * If reading was playing, the new view starts. If it was paused or stopped,
+ * the old clip is cleared and the new view waits for Play.
  */
 export default function ReadAloud() {
   const { locale, messages } = useMessages();
@@ -82,7 +88,7 @@ export default function ReadAloud() {
   const voiceRef = useRef<VoiceLike | null>(null);
   const phaseRef = useRef<Playback>("idle");
   const followRoute = useRef<FollowAction>("keep");
-  const startRef = useRef<() => boolean>(() => false);
+  const startRef = useRef<(fallback?: boolean) => boolean>(() => false);
   const copyRef = useRef(copy);
   const localeRef = useRef(locale);
   const speedRef = useRef(speed);
@@ -138,9 +144,10 @@ export default function ReadAloud() {
   useEffect(() => {
     const stopQuiet = () => {
       followRoute.current = "keep";
-      stopClip();
+      stopClip(true);
       sessionRef.current?.stop();
-      phaseRef.current = "idle";
+      window.speechSynthesis?.cancel();
+      rememberStatus("idle");
     };
     const onHide = () => {
       if (document.hidden) stopQuiet();
@@ -152,10 +159,11 @@ export default function ReadAloud() {
     followRoute.current = "keep";
     let frame = 0;
     if (pending === "restart") {
-      const started = startRef.current();
+      // Navigation is not a tap. If play() is blocked, stay idle with the new clip ready.
+      const started = startRef.current(false);
       if (!started) {
         frame = window.requestAnimationFrame(() => {
-          if (phaseRef.current === "idle") startRef.current();
+          if (phaseRef.current === "idle") startRef.current(false);
         });
       }
     }
@@ -164,10 +172,13 @@ export default function ReadAloud() {
       if (frame) window.cancelAnimationFrame(frame);
       document.removeEventListener("visibilitychange", onHide);
       window.removeEventListener("pagehide", stopQuiet);
-      followRoute.current = readingFollowAction(phaseRef.current, true);
-      stopClip();
+      const action = routeClipAction(phaseRef.current);
+      followRoute.current = action === "restart" ? "restart" : "stop";
+      // Keep the unlocked element. Clear the old source unless this clip is about to be replaced.
+      stopClip(action !== "restart");
       sessionRef.current?.stop();
-      phaseRef.current = "idle";
+      window.speechSynthesis?.cancel();
+      rememberStatus("idle");
     };
   }, [pathname, locale]);
 
@@ -180,16 +191,18 @@ export default function ReadAloud() {
       const action = readingFollowAction(phaseRef.current, true);
       key = next;
       if (action === "keep") return;
-      stopClip();
+      stopClip(action !== "restart");
       sessionRef.current?.stop();
-      phaseRef.current = "idle";
+      window.speechSynthesis?.cancel();
+      rememberStatus("idle");
       if (action === "restart") startRef.current();
     };
     const observer = new MutationObserver(onMutate);
     observer.observe(root, {
       subtree: true,
+      childList: true,
       attributes: true,
-      attributeFilter: ["hidden", "aria-hidden"],
+      attributeFilter: ["hidden", "aria-hidden", "data-read-step"],
     });
     return () => observer.disconnect();
   }, [pathname, locale]);
@@ -206,9 +219,10 @@ export default function ReadAloud() {
       setNarrowedRole(!clipFitsCurrentView());
       const action = readingFollowAction(phaseRef.current, true);
       if (action === "keep") return;
-      stopClip();
+      stopClip(action !== "restart");
       sessionRef.current?.stop();
-      phaseRef.current = "idle";
+      window.speechSynthesis?.cancel();
+      rememberStatus("idle");
       if (action === "restart") startRef.current();
     };
     document.addEventListener("change", onRole);
@@ -324,23 +338,21 @@ export default function ReadAloud() {
     return started;
   }
 
-  function stopClip() {
+  function stopClip(clearSrc = true) {
     const clip = clipRef.current;
     clipRef.current = null;
     const audio = audioRef.current;
-    audioRef.current = null;
     if (audio) {
       // Clearing src can fire an error. That must not fall back to the device
       // voice after the visitor already chose a different reading.
       audio.onerror = null;
       audio.onended = null;
-      audio.pause();
+      haltClipAudio(audio, clearSrc);
     }
     clip?.stop();
-    if (audio) audio.removeAttribute("src");
   }
 
-  function startClip(src: string): boolean {
+  function startClip(src: string, startAt = 0, fallback = true): boolean {
     const previous = clipRef.current;
     clipRef.current = null;
     previous?.stop();
@@ -352,12 +364,27 @@ export default function ReadAloud() {
     if (audio.getAttribute("src") !== src) audio.src = src;
     audio.preload = "auto";
     audio.playbackRate = SPEEDS[speedRef.current];
+    try {
+      audio.currentTime = startAt;
+    } catch {
+      // loadedmetadata seeks again when the clip was not ready yet.
+    }
+    if (startAt > 0) {
+      const seek = () => {
+        audio.currentTime = startAt;
+      };
+      audio.addEventListener("loadedmetadata", seek, { once: true });
+    }
     const session = createClipSession({
       audio,
       rate: SPEEDS[speedRef.current],
       onPhase: rememberStatus,
       onError: () => {
         stopClip();
+        if (!fallback) {
+          rememberStatus("idle");
+          return;
+        }
         setClipFailed(true);
         if (!startReading()) {
           setAsked(true);
@@ -370,12 +397,16 @@ export default function ReadAloud() {
     return true;
   }
 
-  function startListening(): boolean {
-    const src = clipUrlForPath(pathnameRef.current);
+  function startListening(fallback = true): boolean {
+    const view = clipForCurrentView(pathnameRef.current, localeRef.current);
     // A saved phone voice must not replace the recorded clip.
-    if (src && clipFitsCurrentView()) {
+    if (view && clipFitsCurrentView()) {
       setClipFailed(false);
-      return startClip(src);
+      return startClip(view.src, view.startAt, fallback);
+    }
+    if (!fallback) {
+      rememberStatus("idle");
+      return false;
     }
     const started = startReading();
     if (started) return true;
@@ -385,7 +416,7 @@ export default function ReadAloud() {
     return false;
   }
 
-  startRef.current = () => startListening();
+  startRef.current = (fallback = true) => startListening(fallback);
 
   if (controls.hidden) return null;
 
@@ -400,9 +431,17 @@ export default function ReadAloud() {
       return;
     }
     if (phase === "paused") {
-      if (clipRef.current) clipRef.current.resume();
-      else sessionRef.current?.resume();
-      return;
+      if (clipRef.current && clipMatchesCurrentView(audioRef.current, pathnameRef.current, localeRef.current)) {
+        clipRef.current.resume();
+        return;
+      }
+      if (!clipRef.current && sessionRef.current) {
+        sessionRef.current.resume();
+        return;
+      }
+      // The paused clip belongs to a previous page or slide. Start this view from the beginning.
+      stopClip(true);
+      sessionRef.current?.stop();
     }
     bannerHeardRef.current = false;
     startListening();
@@ -462,8 +501,8 @@ export default function ReadAloud() {
       sessionRef.current?.stop();
       sessionRef.current = null;
       bannerHeardRef.current = false;
-      const src = clipUrlForPath(pathnameRef.current);
-      if (src && clipFitsCurrentView()) startClip(src);
+      const view = clipForCurrentView(pathnameRef.current, localeRef.current);
+      if (view && clipFitsCurrentView()) startClip(view.src, view.startAt);
       else startReading();
     }
   }
@@ -580,11 +619,69 @@ function readingSequence(): {
 }
 
 function paneSnapshot(): { id: string; hidden: boolean }[] {
-  const nodes = document.querySelectorAll(".welcome-slide, .walk-step, .welcome-intro, .page-body");
+  const nodes = document.querySelectorAll(
+    ".welcome-slide, .walk-step, .welcome-intro, .page-body, .mini-guide-panel",
+  );
   return [...nodes].map((node) => ({
-    id: node.id || node.getAttribute("class")?.split(/\s+/)[0] || "pane",
+    id: node.getAttribute("data-read-step") || node.id || node.getAttribute("class")?.split(/\s+/)[0] || "pane",
     hidden: node.hasAttribute("hidden") || node.getAttribute("aria-hidden") === "true",
   }));
+}
+
+function visiblePaneIndex(selector: string): number | null {
+  const panes = [...document.querySelectorAll(selector)];
+  if (panes.length === 0) return null;
+  const index = panes.findIndex(
+    (node) => !node.hasAttribute("hidden") && node.getAttribute("aria-hidden") !== "true",
+  );
+  return index >= 0 ? index + 1 : null;
+}
+
+/** Clip for the page, slide, or step on screen. Walk steps after the first seek into the page clip. */
+function clipForCurrentView(
+  pathname: string,
+  locale: string,
+): { src: string; startAt: number } | null {
+  const intro = document.querySelector(".welcome-intro");
+  const introOpen = Boolean(
+    intro && !intro.hasAttribute("hidden") && intro.getAttribute("aria-hidden") !== "true",
+  );
+  const page = clipUrlForPath(pathname);
+  const onHome = Boolean(page && page.endsWith("/home.mp3"));
+  if (introOpen && onHome) {
+    const slide = visiblePaneIndex(".welcome-slide");
+    const src = slide ? introClipUrl(locale, slide) : null;
+    return src ? { src, startAt: 0 } : null;
+  }
+  const mini = document.querySelector(".mini-guide-panel")?.getAttribute("data-read-step") ?? "";
+  const miniMatch = /^mini-(\d+)$/.exec(mini);
+  if (miniMatch && onHome) {
+    const src = miniClipUrl(locale, Number(miniMatch[1]));
+    return src ? { src, startAt: 0 } : null;
+  }
+  const src = clipUrlForPath(pathname);
+  if (!src) return null;
+  const step = visiblePaneIndex(".walk-step");
+  if (step && step > 1) {
+    const startAt = walkCueStart(locale, step);
+    // A missing cue must not replay step 1. The visible step is read instead.
+    if (startAt == null) return null;
+    return { src, startAt };
+  }
+  return { src, startAt: 0 };
+}
+
+function clipMatchesCurrentView(
+  audio: HTMLAudioElement | null,
+  pathname: string,
+  locale: string,
+): boolean {
+  const view = clipForCurrentView(pathname, locale);
+  if (!audio || !view) return false;
+  const current = audio.getAttribute("src") || "";
+  if (current !== view.src && !current.endsWith(view.src)) return false;
+  if (view.startAt <= 0) return true;
+  return Math.abs(audio.currentTime - view.startAt) < 1.5 || audio.currentTime >= view.startAt;
 }
 
 function readStored(key: string): string | null {

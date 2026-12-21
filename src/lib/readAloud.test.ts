@@ -658,7 +658,11 @@ describe("follow the page that is on screen", () => {
     const source = readFileSync(new URL("../components/ReadAloud.tsx", import.meta.url), "utf8");
     expect(source).toContain("readingFollowAction");
     expect(source).toContain("MutationObserver");
-    expect(source).toContain(".welcome-slide, .walk-step, .welcome-intro, .page-body");
+    expect(source).toContain(".welcome-slide, .walk-step, .welcome-intro, .page-body, .mini-guide-panel");
+    expect(source).toContain("data-read-step");
+    expect(source).toContain("routeClipAction");
+    expect(source).toContain("haltClipAudio");
+    expect(source).not.toContain("audioRef.current = null");
     expect(source).toContain("[pathname, locale]");
     expect(source).toContain("followRoute");
     expect(source).toContain('pending === "restart"');
@@ -815,8 +819,8 @@ describe("recorded clip hides the device voice menu", () => {
   it("plays the recorded clip on tap even if a phone voice was saved earlier", () => {
     const reader = readFileSync(new URL("../components/ReadAloud.tsx", import.meta.url), "utf8");
     const start = reader.slice(reader.indexOf("function startListening"), reader.indexOf("function onPlay"));
-    expect(start).toContain("if (src && clipFitsCurrentView())");
-    expect(start).toContain("return startClip(src)");
+    expect(start).toContain("if (view && clipFitsCurrentView())");
+    expect(start).toContain("return startClip(view.src, view.startAt, fallback)");
     expect(start).not.toContain("usesSiteVoice");
     expect(start).not.toContain("await");
     const play = reader.slice(reader.indexOf("function onPlay"), reader.indexOf("function onStop"));

@@ -48,6 +48,7 @@ export function MiniGuide({ copy }: { copy: Messages["mini"] }) {
         <section
           id="mini-guide-panel"
           className="mini-guide-panel"
+          data-read-step={`mini-${step + 1}`}
           aria-label={`${copy.step} ${step + 1} ${copy.of} ${copy.steps.length}: ${current.title}`}
         >
           <p className="mini-guide-progress">
