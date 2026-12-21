@@ -35,7 +35,6 @@ import {
   shouldKeepLockedVoice,
   shouldOfferVoiceDownload,
   spokenSentence,
-  usesSiteVoice,
   voiceStorageId,
   voiceSwitchPlan,
   voicesForLocale,
@@ -71,6 +70,8 @@ export default function ReadAloud() {
   const [catalog, setCatalog] = useState<VoiceLike[]>([]);
   const [storedVoice, setStoredVoice] = useState<string | null>(null);
   const [apple, setApple] = useState(false);
+  const [narrowedRole, setNarrowedRole] = useState(false);
+  const [clipFailed, setClipFailed] = useState(false);
   const sessionRef = useRef<ReadSession | null>(null);
   const clipRef = useRef<ClipSession | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -194,9 +195,15 @@ export default function ReadAloud() {
   }, [pathname, locale]);
 
   useEffect(() => {
+    setClipFailed(false);
+    setNarrowedRole(!clipFitsCurrentView());
+  }, [pathname, locale]);
+
+  useEffect(() => {
     const onRole = (event: Event) => {
       const target = event.target;
       if (!(target instanceof HTMLInputElement) || target.name !== "field-role") return;
+      setNarrowedRole(!clipFitsCurrentView());
       const action = readingFollowAction(phaseRef.current, true);
       if (action === "keep") return;
       stopClip();
@@ -210,16 +217,11 @@ export default function ReadAloud() {
 
   const controls = readerControlState({ phase, voice, asked });
   const ranked = voicesForLocale(catalog, locale);
-  const deviceIds = ranked.map(voiceStorageId);
   const pageClip = clipUrlForPath(pathname);
-  const siteSelected = Boolean(pageClip) && usesSiteVoice(storedVoice, deviceIds);
-  const selected = chooseVoice(
-    ranked,
-    locale,
-    siteSelected ? null : storedVoice,
-  );
-  const showPicker = Boolean(pageClip) || ranked.length > 0;
-  const showTip = apple && shouldOfferVoiceDownload(catalog, locale);
+  const clipPreferred = Boolean(pageClip) && !narrowedRole && !clipFailed;
+  const selected = chooseVoice(ranked, locale, storedVoice);
+  const showPicker = !clipPreferred && ranked.length > 0;
+  const showTip = !clipPreferred && apple && shouldOfferVoiceDownload(catalog, locale);
 
   function highlight(node: ReadNode | null) {
     document.querySelectorAll(".is-being-read").forEach((el) => {
@@ -356,6 +358,7 @@ export default function ReadAloud() {
       onPhase: rememberStatus,
       onError: () => {
         stopClip();
+        setClipFailed(true);
         if (!startReading()) {
           setAsked(true);
           rememberStatus("idle");
@@ -369,10 +372,11 @@ export default function ReadAloud() {
 
   function startListening(): boolean {
     const src = clipUrlForPath(pathnameRef.current);
-    const synth = window.speechSynthesis;
-    const list = synth && typeof synth.getVoices === "function" ? synth.getVoices() : [];
-    const deviceIds = voicesForLocale(list, localeRef.current).map(voiceStorageId);
-    if (src && clipFitsCurrentView() && usesSiteVoice(storedRef.current, deviceIds)) return startClip(src);
+    // A saved phone voice must not replace the recorded clip.
+    if (src && clipFitsCurrentView()) {
+      setClipFailed(false);
+      return startClip(src);
+    }
     const started = startReading();
     if (started) return true;
     window.requestAnimationFrame(() => {
@@ -481,10 +485,9 @@ export default function ReadAloud() {
         <select
           className="read-aloud-voice"
           aria-label={ui.voice}
-          value={siteSelected ? SITE_VOICE_ID : selected ? voiceStorageId(selected) : SITE_VOICE_ID}
+          value={selected ? voiceStorageId(selected) : ""}
           onChange={(event) => onVoice(event.target.value)}
         >
-          {pageClip ? <option value={SITE_VOICE_ID}>{ui.siteVoice}</option> : null}
           {ranked.map((item) => {
             const id = voiceStorageId(item);
             return (
