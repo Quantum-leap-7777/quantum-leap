@@ -34,19 +34,21 @@ describe("recorded read-aloud clips", () => {
     expect(audioPageFromPath("/not-a-page/")).toBeNull();
   });
 
-  it("lists an English clip for every page and ignores a path that is not a local clip", () => {
+  it("lists a clip for every page in every locale and ignores a path that is not a local clip", () => {
     const shipped = JSON.parse(
       readFileSync(new URL("../../public/audio/manifest.json", import.meta.url), "utf8"),
     );
     const parsed = parseAudioManifest(shipped);
     expect(parsed).toEqual(shipped);
-    for (const routeKey of Object.values(AUDIO_ROUTE_KEYS)) {
-      const src = `/audio/en/${routeKey}.mp3`;
-      expect(parsed[`en/${routeKey}`]).toBe(src);
-      const file = readFileSync(new URL(`../../public${src}`, import.meta.url));
-      expect(file.byteLength).toBeGreaterThan(1000);
+    for (const locale of LOCALES) {
+      for (const routeKey of Object.values(AUDIO_ROUTE_KEYS)) {
+        const src = `/audio/${locale}/${routeKey}.mp3`;
+        expect(parsed[`${locale}/${routeKey}`]).toBe(src);
+        const file = readFileSync(new URL(`../../public${src}`, import.meta.url));
+        expect(file.byteLength).toBeGreaterThan(1000);
+      }
     }
-    expect(Object.keys(parsed).every((key) => key.startsWith("en/"))).toBe(true);
+    expect(Object.keys(parsed)).toHaveLength(LOCALES.length * Object.keys(AUDIO_ROUTE_KEYS).length);
     expect(
       parseAudioManifest({
         "en/home": "/audio/en/home.mp3",

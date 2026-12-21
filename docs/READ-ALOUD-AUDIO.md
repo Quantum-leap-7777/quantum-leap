@@ -2,7 +2,7 @@
 
 The reader checks `public/audio/manifest.json` only after someone taps **Read this to me**. The first page load does not fetch the manifest or any audio file.
 
-English clips live in `public/audio/en/`. Other languages still use the device voice until their clips are added.
+Clips for all eight languages live in `public/audio/<locale>/`. English uses `en-US-AvaMultilingualNeural`. The other voices are `es-MX-DaliaNeural`, `zh-CN-XiaoxiaoNeural`, `hi-IN-SwaraNeural`, `ar-SA-ZariyahNeural`, `pt-BR-FranciscaNeural`, `fr-FR-DeniseNeural`, and `ja-JP-NanamiNeural`, all at rate `-4%`.
 
 When a clip is ready, add one line per language and page:
 
@@ -21,6 +21,6 @@ Route keys:
 - `paths`, `paths-do-it-myself`, `paths-walk-me-through`, `paths-keep-me-safe`, `paths-bring-someone`, `paths-organizations`
 - `safety`, `field-guide`, `help`, `check-link`, `verify`, `faq`, `qa`, `about`, `working-group`, `license`
 
-`node scripts/generate-read-aloud-audio.mjs` prints those keys. After `npm run build`, `node scripts/generate-read-aloud-audio.mjs --extract` writes a rough page dump under `tmp/read-aloud-text/`. `node scripts/generate-en-read-aloud.mjs` records the English clips with the same spoken rules as the reader: the safety line on Home, the closing reminder on each page, and no raw URLs. The visible safety banner stays on the page either way. A welcome slide, a walk-through step, or a narrowed field-guide role still uses the device voice, so the reading can follow that view.
+`node scripts/generate-read-aloud-audio.mjs` prints those keys. After `npm run build`, `node scripts/generate-read-aloud-audio.mjs --extract` writes a rough page dump under `tmp/read-aloud-text/`. `node scripts/generate-en-read-aloud.mjs` records the English clips, and `node scripts/generate-locale-read-aloud.mjs` records the other seven languages, with the same spoken rules as the reader: the safety line on Home, the closing reminder on each page, and no raw URLs. The visible safety banner stays on the page either way. A welcome slide, a walk-through step, or a narrowed field-guide role still uses the device voice, so the reading can follow that view.
 
 The tap starts the manifest check. When that check finds a clip for the current page, the clip plays. If no clip is listed, or the file fails to load, the page uses the device voice.
