@@ -230,7 +230,7 @@ export const en = {
       "Welcome to Quantum-Safe Switch. A free, read-only guide for everyday people on Base and Ethereum. It never connects to your wallet, never tracks you, and never asks for a seed phrase or private key.",
       'Exposed does not mean broken. If your address shows as "exposed," it simply means your public key is visible onchain. Today\'s wallets still work normally, and you do not need to rush.',
       "What is planned next. Ethereum is planning an upgrade called Hegotá, aimed at early 2027 and not live yet. The goal is to let you keep your exact same wallet address and switch to a stronger quantum-resistant lock in one single step.",
-      'Stay calm and verify. Nobody legitimate will message you to "upgrade" your wallet or ask for your recovery words. Use the built-in Check a link, Verify a message, and Field guide tools anytime. Everything stays on your device.',
+      'Stay calm and verify. Nobody legitimate will message you to "upgrade" your wallet or ask for your recovery words. Use the built-in "Check a link," "Verify a message," and "Field guide" tools anytime. Everything stays on your device.',
       "Take your time. **Never paste a seed phrase or private key anywhere.** Come back whenever you want a calm check.",
     ],
   },

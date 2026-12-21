@@ -69,8 +69,8 @@ CARDS = [
         "title": "Stay calm and verify",
         "body": (
             'Nobody legitimate will message you to "upgrade" your wallet or ask '
-            "for your recovery words. Use the built-in Check a link, Verify a message, "
-            "and Field guide tools anytime. Everything stays on your device."
+            'for your recovery words. Use the built-in "Check a link," "Verify a message," '
+            'and "Field guide" tools anytime. Everything stays on your device.'
         ),
         "cues": [14, 15, 16, 17, 18],
     },
@@ -258,14 +258,14 @@ CUES: list[dict[str, str]] = [
         "ja": "シードフレーズを求めることもありません。",
     },
     {
-        "en": "Use Check a link, Verify a message,\nand Field guide anytime.",
-        "es": "Usa Revisar un enlace, comprobar un mensaje\ny la Guía de campo cuando quieras.",
-        "zh": "你可以随时使用检查链接、核对消息，\n以及实用指南。",
-        "hi": "लिंक जाँचें, संदेश जाँचें,\nऔर फ़ील्ड गाइड कभी भी इस्तेमाल करें।",
-        "ar": "استخدم فحص الرابط، والتحقق من الرسالة،\nوالدليل الميداني متى شئت.",
-        "pt": "Use Conferir um link, conferir uma mensagem\ne o Guia de campo quando quiser.",
-        "fr": "Utilisez Vérifier un lien, vérifier un message\net le Guide pratique quand vous voulez.",
-        "ja": "リンクを確かめる、メッセージを確かめる、\nフィールドガイドは、いつでも使えます。",
+        "en": 'Use "Check a link," "Verify a message,"\nand "Field guide" anytime.',
+        "es": 'Usa "Revisar un enlace," "comprobar un mensaje,"\ny "Guía de campo" cuando quieras.',
+        "zh": "你可以随时使用“检查链接”、“核对消息”，\n以及“实用指南”。",
+        "hi": '"लिंक जाँचें," "संदेश जाँचें,"\nऔर "फ़ील्ड गाइड" कभी भी इस्तेमाल करें।',
+        "ar": 'استخدم "فحص الرابط"، و"التحقق من الرسالة"،\nو"الدليل الميداني" متى شئت.',
+        "pt": 'Use "Conferir um link," "conferir uma mensagem,"\ne "Guia de campo" quando quiser.',
+        "fr": 'Utilisez "Vérifier un lien," "vérifier un message,"\net "Guide pratique" quand vous voulez.',
+        "ja": "「リンクを確かめる」、「メッセージを確かめる」、\n「フィールドガイド」は、いつでも使えます。",
     },
     {
         "en": "Everything stays on your device.",
@@ -328,7 +328,7 @@ SPOKEN = [
     "Stay calm and verify.",
     'Nobody legitimate will message you to "upgrade" your wallet',
     "or ask for your recovery words.",
-    "Use the built-in Check a link, Verify a message, and Field guide tools anytime.",
+    'Use the built-in "Check a link," "Verify a message," and "Field guide" tools anytime.',
     "Everything stays on your device.",
     "Take your time.",
     "Never paste a seed phrase or private key anywhere.",
@@ -423,6 +423,35 @@ def stamp(seconds: float) -> str:
     return f"{hours:02d}:{minutes:02d}:{secs:02d}.{millis:03d}"
 
 
+BG = (244, 247, 251)
+# Captions and player controls sit in the bottom band. Card art must end above this line.
+CARD_BOTTOM_MAX = 440
+
+
+def flatten_card(png: Path) -> None:
+    """Paint the screenshot onto a fresh opaque canvas so no alpha or leftover pixels remain."""
+    from PIL import Image
+
+    src = Image.open(png).convert("RGBA")
+    canvas = Image.new("RGB", (WIDTH, HEIGHT), BG)
+    canvas.paste(src, mask=src.split()[-1])
+    canvas.save(png, format="PNG")
+
+
+def content_bottom(png: Path) -> int:
+    from PIL import Image
+
+    image = Image.open(png).convert("RGB")
+    pixels = image.load()
+    bottom = 0
+    for y in range(HEIGHT):
+        for x in range(WIDTH):
+            red, green, blue = pixels[x, y]
+            if abs(red - BG[0]) + abs(green - BG[1]) + abs(blue - BG[2]) > 18:
+                bottom = y
+    return bottom
+
+
 def chrome_shot(html: Path, png: Path) -> None:
     chrome = shutil.which("google-chrome") or "/usr/local/bin/google-chrome"
     # A private profile keeps this screenshot from attaching to the desktop Chrome
@@ -460,8 +489,8 @@ def card_html(index: int, title: str, body: str) -> str:
     font_dir = (ROOT / "node_modules" / "@fontsource" / "nunito" / "files").resolve().as_uri()
     toad = (ROOT / "public" / "brand" / "toad.svg").resolve().as_uri()
     # Slightly smaller body on the two longest cards so every line stays inside the frame.
-    body_size = 30 if index in (2, 3) else 34
-    title_size = 46 if len(title) > 28 else 52
+    body_size = 26 if index in (2, 3) else 30
+    title_size = 40 if len(title) > 28 else 46
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -488,15 +517,17 @@ html, body {{
   box-sizing: border-box;
   width: {WIDTH}px;
   height: {HEIGHT}px;
-  padding: 52px 64px;
+  padding: 48px 64px 280px;
   display: flex;
-  align-items: center;
-  gap: 36px;
+  align-items: flex-start;
+  gap: 28px;
+  background: #f4f7fb;
 }}
 .toad {{
-  width: 210px;
-  height: 210px;
-  flex: 0 0 210px;
+  width: 156px;
+  height: 156px;
+  flex: 0 0 156px;
+  margin-top: 18px;
 }}
 .panel {{
   box-sizing: border-box;
@@ -504,11 +535,11 @@ html, body {{
   min-width: 0;
   background: #ffffff;
   border: 3px solid #c9e4f6;
-  border-radius: 28px;
-  padding: 36px 40px 40px;
+  border-radius: 24px;
+  padding: 24px 32px 26px;
 }}
 h1 {{
-  margin: 0 0 18px;
+  margin: 0 0 14px;
   font-family: Nunito, sans-serif;
   font-weight: 700;
   font-size: {title_size}px;
@@ -520,11 +551,11 @@ p {{
   font-family: Nunito, sans-serif;
   font-weight: 500;
   font-size: {body_size}px;
-  line-height: 1.38;
+  line-height: 1.34;
   color: #12142c;
 }}
 .kicker {{
-  margin: 0 0 10px;
+  margin: 0 0 8px;
   font-family: Nunito, sans-serif;
   font-weight: 700;
   font-size: 20px;
@@ -652,23 +683,37 @@ def main() -> int:
         png = WORK / f"card-{index + 1}.png"
         html.write_text(card_html(index, card["title"], card["body"]), encoding="utf-8")
         chrome_shot(html, png)
+        flatten_card(png)
+        bottom = content_bottom(png)
+        if bottom > CARD_BOTTOM_MAX:
+            raise SystemExit(f"card {index + 1} reaches y={bottom}, past the caption safe zone")
         card_pngs.append(png)
 
     shutil.copyfile(card_pngs[0], OUT / "intro-poster.png")
 
     # Card 1 is on screen from the first frame, including the short lead-in.
-    # Each crossfade finishes as the next card's first line begins, so the
-    # new title is fully visible when it is spoken.
+    # Each card fades out to the plain background, then the next card fades in
+    # on its own opaque canvas. The two cards never share the frame, so no
+    # earlier text can remain behind the next card.
     visual_starts = [0.0, *card_starts[1:]]
+    half = CROSSFADE / 2
     clip_paths: list[Path] = []
     for index, png in enumerate(card_pngs):
         if index == len(card_pngs) - 1:
-            hold = measured_audio - visual_starts[index]
+            # Include the fade-in that starts just before this card's first line.
+            hold = measured_audio - visual_starts[index] + (half if index else 0)
         elif index == 0:
-            hold = visual_starts[1] - visual_starts[0]
+            hold = visual_starts[1] - visual_starts[0] - half
         else:
-            hold = (visual_starts[index + 1] - visual_starts[index]) + CROSSFADE
+            hold = visual_starts[index + 1] - visual_starts[index]
         clip = WORK / f"clip-{index + 1}.mp4"
+        fade_out = index < len(card_pngs) - 1
+        fade_in = index > 0
+        filters = ["format=yuv420p"]
+        if fade_in:
+            filters.append(f"fade=t=in:st=0:d={half:.2f}:color=0xf4f7fb")
+        if fade_out:
+            filters.append(f"fade=t=out:st={max(hold - half, 0):.3f}:d={half:.2f}:color=0xf4f7fb")
         run(
             [
                 "ffmpeg",
@@ -682,11 +727,13 @@ def main() -> int:
                 "-r",
                 str(FPS),
                 "-vf",
-                f"scale={WIDTH}:{HEIGHT},format=yuv420p",
+                ",".join(filters),
                 "-c:v",
                 "libx264",
                 "-pix_fmt",
                 "yuv420p",
+                "-g",
+                "1",
                 "-tune",
                 "stillimage",
                 str(clip),
@@ -694,38 +741,21 @@ def main() -> int:
         )
         clip_paths.append(clip)
 
-    # xfade chain. Offset n is the start of the crossfade on the growing timeline.
-    inputs: list[str] = []
-    for clip in clip_paths:
-        inputs.extend(["-i", str(clip)])
-    filters = []
-    last = "[0:v]"
-    timeline_len = probe_duration(clip_paths[0])
-    for index in range(1, len(clip_paths)):
-        offset = timeline_len - CROSSFADE
-        out = f"[v{index}]"
-        filters.append(
-            f"{last}[{index}:v]xfade=transition=fade:duration={CROSSFADE:.2f}:offset={offset:.3f}{out}"
-        )
-        last = out
-        timeline_len = timeline_len + probe_duration(clip_paths[index]) - CROSSFADE
-    filter_complex = ";".join(filters)
+    concat_list = WORK / "video.txt"
+    concat_list.write_text("".join(f"file '{clip}'\n" for clip in clip_paths), encoding="utf-8")
     silent = WORK / "silent.mp4"
     run(
         [
             "ffmpeg",
             "-y",
-            *inputs,
-            "-filter_complex",
-            filter_complex,
-            "-map",
-            last,
-            "-c:v",
-            "libx264",
-            "-pix_fmt",
-            "yuv420p",
-            "-r",
-            str(FPS),
+            "-f",
+            "concat",
+            "-safe",
+            "0",
+            "-i",
+            str(concat_list),
+            "-c",
+            "copy",
             str(silent),
         ]
     )

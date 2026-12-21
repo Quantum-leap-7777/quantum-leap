@@ -781,6 +781,6 @@
   "video.cards[0]": "Te damos la bienvenida a Quantum-Safe Switch. Una guía gratuita, de solo lectura, para la gente de todos los días en Base y Ethereum. Nunca se conecta a tu billetera, nunca te rastrea, y nunca pide una frase de recuperación ni una clave privada.",
   "video.cards[1]": "Visible no significa en peligro. Si tu dirección aparece como «expuesta», solo significa que tu clave pública ya se puede ver en la cadena. Las billeteras de hoy siguen funcionando con normalidad, y no hace falta que te apresures.",
   "video.cards[2]": "Qué está previsto después. Ethereum está preparando una actualización llamada Hegotá, pensada para principios de 2027 y todavía no activa. La idea es que puedas conservar exactamente la misma dirección de tu billetera y pasar a un candado más fuerte, resistente a las computadoras cuánticas, en un solo paso.",
-  "video.cards[3]": "Mantén la calma y comprueba. Nadie legítimo te escribirá para «actualizar» tu billetera ni te pedirá tu frase de recuperación. Usa Revisar un enlace, comprobar un mensaje y la Guía de campo cuando quieras. Todo se queda en tu dispositivo.",
+  "video.cards[3]": "Mantén la calma y comprueba. Nadie legítimo te escribirá para «actualizar» tu billetera ni te pedirá tu frase de recuperación. Usa \"Revisar un enlace,\" \"comprobar un mensaje,\" y \"Guía de campo\" cuando quieras. Todo se queda en tu dispositivo.",
   "video.cards[4]": "Tómate tu tiempo. **Nunca pegues una frase de recuperación ni una clave privada en ningún sitio.** Vuelve cuando quieras una comprobación con calma."
 }

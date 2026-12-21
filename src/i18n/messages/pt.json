@@ -781,6 +781,6 @@
   "video.cards[0]": "Boas-vindas ao Quantum-Safe Switch. Um guia gratuito, só de leitura, para pessoas comuns na Base e no Ethereum. Ele nunca se conecta à sua carteira, nunca rastreia você, e nunca pede uma frase de recuperação ou uma chave privada.",
   "video.cards[1]": "Visível não significa em perigo. Se o seu endereço aparecer como \"exposto\", isso só quer dizer que sua chave pública já pode ser vista na rede. As carteiras de hoje ainda funcionam normalmente, e você não precisa ter pressa.",
   "video.cards[2]": "O que está planejado a seguir. O Ethereum está planejando uma atualização chamada Hegotá, pensada para o começo de 2027 e ainda não ativa. A ideia é que você possa manter exatamente o mesmo endereço da carteira e passar para um cadeado mais forte, resistente a computadores quânticos, em um único passo.",
-  "video.cards[3]": "Mantenha a calma e confira. Ninguém legítimo vai mandar mensagem para você \"atualizar\" a carteira, nem pedir sua frase de recuperação. Use Conferir um link, conferir uma mensagem e o Guia de campo quando quiser. Tudo fica no seu aparelho.",
+  "video.cards[3]": "Mantenha a calma e confira. Ninguém legítimo vai mandar mensagem para você \"atualizar\" a carteira, nem pedir sua frase de recuperação. Use \"Conferir um link,\" \"conferir uma mensagem,\" e \"Guia de campo\" quando quiser. Tudo fica no seu aparelho.",
   "video.cards[4]": "Vá com calma. **Nunca cole uma frase de recuperação ou uma chave privada em lugar nenhum.** Volte quando quiser uma conferência com calma."
 }
