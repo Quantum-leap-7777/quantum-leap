@@ -18,7 +18,7 @@ describe("fresh verdict copy", () => {
   });
 
   it("keeps the chain badge local to the network that was checked", () => {
-    expect(FRESH_CHAIN_BADGE).toBe("Not sent here");
+    expect(FRESH_CHAIN_BADGE).toBe("Not sent here.");
   });
 
   it("matches the agent label and states the check's limit", () => {

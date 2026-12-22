@@ -251,8 +251,8 @@ describe("one story about the five paths", () => {
     expect(MESSAGES.en.mini.steps[2].body).toBe(MINI);
     expect(MESSAGES.en.home.pathsLead).toContain("Two are ready to use now");
     expect(MESSAGES.en.home.pathsLead).toContain("Three are guides only for now");
-    expect(MESSAGES.en.paths.statusLive).toBe("Available now");
-    expect(MESSAGES.en.paths.statusGuide).toBe("Guide only for now");
+    expect(MESSAGES.en.paths.statusLive).toBe("Available now.");
+    expect(MESSAGES.en.paths.statusGuide).toBe("Guide only for now.");
     expect(MESSAGES.en.paths.cards.walk.tagline).not.toMatch(/coming soon/i);
     expect(MESSAGES.en.paths.cards.keep.tagline).not.toMatch(/tools are ready/i);
   });
@@ -303,7 +303,7 @@ describe("one story about the five paths", () => {
     expect(checklist).toMatch(/We may add alerts later/);
     expect(checklist).not.toMatch(/Alerts are coming soon/);
     expect(MESSAGES.en.notify.alerts).toBe("We may add alerts later.");
-    expect(MESSAGES.en.paths.statusSoon).toBe("Maybe later");
+    expect(MESSAGES.en.paths.statusSoon).toBe("Maybe later.");
     expect(checklist).not.toMatch(/these three are still/i);
   });
 });

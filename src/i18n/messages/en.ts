@@ -154,7 +154,7 @@ export const en = {
       "The 33 founding members of the Base Post-Quantum Working Group. A name on this list is not an endorsement.",
     title: "Who's working on this.",
     lead: "On 17 December 2026, Base introduced a Post-Quantum Working Group of 33 founding members, working to bring post-quantum accounts to the Base ecosystem.",
-    announcement: "Read Base's announcement",
+    announcement: "Read Base's announcement.",
     safety:
       'Being listed here is not an endorsement. No project in this group will ever send you a direct message (a DM), or ask for your recovery words (seed phrase) or private key, for a "migration."',
     listLabel: "Founding members.",
@@ -166,7 +166,7 @@ export const en = {
     title: "Questions & answers.",
     welcome:
       "This will be a place where people who have done this before, and people who are new, help each other through the quantum-safe change. No question is too basic.",
-    soon: "Community coming soon",
+    soon: "Community coming soon.",
     ask: "Ask the community",
     until:
       "Until then, the [FAQ](/faq/) and [Walk me through it](/paths/walk-me-through/) can help.",
@@ -190,10 +190,10 @@ export const en = {
   notFound: {
     title: "Page not found.",
     body: "That page is not here. If someone sent you a link and said it was urgent, treat it like the scams in the [safety guide](/safety/).",
-    home: "Back to the quick check",
+    home: "Back to the quick check.",
   },
   home: {
-    eyebrow: "A calm first step",
+    eyebrow: "A calm first step.",
     title: "See if a wallet key has been shown. Nothing moves.",
     lead: "Quantum-Safe Switch is a free guide for people who have never used crypto, and for people who have. It looks at a public address on Ethereum and Base. It does not connect a wallet, and **it never asks for a seed phrase.**",
     stripTitle: "In about 30 seconds.",
@@ -206,13 +206,13 @@ export const en = {
     looksBody:
       "Only Ethereum and Base. If this address has sent a transaction there, the public key is already visible. A signature, or a send on another network, can show the key too. That is okay. **Exposed does not mean broken.** There is no rush.",
     elsewhere: "Could my key be visible somewhere else?",
-    helpLink: "Something went wrong? Get help",
-    videoLink: "Watch a short welcome video",
-    scamLink: "Got a weird link, message, or signing request? Check it",
+    helpLink: "Something went wrong? Get help.",
+    videoLink: "Watch a short welcome video.",
+    scamLink: "Got a weird link, message, or signing request? Check it.",
     fieldTitle: "Field guide.",
     fieldBody:
       "Five areas: AI, major networks, stocks, currency payments, and memecoins. Three roles: everyday payments, traders, and businesses. **This guide never asks for your recovery words (your seed phrase) or your private key.**",
-    fieldLink: "Open the field guide",
+    fieldLink: "Open the field guide.",
     verifyLink: "Is this really them?",
     pathsTitle: "Choose a path.",
     pathsLead:
@@ -225,7 +225,7 @@ export const en = {
     title: "A short welcome video.",
     lead: "Captions are on. Press play when you are ready. The video waits until then.",
     label: "Welcome video with captions",
-    transcript: "Full text transcript",
+    transcript: "Full text transcript.",
     cards: [
       "Welcome to Quantum-Safe Switch. A free, read-only guide for everyday people on Base and Ethereum. It never connects to your wallet, never tracks you, and never asks for a seed phrase or private key.",
       'Exposed does not mean broken. If your address shows as "exposed," it simply means your public key is visible onchain. Today\'s wallets still work normally, and you do not need to rush.',
@@ -240,12 +240,12 @@ export const en = {
       "Calm, short steps if you shared your recovery words, someone is asking for them, you sent money to a scammer, you lost a device, you signed something, or you sent crypto to the wrong place.",
     title: "What to do if…",
     lead: "Take one breath. You are in the right place. Open only the line that matches what happened. **This page never asks for your recovery words or your private key**, and it cannot move money.",
-    jumpLabel: "What happened",
+    jumpLabel: "What happened.",
     closing:
       "Whatever happened, you can go one step at a time. **This site will never ask for your recovery words (your seed phrase) or your private key.**",
     sections: [
       {
-        title: "I typed or shared my recovery words or private key",
+        title: "I typed or shared my recovery words or private key.",
         steps: [
           "Anyone who has your recovery words (your seed phrase) or your private key can move the funds right away. **Move what is left to a new wallet, with new words, before you do anything else.**",
           "Stop typing. Close the page, chat, or app where you entered them. **Do not type those words anywhere else, including this site.**",
@@ -257,7 +257,7 @@ export const en = {
           "You can still move what is left if you get there first. This site will never ask you for the old words, or the new ones.",
       },
       {
-        title: "Someone is asking for my recovery words, key, or to verify or sync my wallet",
+        title: "Someone is asking for my recovery words, key, or to verify or sync my wallet.",
         steps: [
           "Stop. Do not reply, and do not open their link.",
           "**Nobody real ever needs your recovery words (your seed phrase) or your private key.** Not support. Not a friend who works in crypto. Not this site.",
@@ -267,7 +267,7 @@ export const en = {
         close: "You do not owe them a reply. Waiting is safe. Rushing is the trick.",
       },
       {
-        title: "I think I was scammed, or I sent money to a scammer",
+        title: "I think I was scammed, or I sent money to a scammer.",
         steps: [
           "Stop sending money. A payment on a blockchain cannot be undone.",
           "**Do not pay anyone who says they can get it back.** That is a second scam. Real agencies do not charge you to file a report.",
@@ -279,7 +279,7 @@ export const en = {
           "The money may not come back. Writing it down and reporting it was still the useful thing. Being lied to is not your fault.",
       },
       {
-        title: "I lost my phone or computer",
+        title: "I lost my phone or computer.",
         steps: [
           "If you still have your recovery words, the money is not stuck in the lost device. Those words restore the wallet on a new device.",
           "Some wallets have no 12 or 24 words. A passkey wallet, such as Coinbase Smart Wallet, is one kind. Getting it back depends on the passkey saved with your Apple or Google account, or on a recovery method you already set up in that wallet. If the passkey lived only on the lost device, and you set up no other way back, this page cannot create one.",
@@ -291,7 +291,7 @@ export const en = {
           "A lost device is a problem. It is not the same as lost money, when the recovery words are still only yours, or when the passkey is still in your Apple or Google account.",
       },
       {
-        title: "I signed something, or connected to a site I am unsure about",
+        title: "I signed something, or connected to a site I am unsure about.",
         steps: [
           "Close that site. Do not sign anything else it asks for.",
           "Connecting a wallet shows the site your address. It does not hand over your recovery words. Signing can do more. It can let that site spend a token later, without asking again. That permission is called an approval.",
@@ -302,7 +302,7 @@ export const en = {
           "An approval can be canceled. Recovery words that were shared cannot be taken back. If you did not share those words, you can still limit this.",
       },
       {
-        title: "I sent crypto to the wrong address or the wrong network",
+        title: "I sent crypto to the wrong address or the wrong network.",
         steps: [
           "Check the address and the network once more, slowly. A payment that has already gone through cannot be pulled back.",
           "If you sent it to an exchange, or to a company's account, contact that company through its official site. They may be able to help. A stranger in a chat cannot.",
@@ -346,10 +346,10 @@ export const en = {
     secretTitle: "Stop. That looks like recovery words or a private key.",
     secretBody:
       "**Never paste your recovery words (your seed phrase) or your private key anywhere, including this page.** The box has been cleared, and they were not checked. Nothing was sent. If you already shared them, use a device you trust.",
-    secretLink: "What to do if you shared your recovery words",
+    secretLink: "What to do if you shared your recovery words.",
     habit:
       "Open sites from your own bookmark, or by typing the address yourself. **Do not sign while someone is rushing you.**",
-    helpLink: "What to do if something went wrong",
+    helpLink: "What to do if something went wrong.",
     checklistTitle: "Red flags you can spot yourself.",
     reasons: {
       notHttps: "The address does not start with https, so someone on the way could read it.",
@@ -478,7 +478,7 @@ export const en = {
     secretTitle: "That looks like a seed phrase or a private key.",
     secretBody:
       "**Never paste these anywhere.** This site never needs them. Nothing was sent, and the box has been cleared.",
-    secretLink: "What to do if you shared your recovery words",
+    secretLink: "What to do if you shared your recovery words.",
     label: "Address or a name like name.eth",
     placeholder: "0x… or name.eth",
     samplesLabel: "Try a sample",
@@ -508,13 +508,13 @@ export const en = {
     overall: "Overall",
     meaning: "What this means",
     chains: "What we saw on each network.",
-    failed: "Could not read this network",
-    freshBadge: "Not sent here",
-    exposedBadge: "Key already visible",
-    contractBadge: "Contract",
+    failed: "Could not read this network.",
+    freshBadge: "Not sent here.",
+    exposedBadge: "Key already visible.",
+    contractBadge: "Contract.",
     delegatedNote:
       "This address let a program act for it. The key that did that is already visible. It is still a normal account, not a program of its own. For the curious: the technical name is EIP-7702.",
-    jsonTitle: "Machine-readable result",
+    jsonTitle: "Machine-readable result.",
     jsonNote: "This JSON stays in English so other programs can read it. It contains no secrets.",
     copyJson: "Copy JSON",
     copied: "Copied",
@@ -522,10 +522,10 @@ export const en = {
     explainerFreshTitle: "Could my key be visible somewhere else?",
     explainerFresh:
       "This check only looks at Ethereum and Base. A signature, or a send on another network, can show the key even when those two look quiet. That is okay. **Exposed does not mean broken.** [Read the longer answer](/faq/#elsewhere).",
-    explainerExposedTitle: "Exposed does not mean broken",
+    explainerExposedTitle: "Exposed does not mean broken.",
     explainerExposed:
       "Lots of wallets people use every day are in this group. Nothing was stolen, and nothing is urgent. When networks support quantum-safe accounts, moving will be a planned step. Until then, ignore anyone who says you must act tonight.",
-    explainerContractTitle: "A contract is a program, not a key",
+    explainerContractTitle: "A contract is a program, not a key.",
     explainerContract:
       "The address holds code. The quick check cannot see who is allowed to move its funds. A contract is not automatically quantum-safe. [Read about passkeys and smart wallets](/faq/#passkeys).",
     resultTitle: {
@@ -592,7 +592,7 @@ export const en = {
     back: "Back",
     next: "Next",
     startOver: "Start over",
-    yours: "This matches your check",
+    yours: "This matches your check.",
     steps: [
       {
         title: "What's happening.",
@@ -681,15 +681,15 @@ export const en = {
         cta: "Read the steps",
       },
     },
-    statusLive: "Available now",
-    statusSoon: "Maybe later",
-    statusGuide: "Guide only for now",
+    statusLive: "Available now.",
+    statusSoon: "Maybe later.",
+    statusGuide: "Guide only for now.",
   },
   notify: {
     title: "A note about updates.",
     body: "When there is news, it will be on this page and in the public repository.",
     alerts: "We may add alerts later.",
-    repo: "Open the repository",
+    repo: "Open the repository.",
     note: "This page never asks for a wallet, a seed phrase, or a private key.",
   },
   safety: {
@@ -805,7 +805,7 @@ export const en = {
     secretTitle: "Stop. That looks like recovery words or a private key.",
     secretBody:
       "**Never paste your recovery words (your seed phrase) or your private key anywhere, including this page.** That field has been cleared, and it was not checked. Nothing was sent. If you already shared them, use a device you trust.",
-    secretLink: "What to do if you shared your recovery words",
+    secretLink: "What to do if you shared your recovery words.",
     noscript:
       "Checking a signature needs JavaScript turned on. The check stays on this device. Nothing is sent. The guide below still explains how to tell whether a person or charity is real, and it works without JavaScript.",
     guideTitle: "How to check if a person or charity is real.",
@@ -833,8 +833,8 @@ export const en = {
       "Plain steps for AI tools, major networks, stocks, currency payments, and memecoins. Written for everyday payments, traders, and businesses.",
     title: "Field guide.",
     lead: "Five areas, and three roles inside each one. Pick the line that sounds like you. **This page never asks for your recovery words (your seed phrase) or your private key.**",
-    areasLabel: "Five areas",
-    rolesLabel: "Three roles",
+    areasLabel: "Five areas.",
+    rolesLabel: "Three roles.",
     allRoles: "All roles",
     audiences: [
       { id: "people", title: "Regular people and payments" },
@@ -845,7 +845,7 @@ export const en = {
       {
         id: "ai",
         title: "AI and money.",
-        short: "AI",
+        short: "AI.",
         lead: "An AI tool can write a message, copy a voice, or open a link. **Never share your recovery words (your seed phrase), your private key, or a login with an AI tool or a bot.**",
         audiences: [
           {
@@ -880,7 +880,7 @@ export const en = {
       {
         id: "majors",
         title: "Bitcoin, Ether, Solana, and other major networks.",
-        short: "Majors",
+        short: "Majors.",
         lead: "Large networks use public addresses. The secret that controls an address stays with you. **A real upgrade is announced ahead of time. It does not arrive as an urgent message.**",
         audiences: [
           {
@@ -915,7 +915,7 @@ export const en = {
       {
         id: "stocks",
         title: "Brokerage accounts and tokenized stocks.",
-        short: "Stocks",
+        short: "Stocks.",
         lead: "A brokerage account and a token that claims to be a stock are different things. **Never share a 2FA code, recovery words, or a private key with someone who offers to help you buy.**",
         audiences: [
           {
@@ -950,7 +950,7 @@ export const en = {
       {
         id: "fx",
         title: "Currency exchange, stablecoins, and payments across borders.",
-        short: "FX",
+        short: "FX.",
         lead: "A stablecoin payment and a bank wire can both go to the wrong place. **Copy a stablecoin contract address from the issuer’s official site, and match the network before you send.**",
         audiences: [
           {
@@ -985,7 +985,7 @@ export const en = {
       {
         id: "memes",
         title: "Memecoins and fast-moving community tokens.",
-        short: "Memes",
+        short: "Memes.",
         lead: "A funny name can hide a contract that will not let you sell. **Never sign a blind approve or setApprovalForAll prompt for a claim, an airdrop, or a new token.**",
         audiences: [
           {

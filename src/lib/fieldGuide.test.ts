@@ -7,7 +7,7 @@ import { ROUTES } from "./site";
 
 const AREA_IDS = ["ai", "majors", "stocks", "fx", "memes"] as const;
 const AUDIENCE_IDS = ["people", "traders", "business"] as const;
-const AREA_SHORT_EN = ["AI", "Majors", "Stocks", "FX", "Memes"] as const;
+const AREA_SHORT_EN = ["AI.", "Majors.", "Stocks.", "FX.", "Memes."] as const;
 
 const RECOVERY: Record<Exclude<Locale, "en">, string> = {
   es: "frase de recuperación",
@@ -210,7 +210,7 @@ describe("ecosystem field guide", () => {
       expect(JSON.stringify(messages.soon.doItMyself), locale).toContain("/field-guide/");
       expect(JSON.stringify(messages.soon.bring), locale).toContain("/field-guide/");
       if (locale !== "en") {
-        expect(messages.home.fieldLink, locale).not.toBe("Open the field guide");
+        expect(messages.home.fieldLink, locale).not.toBe("Open the field guide.");
         expect(messages.scam.reasons.stockOffer, locale).not.toBe(
           getMessages("en").scam.reasons.stockOffer,
         );

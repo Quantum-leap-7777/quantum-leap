@@ -124,7 +124,7 @@ describe("the quick-check warning", () => {
     expect(en.checker.secretBody).toBe(
       "**Never paste these anywhere.** This site never needs them. Nothing was sent, and the box has been cleared.",
     );
-    expect(en.checker.secretLink).toBe("What to do if you shared your recovery words");
+    expect(en.checker.secretLink).toBe("What to do if you shared your recovery words.");
     expect(en.checker.secretBody.toLowerCase()).not.toMatch(/\bsafe\b/);
     expect(en.checker.secretBody.toLowerCase()).not.toMatch(/\bverified\b/);
   });

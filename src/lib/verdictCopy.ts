@@ -12,4 +12,4 @@ export const FRESH_VERDICT = {
 } as const;
 
 /** Badge on a single chain row when that chain shows no send. */
-export const FRESH_CHAIN_BADGE = "Not sent here";
+export const FRESH_CHAIN_BADGE = "Not sent here.";
