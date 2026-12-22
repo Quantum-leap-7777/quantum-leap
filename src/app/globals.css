@@ -80,9 +80,9 @@
   --button-radius: 999px;
   --gap: 22px;
   --shadow: 0 1px 1px rgba(255, 255, 255, 0.4), 0 18px 40px rgba(7, 18, 38, 0.16);
-  --frost: rgba(255, 255, 255, 0.94);
-  --frost-blue: rgba(228, 241, 250, 0.92);
-  --frost-line: rgba(183, 214, 238, 0.95);
+  --frost: rgba(255, 255, 255, 0.52);
+  --frost-blue: rgba(232, 243, 251, 0.48);
+  --frost-line: rgba(255, 255, 255, 0.78);
   --focus: #164e86;
   --font:
     "Nunito", "Noto Sans Arabic", "Noto Sans Devanagari", "PingFang SC",
@@ -3312,8 +3312,8 @@ html.intro-open .welcome-intro:not(.is-ready):not(:has(.welcome-slide:target)) .
   }
 }
 
-/* Airy reading panels. Writing that used to sit on the pond now sits on a
-   light frosted box, with the pond still visible around and faintly through it. */
+/* Airy reading panels. Light translucent fills let the pond show through,
+   with a thin light border and dark text that stays readable. */
 .airy-panel,
 .hero,
 .content-section:not(.qa-helpers),

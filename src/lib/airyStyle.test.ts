@@ -6,7 +6,8 @@ const css = readFileSync(new URL("../app/globals.css", import.meta.url), "utf8")
 describe("airy bubble layout", () => {
   it("keeps open spacing, frosted frames, and pill controls", () => {
     expect(css).toContain("--bubble-radius: 28px");
-    expect(css).toContain("--frost: rgba(255, 255, 255, 0.94)");
+    expect(css).toContain("--frost: rgba(255, 255, 255, 0.52)");
+    expect(css).toContain("--frost-blue: rgba(232, 243, 251, 0.48)");
     expect(css).toContain("backdrop-filter: blur(16px)");
     expect(css).toContain("border-radius: var(--bubble-radius)");
     expect(css).toContain(".section {\n  margin: 3.25rem 0;\n}");
