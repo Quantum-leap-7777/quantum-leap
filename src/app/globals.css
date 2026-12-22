@@ -76,9 +76,13 @@
   --err-line: #e7c8be;
 
   --radius: 18px;
+  --bubble-radius: 28px;
   --button-radius: 999px;
-  --gap: 18px;
-  --shadow: 0 1px 2px rgba(18, 20, 44, 0.05), 0 12px 32px rgba(18, 20, 44, 0.07);
+  --gap: 22px;
+  --shadow: 0 1px 1px rgba(255, 255, 255, 0.4), 0 18px 40px rgba(7, 18, 38, 0.16);
+  --frost: rgba(255, 255, 255, 0.94);
+  --frost-blue: rgba(228, 241, 250, 0.92);
+  --frost-line: rgba(183, 214, 238, 0.95);
   --focus: #164e86;
   --font:
     "Nunito", "Noto Sans Arabic", "Noto Sans Devanagari", "PingFang SC",
@@ -231,7 +235,7 @@ code {
   background: var(--banner-bg);
   color: var(--banner-ink);
   text-align: center;
-  padding: 0.55rem 1rem;
+  padding: 0.7rem 1.15rem;
   font-size: 0.92rem;
   display: flex;
   gap: 0.5rem;
@@ -276,7 +280,7 @@ strong {
 .site-header-inner {
   max-width: 68rem;
   margin: 0 auto;
-  padding: 0.4rem 1.25rem;
+  padding: 0.55rem 1.35rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -406,7 +410,7 @@ strong {
 .site-main {
   max-width: 68rem;
   margin: 0 auto;
-  padding: 2rem 1.25rem 4rem;
+  padding: 2.6rem 1.35rem 5rem;
   min-height: 60vh;
 }
 
@@ -538,7 +542,7 @@ strong {
 
 .hero {
   text-align: center;
-  padding: 1.5rem 0 2rem;
+  padding: 2.1rem 0 2.6rem;
   max-width: 46rem;
   margin: 0 auto;
 }
@@ -569,7 +573,7 @@ strong {
 /* ---------- Cards & sections ---------- */
 
 .section {
-  margin: 2.5rem 0;
+  margin: 3.25rem 0;
 }
 
 .section-intro {
@@ -582,7 +586,7 @@ strong {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
-  padding: 1.5rem;
+  padding: 1.7rem 1.55rem;
 }
 
 .card-grid {
@@ -596,7 +600,7 @@ strong {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 1.1rem 1.25rem;
+  padding: 1.3rem 1.35rem;
 }
 
 .mini-card h3 {
@@ -622,7 +626,7 @@ strong {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 1.25rem;
+  padding: 1.45rem 1.35rem;
   text-decoration: none;
   color: var(--ink);
   box-shadow: var(--shadow);
@@ -1024,7 +1028,7 @@ strong {
   padding-block: 0.65rem;
   padding-inline: 0.9rem;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 22px;
   background: var(--surface);
   color: var(--ink);
   text-decoration: none;
@@ -1048,7 +1052,7 @@ strong {
 }
 
 .content-section {
-  margin: 2rem 0;
+  margin: 2.6rem 0;
 }
 
 .content-section ul,
@@ -1578,8 +1582,13 @@ strong {
 }
 
 .help-jump-label {
-  margin: 0 0 0.45rem;
-  font-weight: 700;
+  margin: 0 0 0.7rem;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1.45;
   color: var(--accent-dark);
 }
 
@@ -1596,9 +1605,9 @@ strong {
   display: flex;
   align-items: center;
   min-height: 48px;
-  padding: 0.45rem 0.85rem;
+  padding: 0.55rem 1.05rem;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 22px;
   background: var(--surface);
   color: var(--ink);
   text-decoration: none;
@@ -1615,8 +1624,13 @@ strong {
 
 .field-jump-label,
 .field-role-name {
-  margin: 0 0 0.45rem;
-  font-weight: 700;
+  margin: 0 0 0.7rem;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1.45;
   color: var(--accent-dark);
 }
 
@@ -2088,10 +2102,11 @@ textarea.checker-input {
 
 .walk-count {
   display: block;
-  margin-bottom: 0.3rem;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  margin-bottom: 0.55rem;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--accent-dark);
 }
@@ -2226,15 +2241,19 @@ html:not(.js) .walk-nav {
 }
 
 .eyebrow {
-  margin: 0 0 0.4rem;
+  margin: 0 0 0.7rem;
   color: var(--accent-dark);
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1.45;
 }
 
 .translation-notice {
   margin: 0;
-  padding: 0.55rem 1.25rem;
+  padding: 0.7rem 1.35rem;
   background: var(--card);
   color: var(--muted);
   text-align: center;
@@ -2773,6 +2792,239 @@ button.button.ask-placeholder,
 
 .path-card .path-cta {
   color: var(--accent-ink);
+}
+
+/* Airy bubble layout. Open spacing, frosted rounded frames, and pill controls.
+   Textareas keep the 18px radius. The moonlit ocean stays behind the page. */
+.site-header,
+.translation-notice,
+.site-footer {
+  background: rgba(255, 255, 255, 0.9);
+  -webkit-backdrop-filter: blur(18px) saturate(1.12);
+  backdrop-filter: blur(18px) saturate(1.12);
+}
+
+.site-header {
+  border-bottom: 1px solid var(--frost-line);
+}
+
+.site-footer {
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--frost-line);
+  border-radius: var(--bubble-radius) var(--bubble-radius) 0 0;
+}
+
+.site-footer-inner {
+  padding: 2.4rem 1.35rem 1.6rem;
+}
+
+.card,
+.mini-card,
+.path-card,
+.callout,
+.qa-promises li,
+.qa-helpers,
+.notify-confirmation,
+.reassurance,
+.sample-note,
+.checker-noscript,
+.checker-error,
+.result,
+.license-text,
+.field-audience,
+.help-reassurance,
+.walk-branch,
+.machine-json,
+.nav-more-panel,
+.lang-menu,
+.key-visual-box,
+.mini-guide-toggle {
+  border-radius: var(--bubble-radius);
+  border-color: var(--frost-line);
+  box-shadow: var(--shadow);
+}
+
+.card,
+.mini-card,
+.path-card,
+.callout:not(.good):not(.warn):not(.danger),
+.qa-promises li,
+.license-text,
+.field-audience,
+.walk-branch,
+.nav-more-panel,
+.lang-menu,
+.help-jumps a,
+.member-list a,
+.member-list .member-plain,
+.read-aloud-stop,
+.read-aloud-speed,
+.pill {
+  background: var(--frost);
+  -webkit-backdrop-filter: blur(16px) saturate(1.08);
+  backdrop-filter: blur(16px) saturate(1.08);
+}
+
+.callout {
+  padding: 1.2rem 1.35rem;
+  margin: 1.5rem 0;
+}
+
+.explainer {
+  border-radius: var(--bubble-radius);
+  border-color: var(--frost-line);
+  background: var(--frost-blue);
+  box-shadow: var(--shadow);
+  -webkit-backdrop-filter: blur(16px) saturate(1.08);
+  backdrop-filter: blur(16px) saturate(1.08);
+}
+
+.explainer[open] summary {
+  border-radius: var(--bubble-radius) var(--bubble-radius) 0 0;
+}
+
+.mini-guide-panel {
+  border-radius: 0 0 var(--bubble-radius) var(--bubble-radius);
+  background: var(--frost);
+  border-color: var(--frost-line);
+}
+
+.result-body {
+  background: var(--frost);
+}
+
+.help-jumps a,
+.member-list a,
+.member-list .member-plain,
+.phone-menu-panel a,
+.lang-menu a {
+  border-radius: 22px;
+}
+
+.phone-menu-panel {
+  padding: 0.65rem;
+  background: var(--frost);
+  border-bottom: 1px solid var(--frost-line);
+  border-radius: 0 0 var(--bubble-radius) var(--bubble-radius);
+  box-shadow: var(--shadow);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+.help-jumps,
+.field-jumps,
+.field-role-filter {
+  margin-bottom: 1.6rem;
+}
+
+.field-area {
+  margin-top: 1.7rem;
+}
+
+.field-audience {
+  margin-top: 1.1rem;
+  padding: 1.05rem 1.15rem;
+}
+
+.card-grid {
+  gap: 1.15rem;
+  margin-top: 1.6rem;
+}
+
+.read-aloud {
+  gap: 0.6rem;
+  margin-bottom: 1.6rem;
+}
+
+.button {
+  padding: 0.8rem 1.5rem;
+}
+
+:lang(ar) .eyebrow,
+:lang(ar) .help-jump-label,
+:lang(ar) .field-jump-label,
+:lang(ar) .field-role-name,
+:lang(ar) .walk-count,
+:lang(hi) .eyebrow,
+:lang(hi) .help-jump-label,
+:lang(hi) .field-jump-label,
+:lang(hi) .field-role-name,
+:lang(hi) .walk-count,
+:lang(zh) .eyebrow,
+:lang(zh) .help-jump-label,
+:lang(zh) .field-jump-label,
+:lang(zh) .field-role-name,
+:lang(zh) .walk-count,
+:lang(ja) .eyebrow,
+:lang(ja) .help-jump-label,
+:lang(ja) .field-jump-label,
+:lang(ja) .field-role-name,
+:lang(ja) .walk-count {
+  font-family: var(--font);
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+@media (max-width: 640px) {
+  .site-main {
+    padding: 1.9rem 1.05rem 3.6rem;
+  }
+
+  .hero {
+    padding: 1.35rem 0 1.9rem;
+  }
+
+  .section {
+    margin: 2.4rem 0;
+  }
+
+  .card,
+  .path-card {
+    padding: 1.25rem 1.15rem;
+  }
+}
+
+@media print {
+  .site-header,
+  .translation-notice,
+  .site-footer,
+  .card,
+  .mini-card,
+  .path-card,
+  .callout,
+  .explainer,
+  .help-jumps a,
+  .field-audience,
+  .walk-branch,
+  .nav-more-panel,
+  .lang-menu,
+  .phone-menu-panel {
+    background: #fff;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .site-header,
+  .translation-notice,
+  .site-footer,
+  .card,
+  .mini-card,
+  .path-card,
+  .callout,
+  .explainer,
+  .help-jumps a,
+  .field-jumps a,
+  .field-audience,
+  .walk-branch {
+    background: Canvas;
+    border-color: CanvasText;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }
 
 /* First visit: one slide, and the app waits. The safety banner stays. */
