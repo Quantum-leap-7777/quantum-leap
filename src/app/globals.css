@@ -196,6 +196,15 @@ h1 {
   font-size: clamp(1.75rem, 4.5vw, 2.6rem);
 }
 
+/* At 390px the Japanese working-group heading is a few pixels wider than its
+   card, so it wraps after これに. A slightly smaller size keeps the same words
+   on one line. Other languages and wider screens keep the shared heading size. */
+@media (max-width: 400px) {
+  html:lang(ja) h1.working-title {
+    font-size: 1.72rem;
+  }
+}
+
 h2 {
   font-size: clamp(1.3rem, 3vw, 1.7rem);
   margin-top: 0;

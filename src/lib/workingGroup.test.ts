@@ -154,4 +154,13 @@ describe("working group page", () => {
     expect(home).not.toContain("WorkingGroup");
     expect(home).not.toContain("workingGroup");
   });
+
+  it("keeps the Japanese working-group heading wording and the phone fit rule", () => {
+    expect(getMessages("ja").working.title).toBe("これに取り組んでいる人。");
+    const html = renderToStaticMarkup(createElement(WorkingGroupPage, { locale: "ja" }));
+    expect(html).toContain('<h1 class="working-title">これに取り組んでいる人。</h1>');
+    const css = readFileSync(new URL("../app/globals.css", import.meta.url), "utf8");
+    expect(css).toContain("html:lang(ja) h1.working-title");
+    expect(css).toContain("font-size: 1.72rem");
+  });
 });
