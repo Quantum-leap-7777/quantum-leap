@@ -5,9 +5,9 @@
   "license": "MIT",
   "description": "A free, open-source, nonprofit web app that helps people get ready for post-quantum cryptography on Base and Ethereum.",
   "scripts": {
-    "dev": "node scripts/extract-locale-fonts.mjs && next dev",
-    "prebuild": "node scripts/generate-static-meta.mjs && node scripts/extract-locale-fonts.mjs",
-    "build": "next build && node scripts/stamp-html-lang.mjs",
+    "dev": "node scripts/extract-locale-fonts.mjs && node scripts/build-ja-phrases.mjs && next dev",
+    "prebuild": "node scripts/generate-static-meta.mjs && node scripts/extract-locale-fonts.mjs && node scripts/build-ja-phrases.mjs",
+    "build": "next build && node scripts/stamp-html-lang.mjs && node scripts/stamp-ja-phrases.mjs",
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test": "node scripts/generate-static-meta.mjs && vitest run",
@@ -31,6 +31,7 @@
     "@types/node": "^22.10.0",
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
+    "budoux": "^0.11.0",
     "subset-font": "^2.10.0",
     "typescript": "^5.9.0",
     "vitest": "^5.1.2"

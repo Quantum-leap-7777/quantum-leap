@@ -430,7 +430,7 @@ The older Japanese table above is the earlier audit. On current `main`, the bann
 
 Please also decide, without changing the safety meaning:
 
-- Whether **バーンアドレス** is clear enough for a public burn address, or should stay in plainer words.
-- Whether **創設メンバー 33** reads naturally for the working-group list of projects.
+- The unused example now says **だれも動かせない、公開のアドレスです。ここから送金したことはありません。** Everyday readers should not need the technical word バーンアドレス. The English meaning stays: a public burn address that has not sent a transaction.
+- The working-group lines use the counter **団体**: **創設メンバー 33 団体**. The members are projects, and the lines read naturally with that counter.
 - Whether later lines that still say **言葉** for an ordinary message, not a recovery phrase, should stay.
 - The visitor notice. Chad asked to remove the Japanese line that said native speakers are reviewing the translation. The whole Japanese notice is off the pages, including the help link, because the link alone would not read as a notice. Spanish, Simplified Chinese, Hindi, Portuguese, and French still show their own notices. Japanese stays a machine draft in the source file and in the locale status. This is not native-speaker sign-off.

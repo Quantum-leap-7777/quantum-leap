@@ -125,6 +125,21 @@ body {
   --heading:
     "M PLUS Rounded 1c", "M PLUS Rounded 1c Fallback", "Hiragino Sans",
     "Hiragino Kaku Gothic ProN", "Noto Sans CJK JP", "Yu Gothic", "Nunito", sans-serif;
+  line-break: strict;
+}
+
+/* Added only after phrase breaks are in the page. keep-all then stops a line
+   from splitting inside ウォレット, シードフレーズ, or 動きません. Other
+   languages do not get this class, so their wrapping stays the same. */
+html.ja-phrases {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* Sample chips use overflow-wrap: anywhere, which splits コレクション.
+   Japanese chips wrap at the phrase marks instead. Other languages stay as they are. */
+html.ja-phrases .sign-check .sign-examples .sample-chip {
+  overflow-wrap: break-word;
 }
 
 :lang(zh),

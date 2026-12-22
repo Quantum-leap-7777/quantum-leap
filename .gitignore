@@ -8,6 +8,9 @@
 # generated from @fontsource at build time
 /public/fonts/
 
+# generated from BudouX at build time
+/public/ja-phrases.js
+
 # production
 /build
 

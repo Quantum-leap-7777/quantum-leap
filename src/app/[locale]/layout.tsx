@@ -26,6 +26,17 @@ export default async function LocaleLayout({
       <SiteChrome locale={locale} messages={chromeMessages(getMessages(locale))}>
         {children}
       </SiteChrome>
+      {locale === "ja" ? (
+        <>
+          <script
+            dangerouslySetInnerHTML={{
+              __html:
+                '(function(){var marks=document.getElementsByTagName("wbr");for(var i=marks.length-1;i>=0;i--){var mark=marks[i];var parent=mark.parentNode;if(!parent)continue;parent.removeChild(mark);parent.normalize();}document.documentElement.classList.remove("ja-phrases");})();',
+            }}
+          />
+          <script src="/ja-phrases.js" />
+        </>
+      ) : null}
     </>
   );
 }

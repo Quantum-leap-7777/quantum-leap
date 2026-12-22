@@ -82,6 +82,25 @@ describe("readable text", () => {
     ]);
   });
 
+  it("reads Japanese phrase breaks as the same words, without extra spaces", () => {
+    const main = el(
+      "main",
+      {},
+      el(
+        "h1",
+        {},
+        t("暗号資産を"),
+        el("wbr", {}),
+        t("しまう"),
+        el("wbr", {}),
+        t("ウォレットの鍵が、見えているかを見てみます。何も動きません。"),
+      ),
+    );
+    expect(texts(collectPageReading(null, main, { ...options, locale: "ja" }))).toEqual([
+      "暗号資産をしまうウォレットの鍵が、見えているかを見てみます。何も動きません。",
+    ]);
+  });
+
   it("skips navigation, footer, buttons, icons, code, and data-skip", () => {
     const main = el(
       "main",

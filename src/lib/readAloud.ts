@@ -633,12 +633,21 @@ function rawInline(node: ReadNode, curiousOk: boolean, options: CollectOptions):
   const parts: string[] = [];
   const children = node.childNodes;
   if (!children) return "";
+  let joinText = false;
   for (let i = 0; i < children.length; i += 1) {
     const child = children[i];
     if (child.nodeType === TEXT) {
-      parts.push(child.nodeValue ?? "");
+      const value = child.nodeValue ?? "";
+      if (joinText && parts.length > 0) parts[parts.length - 1] += value;
+      else parts.push(value);
+      joinText = true;
       continue;
     }
+    if (child.nodeType === ELEMENT && child.nodeName.toUpperCase() === "WBR") {
+      joinText = true;
+      continue;
+    }
+    joinText = false;
     if (child.nodeType !== ELEMENT || isSkipped(child, options)) continue;
     if (attr(child, "data-read") === "curious") {
       if (curiousOk) parts.push(rawInline(child, true, options));
