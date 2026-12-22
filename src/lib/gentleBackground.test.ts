@@ -26,6 +26,8 @@ describe("moonlit ocean background", () => {
     expect(css).toContain("color: #f8fbff");
     expect(css).toContain("color: #e2ecff");
     expect(css).toContain("color: #bae6fd");
+    expect(css).toContain(".help-jump-label,\n.field-jump-label,\n.field-role-name {\n  color: #f8fbff;\n}");
+    expect(css).toContain(".callout {\n  border-radius: var(--radius);\n  padding: 1rem 1.25rem;\n  margin: 1.25rem 0;\n  border: 1px solid var(--line);\n  background: var(--surface);");
     expect(layout).toContain("<OceanBackground />");
     expect(layout).not.toContain("bgPreviewBootScript");
     expect(layout).not.toContain("BgPreview");
