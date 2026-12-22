@@ -19,7 +19,7 @@ Quantum-Safe Switch never asks for a seed phrase or private key, and it never ho
 - [Choose your path](/paths/): five read-only guides. Two are ready to use now (the tour and the habits). Three are guides only for now. None of them moves funds.
 - [Do it myself](/paths/do-it-myself/): live checklist for getting ready alone. Check an address, list wallets, keep recovery words offline, watch official updates, and move only in the wallet's own app when a real option exists. No seed phrase.
 - [Walk me through it](/paths/walk-me-through/): live seven-step tour. No wallet connection. Progress stays on the device. The check only covers Ethereum and Base. The close points at the live bring-someone and do-it-myself paths.
-- [Not yet — keep me safe meanwhile](/paths/keep-me-safe/): ready to use now. A fresh address keeps its key hidden only until it sends. The page says we may add alerts later. There is no email box.
+- [Not yet — habits for the wait](/paths/keep-me-safe/): ready to use now. A fresh address keeps its key hidden only until it sends. The page says we may add alerts later. There is no email box.
 - [Bring someone I trust](/paths/bring-someone/): live guide for sitting with a family member or friend. Copy-link only, no tracking. The helper never needs recovery words or a private key. Do it on your own device.
 - [I run an organization](/paths/organizations/): live planning list for nonprofits, DAOs, small businesses, and teams that share funds. Prefer a shared account such as a multisig. Safe contracts v1.5.0 is one current example, not the only one, and it is not post-quantum. No seed phrase.
 - [Safety guide](/safety/): how a real migration behaves, and how to spot fake "migrate now" scams.

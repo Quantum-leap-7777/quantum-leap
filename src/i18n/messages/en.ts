@@ -173,7 +173,7 @@ export const en = {
       "Until then, the [FAQ](/faq/) and [Walk me through it](/paths/walk-me-through/) can help.",
     promisesTitle: "Our community promises.",
     promisesLead:
-      "These house rules stay pinned at the top. They are how we keep this place kind and safe.",
+      "These house rules stay pinned at the top. They are how we keep this place kind.",
     promises: [
       "Be kind. No question is too basic.",
       "**Real helpers never message you first, and they never ask for your recovery words, seed phrase, or private key.**",
@@ -265,7 +265,7 @@ export const en = {
           "Real support does not message you first. If you want the company, open its app or site the way you usually do, from a bookmark, or by typing the address.",
           "Delete the message.",
         ],
-        close: "You do not owe them a reply. Waiting is safe. Rushing is the trick.",
+        close: "You do not owe them a reply. Waiting is the calm choice. Rushing is the trick.",
       },
       {
         title: "I think I was scammed, or I sent money to a scammer.",
@@ -630,7 +630,7 @@ export const en = {
       },
       {
         title: "What to do now.",
-        body: "Nothing urgent. Keep using wallets you already trust. Ignore messages that demand a seed phrase. The [keep me safe](/paths/keep-me-safe/) page lists calm habits for the wait. If you use an AI tool, trade, or send business payments, the [field guide](/field-guide/) has a short note for that.",
+        body: "Nothing urgent. Keep using wallets you already trust. Ignore messages that demand a seed phrase. The [habits for the wait](/paths/keep-me-safe/) page lists what you can do while you wait. If you use an AI tool, trade, or send business payments, the [field guide](/field-guide/) has a short note for that.",
       },
       {
         title: "What to do later.",
@@ -664,7 +664,7 @@ export const en = {
         cta: "Start the guide",
       },
       keep: {
-        title: "Not yet — keep me safe meanwhile.",
+        title: "Not yet — habits for the wait.",
         tagline:
           "No migration today. Practical habits you can follow while you wait. Nothing on this page moves funds.",
         cta: "Read the guidance",
@@ -728,7 +728,7 @@ export const en = {
         id: "not-a-shield",
         title: "A smarter wallet is not a quantum shield.",
         blocks: [
-          p("A passkey or a smarter wallet still uses today’s math. That does not, by itself, make the funds safe from a future quantum computer. Passkeys, smart wallets, and hardware devices can still help against today’s thefts."),
+          p("A passkey or a smarter wallet still uses today’s math. That does not, by itself, put the funds beyond a future quantum computer. Passkeys, smart wallets, and hardware devices can still help against today’s thefts."),
           p("A passkey on Ethereum today uses the same family of signatures wallets already use (ECDSA on a P-256 curve, also called secp256r1, via WebAuthn ES256). RIP-7212 adds a precompile for that curve. It is not post-quantum."),
           p("A contract can change its rules only when it was built to allow that, and only when the current owners agree. Not every contract can. [Read the FAQ on passkeys](/faq/#passkeys)."),
           p("Deploying a contract before you send funds is a long-term precaution, not an emergency. [Read why](/faq/#deploy-first)."),
@@ -1228,7 +1228,7 @@ en.faq = {
       blocks: [
         ul([
           "[Check an address](/) — read-only, on Ethereum and Base only. A quiet result there does not cover every network.",
-          "[Keep me safe meanwhile](/paths/keep-me-safe/) — habits for waiting, including deploying before you fund.",
+          "[Habits for the wait](/paths/keep-me-safe/) — including deploying before you fund.",
           "[Safety guide](/safety/) — how to tell a real migration from a fake one.",
         ]),
       ],
@@ -1276,7 +1276,7 @@ en.about = {
       blocks: [
         ul([
           "A read-only quick check on Ethereum and Base. It cannot see every network or every signature.",
-          "A keep-me-safe page, a safety guide, and this FAQ.",
+          "A page of habits for the wait, a safety guide, and this FAQ.",
           "A walk-through you can leave and come back to.",
           "A questions and answers page. The community is not open yet.",
           "The same pages in eight languages. Every language except English is still a draft.",
@@ -1293,10 +1293,10 @@ en.about = {
 };
 
 en.keep = {
-  metaTitle: "Keep me safe meanwhile",
+  metaTitle: "Habits for the wait",
   metaDescription:
     "Calm habits while you wait for quantum-safe accounts: one-send addresses, not reusing a key, smart wallets, deploying before you fund, and scams.",
-  title: "Keep me safe meanwhile.",
+  title: "Habits for the wait.",
   lead: "You do not need a new product today. These are habits, not a migration.",
   banner: "Available now. Nothing on this page moves funds or connects a wallet.",
   bannerTone: "live",

@@ -26,7 +26,7 @@ export const PATHS: PathInfo[] = [
   },
   {
     slug: "keep-me-safe",
-    title: "Not yet — keep me safe meanwhile",
+    title: "Not yet — habits for the wait",
     tagline:
       "No migration today. Practical habits you can follow while you wait. Nothing on this page moves funds.",
     status: "live",

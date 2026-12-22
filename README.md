@@ -31,7 +31,7 @@ cryptography on **Base** and **Ethereum** — in plain language, with no panic.
   contract scanner.
   1. *Walk me through it* — **ready to use now.** A seven-step tour. The
      quick check is inside it. Progress stays on this device.
-  2. *Not yet — keep me safe meanwhile* — **ready to use now.** Habits for
+  2. *Not yet — habits for the wait* — **ready to use now.** Habits for
      the wait. There is no email form. The page says “We may add alerts later.”
      and points at this site and the public repository.
   3. *Do it myself* — **guide only for now.** A checklist you can read alone.

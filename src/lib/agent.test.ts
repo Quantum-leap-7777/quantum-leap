@@ -223,7 +223,8 @@ describe("agent documents stay consistent with the check", () => {
     }
     expect(full).toContain("Do it myself");
     expect(full).toContain("Walk me through it");
-    expect(full).toContain("keep me safe meanwhile");
+    expect(full).toContain("habits for the wait");
+    expect(full.toLowerCase()).not.toContain("keep me safe");
     expect(full).toContain("Bring someone I trust");
     expect(full).toContain("I run an organization");
     expect(full).toContain("https://base.org");

@@ -105,7 +105,7 @@ Stable hooks for a browser-driving agent: `data-agent-role` values `address-inpu
 
 1. **Do it myself** (`/paths/do-it-myself/`) — live today. A short read-only checklist for someone comfortable acting alone. Steps: check the address on this site, write down wallets and networks, keep recovery words offline and private, watch official updates from the wallet, the network, and this site, and when a real quantum-safe option exists move only in the wallet's own app, never through a link someone sends. Nobody legitimate will DM an "upgrade" or ask for recovery words. Technical names (ECDSA, FIPS 203/204/205, Base's Q1 2027 and H1 2027 targets, and the Hegotá schedule) sit in a collapsed "For the curious" note. Base's targets are from its 4 December 2026 post, not a promise that a wallet can move that day. On 17 December 2026, Ethereum core developers scheduled Hegotá's post-quantum changes. A final spec freeze is targeted for 29 December 2026. The Ethereum Foundation is targeting Q1 2027 for Hegotá, with no confirmed mainnet date yet. A visible note says Ethereum is planning an upgrade called Hegotá, aimed at early 2027, with details still being finalized, and that it is not live yet. The goal is that a person can keep the exact same wallet address and everything in it, and switch to a stronger quantum-resistant lock in one single step, instead of moving everything to a new wallet. In that one step the old lock is turned off for good, and if anything goes wrong the step cancels cleanly so the person cannot get locked out. Nobody needs to do anything today: plan to upgrade in the wallet app when it is ready, before old locks become weak. The technical names for that planned switch sit in the collapsed "For the curious" note.
 2. **Walk me through it** (`/paths/walk-me-through/`) — live today. Seven short steps: what is changing, how to find an address without sharing a seed phrase, the read-only check, what each result means, calm habits now, what happens later, and a close that points at the live bring-someone and do-it-myself paths. Progress stays in localStorage on this device. No tracking, no wallet connection, no seed phrase.
-3. **Not yet — keep me safe meanwhile** (`/paths/keep-me-safe/`) — live today. Guidance, not a migration:
+3. **Not yet — habits for the wait** (`/paths/keep-me-safe/`) — live today. Guidance, not a migration:
    - Prefer an address that has not sent yet when you can. Receiving does not reveal the key. A send on another network, or a signature, can. Exposed does not mean broken.
    - Do not reuse one key everywhere. A fresh address for a new purpose stays quiet until you use it.
    - A Safe or a passkey is not a quantum shield. A passkey can stop you typing a seed phrase into a fake site. Neither uses a post-quantum signature. See `/faq/#passkeys`.
@@ -183,7 +183,7 @@ Ledger, December 2026 (https://www.ledger.com/blog-preparing-post-quantum-crypto
 
 Check vendor claims only on the vendor's own site. Never type a seed phrase into a website. Fake "quantum upgrade" firmware, apps, and emails are scams. A hardware wallet can be one signer on a smart wallet; the device does not make that signer's exposed key quantum-safe.
 
-## Doing a migration safely
+## How a real migration works
 
 A real migration:
 
