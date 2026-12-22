@@ -211,6 +211,21 @@ h1 {
   html:lang(ja) p.working-lead {
     font-size: 0.9375rem;
   }
+
+  /* At 390px some Spanish headings leave a short last word alone, such as
+     esto. or hace. Balancing the lines keeps the same words and fills the
+     lines more evenly. Other languages and wider screens stay as they are. */
+  html:lang(es) h1,
+  html:lang(es) h2 {
+    text-wrap: balance;
+  }
+}
+
+/* A long example address on the Spanish practice page does not fit the phone
+   card. Let that address break instead of running past the edge. Other
+   languages keep their current wrapping. */
+html:lang(es) {
+  overflow-wrap: break-word;
 }
 
 h2 {

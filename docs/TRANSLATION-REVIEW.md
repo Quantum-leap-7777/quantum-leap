@@ -433,4 +433,17 @@ Please also decide, without changing the safety meaning:
 - The unused example now says **だれも動かせない、公開のアドレスです。ここから送金したことはありません。** Everyday readers should not need the technical word バーンアドレス. The English meaning stays: a public burn address that has not sent a transaction.
 - The working-group lines use the counter **団体**: **創設メンバー 33 団体**. The members are projects, and the lines read naturally with that counter.
 - Whether later lines that still say **言葉** for an ordinary message, not a recovery phrase, should stay.
-- The visitor notice. Chad asked to remove the Japanese line that said native speakers are reviewing the translation. The whole Japanese notice is off the pages, including the help link, because the link alone would not read as a notice. Spanish, Simplified Chinese, Hindi, Portuguese, and French still show their own notices. Japanese stays a machine draft in the source file and in the locale status. This is not native-speaker sign-off.
+- The visitor notice. Chad asked to remove the Japanese line that said native speakers are reviewing the translation. The whole Japanese notice is off the pages, including the help link, because the link alone would not read as a notice. Simplified Chinese, Hindi, Portuguese, and French still show their own notices. Japanese stays a machine draft in the source file and in the locale status. This is not native-speaker sign-off.
+
+## Spanish review sheet
+
+This sheet is for a future Spanish native speaker. An automated pass prepared the Spanish draft. That pass is **not** native-speaker sign-off. Spanish stays marked `MACHINE-DRAFTED TRANSLATION. Needs review by a native speaker.` Do not treat Spanish as reviewed.
+
+The visitor notice is off the Spanish pages, including the help link, the same way it is off the Arabic and Japanese pages. The hidden review string keeps the help link and does not say that native speakers are reviewing the translation, and it does not call the page a machine draft. Spanish stays a machine draft in the source file and in the locale status.
+
+The banner still says **nunca tenemos tu dinero**, the everyday wording chosen in the earlier Spanish pass. Recovery words stay **frase de recuperación**, and the private key stays **clave privada**. The slogan stays **Visible no significa en peligro**.
+
+Please also decide, without changing the safety meaning:
+
+- The unused example now says **Una dirección pública que nadie puede gastar. No ha enviado una transacción.** Everyday readers should not need the technical idea of a burn address. The English meaning stays: a public burn address that has not sent a transaction.
+- Whether **Quién gasta** is clear enough for the signature label that English calls Spender.

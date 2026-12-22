@@ -239,7 +239,7 @@ CUES: list[dict[str, str]] = [
     },
     {
         "en": 'Nobody legitimate will message you\nto "upgrade" your wallet',
-        "es": "Nadie legítimo te escribirá\npara «actualizar» tu billetera",
+        "es": "Nadie de verdad te escribirá\npara «actualizar» tu billetera",
         "zh": "任何正当的人都不会发消息\n叫你“升级”钱包，",
         "hi": "कोई भी असली व्यक्ति आपको संदेश भेजकर\nवॉलेट «अपडेट» करने को नहीं कहेगा",
         "ar": "لن يراسلك أي شخص حقيقي\nلكي «ترقّي» محفظتك",
@@ -259,7 +259,7 @@ CUES: list[dict[str, str]] = [
     },
     {
         "en": 'Use "Check a link," "Verify a message,"\nand "Field guide" anytime.',
-        "es": 'Usa "Revisar un enlace," "comprobar un mensaje,"\ny "Guía de campo" cuando quieras.',
+        "es": "Usa «Revisar un enlace», «¿De verdad son ellos?»\ny «Guía de campo» cuando quieras.",
         "zh": "你可以随时使用“检查链接”、“核对消息”，\n以及“实用指南”。",
         "hi": '"लिंक जाँचें," "संदेश जाँचें,"\nऔर "फ़ील्ड गाइड" कभी भी इस्तेमाल करें।',
         "ar": "استخدم «افحص رابطاً»، و«هل هذا حقاً هم؟»،\nو«الدليل الميداني» متى شئت.",
