@@ -88,6 +88,16 @@ describe("phone menu", () => {
     }
   });
 
+  it("keeps the menu and language dropdowns solid white", () => {
+    const css = readFileSync(new URL("../app/globals.css", import.meta.url), "utf8");
+    const solid = css.slice(css.indexOf("Dropdown panels stay solid white"));
+    expect(solid).toContain(".phone-menu-panel");
+    expect(solid).toContain(".lang-menu");
+    expect(solid).toContain(".nav-more-panel");
+    expect(solid).toContain("background: #ffffff");
+    expect(solid).toContain("backdrop-filter: none");
+  });
+
   it("uses a two-letter language code on the compact button", () => {
     expect(LOCALES.map((code) => localeShortCode(code))).toEqual([
       "EN",
