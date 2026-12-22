@@ -72,8 +72,8 @@ export const WALK_CUES: Record<string, readonly number[]> = {
     41.354,
     65.546,
     82.148,
-    152.942,
-    184.544,
+    152.916,
+    184.518,
     244.635
   ]
 };
