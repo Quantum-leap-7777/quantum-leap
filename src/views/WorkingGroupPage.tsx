@@ -15,7 +15,7 @@ export function WorkingGroupPage({ locale }: { locale: Locale }) {
       "div",
       { className: "airy-panel" },
       createElement("h1", { className: "working-title" }, copy.title),
-      createElement("p", { className: "lead" }, copy.lead),
+      createElement("p", { className: "lead working-lead" }, copy.lead),
       createElement(
         "p",
         null,

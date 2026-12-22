@@ -203,6 +203,14 @@ h1 {
   html:lang(ja) h1.working-title {
     font-size: 1.72rem;
   }
+
+  /* At 390px the Japanese lead leaves 「33 団体による」 alone on a short line,
+     because the next phrase is too wide to share it. A slightly smaller size
+     lets that phrase stay with the following words, so the lines fill evenly.
+     The wording stays the same. Wider screens keep the shared lead size. */
+  html:lang(ja) p.working-lead {
+    font-size: 0.9375rem;
+  }
 }
 
 h2 {

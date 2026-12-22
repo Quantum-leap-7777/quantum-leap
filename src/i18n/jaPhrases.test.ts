@@ -57,6 +57,15 @@ describe("Japanese phrase breaks", () => {
       "シードフレーズ（seed phrase）や秘密鍵（private key）の入力を求めることはありません。",
     );
 
+    const lead = phraseHtmlText(
+      "2026年12月17日、Base は創設メンバー 33 団体によるポスト量子ワーキンググループを発表しました。",
+    );
+    expect(lead).toContain('<span class="ja-keep">33 団体に</span>');
+    expect(lead).not.toContain("33 <wbr>団体");
+    expect(lead.replaceAll("<wbr>", "").replaceAll('<span class="ja-keep">', "").replaceAll("</span>", "")).toBe(
+      "2026年12月17日、Base は創設メンバー 33 団体によるポスト量子ワーキンググループを発表しました。",
+    );
+
     const heading = phraseHtmlText("これに取り組んでいる人。");
     expect(heading).toContain("取り組んでいる人。");
     expect(heading).not.toContain("<wbr>人。");

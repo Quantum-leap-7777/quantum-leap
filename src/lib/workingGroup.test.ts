@@ -159,8 +159,14 @@ describe("working group page", () => {
     expect(getMessages("ja").working.title).toBe("これに取り組んでいる人。");
     const html = renderToStaticMarkup(createElement(WorkingGroupPage, { locale: "ja" }));
     expect(html).toContain('<h1 class="working-title">これに取り組んでいる人。</h1>');
+    expect(getMessages("ja").working.lead).toBe(
+      "2026年12月17日、Base は創設メンバー 33 団体によるポスト量子ワーキンググループを発表しました。Base のエコシステムにポスト量子アカウントを届けるための取り組みです。",
+    );
+    expect(html).toContain('class="lead working-lead"');
     const css = readFileSync(new URL("../app/globals.css", import.meta.url), "utf8");
     expect(css).toContain("html:lang(ja) h1.working-title");
     expect(css).toContain("font-size: 1.72rem");
+    expect(css).toContain("html:lang(ja) p.working-lead");
+    expect(css).toContain("font-size: 0.9375rem");
   });
 });

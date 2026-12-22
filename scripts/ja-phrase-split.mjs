@@ -38,6 +38,8 @@ function shouldGlue(previous, next) {
   if (/[（(]$/.test(previous)) return true;
   if (/^[）)]/.test(next)) return true;
   if (/の$/.test(previous) && /^ため/.test(next)) return true;
+  // Keep a counted phrase such as 33 団体 from splitting at the space.
+  if (/^\d+\s$/.test(previous) && /^団体/.test(next)) return true;
   if (isOrphan(next)) return true;
   return false;
 }
