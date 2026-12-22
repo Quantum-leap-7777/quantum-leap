@@ -22,10 +22,12 @@ export function HelpPage({ locale }: { locale: Locale }) {
   const help = getMessages(locale).help;
   return (
     <article className="page help-page">
-      <h1>{help.title}</h1>
-      <p className="lead">
-        <RichText text={help.lead} locale={locale} />
-      </p>
+      <div className="airy-panel">
+        <h1>{help.title}</h1>
+        <p className="lead">
+          <RichText text={help.lead} locale={locale} />
+        </p>
+      </div>
       <nav className="help-jumps" aria-label={help.jumpLabel}>
         <p className="help-jump-label">{help.jumpLabel}</p>
         <ul>

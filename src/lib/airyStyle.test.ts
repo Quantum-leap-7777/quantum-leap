@@ -22,4 +22,13 @@ describe("airy bubble layout", () => {
     expect(css).toContain('url("/video/pond-poster.jpg")');
     expect(css).toContain(".pond-bg");
   });
+
+  it("puts writing that sat on the pond into frosted reading panels", () => {
+    expect(css).toContain("/* Airy reading panels.");
+    expect(css).toContain(".airy-panel,");
+    expect(css).toContain(".welcome-slide,");
+    expect(css).toContain(".help-jumps,");
+    expect(css).toContain("background: var(--frost);");
+    expect(css).toContain(".nav-more-panel,\n.phone-menu-panel,\n.lang-menu {\n  background: #ffffff;");
+  });
 });

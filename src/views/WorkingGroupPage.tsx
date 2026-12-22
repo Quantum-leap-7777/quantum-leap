@@ -11,19 +11,23 @@ export function WorkingGroupPage({ locale }: { locale: Locale }) {
   return createElement(
     "article",
     { className: "page" },
-    createElement("h1", null, copy.title),
-    createElement("p", { className: "lead" }, copy.lead),
     createElement(
-      "p",
-      null,
+      "div",
+      { className: "airy-panel" },
+      createElement("h1", null, copy.title),
+      createElement("p", { className: "lead" }, copy.lead),
       createElement(
-        "a",
-        {
-          href: BASE_PQ_ANNOUNCEMENT,
-          target: "_blank",
-          rel: "noopener noreferrer",
-        },
-        copy.announcement,
+        "p",
+        null,
+        createElement(
+          "a",
+          {
+            href: BASE_PQ_ANNOUNCEMENT,
+            target: "_blank",
+            rel: "noopener noreferrer",
+          },
+          copy.announcement,
+        ),
       ),
     ),
     createElement(
@@ -31,29 +35,33 @@ export function WorkingGroupPage({ locale }: { locale: Locale }) {
       { className: "callout warn" },
       createElement("p", null, copy.safety),
     ),
-    createElement("h2", null, copy.listLabel),
     createElement(
-      "ul",
-      { className: "member-list" },
-      FOUNDING_MEMBERS.map((member) =>
-        createElement(
-          "li",
-          { key: member.name },
-          member.href
-            ? createElement(
-                "a",
-                {
-                  href: member.href,
-                  target: "_blank",
-                  rel: "noopener noreferrer",
-                },
-                createElement("bdi", null, member.name),
-              )
-            : createElement(
-                "span",
-                { className: "member-plain" },
-                createElement("bdi", null, member.name),
-              ),
+      "div",
+      { className: "airy-panel" },
+      createElement("h2", null, copy.listLabel),
+      createElement(
+        "ul",
+        { className: "member-list" },
+        FOUNDING_MEMBERS.map((member) =>
+          createElement(
+            "li",
+            { key: member.name },
+            member.href
+              ? createElement(
+                  "a",
+                  {
+                    href: member.href,
+                    target: "_blank",
+                    rel: "noopener noreferrer",
+                  },
+                  createElement("bdi", null, member.name),
+                )
+              : createElement(
+                  "span",
+                  { className: "member-plain" },
+                  createElement("bdi", null, member.name),
+                ),
+          ),
         ),
       ),
     ),

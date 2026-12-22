@@ -45,10 +45,12 @@ export function ArticleView({
 }) {
   return (
     <article className="page">
-      <h1>{article.title}</h1>
-      <p className="lead">
-        <RichText text={article.lead} locale={locale} />
-      </p>
+      <div className="airy-panel">
+        <h1>{article.title}</h1>
+        <p className="lead">
+          <RichText text={article.lead} locale={locale} />
+        </p>
+      </div>
       {article.banner ? (
         <div
           className={

@@ -49,7 +49,7 @@ export function HomePage({ locale }: { locale: Locale }) {
           </p>
         </div>
       </section>
-      <section className="section strip" aria-labelledby="strip-heading">
+      <section className="section strip airy-panel" aria-labelledby="strip-heading">
         <h2 id="strip-heading" className="center">
           {m.home.stripTitle}
         </h2>
@@ -67,7 +67,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       <section className="section" aria-labelledby="check-heading">
         <AddressChecker {...checkerCopy(m)} />
       </section>
-      <section className="section" aria-labelledby="how-heading">
+      <section className="section airy-panel" aria-labelledby="how-heading">
         <h2 id="how-heading" className="center">
           {m.home.looksTitle}
         </h2>
@@ -78,7 +78,7 @@ export function HomePage({ locale }: { locale: Locale }) {
           <Link href={pathForLocale("/faq/#elsewhere", locale)}>{m.home.elsewhere}</Link>
         </p>
       </section>
-      <section className="section" aria-labelledby="paths-heading">
+      <section className="section airy-panel" aria-labelledby="paths-heading">
         <h2 id="paths-heading" className="center">
           {m.home.pathsTitle}
         </h2>
@@ -102,8 +102,10 @@ export function PathsPage({ locale }: { locale: Locale }) {
   const m = messages.paths.index;
   return (
     <article className="page">
-      <h1>{m.title}</h1>
-      <p className="lead">{m.lead}</p>
+      <div className="airy-panel">
+        <h1>{m.title}</h1>
+        <p className="lead">{m.lead}</p>
+      </div>
       <PathCards {...pathCardCopy(messages)} />
     </article>
   );
@@ -131,8 +133,10 @@ export function LicensePage({
   const copy = getMessages(locale).license;
   return (
     <article className="page">
-      <h1>{copy.title}</h1>
-      <p className="lead">{copy.lead}</p>
+      <div className="airy-panel">
+        <h1>{copy.title}</h1>
+        <p className="lead">{copy.lead}</p>
+      </div>
       <pre className="license-text">{text}</pre>
     </article>
   );
@@ -162,14 +166,16 @@ export function QuestionsPage({ locale }: { locale: Locale }) {
   const copy = getMessages(locale).qa;
   return (
     <article className="page qa-page">
-      <p className="status-badge soon">{copy.soon}</p>
-      <h1>{copy.title}</h1>
-      <p className="lead">{copy.welcome}</p>
-      <div className="qa-ask">
-        <AskCommunityButton label={copy.ask} />
-        <p>
-          <RichText locale={locale} text={copy.until} />
-        </p>
+      <div className="airy-panel">
+        <p className="status-badge soon">{copy.soon}</p>
+        <h1>{copy.title}</h1>
+        <p className="lead">{copy.welcome}</p>
+        <div className="qa-ask">
+          <AskCommunityButton label={copy.ask} />
+          <p>
+            <RichText locale={locale} text={copy.until} />
+          </p>
+        </div>
       </div>
       <section className="content-section" aria-labelledby="qa-promises">
         <h2 id="qa-promises">{copy.promisesTitle}</h2>

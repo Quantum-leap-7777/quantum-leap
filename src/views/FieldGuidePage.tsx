@@ -18,10 +18,12 @@ export function FieldGuidePage({ locale }: { locale: Locale }) {
 
   return (
     <article className="page field-guide">
-      <h1>{copy.title}</h1>
-      <p className="lead">
-        <RichText locale={locale} text={copy.lead} />
-      </p>
+      <div className="airy-panel">
+        <h1>{copy.title}</h1>
+        <p className="lead">
+          <RichText locale={locale} text={copy.lead} />
+        </p>
+      </div>
       <nav className="field-jumps" aria-label={copy.areasLabel}>
         <p className="field-jump-label">{copy.areasLabel}</p>
         <ul>
@@ -32,19 +34,21 @@ export function FieldGuidePage({ locale }: { locale: Locale }) {
           ))}
         </ul>
       </nav>
-      <fieldset className="field-role-filter" data-read="skip">
-        <legend className="field-jump-label">{copy.rolesLabel}</legend>
-        <div className="field-role-pills">
-          <input type="radio" name="field-role" id="field-role-all" defaultChecked />
-          <label htmlFor="field-role-all">{copy.allRoles}</label>
-          {copy.audiences.map((audience) => (
-            <span key={audience.id} className="field-role-choice">
-              <input type="radio" name="field-role" id={`field-role-${audience.id}`} />
-              <label htmlFor={`field-role-${audience.id}`}>{audience.title}</label>
-            </span>
-          ))}
-        </div>
-      </fieldset>
+      <div className="airy-panel">
+        <fieldset className="field-role-filter" data-read="skip">
+          <legend className="field-jump-label">{copy.rolesLabel}</legend>
+          <div className="field-role-pills">
+            <input type="radio" name="field-role" id="field-role-all" defaultChecked />
+            <label htmlFor="field-role-all">{copy.allRoles}</label>
+            {copy.audiences.map((audience) => (
+              <span key={audience.id} className="field-role-choice">
+                <input type="radio" name="field-role" id={`field-role-${audience.id}`} />
+                <label htmlFor={`field-role-${audience.id}`}>{audience.title}</label>
+              </span>
+            ))}
+          </div>
+        </fieldset>
+      </div>
       {copy.areas.map((area) => (
         <section className="field-area" id={area.id} key={area.id}>
           <h2>{area.title}</h2>

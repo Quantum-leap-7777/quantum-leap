@@ -101,9 +101,11 @@ export function Walkthrough({
       className={ready ? "page walkthrough is-ready" : "page walkthrough"}
       id="walkthrough"
     >
-      <p className="soon-banner walk-live">{statusLive}</p>
-      <h1>{copy.title}</h1>
-      <p className="lead">{copy.lead}</p>
+      <div className="airy-panel">
+        <p className="soon-banner walk-live">{statusLive}</p>
+        <h1>{copy.title}</h1>
+        <p className="lead">{copy.lead}</p>
+      </div>
 
       <nav className="walk-progress" aria-label={copy.progress}>
         <ol>

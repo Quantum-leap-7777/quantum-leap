@@ -2617,6 +2617,7 @@ h3 {
 .hero p.lead,
 .page > .lead,
 .page-wide > .lead,
+.airy-panel > .lead,
 .section > .section-intro,
 .eyebrow,
 .read-aloud-note,
@@ -2710,8 +2711,23 @@ h3 {
   .soon-banner,
   .sample-note,
   .help-reassurance,
-  .example-note
-) :is(h1, h2, h3, p, li, summary, label, span) {
+  .example-note,
+  .airy-panel,
+  .hero,
+  .content-section,
+  .field-area,
+  .field-jumps,
+  .field-role-filter,
+  .help-jumps,
+  .walk-step,
+  .walk-progress,
+  .caption-video,
+  .welcome-slide,
+  .read-aloud,
+  .help-closing,
+  .field-closing,
+  .scam-empty
+) :is(h1, h2, h3, p, li, summary, label, span, legend) {
   color: inherit;
   text-shadow: none;
 }
@@ -2737,7 +2753,18 @@ h3 {
   .notify-card,
   .help-jumps,
   .field-jumps,
-  .member-list
+  .member-list,
+  .airy-panel,
+  .hero,
+  .content-section,
+  .field-area,
+  .field-role-filter,
+  .walk-step,
+  .caption-video,
+  .welcome-slide,
+  .read-aloud,
+  .help-closing,
+  .field-closing
 ) a {
   color: var(--accent-ink);
 }
@@ -2781,6 +2808,7 @@ h3 {
 .hero p.lead,
 .page > .lead,
 .page-wide > .lead,
+.airy-panel > .lead,
 .read-aloud-note,
 .eyebrow,
 .walk-count {
@@ -3035,7 +3063,22 @@ button.button.ask-placeholder,
   .walk-branch,
   .nav-more-panel,
   .lang-menu,
-  .phone-menu-panel {
+  .phone-menu-panel,
+  .airy-panel,
+  .hero,
+  .content-section,
+  .field-area,
+  .field-jumps,
+  .field-role-filter,
+  .help-jumps,
+  .walk-step,
+  .walk-progress,
+  .caption-video,
+  .welcome-slide,
+  .read-aloud,
+  .help-closing,
+  .field-closing,
+  .scam-empty {
     background: #fff;
     box-shadow: none;
     -webkit-backdrop-filter: none;
@@ -3055,7 +3098,22 @@ button.button.ask-placeholder,
   .help-jumps a,
   .field-jumps a,
   .field-audience,
-  .walk-branch {
+  .walk-branch,
+  .airy-panel,
+  .hero,
+  .content-section,
+  .field-area,
+  .field-jumps,
+  .field-role-filter,
+  .help-jumps,
+  .walk-step,
+  .walk-progress,
+  .caption-video,
+  .welcome-slide,
+  .read-aloud,
+  .help-closing,
+  .field-closing,
+  .scam-empty {
     background: Canvas;
     border-color: CanvasText;
     box-shadow: none;
@@ -3251,6 +3309,145 @@ html.intro-open .welcome-intro:not(.is-ready):not(:has(.welcome-slide:target)) .
     align-items: center;
     justify-content: center;
     padding-inline: 0.35rem;
+  }
+}
+
+/* Airy reading panels. Writing that used to sit on the pond now sits on a
+   light frosted box, with the pond still visible around and faintly through it. */
+.airy-panel,
+.hero,
+.content-section:not(.qa-helpers),
+.field-area,
+.field-jumps,
+.help-jumps,
+.walk-step,
+.walk-progress,
+.caption-video,
+.welcome-slide,
+.read-aloud,
+.help-closing,
+.field-closing {
+  background: var(--frost);
+  border: 1px solid var(--frost-line);
+  border-radius: var(--bubble-radius);
+  box-shadow: var(--shadow);
+  -webkit-backdrop-filter: blur(16px) saturate(1.08);
+  backdrop-filter: blur(16px) saturate(1.08);
+  color: #12142c;
+}
+
+.airy-panel,
+.hero,
+.content-section:not(.qa-helpers),
+.field-area,
+.field-jumps,
+.help-jumps,
+.walk-step,
+.walk-progress,
+.caption-video,
+.welcome-slide,
+.read-aloud {
+  padding: 1.25rem 1.15rem 1.35rem;
+}
+
+.help-closing,
+.field-closing {
+  padding: 0.95rem 1.1rem;
+}
+
+.hero {
+  padding: 1.45rem 1.2rem 1.5rem;
+}
+
+.airy-panel {
+  margin: 0 0 1.15rem;
+}
+
+.airy-panel > :first-child {
+  margin-top: 0;
+}
+
+.airy-panel > :last-child {
+  margin-bottom: 0;
+}
+
+.content-section:not(.qa-helpers) {
+  margin: 1.15rem 0;
+}
+
+.field-area {
+  margin-top: 1.15rem;
+}
+
+.field-jumps,
+.help-jumps {
+  margin-bottom: 1.15rem;
+}
+
+.airy-panel .field-role-filter {
+  margin: 0;
+}
+
+.walk-progress {
+  margin-bottom: 1.15rem;
+}
+
+.walk-progress ol {
+  margin-bottom: 0;
+}
+
+.walk-step + .walk-step {
+  margin-top: 1.15rem;
+  padding-top: 1.25rem;
+  border-top: none;
+}
+
+.caption-video {
+  margin-bottom: 1.15rem;
+}
+
+.welcome-slide,
+.read-aloud {
+  max-width: 46rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.welcome-slide {
+  margin-top: 0.35rem;
+  margin-bottom: 0.85rem;
+}
+
+.welcome-slide h1,
+.welcome-slide p {
+  color: #12142c;
+}
+
+.read-aloud {
+  margin-bottom: 1.15rem;
+}
+
+.read-aloud-note {
+  color: #12142c;
+}
+
+@media (max-width: 640px) {
+  .airy-panel,
+  .hero,
+  .content-section:not(.qa-helpers),
+  .field-area,
+  .field-jumps,
+  .help-jumps,
+  .walk-step,
+  .walk-progress,
+  .caption-video,
+  .welcome-slide,
+  .read-aloud {
+    padding: 1.05rem 0.8rem 1.15rem;
+  }
+
+  .hero {
+    padding: 1.15rem 0.8rem 1.25rem;
   }
 }
 

@@ -9,13 +9,15 @@ export default function NotFound() {
   return (
     <SiteChrome locale="en" messages={chromeMessages(en)}>
       <article className="page">
-        <h1>{copy.title}</h1>
-        <p>
-          <RichText locale="en" text={copy.body} />
-        </p>
-        <p>
-          <Link href="/">{copy.home}</Link>
-        </p>
+        <div className="airy-panel">
+          <h1>{copy.title}</h1>
+          <p>
+            <RichText locale="en" text={copy.body} />
+          </p>
+          <p>
+            <Link href="/">{copy.home}</Link>
+          </p>
+        </div>
       </article>
     </SiteChrome>
   );
