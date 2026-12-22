@@ -6,12 +6,12 @@
 export const WALK_CUES: Record<string, readonly number[]> = {
   "en": [
     0,
-    26.328,
-    43.697,
-    56.822,
-    100.546,
-    120.026,
-    158.151
+    26.21,
+    43.723,
+    56.783,
+    99.973,
+    119.27,
+    156.966
   ],
   "es": [
     0,
@@ -19,8 +19,8 @@ export const WALK_CUES: Record<string, readonly number[]> = {
     53.164,
     68.242,
     125.507,
-    151.158,
-    198.919
+    151.575,
+    199.335
   ],
   "zh": [
     0,
@@ -28,8 +28,8 @@ export const WALK_CUES: Record<string, readonly number[]> = {
     48.541,
     63.046,
     115.364,
-    138.671,
-    183.007
+    138.268,
+    182.604
   ],
   "hi": [
     0,
@@ -37,8 +37,8 @@ export const WALK_CUES: Record<string, readonly number[]> = {
     63.474,
     82.901,
     148.63,
-    183.35,
-    243.532
+    184.406,
+    244.588
   ],
   "ar": [
     0,
@@ -46,8 +46,8 @@ export const WALK_CUES: Record<string, readonly number[]> = {
     62.096,
     78.932,
     140.598,
-    173.02,
-    227.669
+    172.486,
+    227.135
   ],
   "pt": [
     0,
@@ -55,8 +55,8 @@ export const WALK_CUES: Record<string, readonly number[]> = {
     42.747,
     55.273,
     100.572,
-    124.192,
-    170.651
+    124.401,
+    170.859
   ],
   "fr": [
     0,
@@ -64,8 +64,8 @@ export const WALK_CUES: Record<string, readonly number[]> = {
     56.339,
     71.406,
     127.083,
-    153.515,
-    200.065
+    152.981,
+    199.531
   ],
   "ja": [
     0,
@@ -73,8 +73,8 @@ export const WALK_CUES: Record<string, readonly number[]> = {
     65.546,
     82.148,
     152.942,
-    184.427,
-    244.518
+    184.544,
+    244.635
   ]
 };
 
