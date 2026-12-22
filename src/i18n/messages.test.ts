@@ -61,6 +61,10 @@ describe("message catalogs", () => {
       expect(messages.review).toContain(
         "https://origin.cursor.com/git/chad-karl/quantum-leap",
       );
+      if (locale === "ar") {
+        expect(messages.review).not.toContain("ناطقون");
+        expect(messages.review).not.toContain("يراجع هذه الترجمة");
+      }
       expect(messages.banner.length).toBeGreaterThan(20);
     }
   });

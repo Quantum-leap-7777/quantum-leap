@@ -411,4 +411,4 @@ Please also decide, without changing the safety meaning:
 - Whether masculine address such as **كن لطيفاً** and **لست متأكداً** should stay.
 - Whether **أرسل معاملات عددها {n}** is clear for every count.
 - Whether later help lines that say **الكلمات** still clearly mean the recovery phrase.
-- The visitor notice. English says “This translation is being reviewed by native speakers.” Arabic currently says **يراجع هذه الترجمة ناطقون أصليون.** That overstates the status while the file is still a machine draft. A more accurate Arabic line, if Chad wants one, is: **هذه الترجمة مسودة آلية، وما زالت تحتاج إلى مراجعة من ناطق بالعربية.** Do not say a native speaker has reviewed it.
+- The visitor notice. Chad asked to remove the Arabic line that said native speakers are reviewing the translation. The whole Arabic notice is off the pages, including the help link, because the link alone would not read as a notice. The other languages still show their own notices. Arabic stays a machine draft in the source file and in the locale status. This is not native-speaker sign-off.

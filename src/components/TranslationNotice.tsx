@@ -14,7 +14,7 @@ export function SkipLink() {
 
 export function TranslationNotice() {
   const { locale, messages } = useMessages();
-  if (locale === "en") return null;
+  if (locale === "en" || locale === "ar") return null;
   return (
     <p className="translation-notice" role="region" aria-label={messages.reviewRegion}>
       <RichText locale={locale} text={messages.review} />
