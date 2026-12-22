@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { OceanBackground } from "@/components/OceanBackground";
+import { PondBackground } from "@/components/PondBackground";
 import { localeBootScript } from "@/i18n/locales";
 import { introBootScript } from "@/lib/welcomeIntro";
 import { SITE_URL } from "@/lib/site";
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#071226",
+  themeColor: "#d5e6f3",
 };
 
 export default function RootLayout({
@@ -69,7 +69,7 @@ export default function RootLayout({
             __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
           }}
         />
-        <OceanBackground />
+        <PondBackground />
         {children}
       </body>
     </html>
