@@ -22,6 +22,7 @@ export const AUDIO_ROUTE_KEYS: Record<string, string> = {
   "/help/": "help",
   "/check-link/": "check-link",
   "/verify/": "verify",
+  "/guardrails/": "guardrails",
   "/faq/": "faq",
   "/qa/": "qa",
   "/about/": "about",

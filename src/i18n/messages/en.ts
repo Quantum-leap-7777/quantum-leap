@@ -62,6 +62,7 @@ export const en = {
     help: "Get help",
     link: "Check a link",
     verify: "Is this really them?",
+    guardrails: "AI spending limits",
     field: "Field guide",
     faq: "FAQ",
     qa: "Questions & answers",
@@ -827,6 +828,133 @@ export const en = {
       "Today's signatures use math that a future quantum computer could break. Post-quantum upgrades matter so signatures can stay trustworthy over the long term. A real upgrade is announced ahead of time. It does not arrive as a surprise message.",
     ],
   },
+  guardrails: {
+    metaTitle: "AI spending limits",
+    metaDescription:
+      "Practice daily caps, allowed addresses, waiting periods, approval by a person, and an off switch. This page does not control a real wallet, assistant, or payment.",
+    title: "AI spending limits.",
+    lead: "An AI assistant can be asked to pay, or tricked into paying. Simple limits can stop a bad request before money moves. **This page is a practice tool and a guide. It does not control a real wallet, an AI assistant, or a payment.**",
+    practiceNote:
+      "**Nothing you type here leaves this device. Never paste a seed phrase or a private key.** The amounts and addresses below are made-up examples.",
+    practiceTitle: "Try the practice limits.",
+    steps: [
+      "Fill in the example limits, or type your own practice numbers. **Never paste a seed phrase or a private key.**",
+      "Try an example payment from the imaginary assistant, or type a practice amount and address.",
+      "Read whether the practice request would be allowed, held for a person, delayed, or stopped.",
+    ],
+    limitsTitle: "Example limits.",
+    offLabel: "Instant off switch is on.",
+    dailyLabel: "Daily spending cap.",
+    dailyPlaceholder: "Example: 50",
+    spentLabel: "Already spent today.",
+    spentPlaceholder: "Example: 10",
+    allowedLabel: "Allowed recipient addresses.",
+    allowedPlaceholder: "Example: one made-up address on each line.",
+    delayLabel: "Waiting period, in minutes.",
+    delayPlaceholder: "Example: 30. Use 0 for no wait.",
+    approveLabel: "Ask a person above this amount.",
+    approvePlaceholder: "Example: 20",
+    requestTitle: "Example payment request.",
+    amountLabel: "Amount.",
+    amountPlaceholder: "Example: 8",
+    recipientLabel: "Recipient address.",
+    recipientPlaceholder: "Example: a made-up 0x address.",
+    button: "Check this practice request",
+    clearButton: "Clear",
+    exampleNote: "Example only. These amounts and addresses are made up. Tap Clear to start again.",
+    examplesLabel: "Try an example",
+    exampleMark: "Example",
+    exampleLimits: "Fill in the example limits",
+    exampleSmall: "Small payment, with a wait",
+    exampleHeld: "Amount that needs a person",
+    exampleUnknown: "Address that is not on the list",
+    exampleDaily: "Payment over the daily cap",
+    exampleOff: "Off switch is on",
+    exampleOpen: "Small payment, with no wait",
+    empty: "Fill in the example limits and the practice payment first.",
+    invalidAmount: "Type the amount as a number greater than zero, such as 8.",
+    invalidCap: "Type the daily cap as a number, such as 50.",
+    invalidSpent: "Type what was already spent today as a number, such as 10.",
+    invalidDelay: "Type the waiting period as a number of minutes, such as 30. Use 0 for no wait.",
+    invalidApprove: "Type the approval amount as a number, such as 20.",
+    invalidRecipient: "A practice address starts with 0x and then has 40 letters and numbers.",
+    invalidAllowed: "Each allowed address should start with 0x and then have 40 letters and numbers.",
+    unitNote: "Use made-up practice coins. These numbers are not real money.",
+    allowedTitle: "This practice request would be allowed.",
+    allowedBody:
+      "The amount is within the example limits, the address is on the example list, and the waiting period is zero. This page does not send anything.",
+    heldTitle: "This practice request would be held for a person.",
+    heldBody:
+      "The amount is above the example limit where a person must approve. The payment would wait for that person. This page does not send anything.",
+    delayedTitle: "This practice request would wait.",
+    delayedBody:
+      "The example waiting period is {minutes} minutes. A person can still stop the payment during the wait. This page does not send anything.",
+    stoppedOffTitle: "This practice request would be stopped.",
+    stoppedOffBody:
+      "The off switch is on, so every example payment is stopped. This page does not control a real assistant.",
+    stoppedRecipientTitle: "This practice request would be stopped.",
+    stoppedRecipientBody:
+      "That address is not on the example list of allowed addresses. The payment is stopped. This page does not send anything.",
+    stoppedDailyTitle: "This practice request would be stopped.",
+    stoppedDailyBody:
+      "This amount, plus what was already spent today, is more than the daily cap. The payment is stopped. This page does not send anything.",
+    secretTitle: "Stop. That looks like recovery words or a private key.",
+    secretBody:
+      "**Never paste your recovery words (your seed phrase) or your private key anywhere, including this page.** That field has been cleared, and it was not checked. Nothing was sent. If you already shared them, use a device you trust.",
+    secretLink: "What to do if you shared your recovery words.",
+    noscript:
+      "The practice simulator needs JavaScript turned on. It stays on this device. Nothing is sent. The guide and the blueprint below still explain the limits, and they work without JavaScript.",
+    guideTitle: "Five limits, in plain words.",
+    guide: [
+      {
+        title: "Daily spending cap.",
+        body: "A daily cap is the most an assistant may spend in one day. In the example, the cap is 50 practice coins and 10 have already been spent. A request for 45 would pass the cap, so it is stopped. **A cap does not make a payment wise. It only limits how much can leave in a day.**",
+      },
+      {
+        title: "Allowed recipient addresses.",
+        body: "An allowed list is the short set of addresses the assistant may pay. The examples use made-up addresses, such as 0x1111111111111111111111111111111111111111 for a practice shop. An address that is not on the list is stopped, even if the amount is small. **Check a new address with the person or the bill, not with the assistant.**",
+      },
+      {
+        title: "Waiting period.",
+        body: "A waiting period holds a payment for a set time, such as 30 minutes, before it can go out. The wait gives a person time to notice a strange request and stop it. A wait of 0 means there is no delay in this practice.",
+      },
+      {
+        title: "Approval by a person.",
+        body: "Above a set amount, a person must approve the payment. In the example, that amount is 20 practice coins. A request for 25 is held. The assistant does not decide alone. **Two people are better still when the payment is large or unusual.**",
+      },
+      {
+        title: "Instant off switch.",
+        body: "An off switch stops every payment from the assistant at once. Use it if a request looks wrong, if the assistant was given a bad instruction, or if you simply want spending to pause. Turning it back on should be a calm, separate step.",
+      },
+      {
+        title: "What this practice does not do.",
+        body: "This page does not connect a wallet, talk to an AI assistant, or move money. It only shows what these example rules would do with made-up numbers. A real wallet or assistant would need its own controls. **Never give an assistant your recovery words or your private key.**",
+      },
+    ],
+    blueprintTitle: "Open-source blueprint.",
+    blueprintLead:
+      "These ideas are free to copy. A wallet, an assistant, or a small team can adopt the same limits. This site is open source, and the practice page is only a teaching sketch.",
+    blueprint: [
+      {
+        title: "Keep the rules easy to read.",
+        body: "Write the daily cap, the allowed addresses, the waiting period, the approval amount, and the off switch where a person can see them. Use plain labels. Show a practice mode before any real payment is possible.",
+      },
+      {
+        title: "Check the rules in a steady order.",
+        body: "Refuse a seed phrase or a private key first. If the off switch is on, stop. If the address is not allowed, stop. If the day would pass the cap, stop. If the amount is above the approval limit, hold it for a person. If a waiting period is set, delay. Only then allow the request.",
+      },
+      {
+        title: "Leave a person in charge.",
+        body: "An assistant can suggest a payment. A person should still be able to approve a larger amount, cancel a waiting payment, and turn the off switch on. **The assistant should never be able to raise its own limits.**",
+      },
+      {
+        title: "Say what the tool does not do.",
+        body: "A guardrail sketch is not a wallet, and it is not a promise that money cannot be lost. Publish the rules, keep secrets off the page, and tell people that practice numbers are examples.",
+      },
+    ],
+    closing:
+      "If you want habits for AI messages, copied voices, and links, read the AI notes in the [field guide](/field-guide/#ai). This practice page still does not control a real payment.",
+  },
   fieldGuide: {
     metaTitle: "Field guide",
     metaDescription:
@@ -846,7 +974,7 @@ export const en = {
         id: "ai",
         title: "AI and money.",
         short: "AI.",
-        lead: "An AI tool can write a message, copy a voice, or open a link. **Never share your recovery words (your seed phrase), your private key, or a login with an AI tool or a bot.**",
+        lead: "An AI tool can write a message, copy a voice, or open a link. **Never share your recovery words (your seed phrase), your private key, or a login with an AI tool or a bot.** If an assistant can send a payment, practice daily limits, allowed addresses, a waiting period, approval by a person, and an off switch on [AI spending limits](/guardrails/).",
         audiences: [
           {
             id: "people",

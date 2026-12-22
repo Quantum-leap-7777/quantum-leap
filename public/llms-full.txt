@@ -137,7 +137,11 @@ The signing reader decodes ERC-20 `approve` and `increaseAllowance`, ERC-721 and
 
 ## Field guide
 
-Full page: `/field-guide/`, in every locale. Five areas: AI and money; Bitcoin, Ether, Solana, and other major networks; brokerage accounts and tokenized stocks; currency exchange, stablecoins, and payments across borders; memecoins and fast-moving community tokens. Each area has notes for regular people and payments, for traders, and for businesses. The page links to `/check-link/`, `/verify/`, and `/help/`. It never asks for a seed phrase or a private key, and it works with JavaScript off.
+Full page: `/field-guide/`, in every locale. Five areas: AI and money; Bitcoin, Ether, Solana, and other major networks; brokerage accounts and tokenized stocks; currency exchange, stablecoins, and payments across borders; memecoins and fast-moving community tokens. Each area has notes for regular people and payments, for traders, and for businesses. The page links to `/check-link/`, `/verify/`, `/help/`, and `/guardrails/`. It never asks for a seed phrase or a private key, and it works with JavaScript off.
+
+## AI spending limits
+
+Full page: `/guardrails/`, in every locale. A practice guide and simulator for an imaginary AI assistant. A visitor can set example limits and try made-up payment requests. The page says whether a request would be allowed, held for a person, delayed, or stopped. Rules: daily spending cap, allowed recipient addresses, waiting period, approval by a person above a limit, and an instant off switch. A seed phrase or a private key is refused and cleared. Nothing is sent or stored. The page does not control a real wallet, assistant, or payment. With JavaScript off, the guide and the open-source blueprint stay on the page.
 
 ## Is this really them?
 

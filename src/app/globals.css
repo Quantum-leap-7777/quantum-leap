@@ -1879,6 +1879,55 @@ textarea.checker-input {
   align-self: flex-start;
 }
 
+.guardrails-check {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.75rem;
+  margin: 1rem 0 0.5rem;
+}
+
+.guardrails-check label {
+  font-weight: 700;
+}
+
+.guardrails-check textarea.checker-input,
+.guardrails-check input.checker-input {
+  flex: 0 0 auto;
+  width: 100%;
+  min-height: 48px;
+  border-radius: var(--radius);
+  padding: 0.9rem 1rem;
+  line-height: 1.5;
+}
+
+.guardrails-check textarea.checker-input {
+  min-height: 6.5rem;
+  font-family: var(--mono);
+  resize: vertical;
+  overflow-wrap: anywhere;
+}
+
+.guardrails-check .button {
+  align-self: flex-start;
+}
+
+.guardrails-off {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 48px;
+}
+
+.guardrails-off input {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.unit-note {
+  margin: 0;
+}
+
 .scam-steps {
   margin: 0;
   padding-inline-start: 1.3rem;

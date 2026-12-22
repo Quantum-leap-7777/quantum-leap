@@ -145,6 +145,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://quantum-safe-switch.example/verify/" />
   </url>
   <url>
+    <loc>https://quantum-safe-switch.example/guardrails/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quantum-safe-switch.example/guardrails/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://quantum-safe-switch.example/es/guardrails/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://quantum-safe-switch.example/zh/guardrails/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://quantum-safe-switch.example/hi/guardrails/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://quantum-safe-switch.example/ar/guardrails/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://quantum-safe-switch.example/pt/guardrails/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://quantum-safe-switch.example/fr/guardrails/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://quantum-safe-switch.example/ja/guardrails/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quantum-safe-switch.example/guardrails/" />
+  </url>
+  <url>
     <loc>https://quantum-safe-switch.example/faq/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://quantum-safe-switch.example/faq/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://quantum-safe-switch.example/es/faq/" />

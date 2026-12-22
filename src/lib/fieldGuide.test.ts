@@ -90,6 +90,7 @@ describe("ecosystem field guide", () => {
       expect(found, locale).toContain("/check-link/");
       expect(found, locale).toContain("/verify/");
       expect(found, locale).toContain("/help/");
+      expect(found, locale).toContain("/guardrails/");
       for (const href of found) {
         expect(href.startsWith("/"), `${locale} ${href}`).toBe(true);
       }

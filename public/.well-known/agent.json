@@ -712,6 +712,50 @@
       ]
     },
     {
+      "id": "guardrails",
+      "path": "/guardrails/",
+      "title": "AI spending limits",
+      "status": "live",
+      "hreflang": [
+        {
+          "hrefLang": "en",
+          "href": "/guardrails/"
+        },
+        {
+          "hrefLang": "x-default",
+          "href": "/guardrails/"
+        },
+        {
+          "hrefLang": "es",
+          "href": "/es/guardrails/"
+        },
+        {
+          "hrefLang": "zh-Hans",
+          "href": "/zh/guardrails/"
+        },
+        {
+          "hrefLang": "hi",
+          "href": "/hi/guardrails/"
+        },
+        {
+          "hrefLang": "ar",
+          "href": "/ar/guardrails/"
+        },
+        {
+          "hrefLang": "pt-BR",
+          "href": "/pt/guardrails/"
+        },
+        {
+          "hrefLang": "fr",
+          "href": "/fr/guardrails/"
+        },
+        {
+          "hrefLang": "ja",
+          "href": "/ja/guardrails/"
+        }
+      ]
+    },
+    {
       "id": "faq",
       "path": "/faq/",
       "title": "FAQ",
