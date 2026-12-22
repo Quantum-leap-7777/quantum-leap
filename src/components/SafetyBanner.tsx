@@ -2,8 +2,27 @@
 
 import { useMessages } from "@/i18n/MessagesProvider";
 
+/** Keep the English scam labels together in the Spanish banner. The words stay the same. */
+function BannerPromise({ text, locale }: { text: string; locale: string }) {
+  if (locale !== "es") return <strong>{text}</strong>;
+  const parts = text.split(/(\(seed phrase\)|\(private key\))/);
+  return (
+    <strong>
+      {parts.map((part, index) =>
+        part === "(seed phrase)" || part === "(private key)" ? (
+          <span key={index} className="banner-keep">
+            {part}
+          </span>
+        ) : (
+          <span key={index}>{part}</span>
+        ),
+      )}
+    </strong>
+  );
+}
+
 export function SafetyBanner() {
-  const { messages } = useMessages();
+  const { locale, messages } = useMessages();
   return (
     <div className="safety-banner" role="region" aria-label={messages.bannerRegion} data-read="block">
       <svg
@@ -21,7 +40,7 @@ export function SafetyBanner() {
         <path d="M8 10V7a4 4 0 0 1 8 0v3" />
       </svg>
       <span>
-        <strong>{messages.banner}</strong>
+        <BannerPromise text={messages.banner} locale={locale} />
       </span>
     </div>
   );

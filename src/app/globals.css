@@ -304,6 +304,13 @@ code {
   font-weight: 600;
 }
 
+/* At phone width the Spanish banner can split "(seed phrase)" after seed.
+   Keep that English label, and "(private key)", on one line. The wording
+   stays the same. Other languages keep their current banner wrapping. */
+html:lang(es) .safety-banner .banner-keep {
+  white-space: nowrap;
+}
+
 /* Keep the body face on bold safety tips. Arabic and Devanagari ship a real 700.
    Chinese and Japanese body text uses the system face, which already has a bold. */
 strong {

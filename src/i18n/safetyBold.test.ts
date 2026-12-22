@@ -72,7 +72,11 @@ describe("bold safety tips", () => {
   it("keeps the top banner as one unmarked promise", () => {
     expect(getMessages("en").banner).toBe(BANNER);
     const banner = source("../components/SafetyBanner.tsx");
-    expect(banner).toContain("<strong>{messages.banner}</strong>");
+    expect(banner).toContain("messages.banner");
+    expect(banner).toContain("<strong>");
+    expect(banner).toContain('className="banner-keep"');
+    expect(banner).toContain("(seed phrase)");
+    expect(banner).toContain("(private key)");
     for (const locale of LOCALES) {
       expect(getMessages(locale).banner, locale).not.toContain("**");
     }
