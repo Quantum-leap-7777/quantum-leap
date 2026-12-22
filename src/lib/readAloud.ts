@@ -647,6 +647,13 @@ function rawInline(node: ReadNode, curiousOk: boolean, options: CollectOptions):
       joinText = true;
       continue;
     }
+    if (child.nodeType === ELEMENT && (attr(child, "class") ?? "").split(/\s+/).includes("ja-keep")) {
+      const kept = rawInline(child, curiousOk, options);
+      if (parts.length > 0) parts[parts.length - 1] += kept;
+      else parts.push(kept);
+      joinText = true;
+      continue;
+    }
     joinText = false;
     if (child.nodeType !== ELEMENT || isSkipped(child, options)) continue;
     if (attr(child, "data-read") === "curious") {

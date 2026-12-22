@@ -17,7 +17,7 @@ describe("Japanese phrase breaks", () => {
     const help = phraseHtmlText("このページはシードフレーズ（seed phrase）も秘密鍵（private key）も入力を求めません。");
     expect(help).toContain("シードフレーズ");
     expect(help).not.toContain("シードフレ<wbr>ーズ");
-    expect(help.replaceAll("<wbr>", "")).toBe(
+    expect(help.replaceAll("<wbr>", "").replaceAll('<span class="ja-keep">', "").replaceAll("</span>", "")).toBe(
       "このページはシードフレーズ（seed phrase）も秘密鍵（private key）も入力を求めません。",
     );
   });
@@ -42,6 +42,34 @@ describe("Japanese phrase breaks", () => {
       '<html lang="ja"><body><script>document.documentElement.classList.remove("ja-phrases");</script><p>何も動きません。</p></body></html>',
     );
     expect(withClassNameInScript.startsWith('<html class="ja-phrases" lang="ja">')).toBe(true);
+  });
+
+  it("keeps English labels, のために, and a final 人。 together", () => {
+    const banner = phraseHtmlText(
+      "シードフレーズ（seed phrase）や秘密鍵（private key）の入力を求めることはありません。",
+    );
+    expect(banner).toContain("（seed phrase）");
+    expect(banner).toContain("（private key）");
+    expect(banner).toContain('class="ja-keep"');
+    expect(banner).not.toContain("seed<wbr>phrase");
+    expect(banner).not.toContain("private<wbr>key");
+    expect(banner.replaceAll("<wbr>", "").replaceAll('<span class="ja-keep">', "").replaceAll("</span>", "")).toBe(
+      "シードフレーズ（seed phrase）や秘密鍵（private key）の入力を求めることはありません。",
+    );
+
+    const heading = phraseHtmlText("これに取り組んでいる人。");
+    expect(heading).toContain("取り組んでいる人。");
+    expect(heading).not.toContain("<wbr>人。");
+    expect(heading.replaceAll("<wbr>", "")).toBe("これに取り組んでいる人。");
+
+    const safety = phraseHtmlText("「移行」のためにシードフレーズ (seed phrase) や秘密鍵 (private key) を求めたりすることはありません。");
+    expect(safety).toContain('<span class="ja-keep">「移行」のために</span>');
+    expect(safety).not.toContain("の<wbr>ために");
+    expect(safety).toContain('<span class="ja-keep">(seed phrase)</span>');
+    expect(safety).toContain('<span class="ja-keep">(private key)</span>');
+    expect(safety.replaceAll("<wbr>", "").replaceAll('<span class="ja-keep">', "").replaceAll("</span>", "")).toBe(
+      "「移行」のためにシードフレーズ (seed phrase) や秘密鍵 (private key) を求めたりすることはありません。",
+    );
   });
 
   it("lets NFT and コレクション wrap apart without splitting コレクション", () => {

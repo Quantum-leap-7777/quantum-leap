@@ -101,6 +101,23 @@ describe("readable text", () => {
     ]);
   });
 
+  it("reads a kept English label without adding spaces", () => {
+    const main = el(
+      "main",
+      {},
+      el(
+        "p",
+        {},
+        t("秘密鍵（"),
+        el("span", { class: "ja-keep" }, t("private key")),
+        t("）の入力を求めることはありません。"),
+      ),
+    );
+    expect(texts(collectPageReading(null, main, { ...options, locale: "ja" }))).toEqual([
+      "秘密鍵（private key）の入力を求めることはありません。",
+    ]);
+  });
+
   it("skips navigation, footer, buttons, icons, code, and data-skip", () => {
     const main = el(
       "main",

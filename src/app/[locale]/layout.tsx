@@ -31,7 +31,7 @@ export default async function LocaleLayout({
           <script
             dangerouslySetInnerHTML={{
               __html:
-                '(function(){var marks=document.getElementsByTagName("wbr");for(var i=marks.length-1;i>=0;i--){var mark=marks[i];var parent=mark.parentNode;if(!parent)continue;parent.removeChild(mark);parent.normalize();}document.documentElement.classList.remove("ja-phrases");})();',
+                '(function(){var marks=document.getElementsByTagName("wbr");for(var i=marks.length-1;i>=0;i--){var mark=marks[i];var parent=mark.parentNode;if(!parent)continue;parent.removeChild(mark);parent.normalize();}var keeps=document.querySelectorAll("span.ja-keep");for(var j=keeps.length-1;j>=0;j--){var span=keeps[j];var parent=span.parentNode;if(!parent)continue;while(span.firstChild)parent.insertBefore(span.firstChild,span);parent.removeChild(span);parent.normalize();}document.documentElement.classList.remove("ja-phrases");})();',
             }}
           />
           <script src="/ja-phrases.js" />

@@ -6,7 +6,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { loadDefaultJapaneseParser } from "budoux";
-import { phrasePieces } from "./ja-phrase-split.mjs";
+import { phrasePieces, pieceNeedsKeep } from "./ja-phrase-split.mjs";
 import { localeFromOutFile } from "./stamp-html-lang.mjs";
 
 const parser = loadDefaultJapaneseParser();
@@ -36,8 +36,14 @@ export function phraseHtmlText(text) {
   const decoded = decode(text);
   if (!JAPANESE.test(decoded)) return text;
   const phrases = phrasePieces(parser, decoded);
-  if (phrases.length <= 1) return text;
-  return phrases.map(encode).join("<wbr>");
+  if (phrases.length === 1 && !pieceNeedsKeep(phrases[0]) && !/[（(]$/.test(phrases[0])) return text;
+  if (phrases.length <= 1 && !pieceNeedsKeep(decoded)) return text;
+  return phrases
+    .map((phrase) => {
+      const encoded = encode(phrase);
+      return pieceNeedsKeep(phrase) ? `<span class="ja-keep">${encoded}</span>` : encoded;
+    })
+    .join("<wbr>");
 }
 
 function tagName(tag) {

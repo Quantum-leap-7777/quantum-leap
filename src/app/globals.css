@@ -136,6 +136,10 @@ html.ja-phrases {
   overflow-wrap: break-word;
 }
 
+html.ja-phrases .ja-keep {
+  white-space: nowrap;
+}
+
 /* Sample chips use overflow-wrap: anywhere, which splits コレクション.
    Japanese chips wrap at the phrase marks instead. Other languages stay as they are. */
 html.ja-phrases .sign-check .sign-examples .sample-chip {
