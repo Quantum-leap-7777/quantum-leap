@@ -96,7 +96,7 @@ export const en = {
       },
       {
         id: "coins",
-        title: "Ethereum and other coins",
+        title: "Ethereum and other coins.",
         body: [
           "Ethereum added apps, and money that can follow rules.",
           "Base is a network built on Ethereum. Many other coins exist too.",
@@ -104,7 +104,7 @@ export const en = {
       },
       {
         id: "chain",
-        title: "What a blockchain is for",
+        title: "What a blockchain is for.",
         body: [
           "A blockchain is a shared record, copied on thousands of computers, so nobody can quietly change it.",
           "Your wallet’s secret key proves what is yours. **Never share your recovery words.**",
@@ -112,7 +112,7 @@ export const en = {
       },
       {
         id: "change",
-        title: "What is changing",
+        title: "What is changing.",
         body: [
           "Future quantum computers could one day crack today’s digital locks. NIST published new standards in 2024.",
           "Ethereum and Base are planning upgrades. Exposed does not mean broken, and there is time.",
@@ -120,7 +120,7 @@ export const en = {
       },
       {
         id: "site",
-        title: "What this site does",
+        title: "What this site does.",
         body: [
           "This site is a free, read-only check, with simple steps.",
           "**It never asks for your recovery words or keys, and it never holds money.**",
@@ -131,8 +131,8 @@ export const en = {
   footer: {
     blurb:
       "A free, read-only guide for people getting ready for post-quantum cryptography on Base and Ethereum. Open source. No wallet connection. No tracking.",
-    siteTitle: "This site",
-    sourcesTitle: "Official sources",
+    siteTitle: "This site.",
+    sourcesTitle: "Official sources.",
     sourceBase: "Base",
     sourceEthereum: "Ethereum Foundation",
     sourceSafe: "Safe",
@@ -145,32 +145,32 @@ export const en = {
     metaTitle: "MIT license",
     metaDescription:
       "The MIT license for this site's code. The legal text is in English.",
-    title: "MIT license",
+    title: "MIT license.",
     lead: "This is the license for the code of this site. The legal text stays in English, so the words do not change.",
   },
   working: {
     metaTitle: "Who's working on this",
     metaDescription:
       "The 33 founding members of the Base Post-Quantum Working Group. A name on this list is not an endorsement.",
-    title: "Who's working on this",
+    title: "Who's working on this.",
     lead: "On 17 December 2026, Base introduced a Post-Quantum Working Group of 33 founding members, working to bring post-quantum accounts to the Base ecosystem.",
     announcement: "Read Base's announcement",
     safety:
       'Being listed here is not an endorsement. No project in this group will ever send you a direct message (a DM), or ask for your recovery words (seed phrase) or private key, for a "migration."',
-    listLabel: "Founding members",
+    listLabel: "Founding members.",
   },
   qa: {
     metaTitle: "Questions & answers",
     metaDescription:
       "A calm place for questions about the quantum-safe change. The community is not open yet. No question is too basic.",
-    title: "Questions & answers",
+    title: "Questions & answers.",
     welcome:
       "This will be a place where people who have done this before, and people who are new, help each other through the quantum-safe change. No question is too basic.",
     soon: "Community coming soon",
     ask: "Ask the community",
     until:
       "Until then, the [FAQ](/faq/) and [Walk me through it](/paths/walk-me-through/) can help.",
-    promisesTitle: "Our community promises",
+    promisesTitle: "Our community promises.",
     promisesLead:
       "These house rules stay pinned at the top. They are how we keep this place kind and safe.",
     promises: [
@@ -182,13 +182,13 @@ export const en = {
       "Exposed does not mean broken. Take your time.",
       "If something feels off, report it.",
     ],
-    helpersTitle: "How you'll recognize a real helper",
+    helpersTitle: "How you'll recognize a real helper.",
     helpersBody:
       "Helpers will have a visible helper badge, and they will be listed on this site. They only reply in public.",
     helperBadge: "Helper",
   },
   notFound: {
-    title: "Page not found",
+    title: "Page not found.",
     body: "That page is not here. If someone sent you a link and said it was urgent, treat it like the scams in the [safety guide](/safety/).",
     home: "Back to the quick check",
   },
@@ -196,33 +196,33 @@ export const en = {
     eyebrow: "A calm first step",
     title: "See if a wallet key has been shown. Nothing moves.",
     lead: "Quantum-Safe Switch is a free guide for people who have never used crypto, and for people who have. It looks at a public address on Ethereum and Base. It does not connect a wallet, and **it never asks for a seed phrase.**",
-    stripTitle: "In about 30 seconds",
+    stripTitle: "In about 30 seconds.",
     strip: [
       "Paste a public address, or try a sample.",
       "We look up two public facts. Nothing is signed.",
       "You get a plain-language result and a next step.",
     ],
-    looksTitle: "What the quick check looks at",
+    looksTitle: "What the quick check looks at.",
     looksBody:
       "Only Ethereum and Base. If this address has sent a transaction there, the public key is already visible. A signature, or a send on another network, can show the key too. That is okay. **Exposed does not mean broken.** There is no rush.",
     elsewhere: "Could my key be visible somewhere else?",
     helpLink: "Something went wrong? Get help",
     videoLink: "Watch a short welcome video",
     scamLink: "Got a weird link, message, or signing request? Check it",
-    fieldTitle: "Field guide",
+    fieldTitle: "Field guide.",
     fieldBody:
       "Five areas: AI, major networks, stocks, currency payments, and memecoins. Three roles: everyday payments, traders, and businesses. **This guide never asks for your recovery words (your seed phrase) or your private key.**",
     fieldLink: "Open the field guide",
     verifyLink: "Is this really them?",
-    pathsTitle: "Choose a path",
+    pathsTitle: "Choose a path.",
     pathsLead:
       "Two are ready to use now. Three are guides only for now. None of them moves money.",
-    scamTitle: "If someone is rushing you",
+    scamTitle: "If someone is rushing you.",
     scamBody:
       "**A real upgrade does not need your seed phrase, and it does not happen in a chat window.** Read the [safety guide](/safety/) before you click a link someone sent you.",
   },
   video: {
-    title: "A short welcome video",
+    title: "A short welcome video.",
     lead: "Captions are on. Press play when you are ready. The video waits until then.",
     label: "Welcome video with captions",
     transcript: "Full text transcript",
@@ -318,11 +318,11 @@ export const en = {
     metaTitle: "Check before you click or sign",
     metaDescription:
       "Paste a link, a message, or a wallet signing request. The check stays on your device. It cannot promise that something is okay to open or sign.",
-    title: "Check before you click or sign",
+    title: "Check before you click or sign.",
     lead: "Paste a link, a message, or what your wallet is asking you to sign. The check stays on this device. Nothing is sent anywhere, and nothing is stored. A quiet result is not a promise.",
     fieldNote:
       "If the message is about stocks, a currency payment, or a memecoin, the [field guide](/field-guide/) has a short note for [stocks](/field-guide/#stocks), [currency payments](/field-guide/#fx), and [memecoins](/field-guide/#memes). The same page covers AI tools, major networks, and business payments.",
-    messageTitle: "A link or a message",
+    messageTitle: "A link or a message.",
     label: "Link or message",
     steps: [
       "Copy the suspicious link, email, or text message. **Never copy your seed phrase or private key.**",
@@ -339,8 +339,8 @@ export const en = {
     noscript:
       "This check needs JavaScript turned on. It reads the link or the signing request on this device only. Nothing is sent. The tips below work without JavaScript, and so do the safety guide and the help page.",
     empty: "Paste a link or a message first.",
-    warningsTitle: "Warning signs found",
-    clearTitle: "No common warning signs found, but stay careful",
+    warningsTitle: "Warning signs found.",
+    clearTitle: "No common warning signs found, but stay careful.",
     clearBody:
       "This only looks for common tricks. It cannot promise the link is okay to open. When you are unsure, do not click.",
     secretTitle: "Stop. That looks like recovery words or a private key.",
@@ -350,7 +350,7 @@ export const en = {
     habit:
       "Open sites from your own bookmark, or by typing the address yourself. **Do not sign while someone is rushing you.**",
     helpLink: "What to do if something went wrong",
-    checklistTitle: "Red flags you can spot yourself",
+    checklistTitle: "Red flags you can spot yourself.",
     reasons: {
       notHttps: "The address does not start with https, so someone on the way could read it.",
       punycode: "The address hides letters inside a code that starts with xn--.",
@@ -385,7 +385,7 @@ export const en = {
         "It looks like a honeypot, a fake claim, or a coin you can buy and cannot sell. **Do not sign a claim, and do not connect the wallet that holds your savings.**",
     },
     sign: {
-      title: "Before you sign",
+      title: "Before you sign.",
       lead: "Paste what your wallet is asking you to sign. This page reads it here. Nothing is sent, and it only spells out what we can see.",
       label: "Signing request",
       steps: [
@@ -401,13 +401,13 @@ export const en = {
       exampleNft: "NFT collection access",
       examplePermit: "Gasless permit signature",
       empty: "Paste a signing request first.",
-      high: "High risk",
-      caution: "Caution",
-      note: "Take a moment",
+      high: "High risk.",
+      caution: "Caution.",
+      note: "Take a moment.",
       unlimitedAmount: "Unlimited (all of this token)",
       noscript:
         "Reading a signing request needs JavaScript. It stays on this device. Nothing is sent. The list below still explains signing requests that can empty a wallet. If you cannot read what a signature does, do not sign it.",
-      staticTitle: "Signing requests you can refuse yourself",
+      staticTitle: "Signing requests you can refuse yourself.",
       static: [
         "An unlimited token approval lets another address spend all of that token in your wallet, without asking you again.",
         "Allowing an address to manage a whole NFT collection lets it move every item in that collection.",
@@ -468,7 +468,7 @@ export const en = {
     },
   },
   checker: {
-    title: "Quick check",
+    title: "Quick check.",
     intro:
       "Paste a public address (it starts with 0x) or a name like name.eth. Those names are called ENS. We only read public information. **We never ask for a seed phrase or a private key.**",
     rpcNote:
@@ -501,13 +501,13 @@ export const en = {
       "No transaction sent, but the key was shown when this address handed work to a program.",
     sentOne: "Has sent 1 transaction.",
     sentMany: "Has sent {n} transactions.",
-    meansTitle: "What this means for you",
+    meansTitle: "What this means for you.",
     reassurance:
       "**Exposed does not mean broken.** No computer that exists today can take funds from a visible key, and no action is needed today. Read the [safety guide](/safety/).",
     resolved: "Resolved on Ethereum to",
     overall: "Overall",
     meaning: "What this means",
-    chains: "What we saw on each network",
+    chains: "What we saw on each network.",
     failed: "Could not read this network",
     freshBadge: "Not sent here",
     exposedBadge: "Key already visible",
@@ -529,9 +529,9 @@ export const en = {
     explainerContract:
       "The address holds code. The quick check cannot see who is allowed to move its funds. A contract is not automatically quantum-safe. [Read about passkeys and smart wallets](/faq/#passkeys).",
     resultTitle: {
-      fresh: "Not visible on Ethereum or Base",
-      "exposed-eoa": "Key already visible",
-      contract: "This is a contract",
+      fresh: "Not visible on Ethereum or Base.",
+      "exposed-eoa": "Key already visible.",
+      contract: "This is a contract.",
     },
     resultBody: {
       fresh:
@@ -567,15 +567,15 @@ export const en = {
     close: "Close",
     steps: [
       {
-        title: "How public keys work",
+        title: "How public keys work.",
         body: "Your address is like a mailbox number. Anyone can see it. The key that opens it stays hidden until the wallet is used in a way that shows the key. Sending on Ethereum or Base is one way. A signed message, or a send on another network, can show it too. Seeing the key does not mean the wallet is in danger.",
       },
       {
-        title: "A real upgrade vs. a scam",
+        title: "A real upgrade vs. a scam.",
         body: "A real quantum-safe upgrade will be announced on sites you already trust, and it will not ask for your seed phrase. Anyone who says “act now or lose everything” is the thing to ignore. [Base](https://base.org), [Ethereum](https://ethereum.org), and [Safe](https://safe.global) are the official homes. The [safety guide](/safety/) walks through the difference.",
       },
       {
-        title: "What you can do right now",
+        title: "What you can do right now.",
         body: "Run the quick check on a public address. Then pick a path. Two are ready to use now: the step-by-step tour, and habits for waiting. The other three are guides only for now. They explain what will change and what to do meanwhile. Nothing here moves funds.",
       },
     ],
@@ -584,7 +584,7 @@ export const en = {
     metaTitle: "Walk me through it",
     metaDescription:
       "A short, calm guide to what a public key is, what the quick check can see, and what you can do while you wait.",
-    title: "Walk me through it",
+    title: "Walk me through it.",
     lead: "Seven short steps. You can leave and come back. We only remember the step on this device.",
     progress: "Guide progress",
     step: "Step",
@@ -595,48 +595,48 @@ export const en = {
     yours: "This matches your check",
     steps: [
       {
-        title: "What's happening",
+        title: "What's happening.",
         body: "Some math that protects wallets today will not hold up against a big enough quantum computer. That computer does not exist yet. You have time. This guide explains the idea in plain words. It does not move anything.",
       },
       {
-        title: "Find your address",
+        title: "Find your address.",
         body: "An address is a public mailbox number. It starts with 0x, or it can be a name like name.eth. The key that opens the mailbox is separate. This site never asks for that key, or for a seed phrase.",
       },
       {
-        title: "Check it",
+        title: "Check it.",
         body: "Paste a public address below, or try a sample. We read public information on Ethereum and Base. If you skip this, the next step still makes sense.",
       },
       {
-        title: "What it means",
+        title: "What it means.",
         body: "There are three kinds of result. The one that matches your check is marked. If you have not checked yet, read all three. None of them means you must act tonight.",
         branches: [
           {
             kind: "fresh",
-            title: "Not visible on Ethereum or Base",
+            title: "Not visible on Ethereum or Base.",
             body: "No transaction was sent on those two networks, so the key is not visible there. A signature or another network can still show it. That is okay.",
           },
           {
             kind: "exposed-eoa",
-            title: "Key already visible",
+            title: "Key already visible.",
             body: "The address has been used, so the public key is visible. This is normal. Exposed does not mean broken.",
           },
           {
             kind: "contract",
-            title: "This is a contract",
+            title: "This is a contract.",
             body: "The address holds a program. The check cannot see who controls it. Code alone is not a quantum shield.",
           },
         ],
       },
       {
-        title: "What to do now",
+        title: "What to do now.",
         body: "Nothing urgent. Keep using wallets you already trust. Ignore messages that demand a seed phrase. The [keep me safe](/paths/keep-me-safe/) page lists calm habits for the wait. If you use an AI tool, trade, or send business payments, the [field guide](/field-guide/) has a short note for that.",
       },
       {
-        title: "What to do later",
+        title: "What to do later.",
         body: "Ethereum is planning an upgrade called Hegotá, aimed at early 2027, with details still being finalized, and it is not live yet. The goal is that you can keep your exact same wallet address and everything in it, and switch to a stronger quantum-resistant lock in one single step, instead of moving everything to a new wallet. In that one step, your old lock is turned off for good, and if anything goes wrong it cancels cleanly so you cannot get locked out. You do not need to do anything today: plan to upgrade in your wallet app when it is ready, before old locks become weak.",
       },
       {
-        title: "You did it",
+        title: "You did it.",
         body: "You know what the check can and cannot see. That is the whole first step. The habits page is ready to use now. [Bring someone](/paths/bring-someone/) and [doing it yourself](/paths/do-it-myself/) are guides only for now. They explain what to do. They do not move funds.",
       },
     ],
@@ -646,36 +646,36 @@ export const en = {
       metaTitle: "Choose your path",
       metaDescription:
         "Five read-only guides. Two are ready to use now: a walk-through and habits for waiting. Three are guides only for now.",
-      title: "Choose your path",
+      title: "Choose your path.",
       lead: "Pick the one that fits. Two are ready to use now. Three are guides only for now. Nothing here connects a wallet.",
     },
     cards: {
       doItMyself: {
-        title: "Do it myself",
+        title: "Do it myself.",
         tagline:
           "A checklist you can read alone. It explains the steps. It does not move money.",
         cta: "Read the steps",
       },
       walk: {
-        title: "Walk me through it",
+        title: "Walk me through it.",
         tagline:
           "A calm, step-by-step tour for a first visit. No wallet to connect, no rush, and you can leave and come back.",
         cta: "Start the guide",
       },
       keep: {
-        title: "Not yet — keep me safe meanwhile",
+        title: "Not yet — keep me safe meanwhile.",
         tagline:
           "No migration today. Practical habits you can follow while you wait. Nothing on this page moves funds.",
         cta: "Read the guidance",
       },
       bring: {
-        title: "Bring someone I trust",
+        title: "Bring someone I trust.",
         tagline:
           "How to sit with someone you trust and read together. It does not hand them your recovery words.",
         cta: "Read the steps",
       },
       org: {
-        title: "I run an organization",
+        title: "I run an organization.",
         tagline:
           "A planning list for a team that shares funds. It does not scan accounts or move money.",
         cta: "Read the steps",
@@ -686,7 +686,7 @@ export const en = {
     statusGuide: "Guide only for now",
   },
   notify: {
-    title: "A note about updates",
+    title: "A note about updates.",
     body: "When there is news, it will be on this page and in the public repository.",
     alerts: "We may add alerts later.",
     repo: "Open the repository",
@@ -696,12 +696,12 @@ export const en = {
     metaTitle: "Safety guide",
     metaDescription:
       "How to tell a real migration from a fake one, and why this site will never ask for a seed phrase.",
-    title: "Safety guide",
+    title: "Safety guide.",
     lead: "The most common trick is urgency. **A real change does not need your seed phrase, and it does not happen because a stranger is in a hurry.**",
     sections: [
       {
         id: "never",
-        title: "What we will never ask for",
+        title: "What we will never ask for.",
         blocks: [
           p("**Your seed phrase (the 12 or 24 words) and your private key stay yours.** No website needs them to look at a public address, including this one."),
           p("We never hold your funds. The quick check only reads public information that anyone can look up."),
@@ -710,7 +710,7 @@ export const en = {
       },
       {
         id: "scams",
-        title: "How the scams sound",
+        title: "How the scams sound.",
         blocks: [
           p("They often wear a new headline: “quantum upgrade”, “wallet is exposed”, “migrate tonight”. The ask underneath is old."),
           ul([
@@ -725,7 +725,7 @@ export const en = {
       },
       {
         id: "not-a-shield",
-        title: "A smarter wallet is not a quantum shield",
+        title: "A smarter wallet is not a quantum shield.",
         blocks: [
           p("A passkey or a smarter wallet still uses today’s math. That does not, by itself, make the funds safe from a future quantum computer. Passkeys, smart wallets, and hardware devices can still help against today’s thefts."),
           p("A passkey on Ethereum today uses the same family of signatures wallets already use (ECDSA on a P-256 curve, also called secp256r1, via WebAuthn ES256). RIP-7212 adds a precompile for that curve. It is not post-quantum."),
@@ -736,7 +736,7 @@ export const en = {
       },
       {
         id: "targeted",
-        title: "If you think you've been targeted",
+        title: "If you think you've been targeted.",
         blocks: [
           ol([
             "**Stop. Do not type a seed phrase anywhere.**",
@@ -786,18 +786,18 @@ export const en = {
     empty: "Paste the exact message and the signature code first.",
     badAddress:
       "That official address is not a wallet address. A wallet address starts with 0x and then has 40 letters and numbers.",
-    matchTitle: "Signature matches this address",
+    matchTitle: "Signature matches this address.",
     matchBody:
       "This confirms that this wallet address signed these exact words. Still double-check from an independent official website that this address truly belongs to the person or organization.",
-    mismatchTitle: "Signature does NOT match",
+    mismatchTitle: "Signature does NOT match.",
     mismatchBody:
       "The address that signed is not the official address you pasted. Either the message was changed, even by one character, or a different wallet signed it. Do not trust it.",
     expectedLabel: "Official address you pasted",
     signedLabel: "Address that signed",
-    recoveredTitle: "Signed by this address",
+    recoveredTitle: "Signed by this address.",
     recoveredBody:
       "Compare this address character by character with the address on the person's or charity's official site. Do not compare it only with the DM or the post that sent it.",
-    invalidTitle: "This is not a valid signature",
+    invalidTitle: "This is not a valid signature.",
     invalidBody:
       "A personal message signature for Ethereum or Base is 0x plus 130 letters and numbers. This text is not that shape, or it is damaged, so no address can be read from it.",
     caveat:
@@ -808,18 +808,18 @@ export const en = {
     secretLink: "What to do if you shared your recovery words",
     noscript:
       "Checking a signature needs JavaScript turned on. The check stays on this device. Nothing is sent. The guide below still explains how to tell whether a person or charity is real, and it works without JavaScript.",
-    guideTitle: "How to check if a person or charity is real",
+    guideTitle: "How to check if a person or charity is real.",
     guide: [
       {
-        title: "Why a screenshot or a DM is not enough",
+        title: "Why a screenshot or a DM is not enough.",
         body: "A copied profile, a screenshot, or a familiar voice can be made to look real. An AI voice clone or a deepfake can sound like someone you know. A DM can come from an account that only looks like the real one. Treat a screenshot, a forwarded message, or a voice note as a claim, not as proof.",
       },
       {
-        title: "How a signature works",
+        title: "How a signature works.",
         body: "A signature is like a wax seal on a letter. The seal is tied to the exact words and to one wallet. If even one letter changes, the seal no longer matches. Anyone can check the seal without holding the key. The seal shows which wallet signed. It does not, by itself, show that the wallet belongs to the person named in the message.",
       },
     ],
-    checklistTitle: "A calm checklist",
+    checklistTitle: "A calm checklist.",
     checklist: [
       "**Open the official site from your own bookmark, or by typing the address yourself.**",
       "**Copy the published wallet address from that site, not from the DM or the post that asked you to trust it.**",
@@ -831,7 +831,7 @@ export const en = {
     metaTitle: "Field guide",
     metaDescription:
       "Plain steps for AI tools, major networks, stocks, currency payments, and memecoins. Written for everyday payments, traders, and businesses.",
-    title: "Field guide",
+    title: "Field guide.",
     lead: "Five areas, and three roles inside each one. Pick the line that sounds like you. **This page never asks for your recovery words (your seed phrase) or your private key.**",
     areasLabel: "Five areas",
     rolesLabel: "Three roles",
@@ -844,7 +844,7 @@ export const en = {
     areas: [
       {
         id: "ai",
-        title: "AI and money",
+        title: "AI and money.",
         short: "AI",
         lead: "An AI tool can write a message, copy a voice, or open a link. **Never share your recovery words (your seed phrase), your private key, or a login with an AI tool or a bot.**",
         audiences: [
@@ -879,7 +879,7 @@ export const en = {
       },
       {
         id: "majors",
-        title: "Bitcoin, Ether, Solana, and other major networks",
+        title: "Bitcoin, Ether, Solana, and other major networks.",
         short: "Majors",
         lead: "Large networks use public addresses. The secret that controls an address stays with you. **A real upgrade is announced ahead of time. It does not arrive as an urgent message.**",
         audiences: [
@@ -914,7 +914,7 @@ export const en = {
       },
       {
         id: "stocks",
-        title: "Brokerage accounts and tokenized stocks",
+        title: "Brokerage accounts and tokenized stocks.",
         short: "Stocks",
         lead: "A brokerage account and a token that claims to be a stock are different things. **Never share a 2FA code, recovery words, or a private key with someone who offers to help you buy.**",
         audiences: [
@@ -949,7 +949,7 @@ export const en = {
       },
       {
         id: "fx",
-        title: "Currency exchange, stablecoins, and payments across borders",
+        title: "Currency exchange, stablecoins, and payments across borders.",
         short: "FX",
         lead: "A stablecoin payment and a bank wire can both go to the wrong place. **Copy a stablecoin contract address from the issuer’s official site, and match the network before you send.**",
         audiences: [
@@ -984,7 +984,7 @@ export const en = {
       },
       {
         id: "memes",
-        title: "Memecoins and fast-moving community tokens",
+        title: "Memecoins and fast-moving community tokens.",
         short: "Memes",
         lead: "A funny name can hide a contract that will not let you sell. **Never sign a blind approve or setApprovalForAll prompt for a claim, an airdrop, or a new token.**",
         audiences: [
@@ -1028,7 +1028,7 @@ en.faq = {
   metaTitle: "FAQ",
   metaDescription:
     "Plain answers about passkeys, deploying before you fund, hardware wallets, and keys that can be visible outside Ethereum and Base.",
-  title: "Questions people ask",
+  title: "Questions people ask.",
   lead: "Short answers in everyday words. The technical names stay, so you can look them up. You never need a seed phrase to read this.",
   sections: [
     {
@@ -1036,10 +1036,10 @@ en.faq = {
       title: "Do passkeys or smart wallets make me quantum-safe?",
       blocks: [
         p("No. They can be a good idea for other reasons. They do not switch your account to post-quantum signatures."),
-        h3("What a passkey actually is"),
+        h3("What a passkey actually is."),
         p("A passkey uses WebAuthn. On Ethereum, the signature algorithm in common use is ES256: ECDSA on the P-256 curve (also called secp256r1). NIST still lists ECDSA in FIPS 186-5. It is not one of the post-quantum standards (FIPS 203, 204, and 205)."),
         p("[RIP-7212](https://github.com/ethereum/RIPs/blob/master/RIPS/rip-7212.md) adds a precompile so the network can check secp256r1 signatures more cheaply. A cheaper check is not a new kind of signature."),
-        h3("Smart wallets"),
+        h3("Smart wallets."),
         p("A smart wallet is a contract. Coinbase’s smart-wallet code treats passkey owners as 64-byte public keys, and Ethereum-address owners as ordinary secp256k1 keys. Either way, the signature family is the one quantum computers are expected to threaten. Upgradeability (UUPS or similar) means the owners can change the program later. It does not mean a post-quantum program is available today."),
         p("Safe lets current owners replace owners, when the Safe’s rules say they may. That is useful. It is not a quantum migration."),
         good("A passkey can still be worth having, because it avoids typing a seed phrase into a phishing page. That problem is today’s theft, not a quantum computer."),
@@ -1063,14 +1063,14 @@ en.faq = {
         p("Not today. A hardware wallet keeps a key offline, which helps against theft and malware. The key is still a today’s-math key. The coins live on chains that have not moved to post-quantum accounts."),
         p("When networks support quantum-safe accounts, moving will likely mean two steps: a firmware or app update from the vendor, and a new account type the chain actually accepts. Both are plans until those updates and the network changes exist. Do not treat a product announcement as a finished migration."),
         p("Ethereum is planning an upgrade called Hegotá, aimed at early 2027 and not live yet, so you can keep your exact same wallet address and everything in it, and switch to a quantum-resistant lock in one single step instead of moving everything out. You do not need to do anything today: plan to switch in your wallet app once it is ready, before old locks become weak."),
-        h3("What the vendors have actually published"),
+        h3("What the vendors have actually published."),
         p("Check claims like these only on the vendor’s own site, opened from a bookmark or typed by you. A post, email, or “updated firmware” from anywhere else is not that source."),
         ul([
           "**Trezor, about the Safe 7.** Trezor says this model uses post-quantum signatures for the device itself: SLH-DSA-128 ([NIST FIPS 205](https://csrc.nist.gov/pubs/fips/205/final)) to verify firmware at boot, and ML-DSA-44 ([NIST FIPS 204](https://csrc.nist.gov/pubs/fips/204/final)) for a device certificate. Trezor’s own guide says a quantum-ready device **does not protect your assets from quantum computers at this time**, because the blockchains have not upgraded, and that the device is not guaranteed to support every future standard. Read [“What does quantum-ready mean?”](https://trezor.io/guides/trezor-devices/trezor-fundamentals/what-does-quantum-ready-mean) and [their note on those algorithm choices](https://trezor.io/guides/trezor-devices/trezor-safe-7/going-quantum-our-choices-for-trezor-safe-7-s-quantum-readiness). This is a description of what they published, not a recommendation to buy anything.",
           "**Ledger.** In a December 2026 post, Ledger describes preparation, not a completed switch for your coins. They say current devices have no post-quantum accelerator in the secure element, that ML-KEM and ML-DSA exist as experimental building blocks in their SDK, and that a later product (Ledger Atom) is planned for 2027 with hardware support. Those dates are the vendor’s targets. See [“What Ledger is doing to prepare”](https://www.ledger.com/blog-preparing-post-quantum-cryptography).",
         ]),
         danger("**Never type a seed phrase into a website, including this one.** A real vendor update does not ask for your seed phrase in a browser, an email, or a chat. Beware of fake “quantum upgrade” firmware, apps, and messages. If someone rushes you, it is the scam described in the [safety guide](/safety/), wearing a new headline."),
-        h3("Using a hardware wallet with a smart wallet"),
+        h3("Using a hardware wallet with a smart wallet."),
         p("A hardware wallet can be one signer on a smart wallet such as a Safe. The device holds that signer’s key. The smart wallet’s program decides how many signers must agree, and — when the account allows it — owners can be changed later without moving the funds. You still run the [quick check](/) on each signer address. The hardware device does not make an exposed signer key quantum-safe, and the smart wallet does not either, until its signature rules actually change."),
       ],
     },
@@ -1081,9 +1081,9 @@ en.faq = {
         p("The quick check only looks at two networks: Ethereum and Base."),
         p("If it says your key is not visible, this address has not sent a transaction on those two. The check does not look at every place this wallet may have been used. That is okay. **Exposed does not mean broken.** There is no rush."),
         p("Think of your address as a mailbox number. People can see the number. The key that opens the mailbox stays hidden until you use the wallet in a way that shows the key. Sending on Ethereum or Base is one way. It is not the only way."),
-        h3("Other networks"),
+        h3("Other networks."),
         p("The same wallet address often works on other networks too. Examples are Arbitrum, Optimism, Polygon, BNB Chain, and Avalanche. If you sent a transaction on one of those, the key is already visible. That is normal for a wallet you have used. Nothing is in danger."),
-        h3("Messages and approvals you signed"),
+        h3("Messages and approvals you signed."),
         p("Signing can show the key too, even if you never sent a transaction. A signature is like a stamp with your name pressed into it. Anyone who has that stamp can work out the public key. [Ethereum’s account guide](https://ethereum.org/developers/docs/accounts/) says other people can take a signature and derive the public key from it. That does not let them take your funds today."),
         p("On the network, a tool named [ecrecover](https://docs.soliditylang.org/en/latest/units-and-global-variables.html#mathematical-and-cryptographic-functions) uses the signature to recover the address that belongs to that public key."),
         p("You might have signed without noticing. Common examples:"),
@@ -1096,7 +1096,7 @@ en.faq = {
       ],
     },
     {
-      title: "Where to go next",
+      title: "Where to go next.",
       blocks: [
         ul([
           "[Check an address](/) — read-only, on Ethereum and Base only. A quiet result there does not cover every network.",
@@ -1112,11 +1112,11 @@ en.about = {
   metaTitle: "About",
   metaDescription:
     "Why Quantum-Safe Switch exists, what this early version does, and the official sources it points to.",
-  title: "About",
+  title: "About.",
   lead: "Quantum-Safe Switch is a free, open-source guide. It helps you look at a public address and understand the wait for quantum-safe accounts. It is not a company, and it does not hold funds.",
   sections: [
     {
-      title: "What we believe",
+      title: "What we believe.",
       blocks: [
         ul([
           "People deserve a plain explanation, even if they have never used crypto.",
@@ -1127,13 +1127,13 @@ en.about = {
       ],
     },
     {
-      title: "Why it matters",
+      title: "Why it matters.",
       blocks: [
         p("The signatures that protect Ethereum and Base today are not post-quantum. A cryptographically relevant quantum computer is a future risk, not a present one. Getting ready means learning what is public, what is not, and how to ignore a fake upgrade."),
       ],
     },
     {
-      title: "Official sources",
+      title: "Official sources.",
       blocks: [
         ul([
           "[Base](https://base.org)",
@@ -1144,7 +1144,7 @@ en.about = {
       ],
     },
     {
-      title: "What this early version includes",
+      title: "What this early version includes.",
       blocks: [
         ul([
           "A read-only quick check on Ethereum and Base. It cannot see every network or every signature.",
@@ -1156,7 +1156,7 @@ en.about = {
       ],
     },
     {
-      title: "Disclaimer",
+      title: "Disclaimer.",
       blocks: [
         p("This site is not financial, legal, or security advice. It is open source under the [MIT license](/license/). **We will never ask for your seed phrase or private key, and we never hold your funds.**"),
       ],
@@ -1168,26 +1168,26 @@ en.keep = {
   metaTitle: "Keep me safe meanwhile",
   metaDescription:
     "Calm habits while you wait for quantum-safe accounts: one-send addresses, not reusing a key, smart wallets, deploying before you fund, and scams.",
-  title: "Keep me safe meanwhile",
+  title: "Keep me safe meanwhile.",
   lead: "You do not need a new product today. These are habits, not a migration.",
   banner: "Available now. Nothing on this page moves funds or connects a wallet.",
   bannerTone: "live",
   sections: [
     {
-      title: "1. Prefer a one-send address when you can",
+      title: "1. Prefer a one-send address when you can.",
       blocks: [
         p("If an address has never sent a transaction, its public key is still hidden on that network. A receiving address can stay that way until it sends."),
         p("The quick check only looks at Ethereum and Base. A send on another network, or a signature, can show the key even when those two look quiet. That is okay. Exposed does not mean broken."),
       ],
     },
     {
-      title: "2. Don’t reuse one key everywhere",
+      title: "2. Don’t reuse one key everywhere.",
       blocks: [
         p("A key that has signed on many networks is visible on many networks. Using a fresh address for a new purpose keeps that new address quiet until you choose to use it."),
       ],
     },
     {
-      title: "3. A Safe or a passkey is not a quantum shield",
+      title: "3. A Safe or a passkey is not a quantum shield.",
       blocks: [
         p("A Safe can require more than one owner, and owners can be changed later when the rules allow it. A passkey can stop you from typing a seed phrase into a fake site. Both are about today’s risks."),
         p("Neither one uses a post-quantum signature. [Read the FAQ](/faq/#passkeys)."),
@@ -1195,20 +1195,20 @@ en.keep = {
     },
     {
       id: "deploy-first",
-      title: "4. Deploy a new contract before you fund it",
+      title: "4. Deploy a new contract before you fund it.",
       blocks: [
         p("If you are creating a contract account, deploy it first, then send funds. The address of a CREATE2 contract is a hash. Putting code there before the money arrives is a long-term precaution against a future collision, not an emergency."),
         p("This is the concern Vitalik Buterin described in [2021](https://ethresear.ch/t/what-would-break-if-we-lose-address-collision-resistance/11356). It is still a research question, including in [this later thread](https://ethresear.ch/t/sha3-384-vs-shake256-384-and-40b-vs-48b-for-100-year-ethereum-state-trees-sponge-cliffs-evm-spill-and-benchmarks/26397). [More in the FAQ](/faq/#deploy-first)."),
       ],
     },
     {
-      title: "5. Treat urgency as a scam signal",
+      title: "5. Treat urgency as a scam signal.",
       blocks: [
         p("Nobody legitimate needs your seed phrase to “quantum-proof” a wallet. If a message rushes you, stop and read the [safety guide](/safety/). If you trade stocks, currency, or memecoins, or you send payments for a business, the [field guide](/field-guide/) has plain notes for that."),
       ],
     },
     {
-      title: "6. Where news will show up",
+      title: "6. Where news will show up.",
       blocks: [
         p("This site does not email you and does not track you. Check back here, or watch the public repository."),
         p("Ethereum is planning an upgrade called Hegotá, aimed at early 2027 and not live yet, so you can keep your exact same wallet address and everything in it, and switch to a quantum-resistant lock in one single step instead of moving everything out. You do not need to do anything today: plan to switch in your wallet app once it is ready, before old locks become weak."),
@@ -1222,7 +1222,7 @@ en.soon.doItMyself = {
   metaTitle: "Do it myself",
   metaDescription:
     "A calm checklist for getting ready on your own. Nothing moves, and nobody needs your recovery words.",
-  title: "Do it myself",
+  title: "Do it myself.",
   lead: "This path is for you if you are comfortable doing the steps alone. Nothing here moves money. Exposed does not mean broken.",
   banner:
     "Guide only for now. It explains what will change and what to do meanwhile. It does not move funds.",
@@ -1230,7 +1230,7 @@ en.soon.doItMyself = {
   sections: [
     {
       id: "need",
-      title: "What you need",
+      title: "What you need.",
       blocks: [
         ul([
           "A public address you want to look at. Not your recovery words.",
@@ -1241,14 +1241,14 @@ en.soon.doItMyself = {
     },
     {
       id: "time",
-      title: "About how long",
+      title: "About how long.",
       blocks: [
         p("About 20 minutes to write the list. The later move, when a real option exists, is another day. There is no rush, and nobody needs to move money today."),
       ],
     },
     {
       id: "steps",
-      title: "The steps",
+      title: "The steps.",
       blocks: [
         ol([
           "Check your address with the [quick check](/). Write down the result in your own words. A visible key is not an emergency.",
@@ -1265,7 +1265,7 @@ en.soon.doItMyself = {
     },
     {
       id: "watch",
-      title: "What to watch out for",
+      title: "What to watch out for.",
       blocks: [
         danger(
           "**Nobody legitimate will message you to “upgrade” your wallet. Nobody legitimate will ask for your recovery words or your private key.**",
@@ -1285,7 +1285,7 @@ en.soon.bring = {
   metaTitle: "Bring someone I trust",
   metaDescription:
     "How to sit with a family member or a friend and get ready together, without handing over recovery words.",
-  title: "Bring someone I trust",
+  title: "Bring someone I trust.",
   lead: "This path is for you if you want a family member or a friend beside you. They help you read. They never need your secrets. You stay in control.",
   banner:
     "Guide only for now. It explains how to read together. It does not set up a shared wallet, and the helper never needs your recovery words.",
@@ -1297,7 +1297,7 @@ en.soon.bring = {
   sections: [
     {
       id: "need",
-      title: "What you need",
+      title: "What you need.",
       blocks: [
         ul([
           "A person you already know and trust.",
@@ -1308,14 +1308,14 @@ en.soon.bring = {
     },
     {
       id: "time",
-      title: "About how long",
+      title: "About how long.",
       blocks: [
         p("One calm sitting, about 30 to 45 minutes. You can stop and finish another day. Nobody needs to move money today."),
       ],
     },
     {
       id: "share",
-      title: "Share this site",
+      title: "Share this site.",
       blocks: [
         p("Copy the link and send it yourself, from your own message. Do not use a link a stranger sent you. Copying a link does not track anyone."),
         copyLink,
@@ -1323,7 +1323,7 @@ en.soon.bring = {
     },
     {
       id: "steps",
-      title: "Sit together",
+      title: "Sit together.",
       blocks: [
         ol([
           "Read the safety banner at the top out loud. Both of you.",
@@ -1336,7 +1336,7 @@ en.soon.bring = {
     },
     {
       id: "rules",
-      title: "Safety rules for both of you",
+      title: "Safety rules for both of you.",
       blocks: [
         danger(
           "**The helper never needs your recovery words or your private key.** You stay in control. Do this on your own device. Stop if anything feels rushed.",
@@ -1351,7 +1351,7 @@ en.soon.bring = {
     },
     {
       id: "talk",
-      title: "Read this together",
+      title: "Read this together.",
       blocks: [
         p("A short list you can print or read aloud. It is a conversation starter, not a form to fill in."),
         ol([
@@ -1374,7 +1374,7 @@ en.soon.org = {
   metaTitle: "For organizations",
   metaDescription:
     "A calm planning list for teams that share funds. It does not pick a product or move money.",
-  title: "For organizations",
+  title: "For organizations.",
   lead: "For a nonprofit, a DAO, a small business, or a team that holds funds together. This is a planning page. It does not move money, and it does not name one product as the answer.",
   banner:
     "Guide only for now. It explains what a team can plan. It does not scan accounts, and it does not move funds.",
@@ -1382,7 +1382,7 @@ en.soon.org = {
   sections: [
     {
       id: "need",
-      title: "What you need",
+      title: "What you need.",
       blocks: [
         ul([
           "A list of the wallets the team uses.",
@@ -1393,14 +1393,14 @@ en.soon.org = {
     },
     {
       id: "time",
-      title: "About how long",
+      title: "About how long.",
       blocks: [
         p("A first meeting of about an hour. A rehearsal later, on a day with no deadline. Nobody needs to move money today."),
       ],
     },
     {
       id: "steps",
-      title: "The steps",
+      title: "The steps.",
       blocks: [
         ol([
           "List the wallets and the networks. Write who can move funds from each one. **Do not collect recovery words.**",
@@ -1416,7 +1416,7 @@ en.soon.org = {
     },
     {
       id: "watch",
-      title: "What to watch out for",
+      title: "What to watch out for.",
       blocks: [
         ul([
           "A vendor who says the team must migrate this week.",

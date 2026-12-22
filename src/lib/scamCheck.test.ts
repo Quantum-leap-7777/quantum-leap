@@ -353,14 +353,14 @@ describe("the checker stays on the device", () => {
   });
 
   it("uses the two allowed result titles and never calls a result safe or verified", () => {
-    expect(en.scam.warningsTitle).toBe("Warning signs found");
-    expect(en.scam.clearTitle).toBe("No common warning signs found, but stay careful");
+    expect(en.scam.warningsTitle).toBe("Warning signs found.");
+    expect(en.scam.clearTitle).toBe("No common warning signs found, but stay careful.");
     const blob = JSON.stringify(en.scam).toLowerCase();
     expect(blob).not.toMatch(/\bverified\b/);
     expect(blob).not.toMatch(/\bsafe\b/);
     expect(en.scam.habit).toContain("bookmark");
     expect(en.scam.habit.toLowerCase()).toContain("do not sign");
-    expect(en.scam.title).toBe("Check before you click or sign");
+    expect(en.scam.title).toBe("Check before you click or sign.");
     expect(en.scam.secretBody).toContain("seed phrase");
     expect(en.scam.secretBody).toContain("private key");
   });

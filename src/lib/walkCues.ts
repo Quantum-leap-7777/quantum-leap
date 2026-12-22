@@ -6,12 +6,12 @@
 export const WALK_CUES: Record<string, readonly number[]> = {
   "en": [
     0,
-    26.471,
-    44.049,
-    57.031,
-    99.934,
-    119.127,
-    156.77
+    26.328,
+    43.697,
+    56.822,
+    100.546,
+    120.026,
+    158.151
   ],
   "es": [
     0,
@@ -37,8 +37,8 @@ export const WALK_CUES: Record<string, readonly number[]> = {
     62.445,
     81.872,
     147.602,
-    182.358,
-    242.54
+    182.318,
+    242.5
   ],
   "ar": [
     0,

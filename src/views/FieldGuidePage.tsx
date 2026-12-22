@@ -1,6 +1,7 @@
 import { RichText } from "@/i18n/RichText";
 import { getMessages } from "@/i18n/messages";
 import type { Locale } from "@/i18n/locales";
+import { headingStop } from "@/lib/headingStop";
 
 /** Stable anchors. The same id in every language, so a shared link still lands. */
 export const FIELD_AREA_IDS = ["ai", "majors", "stocks", "fx", "memes"] as const;
@@ -56,7 +57,7 @@ export function FieldGuidePage({ locale }: { locale: Locale }) {
               id={`${area.id}-${audience.id}`}
               key={audience.id}
             >
-              <h3>{audienceTitle[audience.id]}</h3>
+              <h3>{headingStop(audienceTitle[audience.id] ?? "", locale)}</h3>
               <ul>
                 {audience.tips.map((tip) => (
                   <li key={tip}>

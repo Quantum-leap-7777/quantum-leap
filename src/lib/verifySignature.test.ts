@@ -116,9 +116,9 @@ describe("signature check stays on the device", () => {
     const blob = JSON.stringify(en.verify).toLowerCase();
     expect(blob).not.toMatch(/\bsafe\b/);
     expect(blob).not.toMatch(/\bverified\b/);
-    expect(en.verify.matchTitle).toBe("Signature matches this address");
-    expect(en.verify.mismatchTitle).toBe("Signature does NOT match");
-    expect(en.verify.recoveredTitle).toBe("Signed by this address");
+    expect(en.verify.matchTitle).toBe("Signature matches this address.");
+    expect(en.verify.mismatchTitle).toBe("Signature does NOT match.");
+    expect(en.verify.recoveredTitle).toBe("Signed by this address.");
     expect(en.verify.exampleNote).toBe("Example only — not a real proof. Tap Clear to check your own.");
     expect(en.verify.secretBody).toContain("seed phrase");
     expect(en.verify.secretBody).toContain("private key");

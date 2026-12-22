@@ -369,8 +369,8 @@ describe("the signing check stays local and never says safe", () => {
     expect(en.scam.sign.summaries.nftOn).toContain("EVERY");
     expect(en.scam.sign.summaries.blind.toLowerCase()).toContain("almost anything");
     expect(en.scam.sign.summaries.unknown.toLowerCase()).toContain("don't sign");
-    expect(en.scam.sign.high).toBe("High risk");
-    expect(en.scam.sign.caution).toBe("Caution");
+    expect(en.scam.sign.high).toBe("High risk.");
+    expect(en.scam.sign.caution).toBe("Caution.");
     expect(en.scam.sign.unlimitedAmount).toBe("Unlimited (all of this token)");
     expect(JSON.stringify(explainSign(SIGN_EXAMPLES.unlimitedApprove))).not.toContain(
       MAX_UINT256.toString(),
