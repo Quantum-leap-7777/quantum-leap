@@ -130,7 +130,7 @@ CUES: list[dict[str, str]] = [
     {
         "en": "Exposed does not mean broken",
         "es": "Visible no significa en peligro",
-        "zh": "能被看到，不等于不安全",
+        "zh": "能被看到，并不等于有危险。",
         "hi": "दिखाई देना ख़तरे में होना नहीं है",
         "ar": "الظهور لا يعني الخطر",
         "pt": "Visível não significa em perigo",

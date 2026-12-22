@@ -36,7 +36,7 @@ Calm rewrite: visible / known, not already unsafe or failed. No broken / disable
 | Locale | New line | English back-translation |
 | --- | --- | --- |
 | es | Visible no significa en peligro | Visible does not mean in danger |
-| zh | 能被看到，不等于不安全 | Being visible is not the same as being unsafe |
+| zh | 能被看到，并不等于有危险 | Being visible does not mean in danger |
 | hi | दिखाई देना ख़तरे में होना नहीं है | Being visible is not being in danger |
 | ar | الظهور لا يعني الخطر | Visibility does not mean danger |
 | pt | Visível não significa em perigo | Visible does not mean in danger |
@@ -454,7 +454,7 @@ This sheet is for a future Simplified Chinese native speaker. An automated pass 
 
 The visitor notice is off the Chinese pages, including the help link, the same way it is off the Arabic, Japanese, and Spanish pages. The hidden review string keeps the help link and does not say that native speakers are reviewing the translation, and it does not call the page a machine draft. Chinese stays a machine draft in the source file and in the locale status.
 
-The banner still says **我们永远不会向你要助记词（seed phrase）或私钥（private key），也从不替你保管资金。** Recovery words stay **助记词**, and the private key stays **私钥**. The slogan stays **能被看到，不等于不安全。** The network name stays **Ethereum**, matching the rest of the Chinese pages.
+The banner still says **我们永远不会向你要助记词（seed phrase）或私钥（private key），也从不替你保管资金。** Recovery words stay **助记词**, and the private key stays **私钥**. The slogan stays **能被看到，并不等于有危险。** The network name stays **Ethereum**, matching the rest of the Chinese pages.
 
 Please also decide, without changing the safety meaning:
 

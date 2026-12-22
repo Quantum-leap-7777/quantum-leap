@@ -399,7 +399,9 @@ function ResultPanel({
           <h3 data-agent-role="verdict">
             <KeepLabels locale={locale} text={copy.resultTitle[result.overall]} />
           </h3>
-          <p>{copy.resultBody[result.overall]}</p>
+          <p>
+            <KeepLabels locale={locale} text={copy.resultBody[result.overall]} />
+          </p>
         </div>
       </div>
       <div className="result-body">
