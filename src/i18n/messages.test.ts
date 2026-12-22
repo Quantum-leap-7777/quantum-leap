@@ -74,6 +74,11 @@ describe("message catalogs", () => {
         expect(messages.review).not.toContain("en revisión");
         expect(messages.review).not.toContain("borrador");
       }
+      if (locale === "zh") {
+        expect(messages.review).not.toContain("母语者");
+        expect(messages.review).not.toContain("审阅");
+        expect(messages.review).not.toContain("草稿");
+      }
       expect(messages.banner.length).toBeGreaterThan(20);
     }
   });

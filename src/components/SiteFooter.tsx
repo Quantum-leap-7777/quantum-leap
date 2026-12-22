@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { KeepLabels } from "@/i18n/keepLabels";
 import { RichText } from "@/i18n/RichText";
 import { useMessages } from "@/i18n/MessagesProvider";
 import { pathForLocale } from "@/i18n/locales";
@@ -36,7 +37,9 @@ export function SiteFooter() {
           <ul>
             {links.map((item) => (
               <li key={item.href}>
-                <Link href={item.href}>{item.label}</Link>
+                <Link href={item.href}>
+                  <KeepLabels locale={locale} text={item.label} />
+                </Link>
               </li>
             ))}
             <li>

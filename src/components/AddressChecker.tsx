@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useState } from "react";
 import { Explainer } from "@/components/Explainer";
+import { KeepLabels } from "@/i18n/keepLabels";
 import { RichText } from "@/i18n/RichText";
 import { useMessages } from "@/i18n/MessagesProvider";
 import type { CheckerCopy } from "@/i18n/slices";
@@ -36,14 +37,35 @@ function useCopy(): CheckerCopy & { locale: ReturnType<typeof useMessages>["loca
 
 /** English wallet terms stay left-to-right inside an Arabic sentence. */
 function SecretBits({ text }: { text: string }) {
-  const parts = text.split(/(\(seed phrase\)|\(private key\))/);
+  const { locale } = useMessages();
+  const parts = text.split(
+    /(助记词（seed phrase）|私钥（private key）|助记词 \(seed phrase\)|私钥 \(private key\)|\(seed phrase\)|\(private key\)|（seed phrase）|（private key）)/,
+  );
+  const kept = new Set([
+    "助记词（seed phrase）",
+    "私钥（private key）",
+    "助记词 (seed phrase)",
+    "私钥 (private key)",
+    "(seed phrase)",
+    "(private key)",
+    "（seed phrase）",
+    "（private key）",
+  ]);
   return (
     <>
       {parts.map((part, index) =>
-        part === "(seed phrase)" || part === "(private key)" ? (
-          <bdi key={index} dir="ltr">
-            {part}
-          </bdi>
+        kept.has(part) ? (
+          locale === "zh" ? (
+            <span key={index} className="keep-label">
+              {part}
+            </span>
+          ) : (
+            <bdi key={index} dir="ltr">
+              {part}
+            </bdi>
+          )
+        ) : locale === "zh" ? (
+          part
         ) : (
           <span key={index}>{part}</span>
         ),
@@ -314,16 +336,19 @@ function CheckerForm({
         )}
         {(loading || state.phase === "done") && activeSample && (
           <p className="sample-note" role="note">
-            {copy.sampleNote.replace(
-              "{description}",
-              samples[
-                activeSample.id === "safe"
-                  ? "contract"
-                  : activeSample.id === "exposed"
-                    ? "exposed"
-                    : "fresh"
-              ].description,
-            )}
+            <KeepLabels
+              locale={locale}
+              text={copy.sampleNote.replace(
+                "{description}",
+                samples[
+                  activeSample.id === "safe"
+                    ? "contract"
+                    : activeSample.id === "exposed"
+                      ? "exposed"
+                      : "fresh"
+                ].description,
+              )}
+            />
           </p>
         )}
         {state.phase === "done" && (
@@ -371,7 +396,9 @@ function ResultPanel({
       <div className="result-headline">
         <ResultIcon kind={result.overall} />
         <div>
-          <h3 data-agent-role="verdict">{copy.resultTitle[result.overall]}</h3>
+          <h3 data-agent-role="verdict">
+            <KeepLabels locale={locale} text={copy.resultTitle[result.overall]} />
+          </h3>
           <p>{copy.resultBody[result.overall]}</p>
         </div>
       </div>

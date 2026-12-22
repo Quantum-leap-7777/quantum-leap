@@ -2,17 +2,35 @@
 
 import { useMessages } from "@/i18n/MessagesProvider";
 
-/** Keep the English scam labels together in the Spanish banner. The words stay the same. */
+/** Keep the English scam labels together in the Spanish and Chinese banners. The words stay the same. */
 function BannerPromise({ text, locale }: { text: string; locale: string }) {
-  if (locale !== "es") return <strong>{text}</strong>;
-  const parts = text.split(/(\(seed phrase\)|\(private key\))/);
+  const labels =
+    locale === "es"
+      ? ["(seed phrase)", "(private key)"]
+      : locale === "zh"
+        ? [
+            "助记词（seed phrase）",
+            "私钥（private key）",
+            "助记词 (seed phrase)",
+            "私钥 (private key)",
+            "（seed phrase）",
+            "（private key）",
+            "(seed phrase)",
+            "(private key)",
+          ]
+        : [];
+  if (labels.length === 0) return <strong>{text}</strong>;
+  const pattern = new RegExp(`(${labels.map((label) => label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`);
+  const parts = text.split(pattern);
   return (
     <strong>
       {parts.map((part, index) =>
-        part === "(seed phrase)" || part === "(private key)" ? (
+        labels.includes(part) ? (
           <span key={index} className="banner-keep">
             {part}
           </span>
+        ) : locale === "zh" ? (
+          part
         ) : (
           <span key={index}>{part}</span>
         ),

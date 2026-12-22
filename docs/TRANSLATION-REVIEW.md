@@ -433,7 +433,7 @@ Please also decide, without changing the safety meaning:
 - The unused example now says **だれも動かせない、公開のアドレスです。ここから送金したことはありません。** Everyday readers should not need the technical word バーンアドレス. The English meaning stays: a public burn address that has not sent a transaction.
 - The working-group lines use the counter **団体**: **創設メンバー 33 団体**. The members are projects, and the lines read naturally with that counter.
 - Whether later lines that still say **言葉** for an ordinary message, not a recovery phrase, should stay.
-- The visitor notice. Chad asked to remove the Japanese line that said native speakers are reviewing the translation. The whole Japanese notice is off the pages, including the help link, because the link alone would not read as a notice. Simplified Chinese, Hindi, Portuguese, and French still show their own notices. Japanese stays a machine draft in the source file and in the locale status. This is not native-speaker sign-off.
+- The visitor notice. Chad asked to remove the Japanese line that said native speakers are reviewing the translation. The whole Japanese notice is off the pages, including the help link, because the link alone would not read as a notice. Hindi, Portuguese, and French still show their own notices. Japanese stays a machine draft in the source file and in the locale status. This is not native-speaker sign-off.
 
 ## Spanish review sheet
 
@@ -447,3 +447,17 @@ Please also decide, without changing the safety meaning:
 
 - The unused example now says **Una dirección pública que nadie puede gastar. No ha enviado una transacción.** Everyday readers should not need the technical idea of a burn address. The English meaning stays: a public burn address that has not sent a transaction.
 - Whether **Quién gasta** is clear enough for the signature label that English calls Spender.
+
+## Simplified Chinese review sheet
+
+This sheet is for a future Simplified Chinese native speaker. An automated pass prepared the Chinese draft. That pass is **not** native-speaker sign-off. Chinese stays marked `MACHINE-DRAFTED TRANSLATION. Needs review by a native speaker.` Do not treat Chinese as reviewed.
+
+The visitor notice is off the Chinese pages, including the help link, the same way it is off the Arabic, Japanese, and Spanish pages. The hidden review string keeps the help link and does not say that native speakers are reviewing the translation, and it does not call the page a machine draft. Chinese stays a machine draft in the source file and in the locale status.
+
+The banner still says **我们永远不会向你要助记词（seed phrase）或私钥（private key），也从不替你保管资金。** Recovery words stay **助记词**, and the private key stays **私钥**. The slogan stays **能被看到，不等于不安全。** The network name stays **Ethereum**, matching the rest of the Chinese pages.
+
+Please also decide, without changing the safety meaning:
+
+- The unused example now says **一个谁也花不了的公开地址。还没有发送过交易。** Everyday readers should not need the technical idea of a burn address. The English meaning stays: a public burn address that has not sent a transaction.
+- The welcome captions now use the page names **检查链接**, **真的是他们吗？**, and **实用指南**, and the same slogan as the rest of the site.
+- Whether **花费方** is clear enough for the signature label that English calls Spender.

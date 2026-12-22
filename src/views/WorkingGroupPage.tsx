@@ -1,4 +1,5 @@
 import { createElement } from "react";
+import { KeepLabels } from "../i18n/keepLabels";
 import { getMessages } from "../i18n/messages";
 import type { Locale } from "../i18n/locales";
 import {
@@ -33,7 +34,7 @@ export function WorkingGroupPage({ locale }: { locale: Locale }) {
     createElement(
       "div",
       { className: "callout warn" },
-      createElement("p", null, copy.safety),
+      createElement("p", null, locale === "zh" ? createElement(KeepLabels, { text: copy.safety, locale }) : copy.safety),
     ),
     createElement(
       "div",

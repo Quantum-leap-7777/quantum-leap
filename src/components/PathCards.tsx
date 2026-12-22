@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { KeepLabels } from "@/i18n/keepLabels";
 import { useMessages } from "@/i18n/MessagesProvider";
 import type { PathCardCopy } from "@/i18n/slices";
 import { pathForLocale } from "@/i18n/locales";
@@ -26,12 +27,16 @@ export function PathCards({ cards, statusLive, statusGuide }: PathCardCopy) {
         return (
           <Link key={path.slug} href={href} className="path-card">
             <span className={`status-badge ${ready ? "live" : "guide"}`}>
-              {ready ? statusLive : statusGuide}
+              <KeepLabels locale={locale} text={ready ? statusLive : statusGuide} />
             </span>
-            <h2>{card.title}</h2>
-            <p>{card.tagline}</p>
+            <h2>
+              <KeepLabels locale={locale} text={card.title} />
+            </h2>
+            <p>
+              <KeepLabels locale={locale} text={card.tagline} />
+            </p>
             <span className="path-cta" aria-hidden="true">
-              {card.cta}
+              <KeepLabels locale={locale} text={card.cta} />
             </span>
           </Link>
         );

@@ -1,0 +1,45 @@
+import { createElement, type ReactNode } from "react";
+import type { Locale } from "./locales";
+
+/** Longest phrases first, so a wallet label stays with its English name. */
+const KEEP_PHRASES = [
+  "助记词（seed phrase）",
+  "私钥（private key）",
+  "助记词 (seed phrase)",
+  "私钥 (private key)",
+  "（seed phrase）",
+  "（private key）",
+  "(seed phrase)",
+  "(private key)",
+  "量子计算机",
+  "安全指南",
+  "检查链接",
+  "实用指南",
+  "来检查。",
+  "也从不要助记词。",
+  "露出来",
+  "可以问",
+  "慢慢来",
+  "习惯",
+  "看不到",
+  "同一件事。",
+  "助记词",
+  "私钥",
+  "钱包",
+  "公钥",
+  "这里",
+  "这样",
+];
+
+const KEEP_SET = new Set(KEEP_PHRASES);
+const KEEP_PATTERN = new RegExp(
+  `(${KEEP_PHRASES.map((phrase) => phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`,
+);
+
+/** Keep short Chinese phrases and the English wallet labels on one line. The words stay the same. */
+export function KeepLabels({ text, locale }: { text: string; locale: Locale }): ReactNode {
+  if (locale !== "zh") return text;
+  return text.split(KEEP_PATTERN).map((part, index) =>
+    KEEP_SET.has(part) ? createElement("span", { key: index, className: "keep-label" }, part) : part,
+  );
+}

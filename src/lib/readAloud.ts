@@ -647,7 +647,11 @@ function rawInline(node: ReadNode, curiousOk: boolean, options: CollectOptions):
       joinText = true;
       continue;
     }
-    if (child.nodeType === ELEMENT && (attr(child, "class") ?? "").split(/\s+/).includes("ja-keep")) {
+    const keepClass = (attr(child, "class") ?? "").split(/\s+/);
+    if (
+      child.nodeType === ELEMENT &&
+      (keepClass.includes("ja-keep") || keepClass.includes("keep-label") || keepClass.includes("banner-keep"))
+    ) {
       const kept = rawInline(child, curiousOk, options);
       if (parts.length > 0) parts[parts.length - 1] += kept;
       else parts.push(kept);

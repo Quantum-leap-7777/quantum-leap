@@ -1,4 +1,5 @@
 import { ArticleView } from "@/i18n/ArticleView";
+import { KeepLabels } from "@/i18n/keepLabels";
 import { RichText } from "@/i18n/RichText";
 import { getMessages } from "@/i18n/messages";
 import type { Locale } from "@/i18n/locales";
@@ -19,7 +20,9 @@ export function HomePage({ locale }: { locale: Locale }) {
     <>
       <section className="hero">
         <p className="eyebrow">{m.home.eyebrow}</p>
-        <h1>{m.home.title}</h1>
+        <h1>
+          <KeepLabels locale={locale} text={m.home.title} />
+        </h1>
         <p className="lead">
           <RichText locale={locale} text={m.home.lead} />
         </p>
@@ -32,7 +35,16 @@ export function HomePage({ locale }: { locale: Locale }) {
           </Link>
         </p>
         <p className="center">
-          <Link href={pathForLocale("/check-link/", locale)}>{m.home.scamLink}</Link>
+          <Link href={pathForLocale("/check-link/", locale)}>
+            {locale === "zh" && m.home.scamLink.includes("？") ? (
+              <>
+                {m.home.scamLink.slice(0, m.home.scamLink.indexOf("？") + 1)}
+                <span className="keep-label">{m.home.scamLink.slice(m.home.scamLink.indexOf("？") + 1)}</span>
+              </>
+            ) : (
+              m.home.scamLink
+            )}
+          </Link>
         </p>
       </section>
       <section className="section" aria-labelledby="field-heading">

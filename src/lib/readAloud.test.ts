@@ -101,6 +101,25 @@ describe("readable text", () => {
     ]);
   });
 
+  it("reads a kept Chinese label without adding spaces", () => {
+    const main = el(
+      "main",
+      {},
+      el(
+        "p",
+        {},
+        t("我们永远不会向你要"),
+        el("span", { class: "keep-label" }, t("助记词（seed phrase）")),
+        t("或"),
+        el("span", { class: "banner-keep" }, t("私钥（private key）")),
+        t("。"),
+      ),
+    );
+    expect(texts(collectPageReading(null, main, { ...options, locale: "zh" }))).toEqual([
+      "我们永远不会向你要助记词（seed phrase）或私钥（private key）。",
+    ]);
+  });
+
   it("reads a kept English label without adding spaces", () => {
     const main = el(
       "main",
