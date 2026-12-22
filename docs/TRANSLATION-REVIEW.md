@@ -388,3 +388,27 @@ These are in good shape. No English leftovers in the no-voice note.
 3. “Exposed does not mean broken” on the used-wallet result (`checker.resultBody.exposed-eoa`, `checker.explainerExposedTitle`, `checker.reassurance`)
 
 English remains the source of truth. After a native pass, keep the machine-draft note at the top of `src/i18n/messages/<locale>.ts` until that pass is done, as `CONTRIBUTING-TRANSLATIONS.md` says.
+
+---
+
+## Arabic native-speaker sheet
+
+This sheet is for a future Arabic native speaker. An automated pass prepared the Arabic draft. That pass is **not** native-speaker sign-off. Arabic stays marked `MACHINE-DRAFTED TRANSLATION. Needs review by a native speaker.` Do not treat Arabic as reviewed.
+
+The older Arabic table above is the earlier audit. On current `main`, the banner, **عبارة الاسترداد**, **المفتاح الخاص**, and **الظهور لا يعني الخطر** were already in place. Check the lines below first, against the English source.
+
+| Check first | English | Arabic now |
+| --- | --- | --- |
+| Safety banner | We will never ask for your seed phrase or private key, and we never hold your funds. | لن نطلب منك أبداً عبارة الاسترداد (seed phrase) ولا المفتاح الخاص (private key)، ولن نحتفظ بأموالك. |
+| Never share, welcome | **Never share your recovery words.** | **لا تشارك عبارة الاسترداد أبداً.** |
+| Never share, community | **Never share your recovery words with anyone, here or anywhere.** | **لا تشارك عبارة الاسترداد مع أحد، لا هنا ولا في أي مكان.** |
+| Used-wallet slogan | Exposed does not mean broken. | الظهور لا يعني الخطر. |
+| Used-wallet result | This address has already sent a transaction, so its public key is visible. That is normal for a wallet that has been used. Nothing is in danger, and there is no rush. | أرسل هذا العنوان معاملة من قبل. لذلك مفتاحه العام ظاهر. هذا طبيعي لمحفظة استُخدمت. لا خطر في ذلك. ولا داعي للاستعجال. |
+| Used-wallet reassurance | **Exposed does not mean broken.** No computer that exists today can take funds from a visible key, and no action is needed today. | **الظهور لا يعني الخطر.** لا يستطيع أي حاسوب موجود اليوم أخذ الأموال من مفتاح ظاهر، ولا حاجة إلى فعل شيء اليوم. |
+
+Please also decide, without changing the safety meaning:
+
+- Whether masculine address such as **كن لطيفاً** and **لست متأكداً** should stay.
+- Whether **أرسل معاملات عددها {n}** is clear for every count.
+- Whether later help lines that say **الكلمات** still clearly mean the recovery phrase.
+- The visitor notice. English says “This translation is being reviewed by native speakers.” Arabic currently says **يراجع هذه الترجمة ناطقون أصليون.** That overstates the status while the file is still a machine draft. A more accurate Arabic line, if Chad wants one, is: **هذه الترجمة مسودة آلية، وما زالت تحتاج إلى مراجعة من ناطق بالعربية.** Do not say a native speaker has reviewed it.

@@ -262,7 +262,7 @@ CUES: list[dict[str, str]] = [
         "es": 'Usa "Revisar un enlace," "comprobar un mensaje,"\ny "Guía de campo" cuando quieras.',
         "zh": "你可以随时使用“检查链接”、“核对消息”，\n以及“实用指南”。",
         "hi": '"लिंक जाँचें," "संदेश जाँचें,"\nऔर "फ़ील्ड गाइड" कभी भी इस्तेमाल करें।',
-        "ar": 'استخدم "فحص الرابط"، و"التحقق من الرسالة"،\nو"الدليل الميداني" متى شئت.',
+        "ar": "استخدم «افحص رابطاً»، و«هل هذا حقاً هم؟»،\nو«الدليل الميداني» متى شئت.",
         "pt": 'Use "Conferir um link," "conferir uma mensagem,"\ne "Guia de campo" quando quiser.',
         "fr": 'Utilisez "Vérifier un lien," "vérifier un message,"\net "Guide pratique" quand vous voulez.',
         "ja": "「リンクを確かめる」、「メッセージを確かめる」、\n「フィールドガイド」は、いつでも使えます。",
