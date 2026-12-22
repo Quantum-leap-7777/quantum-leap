@@ -65,6 +65,10 @@ describe("message catalogs", () => {
         expect(messages.review).not.toContain("ناطقون");
         expect(messages.review).not.toContain("يراجع هذه الترجمة");
       }
+      if (locale === "ja") {
+        expect(messages.review).not.toContain("母語");
+        expect(messages.review).not.toContain("確認しています");
+      }
       expect(messages.banner.length).toBeGreaterThan(20);
     }
   });

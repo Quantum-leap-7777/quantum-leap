@@ -412,3 +412,25 @@ Please also decide, without changing the safety meaning:
 - Whether **أرسل معاملات عددها {n}** is clear for every count.
 - Whether later help lines that say **الكلمات** still clearly mean the recovery phrase.
 - The visitor notice. Chad asked to remove the Arabic line that said native speakers are reviewing the translation. The whole Arabic notice is off the pages, including the help link, because the link alone would not read as a notice. The other languages still show their own notices. Arabic stays a machine draft in the source file and in the locale status. This is not native-speaker sign-off.
+
+## Japanese native-speaker sheet
+
+This sheet is for a future Japanese native speaker. An automated pass prepared the Japanese draft. That pass is **not** native-speaker sign-off. Japanese stays marked `MACHINE-DRAFTED TRANSLATION. Needs review by a native speaker.` Do not treat Japanese as reviewed.
+
+The older Japanese table above is the earlier audit. On current `main`, the banner, **シードフレーズ**, **秘密鍵**, and **見えていても危険ではありません** were already in place. Check the lines below first, against the English source.
+
+| Check first | English | Japanese now |
+| --- | --- | --- |
+| Safety banner | We will never ask for your seed phrase or private key, and we never hold your funds. | シードフレーズ（seed phrase）や秘密鍵（private key）の入力を求めることはありません。あなたのお金を預かることもありません。 |
+| Never share, welcome | **Never share your recovery words.** | **シードフレーズはだれにも渡さないでください。** |
+| Never share, community | **Never share your recovery words with anyone, here or anywhere.** | **シードフレーズは、ここでも、どこでも、だれにも渡さないでください。** |
+| Used-wallet slogan | Exposed does not mean broken. | 見えていても危険ではありません。 |
+| Used-wallet result | This address has already sent a transaction, so its public key is visible. That is normal for a wallet that has been used. Nothing is in danger, and there is no rush. | このアドレスは、すでに送金しています。だから、公開鍵が見えています。使ったことがあるウォレットでは、ふつうのことです。危険なことはありません。急ぐ必要はありません。 |
+| Used-wallet reassurance | **Exposed does not mean broken.** No computer that exists today can take funds from a visible key, and no action is needed today. | **見えていても危険ではありません。** 今あるコンピューターでは、見える鍵から資金を取ることはできません。今日なにかをする必要はありません。 |
+
+Please also decide, without changing the safety meaning:
+
+- Whether **バーンアドレス** is clear enough for a public burn address, or should stay in plainer words.
+- Whether **創設メンバー 33** reads naturally for the working-group list of projects.
+- Whether later lines that still say **言葉** for an ordinary message, not a recovery phrase, should stay.
+- The visitor notice. Chad asked to remove the Japanese line that said native speakers are reviewing the translation. The whole Japanese notice is off the pages, including the help link, because the link alone would not read as a notice. Spanish, Simplified Chinese, Hindi, Portuguese, and French still show their own notices. Japanese stays a machine draft in the source file and in the locale status. This is not native-speaker sign-off.

@@ -225,7 +225,7 @@ CUES: list[dict[str, str]] = [
         "ar": "والانتقال إلى قفل أقوى يقاوم الحواسيب الكمومية\nفي خطوة واحدة.",
         "pt": "e passar para um cadeado mais forte,\nresistente a computadores quânticos, em um único passo.",
         "fr": "et passer à un verrou plus solide,\nrésistant aux ordinateurs quantiques, en une seule étape.",
-        "ja": "一つの手順で、量子コンピュータに強い錠へ\n切り替えられることです。",
+        "ja": "一つの手順で、量子コンピューターに強い錠へ\n切り替えられることです。",
     },
     {
         "en": "Stay calm and verify",
