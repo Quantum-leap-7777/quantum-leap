@@ -32,4 +32,17 @@ describe("airy bubble layout", () => {
     expect(css).toContain("background: var(--frost);");
     expect(css).toContain(".nav-more-panel,\n.phone-menu-panel,\n.lang-menu {\n  background: #ffffff;");
   });
+
+  it("keeps nested boxes and the footer airy, and leaves the header solid enough to read", () => {
+    expect(css).toContain("--frost-inner: rgba(255, 255, 255, 0.45)");
+    expect(css).toContain("--frost-inner-line: rgba(255, 255, 255, 0.72)");
+    expect(css).toContain(".help-jumps a,");
+    expect(css).toContain(".qa-promises li,");
+    expect(css).toContain(".qa-helper-list li,");
+    expect(css).toContain("background: var(--frost-inner);");
+    expect(css).toContain(".site-footer {\n  background: rgba(255, 255, 255, 0.52);");
+    expect(css).toContain("border-top: 1px solid rgba(255, 255, 255, 0.78);");
+    expect(css).toContain(".site-header,\n.translation-notice {\n  background: rgba(255, 255, 255, 0.9);");
+    expect(css).toContain(".nav-more-panel,\n.phone-menu-panel,\n.lang-menu {\n  background: #ffffff;");
+  });
 });

@@ -83,6 +83,9 @@
   --frost: rgba(255, 255, 255, 0.52);
   --frost-blue: rgba(232, 243, 251, 0.48);
   --frost-line: rgba(255, 255, 255, 0.78);
+  --frost-inner: rgba(255, 255, 255, 0.45);
+  --frost-inner-line: rgba(255, 255, 255, 0.72);
+  --frost-inner-hover: rgba(255, 255, 255, 0.64);
   --focus: #164e86;
   --font:
     "Nunito", "Noto Sans Arabic", "Noto Sans Devanagari", "PingFang SC",
@@ -3091,11 +3094,16 @@ button.button.button-quiet,
 /* Airy bubble layout. Open spacing, frosted rounded frames, and pill controls.
    Textareas keep the 18px radius. The pond valley stays behind the page. */
 .site-header,
-.translation-notice,
-.site-footer {
+.translation-notice {
   background: rgba(255, 255, 255, 0.9);
   -webkit-backdrop-filter: blur(18px) saturate(1.12);
   backdrop-filter: blur(18px) saturate(1.12);
+}
+
+.site-footer {
+  background: rgba(255, 255, 255, 0.52);
+  -webkit-backdrop-filter: blur(16px) saturate(1.08);
+  backdrop-filter: blur(16px) saturate(1.08);
 }
 
 .site-header {
@@ -3104,7 +3112,7 @@ button.button.button-quiet,
 
 .site-footer {
   margin-top: 1.5rem;
-  border-top: 1px solid var(--frost-line);
+  border-top: 1px solid rgba(255, 255, 255, 0.78);
   border-radius: var(--bubble-radius) var(--bubble-radius) 0 0;
 }
 
@@ -3175,6 +3183,51 @@ button.button.button-quiet,
 
 .explainer[open] summary {
   border-radius: var(--bubble-radius) var(--bubble-radius) 0 0;
+}
+
+/* Nested boxes sit inside the frosted panels. A lighter fill and a crisp
+   edge keep them separate, without stacking a second blur that looks solid. */
+.help-jumps a,
+.qa-promises li,
+.qa-helper-list li,
+.qa-helper-badge span,
+.field-jumps a,
+.field-role-filter label,
+.field-audience,
+.member-list a,
+.member-list .member-plain,
+.walk-branch,
+.sample-chip {
+  background: var(--frost-inner);
+  border-color: var(--frost-inner-line);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.help-jumps a:hover,
+.field-jumps a:hover,
+.field-role-filter label:hover,
+.member-list a:hover,
+.sample-chip:hover {
+  background: var(--frost-inner-hover);
+  border-color: rgba(255, 255, 255, 0.86);
+}
+
+.field-role-filter input:checked + label,
+.field-role-filter input:checked + label:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.walk-branch.is-yours {
+  background: rgba(229, 243, 252, 0.62);
+  border-color: var(--accent);
+}
+
+.help-reassurance {
+  background: rgba(229, 246, 235, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.72);
 }
 
 .mini-guide-panel {
@@ -3551,7 +3604,7 @@ html.intro-open .welcome-intro:not(.is-ready):not(:has(.welcome-slide:target)) .
    with a thin light border and dark text that stays readable. */
 .airy-panel,
 .hero,
-.content-section:not(.qa-helpers),
+.content-section,
 .field-area,
 .field-jumps,
 .help-jumps,
@@ -3573,7 +3626,7 @@ html.intro-open .welcome-intro:not(.is-ready):not(:has(.welcome-slide:target)) .
 
 .airy-panel,
 .hero,
-.content-section:not(.qa-helpers),
+.content-section,
 .field-area,
 .field-jumps,
 .help-jumps,
@@ -3606,7 +3659,7 @@ html.intro-open .welcome-intro:not(.is-ready):not(:has(.welcome-slide:target)) .
   margin-bottom: 0;
 }
 
-.content-section:not(.qa-helpers) {
+.content-section {
   margin: 1.15rem 0;
 }
 
@@ -3669,7 +3722,7 @@ html.intro-open .welcome-intro:not(.is-ready):not(:has(.welcome-slide:target)) .
 @media (max-width: 640px) {
   .airy-panel,
   .hero,
-  .content-section:not(.qa-helpers),
+  .content-section,
   .field-area,
   .field-jumps,
   .help-jumps,
