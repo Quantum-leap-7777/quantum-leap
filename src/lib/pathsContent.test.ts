@@ -282,6 +282,26 @@ describe("one story about the five paths", () => {
     }
   });
 
+  it("keeps the Safe post-quantum note calm, dated, and linked in every locale", () => {
+    for (const locale of LOCALES) {
+      const messages = MESSAGES[locale];
+      const faq = messages.faq.sections[0].blocks[7];
+      const keep = messages.keep.sections[2].blocks[2];
+      const org = messages.soon.org.sections[2].blocks[2];
+      for (const block of [faq, keep, org]) {
+        expect(block.kind, locale).toBe("p");
+        const text = block.kind === "p" ? block.text : "";
+        expect(text, locale).toContain("https://safe.global/pq");
+        expect(text, locale).toContain("2026");
+        expect(text, locale).toContain("2027");
+        expect(text, locale).toContain("Safe Labs");
+      }
+    }
+    const english = MESSAGES.en.faq.sections[0].blocks[7];
+    expect(english.kind === "p" ? english.text : "").toContain("23 December 2026");
+    expect(english.kind === "p" ? english.text : "").toContain("do not need to move assets today");
+  });
+
   it("says the same thing in the README and the launch checklist", () => {
     const readme = readFileSync(new URL("../../README.md", import.meta.url), "utf8");
     const checklist = readFileSync(

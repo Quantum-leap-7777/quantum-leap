@@ -3,6 +3,8 @@
 **Scope:** `es`, `zh` (Simplified), `hi`, `ar` (RTL), `pt` (Brazil), `fr`, `ja` against English in `src/i18n/messages/en.ts`.  
 Every non-English locale is still **machine-drafted, pending native review** (`src/i18n/messages/<locale>.ts` header and `LOCALE_META.status`). Do not deploy.
 
+The Safe post-quantum note added on the FAQ, the habits page, and the organizations page is also a machine draft in every non-English locale. It says Safe Labs announced a 2027 plan on 23 December 2026, that the address, owners, and signing devices stay the same, and that nobody needs to move assets today. It does not say a Safe is protected now. Native reviewers should check that note with the rest of each draft.
+
 **Method:** Key-parity dump of all 448 live strings; line-by-line review of the safety banner, welcome slides, five paths, results, read-aloud labels, and the no-voice note; spot-check of FAQ / About / Keep me safe. Wallet-UI terms were checked against what MetaMask, Trust Wallet, Binance, and Apple actually show in each language.
 
 ---

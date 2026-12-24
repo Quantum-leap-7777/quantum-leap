@@ -837,6 +837,7 @@ en.faq = {
         h3("Smart wallets."),
         p("A smart wallet is a contract. Coinbase’s smart-wallet code treats passkey owners as 64-byte public keys, and Ethereum-address owners as ordinary secp256k1 keys. Either way, the signature family is the one quantum computers are expected to threaten. Upgradeability (UUPS or similar) means the owners can change the program later. It does not mean a post-quantum program is available today."),
         p("Safe lets current owners replace owners, when the Safe’s rules say they may. That is useful. It is not a quantum migration."),
+        p("Safe Labs announced on 23 December 2026, in [its post-quantum note](https://safe.global/pq), that it plans to add post-quantum protection to existing Safe accounts in 2027, starting with an optional post-quantum co-signer (an extra signer that uses a quantum-resistant key). The address, owners, and signing devices stay the same. You do not need to move assets today."),
         good("A passkey can still be worth having, because it avoids typing a seed phrase into a phishing page. That problem is today’s theft, not a quantum computer."),
       ],
     },
@@ -986,6 +987,7 @@ en.keep = {
       blocks: [
         p("A Safe can require more than one owner, and owners can be changed later when the rules allow it. A passkey can stop you from typing a seed phrase into a fake site. Both are about today’s risks."),
         p("Neither one uses a post-quantum signature. [Read the FAQ](/faq/#passkeys)."),
+        p("Safe Labs announced on 23 December 2026, in [its post-quantum note](https://safe.global/pq), that it plans to add post-quantum protection to existing Safe accounts in 2027, starting with an optional post-quantum co-signer (an extra signer that uses a quantum-resistant key). The address, owners, and signing devices stay the same. You do not need to move assets today."),
       ],
     },
     {
@@ -1205,6 +1207,7 @@ en.soon.org = {
         curious(
           "Safe is one example of a shared account, not the only one. Safe contracts version 1.5.0 is a current version of that software ([Safe’s release](https://github.com/safe-fndn/safe-smart-account/releases/tag/v1.5.0)). It still uses today’s signatures. It is not post-quantum. [Base’s December 2026 note](https://www.base.org/blog/post-quantum-roadmap) targets the first quarter of 2027 for post-quantum signatures and account migration on Base, and the first half of 2027 for the rest of Base’s stack. On 17 December 2026, Ethereum core developers scheduled Hegotá’s post-quantum changes. A final spec freeze is targeted for 29 December 2026. The Ethereum Foundation is targeting Q1 2027 for Hegotá, with no confirmed mainnet date yet. This site will update when the plans settle.",
         ),
+        p("Safe Labs announced on 23 December 2026, in [its post-quantum note](https://safe.global/pq), that it plans to add post-quantum protection to existing Safe accounts in 2027, starting with an optional post-quantum co-signer (an extra signer that uses a quantum-resistant key). The address, owners, and signing devices stay the same. You do not need to move assets today."),
       ],
     },
     {
