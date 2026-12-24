@@ -433,7 +433,7 @@ Please also decide, without changing the safety meaning:
 - The unused example now says **だれも動かせない、公開のアドレスです。ここから送金したことはありません。** Everyday readers should not need the technical word バーンアドレス. The English meaning stays: a public burn address that has not sent a transaction.
 - The working-group lines use the counter **団体**: **創設メンバー 33 団体**. The members are projects, and the lines read naturally with that counter.
 - Whether later lines that still say **言葉** for an ordinary message, not a recovery phrase, should stay.
-- The visitor notice. Chad asked to remove the Japanese line that said native speakers are reviewing the translation. The whole Japanese notice is off the pages, including the help link, because the link alone would not read as a notice. Hindi, Portuguese, and French still show their own notices. Japanese stays a machine draft in the source file and in the locale status. This is not native-speaker sign-off.
+- The visitor notice. Chad asked to remove the Japanese line that said native speakers are reviewing the translation. The whole Japanese notice is off the pages, including the help link, because the link alone would not read as a notice. Portuguese and French still show their own notices. Japanese stays a machine draft in the source file and in the locale status. This is not native-speaker sign-off.
 
 ## Spanish review sheet
 
@@ -461,3 +461,20 @@ Please also decide, without changing the safety meaning:
 - The unused example now says **一个谁也花不了的公开地址。还没有发送过交易。** Everyday readers should not need the technical idea of a burn address. The English meaning stays: a public burn address that has not sent a transaction.
 - The welcome captions now use the page names **检查链接**, **真的是他们吗？**, and **实用指南**, and the same slogan as the rest of the site.
 - Whether **花费方** is clear enough for the signature label that English calls Spender.
+
+## Hindi review sheet
+
+This sheet is for a future Hindi native speaker. An automated pass prepared the Hindi draft. That pass is **not** native-speaker sign-off. Hindi stays marked `MACHINE-DRAFTED TRANSLATION. Needs review by a native speaker.` Do not treat Hindi as reviewed.
+
+The visitor notice is off the Hindi pages, including the help link, the same way it is off the Arabic, Japanese, Spanish, and Chinese pages. The hidden review string keeps the help link and does not say that native speakers are reviewing the translation, and it does not call the page a machine draft. Hindi stays a machine draft in the source file and in the locale status.
+
+The banner still says **हम आपसे कभी आपका सीड फ्रेज़ (seed phrase) या आपकी प्राइवेट की (private key) नहीं माँगेंगे। आपके पैसे हम अपने पास नहीं रखते।** Recovery words stay **सीड फ्रेज़**, and the private key stays **प्राइवेट की**. The slogan stays **दिखाई देना ख़तरे में होना नहीं है।** The network name stays **Ethereum**, matching the rest of the Hindi pages.
+
+Please also decide, without changing the safety meaning:
+
+- The unused example already says **एक सार्वजनिक पता, जिससे कोई लेन-देन नहीं भेजा गया।** Everyday readers should not need the technical idea of a burn address. The English meaning stays: a public burn address that has not sent a transaction.
+- The welcome captions now use the page names **लिंक जाँचें**, **क्या यह सच में वे हैं?**, and **फ़ील्ड गाइड**, and the same slogan as the rest of the site.
+- The path cards now say **मैं खुद करूँ।**, matching the page title, and **मैं एक संगठन चलाता हूँ।**, the everyday way to say “I run an organization.” The second line uses a masculine verb. A native speaker should decide whether that first-person line should stay.
+- The walk-through card and the walk-through page heading now both say **मुझे समझाकर चलाएँ।**, matching the English pattern where both say “Walk me through it.”
+- Quoted phrases now use **“ ”**, the same curly quotes already used elsewhere in the Hindi pages, instead of French guillemets.
+- Whether **Spender** still needs a Hindi label on the signature checker.

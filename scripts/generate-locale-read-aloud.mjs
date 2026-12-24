@@ -53,9 +53,9 @@ const LOCALES = {
   hi: {
     voice: "hi-IN-SwaraNeural",
     address: "आपका पता",
-    curious: "जिज्ञासु लोगों के लिए:",
+    curious: "जिन्हें और जानना हो:",
     reminder:
-      "याद रखें: हम आपसे कभी आपका सीड फ्रेज़ (seed phrase) या आपकी प्राइवेट की (private key) नहीं माँगेंगे। आपके पैसे हम अपने पास नहीं रखते।",
+      "याद रखें: हम आपसे कभी आपका सीड फ्रेज़\u00a0(seed phrase) या आपकी प्राइवेट की\u00a0(private key) नहीं माँगेंगे। आपके पैसे हम अपने पास नहीं रखते।",
   },
   ar: {
     voice: "ar-SA-ZariyahNeural",

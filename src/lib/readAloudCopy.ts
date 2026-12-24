@@ -46,7 +46,7 @@ const UI: Record<Locale, ReadAloudUi> = {
     siteVoice: "Swara (साइट आवाज़)",
     tip: "iPhone या iPad पर आप एक साफ़ आवाज़ मुफ़्त में डाउनलोड कर सकते हैं। Settings में Accessibility खोलें, फिर Read & Speak, फिर Voices। पुराने iPhone पर यह मेनू Spoken Content कहलाता है। Enhanced या Premium चुनें, फिर इस पेज को फिर से खोलें।",
     reminder:
-      "याद रखें: हम आपसे कभी आपका सीड फ्रेज़ (seed phrase) या आपकी प्राइवेट की (private key) नहीं माँगेंगे। आपके पैसे हम अपने पास नहीं रखते।",
+      "याद रखें: हम आपसे कभी आपका सीड फ्रेज़\u00a0(seed phrase) या आपकी प्राइवेट की\u00a0(private key) नहीं माँगेंगे। आपके पैसे हम अपने पास नहीं रखते।",
   },
   ar: {
     voice: "الصوت",

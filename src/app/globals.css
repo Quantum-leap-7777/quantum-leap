@@ -320,6 +320,25 @@ html:lang(zh-Hans) .keep-label {
   white-space: nowrap;
 }
 
+/* At phone width the Hindi banner can split "(seed phrase)" or "(private key)".
+   Keep each wallet label, with its English name, on one line. The wording
+   stays the same. Other languages keep their current banner wrapping. */
+html:lang(hi) .safety-banner .banner-keep,
+html:lang(hi) .keep-label {
+  white-space: nowrap;
+}
+
+/* At phone width the Hindi slogan can leave "नहीं है।" on its own line.
+   Keep the bold slogan together where that sentence is the strong text.
+   The words stay the same. Other languages keep their current wrapping. */
+html:lang(hi) .section-intro.center strong,
+html:lang(hi) .reassurance strong,
+html:lang(hi) .result-headline strong,
+html:lang(hi) .explainer strong,
+html:lang(hi) .walk-branch strong {
+  white-space: nowrap;
+}
+
 /* At 390px some Chinese headings leave a short ending alone, such as 吗？
    Balancing the lines keeps the same words and fills the lines more evenly.
    Other languages and wider screens stay as they are. */

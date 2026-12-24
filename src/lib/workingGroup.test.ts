@@ -50,7 +50,7 @@ const VERIFIED: readonly (readonly [string, `https://${string}`])[] = [
 const RECOVERY: Record<Exclude<(typeof LOCALES)[number], "en">, string> = {
   es: "frase de recuperación",
   zh: "助记词",
-  hi: "सीड फ्रेज़",
+  hi: "सीड फ्रेज़",
   ar: "عبارة الاسترداد",
   pt: "frase de recuperação",
   fr: "phrase secrète de récupération",
@@ -60,7 +60,7 @@ const RECOVERY: Record<Exclude<(typeof LOCALES)[number], "en">, string> = {
 const PRIVATE_KEY: Record<Exclude<(typeof LOCALES)[number], "en">, string> = {
   es: "clave privada",
   zh: "私钥",
-  hi: "प्राइवेट की",
+  hi: "प्राइवेट की",
   ar: "المفتاح الخاص",
   pt: "chave privada",
   fr: "clé privée",

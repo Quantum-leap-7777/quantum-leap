@@ -79,6 +79,11 @@ describe("message catalogs", () => {
         expect(messages.review).not.toContain("审阅");
         expect(messages.review).not.toContain("草稿");
       }
+      if (locale === "hi") {
+        expect(messages.review).not.toContain("देख रहे हैं");
+        expect(messages.review).not.toContain("मसौदा");
+        expect(messages.review).not.toContain("हिन्दी");
+      }
       expect(messages.banner.length).toBeGreaterThan(20);
     }
   });
@@ -87,7 +92,7 @@ describe("message catalogs", () => {
     const recoveryTerm: Record<Exclude<Locale, "en">, string> = {
       es: "frase de recuperación",
       zh: "助记词",
-      hi: "सीड फ्रेज़",
+      hi: "सीड फ्रेज़",
       ar: "عبارة الاسترداد",
       pt: "frase de recuperação",
       fr: "phrase secrète de récupération",

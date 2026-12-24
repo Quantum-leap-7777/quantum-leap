@@ -400,7 +400,7 @@ function ResultPanel({
             <KeepLabels locale={locale} text={copy.resultTitle[result.overall]} />
           </h3>
           <p>
-            <KeepLabels locale={locale} text={copy.resultBody[result.overall]} />
+            <RichText locale={locale} text={copy.resultBody[result.overall]} />
           </p>
         </div>
       </div>

@@ -7,6 +7,36 @@ import {
   FOUNDING_MEMBERS,
 } from "../lib/workingGroup";
 
+/** Longest first, so the working-group name stays with the post-quantum words. */
+const HI_WORKING_KEEP = [
+  "पोस्ट-क्वांटम कार्य समूह",
+  "सीड फ्रेज़\u00a0(seed phrase)",
+  "प्राइवेट की\u00a0(private key)",
+  "पोस्ट-क्वांटम खाते",
+  "पोस्ट-क्वांटम",
+  "कार्य समूह",
+  "(seed phrase)",
+  "(private key)",
+];
+
+/** Keep the Hindi working-group phrases on one line. The words stay the same. */
+function HiWorkingKeep({ text }: { text: string }) {
+  const pattern = new RegExp(
+    `(${HI_WORKING_KEEP.map((phrase) => phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`,
+  );
+  return text.split(pattern).map((part, index) =>
+    HI_WORKING_KEEP.includes(part)
+      ? createElement("span", { key: index, className: "keep-label" }, part)
+      : part,
+  );
+}
+
+function workingCopy(text: string, locale: Locale) {
+  if (locale === "hi") return createElement(HiWorkingKeep, { text });
+  if (locale === "zh") return createElement(KeepLabels, { text, locale });
+  return text;
+}
+
 export function WorkingGroupPage({ locale }: { locale: Locale }) {
   const copy = getMessages(locale).working;
   return createElement(
@@ -19,7 +49,7 @@ export function WorkingGroupPage({ locale }: { locale: Locale }) {
       createElement(
         "p",
         { className: "lead working-lead" },
-        locale === "zh" ? createElement(KeepLabels, { text: copy.lead, locale }) : copy.lead,
+        workingCopy(copy.lead, locale),
       ),
       createElement(
         "p",
@@ -38,7 +68,7 @@ export function WorkingGroupPage({ locale }: { locale: Locale }) {
     createElement(
       "div",
       { className: "callout warn" },
-      createElement("p", null, locale === "zh" ? createElement(KeepLabels, { text: copy.safety, locale }) : copy.safety),
+      createElement("p", null, workingCopy(copy.safety, locale)),
     ),
     createElement(
       "div",

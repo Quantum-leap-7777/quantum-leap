@@ -12,7 +12,7 @@ const AREA_SHORT_EN = ["AI.", "Majors.", "Stocks.", "FX.", "Memes."] as const;
 const RECOVERY: Record<Exclude<Locale, "en">, string> = {
   es: "frase de recuperación",
   zh: "助记词",
-  hi: "सीड फ्रेज़",
+  hi: "सीड फ्रेज़",
   ar: "عبارة الاسترداد",
   pt: "frase de recuperação",
   fr: "phrase secrète de récupération",
@@ -22,7 +22,7 @@ const RECOVERY: Record<Exclude<Locale, "en">, string> = {
 const PRIVATE_KEY: Record<Exclude<Locale, "en">, string> = {
   es: "clave privada",
   zh: "私钥",
-  hi: "प्राइवेट की",
+  hi: "प्राइवेट की",
   ar: "المفتاح الخاص",
   pt: "chave privada",
   fr: "clé privée",

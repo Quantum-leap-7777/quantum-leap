@@ -7,7 +7,7 @@ const GLOSSARY: Record<Locale, [string, string]> = {
   en: ["seed phrase", "private key"],
   es: ["frase de recuperación", "clave privada"],
   zh: ["助记词", "私钥"],
-  hi: ["सीड फ्रेज़", "प्राइवेट की"],
+  hi: ["सीड फ्रेज़", "प्राइवेट की"],
   ar: ["عبارة الاسترداد", "المفتاح الخاص"],
   pt: ["frase de recuperação", "chave privada"],
   fr: ["phrase secrète de récupération", "clé privée"],

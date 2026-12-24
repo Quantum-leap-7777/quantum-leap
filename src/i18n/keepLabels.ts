@@ -34,6 +34,7 @@ const KEEP_PHRASES = [
   "公钥",
   "这里",
   "这样",
+  "लेन-देन",
 ];
 
 const KEEP_SET = new Set(KEEP_PHRASES);
@@ -41,9 +42,9 @@ const KEEP_PATTERN = new RegExp(
   `(${KEEP_PHRASES.map((phrase) => phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`,
 );
 
-/** Keep short Chinese phrases and the English wallet labels on one line. The words stay the same. */
+/** Keep short Chinese or Hindi phrases and the English wallet labels on one line. The words stay the same. */
 export function KeepLabels({ text, locale }: { text: string; locale: Locale }): ReactNode {
-  if (locale !== "zh") return text;
+  if (locale !== "zh" && locale !== "hi") return text;
   return text.split(KEEP_PATTERN).map((part, index) =>
     KEEP_SET.has(part) ? createElement("span", { key: index, className: "keep-label" }, part) : part,
   );
