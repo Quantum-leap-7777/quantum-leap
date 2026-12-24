@@ -328,6 +328,36 @@ html:lang(hi) .keep-label {
   white-space: nowrap;
 }
 
+/* At phone width the Portuguese banner can split "(seed phrase)" or "(private key)".
+   Keep each wallet label, with its English name, on one line. The wording
+   stays the same. Other languages keep their current banner wrapping. */
+html:lang(pt-BR) .safety-banner .banner-keep,
+html:lang(pt-BR) .keep-label {
+  white-space: nowrap;
+}
+
+/* At phone width the Portuguese slogan can leave "em perigo." on its own line.
+   Keep the bold slogan together where that sentence is the strong text.
+   The words stay the same. Other languages keep their current wrapping. */
+html:lang(pt-BR) .section-intro.center strong,
+html:lang(pt-BR) .reassurance strong,
+html:lang(pt-BR) .result-headline strong,
+html:lang(pt-BR) .explainer strong,
+html:lang(pt-BR) .walk-branch strong {
+  white-space: nowrap;
+}
+
+/* At 390px some Portuguese headings leave a short ending alone, such as passo.
+   Balancing the lines keeps the same words and fills the lines more evenly.
+   Other languages and wider screens stay as they are. */
+@media (max-width: 400px) {
+  html:lang(pt-BR) h1,
+  html:lang(pt-BR) h2,
+  html:lang(pt-BR) .explainer summary {
+    text-wrap: balance;
+  }
+}
+
 /* At phone width the Hindi slogan can leave "नहीं है।" on its own line.
    Keep the bold slogan together where that sentence is the strong text.
    The words stay the same. Other languages keep their current wrapping. */

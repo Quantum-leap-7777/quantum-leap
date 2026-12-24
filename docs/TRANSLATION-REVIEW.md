@@ -433,7 +433,7 @@ Please also decide, without changing the safety meaning:
 - The unused example now says **だれも動かせない、公開のアドレスです。ここから送金したことはありません。** Everyday readers should not need the technical word バーンアドレス. The English meaning stays: a public burn address that has not sent a transaction.
 - The working-group lines use the counter **団体**: **創設メンバー 33 団体**. The members are projects, and the lines read naturally with that counter.
 - Whether later lines that still say **言葉** for an ordinary message, not a recovery phrase, should stay.
-- The visitor notice. Chad asked to remove the Japanese line that said native speakers are reviewing the translation. The whole Japanese notice is off the pages, including the help link, because the link alone would not read as a notice. Portuguese and French still show their own notices. Japanese stays a machine draft in the source file and in the locale status. This is not native-speaker sign-off.
+- The visitor notice. Chad asked to remove the Japanese line that said native speakers are reviewing the translation. The whole Japanese notice is off the pages, including the help link, because the link alone would not read as a notice. French still shows its own notice. Japanese stays a machine draft in the source file and in the locale status. This is not native-speaker sign-off.
 
 ## Spanish review sheet
 
@@ -478,3 +478,19 @@ Please also decide, without changing the safety meaning:
 - The walk-through card and the walk-through page heading now both say **मुझे समझाकर चलाएँ।**, matching the English pattern where both say “Walk me through it.”
 - Quoted phrases now use **“ ”**, the same curly quotes already used elsewhere in the Hindi pages, instead of French guillemets.
 - Whether **Spender** still needs a Hindi label on the signature checker.
+
+## Portuguese (Brazil) review sheet
+
+This sheet is for a future Brazilian Portuguese native speaker. An automated pass prepared the Portuguese draft. That pass is **not** native-speaker sign-off. Portuguese stays marked `MACHINE-DRAFTED TRANSLATION. Needs review by a native speaker.` Do not treat Portuguese as reviewed.
+
+The visitor notice is off the Portuguese pages, including the help link, the same way it is off the Arabic, Japanese, Spanish, Chinese, and Hindi pages. The hidden review string keeps the help link and does not say that native speakers are reviewing the translation, and it does not call the page a machine draft. Portuguese stays a machine draft in the source file and in the locale status.
+
+The banner still says **Nunca vamos pedir sua frase de recuperação (seed phrase) nem sua chave privada (private key), e o seu dinheiro não fica com a gente.** Recovery words stay **frase de recuperação**, and the private key stays **chave privada**. The slogan stays **Visível não significa em perigo.** The network names stay **Base** and **Ethereum**.
+
+Please also decide, without changing the safety meaning:
+
+- The unused example now says **Um endereço público que ninguém pode gastar. Ele nunca enviou uma transação.** Everyday readers should not need the technical idea of a burn address. The English meaning stays: a public burn address that has not sent a transaction.
+- The welcome captions now use the page names **Conferir um link**, **São mesmo eles?**, and **Guia de campo**, and the same slogan as the rest of the site.
+- The walk-through card and the walk-through page heading both say **Me explique passo a passo.**, matching the English pattern where both say “Walk me through it.”
+- Quoted phrases now use **“ ”**, the same curly quotes already used elsewhere in the Portuguese pages.
+- Whether **Quem pode gastar** is clear enough for the signature label that English calls Spender.

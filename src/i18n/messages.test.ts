@@ -84,6 +84,11 @@ describe("message catalogs", () => {
         expect(messages.review).not.toContain("मसौदा");
         expect(messages.review).not.toContain("हिन्दी");
       }
+      if (locale === "pt") {
+        expect(messages.review).not.toContain("falantes nativos");
+        expect(messages.review).not.toContain("revisada");
+        expect(messages.review).not.toContain("rascunho");
+      }
       expect(messages.banner.length).toBeGreaterThan(20);
     }
   });

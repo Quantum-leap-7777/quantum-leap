@@ -31,8 +31,33 @@ function HiWorkingKeep({ text }: { text: string }) {
   );
 }
 
+/** Longest first, so the working-group name stays with the post-quantum words. */
+const PT_WORKING_KEEP = [
+  "grupo de trabalho pós-quântico",
+  "frase de recuperação\u00a0(seed phrase)",
+  "chave privada\u00a0(private key)",
+  "contas pós-quânticas",
+  "pós-quântico",
+  "pós-quânticas",
+  "(seed phrase)",
+  "(private key)",
+];
+
+/** Keep the Portuguese working-group phrases on one line. The words stay the same. */
+function PtWorkingKeep({ text }: { text: string }) {
+  const pattern = new RegExp(
+    `(${PT_WORKING_KEEP.map((phrase) => phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`,
+  );
+  return text.split(pattern).map((part, index) =>
+    PT_WORKING_KEEP.includes(part)
+      ? createElement("span", { key: index, className: "keep-label" }, part)
+      : part,
+  );
+}
+
 function workingCopy(text: string, locale: Locale) {
   if (locale === "hi") return createElement(HiWorkingKeep, { text });
+  if (locale === "pt") return createElement(PtWorkingKeep, { text });
   if (locale === "zh") return createElement(KeepLabels, { text, locale });
   return text;
 }
