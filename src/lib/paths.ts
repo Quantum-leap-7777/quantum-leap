@@ -2,7 +2,7 @@ export interface PathInfo {
   slug: string;
   title: string;
   tagline: string;
-  /** live: a guide you can use today. guide: a written explainer, not a tool. */
+  /** live: a guide you can read today. */
   status: "live" | "guide";
   cta: string;
 }
@@ -13,7 +13,7 @@ export const PATHS: PathInfo[] = [
     title: "Do it myself",
     tagline:
       "A checklist you can read alone. It explains the steps. It does not move money.",
-    status: "guide",
+    status: "live",
     cta: "Read the steps",
   },
   {
@@ -37,7 +37,7 @@ export const PATHS: PathInfo[] = [
     title: "Bring someone I trust",
     tagline:
       "How to sit with someone you trust and read together. It does not hand them your recovery words.",
-    status: "guide",
+    status: "live",
     cta: "Read the steps",
   },
   {
@@ -45,7 +45,7 @@ export const PATHS: PathInfo[] = [
     title: "I run an organization",
     tagline:
       "A planning list for a team that shares funds. It does not scan accounts or move money.",
-    status: "guide",
+    status: "live",
     cta: "Read the steps",
   },
 ];

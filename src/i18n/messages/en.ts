@@ -213,7 +213,7 @@ export const en = {
     verifyLink: "Is this really them?",
     pathsTitle: "Choose a path.",
     pathsLead:
-      "Two are ready to use now. Three are guides only for now. None of them moves money.",
+      "All five are ready to read now. None of them connects a wallet or moves money.",
     scamTitle: "If someone is rushing you.",
     scamBody:
       "**A real upgrade does not need your seed phrase, and it does not happen in a chat window.** Read the [safety guide](/safety/) before you click a link someone sent you.",
@@ -574,7 +574,7 @@ export const en = {
       },
       {
         title: "What you can do right now.",
-        body: "Run the quick check on a public address. Then pick a path. Two are ready to use now: the step-by-step tour, and habits for waiting. The other three are guides only for now. They explain what will change and what to do meanwhile. Nothing here moves funds.",
+        body: "Run the quick check on a public address. Then pick a path. All five guides are ready to read now. They explain what to do. Nothing here connects a wallet or moves funds.",
       },
     ],
   },
@@ -635,7 +635,7 @@ export const en = {
       },
       {
         title: "You did it.",
-        body: "You know what the check can and cannot see. That is the whole first step. The habits page is ready to use now. [Bring someone](/paths/bring-someone/) and [doing it yourself](/paths/do-it-myself/) are guides only for now. They explain what to do. They do not move funds.",
+        body: "You know what the check can and cannot see. That is the whole first step. The other guides are ready to read whenever you want. They explain what to do, and they never connect a wallet or move funds.",
       },
     ],
   },
@@ -643,9 +643,9 @@ export const en = {
     index: {
       metaTitle: "Choose your path",
       metaDescription:
-        "Five read-only guides. Two are ready to use now: a walk-through and habits for waiting. Three are guides only for now.",
+        "Five read-only guides. All five are ready to read now. Nothing here connects a wallet or moves money.",
       title: "Choose your path.",
-      lead: "Pick the one that fits. Two are ready to use now. Three are guides only for now. Nothing here connects a wallet.",
+      lead: "Pick the one that fits. All five guides are ready to read now. Nothing here connects a wallet or moves money.",
     },
     cards: {
       doItMyself: {
@@ -680,7 +680,7 @@ export const en = {
       },
     },
     statusLive: "Available now.",
-    statusGuide: "Guide only for now.",
+    statusGuide: "Available now.",
   },
   safety: {
     metaTitle: "Safety guide",
@@ -1021,8 +1021,8 @@ en.soon.doItMyself = {
   title: "Do it myself.",
   lead: "This path is for you if you are comfortable doing the steps alone. Nothing here moves money. Exposed does not mean broken.",
   banner:
-    "Guide only for now. It explains what will change and what to do meanwhile. It does not move funds.",
-  bannerTone: "guide",
+    "Available now. It explains what will change and what to do meanwhile. It does not connect a wallet or move funds.",
+  bannerTone: "live",
   sections: [
     {
       id: "need",
@@ -1084,8 +1084,8 @@ en.soon.bring = {
   title: "Bring someone I trust.",
   lead: "This path is for you if you want a family member or a friend beside you. They help you read. They never need your secrets. You stay in control.",
   banner:
-    "Guide only for now. It explains how to read together. It does not set up a shared wallet, and the helper never needs your recovery words.",
-  bannerTone: "guide",
+    "Available now. It explains how to read together. It does not set up a shared wallet, and the helper never needs your recovery words.",
+  bannerTone: "live",
   copyLabel: "Copy the link to this page",
   copiedLabel: "Link copied",
   copyFailed: "Copy did not work. Copy the address from the bar yourself.",
@@ -1172,8 +1172,8 @@ en.soon.org = {
   title: "For organizations.",
   lead: "For a nonprofit, a DAO, a small business, or a team that holds funds together. This is a planning page. It does not move money, and it does not name one product as the answer.",
   banner:
-    "Guide only for now. It explains what a team can plan. It does not scan accounts, and it does not move funds.",
-  bannerTone: "guide",
+    "Available now. It explains what a team can plan. It does not scan accounts, connect a wallet, or move funds.",
+  bannerTone: "live",
   sections: [
     {
       id: "need",

@@ -7,8 +7,13 @@ import type { ArticleContent } from "../i18n/ArticleView";
 import { collectPageReading, type ReadNode } from "./readAloud";
 import { PATHS } from "./paths";
 
-const GUIDE = ["do-it-myself", "bring-someone", "organizations"] as const;
-const READY = ["walk-me-through", "keep-me-safe"] as const;
+const OPEN = [
+  "do-it-myself",
+  "walk-me-through",
+  "keep-me-safe",
+  "bring-someone",
+  "organizations",
+] as const;
 
 /** Asks the reader to hand over a secret. Warnings that say not to type one are fine. */
 const ASKS_FOR_SECRET =
@@ -49,12 +54,10 @@ function text(value: string): ReadNode {
   return { nodeType: 3, nodeName: "#text", nodeValue: value, childNodes: [] };
 }
 
-describe("the three guide-only paths", () => {
-  it("marks Do it myself, Bring someone, and Organizations as guides", () => {
-    for (const slug of GUIDE) {
-      expect(PATHS.find((item) => item.slug === slug)?.status).toBe("guide");
-    }
-    for (const slug of READY) {
+describe("the five open path guides", () => {
+  it("marks all five paths as available now", () => {
+    expect(PATHS.map((item) => item.slug)).toEqual([...OPEN]);
+    for (const slug of OPEN) {
       expect(PATHS.find((item) => item.slug === slug)?.status).toBe("live");
     }
   });
@@ -71,9 +74,9 @@ describe("the three guide-only paths", () => {
       const messages = MESSAGES[locale];
       expect(messages.banner.length).toBeGreaterThan(20);
       for (const article of articles(locale)) {
-        expect(article.bannerTone).toBe("guide");
-        expect(article.banner).toMatch(/guide|guía|指南|गाइड|دليل|guia|ガイド/i);
-        expect(article.banner).not.toMatch(/Q1 2027|mid-2027|coming soon/i);
+        expect(article.bannerTone).toBe("live");
+        expect(article.banner?.startsWith(messages.paths.statusLive)).toBe(true);
+        expect(article.banner).not.toMatch(/guide only|coming soon|guides only/i);
         expect(article.banner && article.banner.length).toBeGreaterThan(10);
         const steps = stepsOf(article);
         expect(steps.length).toBeGreaterThanOrEqual(3);
@@ -241,18 +244,19 @@ describe("the three guide-only paths", () => {
 
 describe("one story about the five paths", () => {
   const MINI =
-    "Run the quick check on a public address. Then pick a path. Two are ready to use now: the step-by-step tour, and habits for waiting. The other three are guides only for now. They explain what will change and what to do meanwhile. Nothing here moves funds.";
+    "Run the quick check on a public address. Then pick a path. All five guides are ready to read now. They explain what to do. Nothing here connects a wallet or moves funds.";
 
-  it("counts the same two ready paths and three guides in the cards and the mini-guide", () => {
-    const ready = PATHS.filter((item) => item.status === "live");
-    const guides = PATHS.filter((item) => item.status === "guide");
-    expect(ready.map((item) => item.slug)).toEqual([...READY]);
-    expect(guides.map((item) => item.slug)).toEqual([...GUIDE]);
+  it("says all five paths are ready to read in the cards and the mini-guide", () => {
+    expect(PATHS.every((item) => item.status === "live")).toBe(true);
     expect(MESSAGES.en.mini.steps[2].body).toBe(MINI);
-    expect(MESSAGES.en.home.pathsLead).toContain("Two are ready to use now");
-    expect(MESSAGES.en.home.pathsLead).toContain("Three are guides only for now");
+    expect(MESSAGES.en.home.pathsLead).toContain("All five are ready to read now");
+    expect(MESSAGES.en.home.pathsLead).toContain("connects a wallet or moves money");
+    expect(MESSAGES.en.paths.index.lead).toContain("All five guides are ready to read now");
+    expect(MESSAGES.en.paths.index.lead).toContain("connects a wallet or moves money");
     expect(MESSAGES.en.paths.statusLive).toBe("Available now.");
-    expect(MESSAGES.en.paths.statusGuide).toBe("Guide only for now.");
+    expect(MESSAGES.en.paths.statusGuide).toBe("Available now.");
+    expect(MESSAGES.en.walk.steps[6].body).toContain("ready to read whenever you want");
+    expect(MESSAGES.en.walk.steps[6].body).toContain("never connect a wallet or move funds");
     expect(MESSAGES.en.paths.cards.walk.tagline).not.toMatch(/coming soon/i);
     expect(MESSAGES.en.paths.cards.keep.tagline).not.toMatch(/tools are ready/i);
   });
@@ -273,12 +277,14 @@ describe("one story about the five paths", () => {
       expect(messages.paths).not.toHaveProperty("coming");
       expect(messages).not.toHaveProperty("notify");
       expect(messages.mini.steps[2].body).not.toMatch(/Q1 2027|mid-2027/);
-      expect(messages.paths.statusGuide.length).toBeGreaterThan(3);
+      expect(messages.paths.statusGuide).toBe(messages.paths.statusLive);
+      expect(/[.。．।]$/.test(messages.paths.statusLive)).toBe(true);
       for (const key of dropped) expect(blob).not.toContain(key);
-      expect(messages.soon.doItMyself.bannerTone).toBe("guide");
-      expect(messages.soon.bring.bannerTone).toBe("guide");
-      expect(messages.soon.org.bannerTone).toBe("guide");
+      expect(messages.soon.doItMyself.bannerTone).toBe("live");
+      expect(messages.soon.bring.bannerTone).toBe("live");
+      expect(messages.soon.org.bannerTone).toBe("live");
       expect(messages.keep.bannerTone).toBe("live");
+      expect(blob).not.toMatch(/Guide only for now|guides only for now|guide only for now/i);
     }
   });
 
@@ -309,8 +315,8 @@ describe("one story about the five paths", () => {
       "utf8",
     );
     for (const doc of [readme, checklist]) {
-      expect(doc).toMatch(/ready to use now/i);
-      expect(doc).toMatch(/guide only for now/i);
+      expect(doc).toMatch(/ready to read now/i);
+      expect(doc).not.toMatch(/guide only for now/i);
       expect(doc).not.toMatch(/Q1 2027|mid-2027/);
       expect(doc).not.toMatch(/still previews/i);
     }

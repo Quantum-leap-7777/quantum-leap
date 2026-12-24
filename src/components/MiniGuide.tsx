@@ -54,8 +54,8 @@ export function MiniGuide({ copy }: { copy: Messages["mini"] }) {
           <p className="mini-guide-progress">
             {copy.step} {step + 1} {copy.of} {copy.steps.length}
           </p>
-          <h3>{current.title}</h3>
-          <p>
+          <h3 key={`title-${step}`}>{current.title}</h3>
+          <p key={`body-${step}`}>
             <RichText locale={locale} text={current.body} />
           </p>
           <div className="mini-guide-nav">

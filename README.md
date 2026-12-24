@@ -29,17 +29,17 @@ cryptography on **Base** and **Ethereum** — in plain language, with no panic.
 - **Path chooser** — five read-only guides, shown as cards. None of them
   moves funds. There is no migration wizard, no co-signer setup, and no
   contract scanner.
-  1. *Walk me through it* — **ready to use now.** A seven-step tour. The
+  1. *Walk me through it* — **ready to read now.** A seven-step tour. The
      quick check is inside it. Progress stays on this device.
-  2. *Not yet — habits for the wait* — **ready to use now.** Habits for
+  2. *Not yet — habits for the wait* — **ready to read now.** Habits for
      the wait. There is no email form. The page points at this site and the
      public repository.
-  3. *Do it myself* — **guide only for now.** A checklist you can read alone.
+  3. *Do it myself* — **ready to read now.** A checklist you can read alone.
      It explains what will change and what to do meanwhile.
-  4. *Bring someone I trust* — **guide only for now.** How to sit with
+  4. *Bring someone I trust* — **ready to read now.** How to sit with
      someone and read together. It can copy a link and print the list. It
      does not hand them your recovery words.
-  5. *I run an organization* — **guide only for now.** A planning list for a
+  5. *I run an organization* — **ready to read now.** A planning list for a
      team. It does not scan accounts.
 
   The guides do not give a date, and they do not promise a later tool.

@@ -37,13 +37,10 @@ The December 17, 2026 ACDE #251 scope update is done. On that call, Ethereum cor
 
 All five paths are on the site. None of them moves funds, and none of them asks for a seed phrase or a private key.
 
-Ready to use now:
+Ready to read now. All five are open. None of them connects a wallet or moves money. They are not a wizard, a co-signer setup, or a scanner:
 
 - Walk me through it. A seven-step tour. The quick check is inside it. Progress stays on the device.
 - Not yet — habits for the wait. Habits you can follow while you wait.
-
-Guide only for now. Each one explains what will change and what to do meanwhile. They are not a wizard, a co-signer setup, or a scanner:
-
 - Do it myself
 - Bring someone I trust
 - I run an organization
