@@ -366,16 +366,9 @@ html:lang(fr) .keep-label {
   white-space: nowrap;
 }
 
-/* At phone width the French slogan can leave "en danger." on its own line.
-   Keep the bold slogan together where that sentence is the strong text.
-   The words stay the same. Other languages keep their current wrapping. */
-html:lang(fr) .section-intro.center strong,
-html:lang(fr) .reassurance strong,
-html:lang(fr) .result-headline strong,
-html:lang(fr) .explainer strong,
-html:lang(fr) .walk-branch strong {
-  white-space: nowrap;
-}
+/* The French slogan can wrap at its spaces inside a narrow card, such as the
+   unused-address result, so the full sentence and its period stay inside the card.
+   The words stay the same. Wider lines can still keep the slogan together. */
 
 /* At 390px some French headings leave a short ending alone.
    Balancing the lines keeps the same words and fills the lines more evenly.
