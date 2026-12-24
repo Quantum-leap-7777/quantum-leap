@@ -59,7 +59,7 @@ describe("captioned welcome video", () => {
         expect(cue.end, `${locale} ${index}`).toBe(english[index].end);
         previous = cue.end;
       }
-      const plain = parsed.map((cue) => cue.body).join("\n").replaceAll("Quantum-Safe Switch", "");
+      const plain = parsed.map((cue) => cue.body).join("\n").replaceAll("Quantum leap", "");
       expect(plain.toLowerCase(), locale).not.toMatch(/\bsafe\b/);
     }
     const hindi = readFileSync(publicFile("intro-hi.vtt"), "utf8");
@@ -97,7 +97,7 @@ describe("captioned welcome video", () => {
       expect(href.endsWith("/paths/walk-me-through/#watch"), locale).toBe(true);
       expect(LOCALE_META[locale].htmlLang.length).toBeGreaterThan(1);
       for (const card of copy.cards) {
-        expect(card.replaceAll("Quantum-Safe Switch", "").toLowerCase(), locale).not.toMatch(
+        expect(card.replaceAll("Quantum leap", "").toLowerCase(), locale).not.toMatch(
           /\bsafe\b/,
         );
       }

@@ -9,7 +9,7 @@ import routeList from "./routes.json";
  * still succeeds and the placeholder is easy to spot. `scripts/generate-static-meta.mjs`
  * uses the same default when it writes public/robots.txt and public/sitemap.xml.
  */
-export const DEFAULT_SITE_URL = "https://quantum-safe-switch.example";
+export const DEFAULT_SITE_URL = "https://quantum-leap.example";
 
 export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL || DEFAULT_SITE_URL

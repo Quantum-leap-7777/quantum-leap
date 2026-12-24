@@ -66,7 +66,7 @@ describe("resultToAgentJson", () => {
       now,
     });
     expect(json).toEqual({
-      tool: "Quantum-Safe Switch",
+      tool: "Quantum leap",
       input: FRESH,
       ensName: null,
       resolvedAddress: FRESH,

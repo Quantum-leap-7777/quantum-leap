@@ -1,8 +1,8 @@
-# Quantum-Safe Switch — static site, no tracking, no accounts.
+# Quantum leap — static site, no tracking, no accounts.
 # Absolute URLs below use NEXT_PUBLIC_SITE_URL. When that variable is unset,
-# the placeholder host https://quantum-safe-switch.example is used (see .env.example).
+# the placeholder host https://quantum-leap.example is used (see .env.example).
 
 User-agent: *
 Allow: /
 
-Sitemap: https://quantum-safe-switch.example/sitemap.xml
+Sitemap: https://quantum-leap.example/sitemap.xml

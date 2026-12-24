@@ -1,4 +1,4 @@
-# Quantum-Safe Switch
+# Quantum leap
 
 A free, open-source, nonprofit web app that helps ordinary people and small
 organizations get ready for the move to post-quantum (quantum-safe)
@@ -103,7 +103,7 @@ build time (see `.env.example`):
 | --- | --- | --- |
 | `NEXT_PUBLIC_ETH_RPC_URL` | `https://ethereum-rpc.publicnode.com` | Ethereum mainnet reads + ENS resolution |
 | `NEXT_PUBLIC_BASE_RPC_URL` | `https://mainnet.base.org` | Base mainnet reads |
-| `NEXT_PUBLIC_SITE_URL` | `https://quantum-safe-switch.example` | Absolute URL used in `robots.txt`, `sitemap.xml`, and JSON-LD. The default is a documented placeholder, not a real host — set this when you deploy. No trailing slash. |
+| `NEXT_PUBLIC_SITE_URL` | `https://quantum-leap.example` | Absolute URL used in `robots.txt`, `sitemap.xml`, and JSON-LD. The default is a documented placeholder, not a real host — set this when you deploy. No trailing slash. |
 | `NEXT_PUBLIC_FORUM_URL` | `https://quantum-safe-switch.discourse.group` | Hosted Discourse forum linked from `/qa/`. Each language opens its own category. No trailing slash. |
 
 Because the site is static, these values are baked in at build time and

@@ -13,6 +13,6 @@ export type PublicHelper = {
 export const PUBLIC_HELPERS: readonly PublicHelper[] = [
   {
     username: "qss_admin",
-    name: "Quantum-Safe Switch admin",
+    name: "Quantum leap admin",
   },
 ];

@@ -20,7 +20,7 @@ const printList: TextBlock = { kind: "print" };
 
 export const en = {
   meta: {
-    siteTitle: "Quantum-Safe Switch",
+    siteTitle: "Quantum leap",
     siteDescription:
       "A free, read-only guide that helps you see whether an Ethereum or Base address has shown its public key, and what you can do while you wait for quantum-safe accounts.",
   },
@@ -50,7 +50,7 @@ export const en = {
     "This translation is being reviewed by native speakers. [Help improve it](https://origin.cursor.com/git/chad-karl/quantum-leap).",
   reviewRegion: "Translation note",
   brand: {
-    name: "Quantum-Safe Switch",
+    name: "Quantum leap",
     phase: "Early version",
   },
   nav: {
@@ -196,7 +196,7 @@ export const en = {
   home: {
     eyebrow: "A calm first step.",
     title: "See if a wallet key has been shown. Nothing moves.",
-    lead: "Quantum-Safe Switch is a free guide for people who have never used crypto, and for people who have. It looks at a public address on Ethereum and Base. It does not connect a wallet, and **it never asks for a seed phrase.**",
+    lead: "Quantum leap is a free guide for people who have never used crypto, and for people who have. It looks at a public address on Ethereum and Base. It does not connect a wallet, and **it never asks for a seed phrase.**",
     stripTitle: "In about 30 seconds.",
     strip: [
       "Paste a public address, or try a sample.",
@@ -227,7 +227,7 @@ export const en = {
     label: "Welcome video with captions",
     transcript: "Full text transcript.",
     cards: [
-      "Welcome to Quantum-Safe Switch. A free, read-only guide for everyday people on Base and Ethereum. It never connects to your wallet, never tracks you, and never asks for a seed phrase or private key.",
+      "Welcome to Quantum leap. A free, read-only guide for everyday people on Base and Ethereum. It never connects to your wallet, never tracks you, and never asks for a seed phrase or private key.",
       'Exposed does not mean broken. If your address shows as "exposed," it simply means your public key is visible onchain. Today\'s wallets still work normally, and you do not need to rush.',
       "What is planned next. Ethereum is planning an upgrade called Hegotá, aimed at early 2027 and not live yet. The goal is to let you keep your exact same wallet address and switch to a stronger quantum-resistant lock in one single step.",
       'Stay calm and verify. Nobody legitimate will message you to "upgrade" your wallet or ask for your recovery words. Use the built-in "Check a link" and "Verify a message" tools anytime. Everything stays on your device.',
@@ -907,9 +907,9 @@ en.faq = {
 en.about = {
   metaTitle: "About",
   metaDescription:
-    "Why Quantum-Safe Switch exists, what this early version does, and the official sources it points to.",
+    "Why Quantum leap exists, what this early version does, and the official sources it points to.",
   title: "About.",
-  lead: "Quantum-Safe Switch is a free, open-source guide. It helps you look at a public address and understand the wait for quantum-safe accounts. It is not a company, and it does not hold funds.",
+  lead: "Quantum leap is a free, open-source guide. It helps you look at a public address and understand the wait for quantum-safe accounts. It is not a company, and it does not hold funds.",
   sections: [
     {
       title: "What we believe.",

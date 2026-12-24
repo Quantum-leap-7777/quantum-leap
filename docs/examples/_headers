@@ -1,4 +1,4 @@
-# Example host headers for a static deploy of Quantum-Safe Switch.
+# Example host headers for a static deploy of Quantum leap.
 # Copy this file to the place your host reads (Cloudflare Pages and Netlify
 # use a file named _headers at the site root). Do not put it in public/.
 # Next copies public/ into the export, and some hosts would then apply it

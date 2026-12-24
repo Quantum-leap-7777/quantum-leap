@@ -39,7 +39,7 @@ LOCALES = ("en", "es", "zh", "hi", "ar", "pt", "fr", "ja")
 # Card breaks follow the five on-screen cards.
 CARDS = [
     {
-        "title": "Welcome to Quantum-Safe Switch",
+        "title": "Welcome to Quantum leap",
         "body": (
             "A free, read-only guide for everyday people on Base and Ethereum. "
             "It never connects to your wallet, never tracks you, and never asks "
@@ -88,14 +88,14 @@ CARDS = [
 # Captions stay to one or two short lines.
 CUES: list[dict[str, str]] = [
     {
-        "en": "Welcome to Quantum-Safe Switch",
-        "es": "Te damos la bienvenida a Quantum-Safe Switch",
-        "zh": "欢迎来到 Quantum-Safe Switch",
-        "hi": "Quantum-Safe Switch में आपका स्वागत है",
-        "ar": "أهلاً بك في Quantum-Safe Switch",
-        "pt": "Boas-vindas ao Quantum-Safe Switch",
-        "fr": "Bienvenue sur Quantum-Safe Switch",
-        "ja": "Quantum-Safe Switch へようこそ",
+        "en": "Welcome to Quantum leap",
+        "es": "Te damos la bienvenida a Quantum leap",
+        "zh": "欢迎来到 Quantum leap",
+        "hi": "Quantum leap में आपका स्वागत है",
+        "ar": "أهلاً بك في Quantum leap",
+        "pt": "Boas-vindas ao Quantum leap",
+        "fr": "Bienvenue sur Quantum leap",
+        "ja": "Quantum leap へようこそ",
     },
     {
         "en": "A free, read-only guide\nfor everyday people on Base and Ethereum.",
@@ -311,7 +311,7 @@ CUES: list[dict[str, str]] = [
 
 # The spoken line drops caption line breaks. A few cues are spoken as one sentence.
 SPOKEN = [
-    "Welcome to Quantum-Safe Switch.",
+    "Welcome to Quantum leap.",
     "A free, read-only guide for everyday people on Base and Ethereum.",
     "It never connects to your wallet, never tracks you,",
     "and never asks for a seed phrase or private key.",
@@ -568,7 +568,7 @@ p {{
   <div class="frame">
     <img class="toad" src="{toad}" alt="">
     <div class="panel">
-      <p class="kicker">Quantum-Safe Switch</p>
+      <p class="kicker">Quantum leap</p>
       <h1>{title}</h1>
       <p>{body}</p>
     </div>

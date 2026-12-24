@@ -1,6 +1,6 @@
 # Help with a translation
 
-Quantum-Safe Switch is a free guide. Many readers have never used crypto. The words on the site should sound like a calm person talking, not like a manual.
+Quantum leap is a free guide. Many readers have never used crypto. The words on the site should sound like a calm person talking, not like a manual.
 
 English in `src/i18n/messages/en.ts` is the source of truth. Every other language is a machine draft. It needs a native speaker to review it.
 
@@ -36,7 +36,7 @@ English in `src/i18n/messages/en.ts` is the source of truth. Every other languag
 
 Keep these in Latin letters, even in a translated sentence:
 
-- The name Quantum-Safe Switch
+- The name Quantum leap
 - EIP numbers, such as EIP-7702
 - Addresses that start with `0x`
 - The word JSON

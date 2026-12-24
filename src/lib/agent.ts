@@ -16,7 +16,7 @@ export const CHAIN_IDS: Record<ChainKey, number> = {
 };
 
 export const SAFETY_REMINDER =
-  "Exposed does not mean broken and no action is needed today. Quantum-Safe Switch is read-only: it never asks for seed phrases or private keys, and it never holds funds. Real migrations are announced by official sources and never rush you.";
+  "Exposed does not mean broken and no action is needed today. Quantum leap is read-only: it never asks for seed phrases or private keys, and it never holds funds. Real migrations are announced by official sources and never rush you.";
 
 export const VERDICT_LABELS: Record<AccountKind, string> = {
   fresh: "key not visible on Ethereum or Base (no transaction sent there)",
@@ -58,7 +58,7 @@ export interface AgentChainJson {
 }
 
 export interface AgentCheckJson {
-  tool: "Quantum-Safe Switch";
+  tool: "Quantum leap";
   input: string;
   ensName: string | null;
   resolvedAddress: `0x${string}`;
@@ -75,7 +75,7 @@ export function resultToAgentJson(
   options: { input: string; ensName?: string; now?: Date },
 ): AgentCheckJson {
   return {
-    tool: "Quantum-Safe Switch",
+    tool: "Quantum leap",
     input: options.input,
     ensName: options.ensName ?? null,
     resolvedAddress: result.address,

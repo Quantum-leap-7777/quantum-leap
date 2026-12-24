@@ -43,7 +43,7 @@ describe("host security headers", () => {
     expect(checklist).toMatch(/nonce/i);
     expect(checklist).toMatch(/hash/i);
     expect(checklist).toContain("docs/examples/_headers");
-    expect(checklist).toContain("https://quantum-safe-switch.example");
+    expect(checklist).toContain("https://quantum-leap.example");
   });
 
   it("is an example only, not a header the static export would apply", () => {
@@ -59,7 +59,7 @@ describe("the MIT license link", () => {
   it("points every locale at the license page on this site", () => {
     const license = readFileSync(new URL("../../LICENSE", import.meta.url), "utf8");
     expect(license).toContain("MIT License");
-    expect(license).toContain("Quantum-Safe Switch contributors");
+    expect(license).toContain("Quantum leap contributors");
     const page = readFileSync(new URL("../app/(en)/license/page.tsx", import.meta.url), "utf8");
     expect(page).toContain('path.join(process.cwd(), "LICENSE")');
 

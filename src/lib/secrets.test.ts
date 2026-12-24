@@ -107,7 +107,7 @@ describe("one secret detector for both checks", () => {
 
   it("drops a secret address parameter and keeps the rest of the link", () => {
     const phrase = madeUp(12);
-    const href = `https://quantum-safe-switch.example/ar/?address=${encodeURIComponent(phrase)}&utm=1#check`;
+    const href = `https://quantum-leap.example/ar/?address=${encodeURIComponent(phrase)}&utm=1#check`;
     const next = urlWithoutAddressParam(href);
     expect(next).toBe("/ar/?utm=1#check");
     expect(next).not.toContain("address=");

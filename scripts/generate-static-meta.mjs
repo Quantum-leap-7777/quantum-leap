@@ -9,7 +9,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const DEFAULT_SITE_URL = "https://quantum-safe-switch.example";
+const DEFAULT_SITE_URL = "https://quantum-leap.example";
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || DEFAULT_SITE_URL).replace(
   /\/+$/,
   "",
@@ -18,7 +18,7 @@ const routes = JSON.parse(
   readFileSync(join(root, "src/lib/routes.json"), "utf8"),
 );
 
-const robots = `# Quantum-Safe Switch — static site, no tracking, no accounts.
+const robots = `# Quantum leap — static site, no tracking, no accounts.
 # Absolute URLs below use NEXT_PUBLIC_SITE_URL. When that variable is unset,
 # the placeholder host ${DEFAULT_SITE_URL} is used (see .env.example).
 

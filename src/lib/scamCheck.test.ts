@@ -100,8 +100,8 @@ describe("link checks", () => {
       "https://www.ftc.gov/",
       "https://ic3.gov/",
       "https://www.ic3.gov/",
-      "https://quantum-safe-switch.example/",
-      "https://quantum-safe-switch.example/help/",
+      "https://quantum-leap.example/",
+      "https://quantum-leap.example/help/",
     ];
     expect(officialDomains()).toEqual([
       "coinbase.com",
@@ -120,7 +120,7 @@ describe("link checks", () => {
       "nist.gov",
       "ftc.gov",
       "ic3.gov",
-      "quantum-safe-switch.example",
+      "quantum-leap.example",
     ]);
     for (const url of official) {
       expect(checkScam(url), url).toEqual({ kind: "clear" });
@@ -151,7 +151,7 @@ describe("link checks", () => {
     expect(codes(checkScam("https://coinbas.com/"))).toEqual(["lookAlike"]);
     expect(codes(checkScam("https://base.com/"))).toEqual(["lookAlike"]);
     expect(codes(checkScam("https://coinbase.com.evil.example/login"))).toContain("lookAlike");
-    expect(codes(checkScam("https://quantum-safe-switch-support.example/"))).toContain(
+    expect(codes(checkScam("https://quantum-leap-support.example/"))).toContain(
       "lookAlike",
     );
   });

@@ -1,6 +1,6 @@
 # Before we go live
 
-This is a plain checklist for the people getting Quantum-Safe Switch ready. Do the steps in order. Do not skip the safety ones. The last step is the only one that puts the site on the public internet.
+This is a plain checklist for the people getting Quantum leap ready. Do the steps in order. Do not skip the safety ones. The last step is the only one that puts the site on the public internet.
 
 The site stays read-only. It never asks for a seed phrase, recovery words, or a private key, and it never holds funds.
 
@@ -52,7 +52,7 @@ Do not put a date on these pages, and do not promise that a tool is coming. If a
 
 ## 5. Set the real site address
 
-As of this checklist, `NEXT_PUBLIC_SITE_URL` is still unset. A build without it uses the placeholder `https://quantum-safe-switch.example`. Set it to the real address before you build for the public. No trailing slash. That address is written into `robots.txt`, `sitemap.xml`, and the page description for search tools. Do not launch while the placeholder is still in those files. See the Configuration section in the [README](../README.md).
+As of this checklist, `NEXT_PUBLIC_SITE_URL` is still unset. A build without it uses the placeholder `https://quantum-leap.example`. Set it to the real address before you build for the public. No trailing slash. That address is written into `robots.txt`, `sitemap.xml`, and the page description for search tools. Do not launch while the placeholder is still in those files. See the Configuration section in the [README](../README.md).
 
 ## 6. There is no alerts signup
 

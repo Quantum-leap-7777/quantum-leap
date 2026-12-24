@@ -262,11 +262,11 @@ export function decodeHostName(hostname: string): string {
 }
 
 function siteHost(): string {
-  const raw = process.env.NEXT_PUBLIC_SITE_URL || "https://quantum-safe-switch.example";
+  const raw = process.env.NEXT_PUBLIC_SITE_URL || "https://quantum-leap.example";
   try {
     return new URL(raw).hostname.toLowerCase();
   } catch {
-    return "quantum-safe-switch.example";
+    return "quantum-leap.example";
   }
 }
 

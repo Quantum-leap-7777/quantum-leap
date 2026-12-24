@@ -72,7 +72,7 @@ describe("Japanese heading subset", () => {
     expect(isHeadingKey("checker.resultTitle.fresh")).toBe(false);
     const text = headingText(ja);
     expect(text).toContain(ja["home.title"]);
-    expect(text).toContain("Quantum-Safe Switch");
+    expect(text).toContain("Quantum leap");
     expect(text).not.toContain(ja["home.lead"]);
   });
 });

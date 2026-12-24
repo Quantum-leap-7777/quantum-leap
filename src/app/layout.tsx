@@ -10,7 +10,7 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "WebSite",
-      name: "Quantum-Safe Switch",
+      name: "Quantum leap",
       url: SITE_URL,
       description:
         "A free, open-source, nonprofit, read-only guide for Ethereum and Base. It checks whether a public address has shown its key. It never asks for a seed phrase or private key, never holds funds, and does not collect email. Eight languages. The community page is not open yet.",
@@ -18,7 +18,7 @@ const jsonLd = {
     },
     {
       "@type": "WebApplication",
-      name: "Quantum-Safe Switch",
+      name: "Quantum leap",
       url: SITE_URL,
       applicationCategory: "EducationalApplication",
       operatingSystem: "Any",
@@ -38,8 +38,8 @@ const jsonLd = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Quantum-Safe Switch — get ready for post-quantum Ethereum and Base",
-    template: "%s · Quantum-Safe Switch",
+    default: "Quantum leap — get ready for post-quantum Ethereum and Base",
+    template: "%s · Quantum leap",
   },
   description:
     "A free, open-source, nonprofit tool that helps ordinary people and small organizations prepare for the move to quantum-safe cryptography on Base and Ethereum. No wallet connection, no signing, read-only.",
