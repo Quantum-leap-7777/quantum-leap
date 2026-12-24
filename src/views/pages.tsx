@@ -217,9 +217,8 @@ export function QuestionsPage({ locale }: { locale: Locale }) {
                 href={forumProfileUrl(helper.username)}
                 target="_blank"
                 rel="noopener noreferrer"
-                dir="ltr"
               >
-                @{helper.username}
+                <span dir="ltr">@{helper.username}</span>
               </a>
               <span>{helper.name}</span>
               <span className="qa-helper-official">{copy.officialHelperBadge}</span>

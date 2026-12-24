@@ -1308,10 +1308,12 @@ strong {
   font-size: 0.85rem;
 }
 
-.qa-helper-list {
+.content-section .qa-helper-list {
   list-style: none;
-  margin: 0.9rem 0;
+  margin-block: 0.9rem;
+  margin-inline: 0;
   padding: 0;
+  padding-inline-start: 0;
   display: grid;
   gap: 0.6rem;
 }
@@ -1326,8 +1328,13 @@ strong {
 }
 
 .qa-helper-list a {
+  justify-self: start;
   font-weight: 700;
   overflow-wrap: anywhere;
+}
+
+.qa-helper-list a span {
+  unicode-bidi: isolate;
 }
 
 .qa-helper-official {
