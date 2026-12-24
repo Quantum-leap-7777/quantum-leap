@@ -11,7 +11,8 @@ export type TextBlock =
   | { kind: "callout"; tone: "good" | "danger"; text: string }
   | { kind: "curious"; text: string }
   | { kind: "copy" }
-  | { kind: "print" };
+  | { kind: "print" }
+  | { kind: "signup" };
 
 export type ArticleSection = {
   id?: string;
@@ -36,9 +37,11 @@ export type ArticleContent = {
 export function ArticleView({
   article,
   locale,
+  signup,
 }: {
   article: ArticleContent;
   locale: Locale;
+  signup?: React.ReactNode;
 }) {
   return (
     <article className="page">
@@ -73,6 +76,7 @@ export function ArticleView({
               key={`${section.title}-${index}`}
               locale={locale}
               article={article}
+              signup={signup}
             />
           ))}
         </section>
@@ -85,10 +89,12 @@ function BlockView({
   block,
   locale,
   article,
+  signup,
 }: {
   block: TextBlock;
   locale: Locale;
   article: ArticleContent;
+  signup?: React.ReactNode;
 }) {
   if (block.kind === "p") {
     return (
@@ -149,5 +155,5 @@ function BlockView({
       </p>
     );
   }
-  return null;
+  return signup ? <>{signup}</> : null;
 }

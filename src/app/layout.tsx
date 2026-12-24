@@ -13,7 +13,7 @@ const jsonLd = {
       name: "Quantum leap",
       url: SITE_URL,
       description:
-        "A free, open-source, nonprofit, read-only guide for Ethereum and Base. It checks whether a public address has shown its key. It never asks for a seed phrase or private key, never holds funds, and does not collect email. Eight languages. The community page is not open yet.",
+        "A free, open-source, nonprofit, read-only guide for Ethereum and Base. It checks whether a public address has shown its key. It never asks for a seed phrase or private key, never holds funds, and does not collect email. Eight languages. The questions page links to the community forum.",
       inLanguage: ["en", "es", "zh-Hans", "hi", "ar", "pt-BR", "fr", "ja"],
     },
     {

@@ -1,7 +1,15 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { LOCALES } from "../i18n/locales";
 import { MESSAGES } from "../i18n/messages";
 import { PATHS } from "./paths";
+
+const ROOT = path.resolve(__dirname, "../..");
+
+function readPublic(name: string): string {
+  return readFileSync(path.join(ROOT, "public", name), "utf8");
+}
 
 /** Old promises that called waiting, a place, a person, or funds safe. */
 const RETIRED: Record<(typeof LOCALES)[number], string[]> = {
@@ -75,5 +83,21 @@ describe("wording that used to call something safe", () => {
       }
       expect(blob, locale).toContain("/paths/keep-me-safe/");
     }
+  });
+
+  it("keeps the same URL in agent notes and drops the old promise", () => {
+    const llms = readPublic("llms.txt");
+    const full = readPublic("llms-full.txt");
+    const spec = readPublic("agent-spec.json");
+    const wellKnown = readPublic(".well-known/agent.json");
+    for (const text of [llms, full, spec, wellKnown]) {
+      expect(text).toContain("/paths/keep-me-safe/");
+      expect(text.toLowerCase()).not.toContain("keep me safe");
+      expect(text.toLowerCase()).not.toContain("migration safely");
+    }
+    expect(llms).toContain("habits for the wait");
+    expect(full).toContain("habits for the wait");
+    expect(spec).toContain("Habits for the wait");
+    expect(wellKnown).toContain("Habits for the wait");
   });
 });

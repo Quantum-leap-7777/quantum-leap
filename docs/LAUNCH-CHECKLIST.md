@@ -51,9 +51,9 @@ Do not put a date on these pages, and do not promise that a tool is coming. If a
 
 As of this checklist, `NEXT_PUBLIC_SITE_URL` is still unset. A build without it uses the placeholder `https://quantum-leap.example`. Set it to the real address before you build for the public. No trailing slash. That address is written into `robots.txt`, `sitemap.xml`, and the page description for search tools. Do not launch while the placeholder is still in those files. See the Configuration section in the [README](../README.md).
 
-## 6. There is no alerts signup
+## 6. Alerts stay a note, with no email box
 
-Habits for the wait, and the last step of Walk me through it, do not offer an email box or an alerts placeholder. Nothing is stored. These pages must never ask for a wallet, a seed phrase, or a private key.
+Habits for the wait, and the last step of Walk me through it, show a short note that alerts may come later. There is no email box, nothing is stored, and the page does not collect an address. These pages must never ask for a wallet, a seed phrase, or a private key.
 
 ## 7. Set the security headers on the host
 

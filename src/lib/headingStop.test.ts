@@ -11,11 +11,11 @@ describe("heading stops", () => {
     expect(headingStopMark("hi")).toBe("।");
     expect(headingStopMark("ja")).toBe("。");
     expect(headingStopMark("zh")).toBe("。");
-    expect(headingStop("Safety guide", "en")).toBe("Safety guide.");
-    expect(headingStop("सुरक्षा गाइड", "hi")).toBe("सुरक्षा गाइड।");
-    expect(headingStop("安全ガイド", "ja")).toBe("安全ガイド。");
-    expect(headingStop("安全指南", "zh")).toBe("安全指南。");
-    expect(headingStop("دليل الأمان", "ar")).toBe("دليل الأمان.");
+    expect(headingStop("Field guide", "en")).toBe("Field guide.");
+    expect(headingStop("फ़ील्ड गाइड", "hi")).toBe("फ़ील्ड गाइड।");
+    expect(headingStop("フィールドガイド", "ja")).toBe("フィールドガイド。");
+    expect(headingStop("现场指南", "zh")).toBe("现场指南。");
+    expect(headingStop("دليل ميداني", "ar")).toBe("دليل ميداني.");
   });
 
   it("leaves a heading that already ends with punctuation", () => {

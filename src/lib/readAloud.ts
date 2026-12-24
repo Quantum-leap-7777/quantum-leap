@@ -507,7 +507,7 @@ export type CollectOptions = {
   addressPhrase: string;
   curiousLead: string;
   locale?: Locale;
-  /** Skip a node the page has hidden with CSS. */
+  /** Skip a node the page has hidden with CSS, such as a field-guide role that is not selected. */
   skipNode?: (node: ReadNode) => boolean;
 };
 

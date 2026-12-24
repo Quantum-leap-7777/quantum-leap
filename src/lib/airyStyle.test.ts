@@ -19,7 +19,7 @@ describe("airy bubble layout", () => {
   it("keeps textareas at 18px and leaves the ocean labels readable", () => {
     expect(css).toContain("--radius: 18px");
     expect(css).toMatch(/textarea\.checker-input\s*\{[^}]*border-radius:\s*var\(--radius\)/);
-    expect(css).toContain(".help-jump-label {\n  color: #12142c;\n}");
+    expect(css).toContain(".help-jump-label,\n.field-jump-label,\n.field-role-name {\n  color: #12142c;\n}");
     expect(css).toContain('url("/video/pond-poster.jpg")');
     expect(css).toContain(".pond-bg");
   });

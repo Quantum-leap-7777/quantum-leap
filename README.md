@@ -32,8 +32,8 @@ cryptography on **Base** and **Ethereum** — in plain language, with no panic.
   1. *Walk me through it* — **ready to read now.** A seven-step tour. The
      quick check is inside it. Progress stays on this device.
   2. *Not yet — habits for the wait* — **ready to read now.** Habits for
-     the wait. There is no email form. The page points at this site and the
-     public repository.
+     the wait. There is no email form. A short note says alerts may come
+     later, and the page points at this site and the public repository.
   3. *Do it myself* — **ready to read now.** A checklist you can read alone.
      It explains what will change and what to do meanwhile.
   4. *Bring someone I trust* — **ready to read now.** How to sit with
@@ -49,6 +49,16 @@ cryptography on **Base** and **Ethereum** — in plain language, with no panic.
   flags of fake "migrate now" schemes; what a genuine migration looks like.
   It also explains that a passkey or smart wallet is not a quantum shield,
   and that a counterfactual wallet should be deployed before it is funded.
+  A companion note links to the field guide and to AI spending limits.
+
+- **Field guide** (`/field-guide/`) — plain notes for AI tools, major
+  networks, stocks, currency payments, and memecoins, with a role filter.
+  It never asks for a seed phrase or a private key.
+
+- **AI spending limits** (`/guardrails/`) — a practice guide and an
+  on-device demo for daily caps, allowed addresses, a waiting period,
+  approval by a person, and an off switch. It does not control a real
+  wallet or payment.
 
 - **FAQ** — passkey smart wallets still use elliptic-curve signatures; deploy
   a smart wallet or multisig before sending meaningful funds; what hardware
@@ -119,6 +129,10 @@ The site stays a pure static export.
 | --- | --- |
 | `/robots.txt` | `User-agent: *` / `Allow: /`, plus the sitemap |
 | `/sitemap.xml` | Every static page |
+| `/llms.txt` | Short notes for AI tools |
+| `/llms-full.txt` | Longer notes for AI tools |
+| `/agent-spec.json` | Machine-readable check specification |
+| `/.well-known/agent.json` | The same specification |
 | `/?address=<addr-or-ens>` | Opens the quick check and runs it. Example: `/?address=vitalik.eth` |
 
 Each result panel has a collapsed **Machine-readable JSON** disclosure (with

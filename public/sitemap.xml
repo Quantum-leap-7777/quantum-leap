@@ -97,6 +97,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://quantum-leap.example/safety/" />
   </url>
   <url>
+    <loc>https://quantum-leap.example/field-guide/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quantum-leap.example/field-guide/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://quantum-leap.example/es/field-guide/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://quantum-leap.example/zh/field-guide/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://quantum-leap.example/hi/field-guide/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://quantum-leap.example/ar/field-guide/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://quantum-leap.example/pt/field-guide/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://quantum-leap.example/fr/field-guide/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://quantum-leap.example/ja/field-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quantum-leap.example/field-guide/" />
+  </url>
+  <url>
     <loc>https://quantum-leap.example/help/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://quantum-leap.example/help/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://quantum-leap.example/es/help/" />
@@ -131,6 +143,18 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://quantum-leap.example/fr/verify/" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://quantum-leap.example/ja/verify/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://quantum-leap.example/verify/" />
+  </url>
+  <url>
+    <loc>https://quantum-leap.example/guardrails/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quantum-leap.example/guardrails/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://quantum-leap.example/es/guardrails/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://quantum-leap.example/zh/guardrails/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://quantum-leap.example/hi/guardrails/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://quantum-leap.example/ar/guardrails/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://quantum-leap.example/pt/guardrails/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://quantum-leap.example/fr/guardrails/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://quantum-leap.example/ja/guardrails/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quantum-leap.example/guardrails/" />
   </url>
   <url>
     <loc>https://quantum-leap.example/faq/</loc>

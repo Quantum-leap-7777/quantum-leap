@@ -153,7 +153,7 @@ describe("readable text", () => {
     expect(texts(collectPageReading(null, main, options))).toEqual(["Home.", "Before after."]);
   });
 
-  it("skips a section the page has hidden", () => {
+  it("skips a field-guide role the page has hidden", () => {
     const main = el(
       "main",
       {},
@@ -886,7 +886,7 @@ describe("recorded clip hides the device voice menu", () => {
   it("plays the recorded clip on tap even if a phone voice was saved earlier", () => {
     const reader = readFileSync(new URL("../components/ReadAloud.tsx", import.meta.url), "utf8");
     const start = reader.slice(reader.indexOf("function startListening"), reader.indexOf("function onPlay"));
-    expect(start).toContain("if (view)");
+    expect(start).toContain("if (view && clipFitsCurrentView())");
     expect(start).toContain("return startClip(view.src, view.startAt, fallback)");
     expect(start).not.toContain("usesSiteVoice");
     expect(start).not.toContain("await");

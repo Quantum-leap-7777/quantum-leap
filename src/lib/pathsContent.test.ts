@@ -269,13 +269,13 @@ describe("one story about the five paths", () => {
       "notify.placeholder",
       "notify.button",
       "notify.confirmation",
-      "notify.alerts",
     ];
     for (const locale of LOCALES) {
       const messages = MESSAGES[locale];
       const blob = JSON.stringify(messages);
       expect(messages.paths).not.toHaveProperty("coming");
-      expect(messages).not.toHaveProperty("notify");
+      expect(messages.notify.title.length, locale).toBeGreaterThan(3);
+      expect(messages.notify.note, locale).toMatch(/seed phrase|private key|frase|clave privada|助记词|私钥|सीड|प्राइवेट|عبارة الاسترداد|المفتاح الخاص|phrase secrète|clé privée|シードフレーズ|秘密鍵/i);
       expect(messages.mini.steps[2].body).not.toMatch(/Q1 2027|mid-2027/);
       expect(messages.paths.statusGuide).toBe(messages.paths.statusLive);
       expect(/[.。．।]$/.test(messages.paths.statusLive)).toBe(true);
@@ -320,12 +320,13 @@ describe("one story about the five paths", () => {
       expect(doc).not.toMatch(/Q1 2027|mid-2027/);
       expect(doc).not.toMatch(/still previews/i);
     }
-    expect(readme).not.toMatch(/We may add alerts later/);
+    expect(readme).toMatch(/no email/i);
     expect(readme).not.toMatch(/Alerts are coming soon/);
     expect(readme).not.toMatch(/\(migration wizard\)|still previews/);
-    expect(checklist).not.toMatch(/We may add alerts later/);
+    expect(checklist).toMatch(/no email/i);
     expect(checklist).not.toMatch(/Alerts are coming soon/);
-    expect(MESSAGES.en.paths).not.toHaveProperty("statusSoon");
+    expect(MESSAGES.en.paths.statusSoon).toBe("Maybe later.");
+    expect(MESSAGES.en.notify.alerts).toBe("We may add alerts later.");
     expect(checklist).not.toMatch(/these three are still/i);
   });
 });

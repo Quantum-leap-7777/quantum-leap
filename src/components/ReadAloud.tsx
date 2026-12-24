@@ -181,6 +181,22 @@ export default function ReadAloud() {
     return () => observer.disconnect();
   }, [pathname, locale]);
 
+  useEffect(() => {
+    const onRole = (event: Event) => {
+      const target = event.target;
+      if (!(target instanceof HTMLInputElement) || target.name !== "field-role") return;
+      const action = readingFollowAction(phaseRef.current, true);
+      if (action === "keep") return;
+      stopClip();
+      sessionRef.current?.stop();
+      window.speechSynthesis?.cancel();
+      rememberStatus("idle");
+      if (action === "restart") startRef.current();
+    };
+    document.addEventListener("change", onRole);
+    return () => document.removeEventListener("change", onRole);
+  }, [pathname, locale]);
+
   const controls = readerControlState({ phase, voice, asked });
 
   function highlight(node: ReadNode | null) {
@@ -340,7 +356,7 @@ export default function ReadAloud() {
   function startListening(fallback = true): boolean {
     const view = clipForCurrentView(pathnameRef.current, localeRef.current);
     // A saved phone voice must not replace the recorded clip.
-    if (view) {
+    if (view && clipFitsCurrentView()) {
       return startClip(view.src, view.startAt, fallback);
     }
     if (!fallback) {
@@ -577,6 +593,13 @@ function writeStored(key: string, value: string) {
 
 function isElement(node: ReadNode): node is ReadNode & HTMLElement {
   return node.nodeType === 1 && "classList" in node;
+}
+
+/** A narrowed field-guide role changes the visible text, so that view stays on the device voice. */
+function clipFitsCurrentView(): boolean {
+  const role = document.querySelector('input[name="field-role"]:checked');
+  if (role instanceof HTMLInputElement && role.id !== "field-role-all") return false;
+  return true;
 }
 
 function cssHidden(node: ReadNode): boolean {

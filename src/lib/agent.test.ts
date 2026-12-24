@@ -149,7 +149,7 @@ describe("robots.txt and sitemap.xml", () => {
     expect(sitemap).toContain(`${SITE_URL}/qa/`);
     expect(sitemap).toContain(`${SITE_URL}/es/qa/`);
     expect(sitemap).toContain(`${SITE_URL}/ar/qa/`);
-    expect(sitemap).not.toContain("/guardrails/");
-    expect(sitemap).not.toContain("/field-guide/");
+    expect(sitemap).toContain(`${SITE_URL}/guardrails/`);
+    expect(sitemap).toContain(`${SITE_URL}/field-guide/`);
   });
 });

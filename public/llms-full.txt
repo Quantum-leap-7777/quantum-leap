@@ -1,0 +1,217 @@
+# Quantum leap — full context
+
+Quantum leap is a free, open-source (MIT), nonprofit, static website. The placeholder site address is https://quantum-leap.example. It helps ordinary people and small organizations prepare for the move to post-quantum cryptography on Base and Ethereum, in plain language.
+
+It has no backend, no accounts, and no tracking. The quick check runs in the visitor's browser against public JSON-RPC endpoints. It never connects a wallet, never signs, never asks for a seed phrase or private key, and never holds funds.
+
+Persistent promise, shown on every page: "We will never ask for your seed phrase or private key, and we never hold your funds."
+
+A **Read this to me** control at the top of the main content speaks that promise at the start of a listening session, then the headings, paragraphs, and a check result once it is on the page. The last page, slide, or step ends with a short closing reminder. The visible safety banner stays on the page. After the tap, the page checks `/audio/manifest.json`. A listed clip plays with the browser audio player. If no clip is listed, or the clip cannot load, the page uses the browser's built-in `speechSynthesis` and a voice that matches the page language. Nothing is sent to a server beyond that same-site clip check. A voice picker appears when the device offers a matching voice. Stop and a single speed control (Slower 0.95, Normal 1.0, Faster 1.1) appear after reading starts. The saved speed is `qss-speech-rate` in localStorage, the saved voice is `qss-voice`, and Slower is the default. A note about a missing voice appears only after the button is tapped. Navigation, the footer, code, and collapsed technical notes are not read.
+
+A five-slide welcome plays on a first visit, before the check. Skip and Let’s begin store `qss-intro=seen` in localStorage and do not contact a server. Watch the intro, in the menu and the footer, opens it again. Arrow keys and swipe move between slides. There is no autoplay. With JavaScript off, the slides are a normal stacked section. While the welcome is open, Read this to me speaks the safety promise and the current slide only.
+
+## What "exposed" means
+
+An Ethereum-style address is a fingerprint of a public key. The full public key is published when the account signs something onchain — typically the first transaction it sends. A future large quantum computer might be able to derive a private key from a public key. No such computer exists today.
+
+So:
+
+- **Exposed does not mean broken.** Nearly every active wallet has an exposed key. Today's computers cannot take funds from it.
+- **No action is needed today.** The switch to quantum-safe accounts is preparation, not an emergency.
+- Anyone who says otherwise to rush you, especially anyone who asks for a seed phrase, is running a scam.
+
+## Exact check algorithm
+
+Inputs: a `0x` address (40 hex digits; checksums are normalized) or an ENS name such as `name.eth`.
+
+ENS names are resolved on Ethereum mainnet only, via the public Ethereum RPC (viem `getEnsAddress`). An unknown name is an error, not a verdict. Resolution does not happen on Base.
+
+Then, for each chain, two read-only calls are made in parallel:
+
+| Chain | chainId | Default public RPC (no API key) | Override |
+| --- | --- | --- | --- |
+| Ethereum mainnet | 1 | `https://ethereum-rpc.publicnode.com` | `NEXT_PUBLIC_ETH_RPC_URL` |
+| Base mainnet | 8453 | `https://mainnet.base.org` | `NEXT_PUBLIC_BASE_RPC_URL` |
+
+RPC methods, and only these:
+
+1. `eth_getTransactionCount(address, "latest")` — the nonce, the count of transactions the account has sent.
+2. `eth_getCode(address, "latest")` — bytecode at the address, or empty.
+
+Per-chain classification, in this order:
+
+1. If code is present and is an EIP-7702 designator, the kind is `exposed-eoa` and `isDelegatedEoa` is true. A designator is exactly 23 bytes and starts with `0xef0100` (the prefix plus a 20-byte address). The account is still an externally owned account. Publishing the delegation revealed a signature, so the key counts as exposed even when the nonce is 0. Do not classify this as a contract wallet.
+2. Otherwise, if code is present (anything other than empty or `0x`), the kind is `contract`. This is a smart contract account, for example a Safe. Its quantum-readiness depends on its owners or signers, not on this address alone.
+3. Otherwise, if the nonce is greater than 0, the kind is `exposed-eoa`. The account has sent at least one transaction, so its public key is visible onchain.
+4. Otherwise the kind is `fresh`. The address has never sent a transaction on that chain, so a transaction on that chain has not revealed the public key. This does not look at other networks or at signatures that never became a transaction from this address.
+
+If a chain's RPC call fails, that chain is reported as failed and is left out of the overall verdict. The other chain is still used.
+
+Overall verdict, across the chains that succeeded:
+
+- Every chain failed: `unknown` (shown to the visitor as "try again", not as a verdict about the address).
+- Any chain is `contract`: overall `contract`.
+- Else any chain is `exposed-eoa`: overall `exposed-eoa`.
+- Else: overall `fresh`.
+
+A single exposure on either chain is enough for `exposed-eoa`. A contract on either chain outranks exposure, because the guidance that matters is "check the signers".
+
+The check only looks at Ethereum and Base. It cannot see other networks that use the same address (for example Arbitrum, Optimism, Polygon, BNB Chain, or Avalanche), and it cannot see signatures that never became a transaction from this address. A signature lets anyone derive the public key. Ethereum's account guide says others can take a signature and derive the public key (https://ethereum.org/developers/docs/accounts/). Solidity's `ecrecover` recovers the address associated with that public key from the signature (https://docs.soliditylang.org/en/latest/units-and-global-variables.html#mathematical-and-cryptographic-functions).
+
+Examples that can reveal the key while the transaction count on Ethereum and Base stays at zero:
+
+- EIP-2612 permit: a secp256k1 signature that sets a token allowance. It uses the token's own nonce, not the account nonce. Any address can submit it (https://eips.ethereum.org/EIPS/eip-2612). The EIP's security notes refer to the ecrecover precompile.
+- Permit2: Uniswap's contract for signature-based token transfers and time-bound allowances (https://developers.uniswap.org/docs/protocols/permit2/overview). The signature is the same kind of stamp.
+- Sign-in with Ethereum (EIP-4361): an off-chain login message signed by the account (https://eips.ethereum.org/EIPS/eip-4361).
+
+A `fresh` result is not a guarantee that the key is secret everywhere. Exposed does not mean broken. The check also cannot see a seed phrase shared with a different address that has already sent transactions.
+
+## The three result kinds, in plain language
+
+- `fresh` — key not visible on Ethereum or Base. The address has not sent a transaction on either chain. Receiving funds does not reveal the key. Sending one does, and so can another network or a signature, as above.
+- `exposed-eoa` — key exposed. An ordinary wallet that has sent transactions (or enabled an EIP-7702 delegation). Normal, not broken, nothing to do today. When migration tools exist, this is the kind of address they are for.
+- `contract` — smart contract wallet. Look at the signer keys. Many smart accounts can rotate keys without moving funds, which may make a later migration easier.
+
+Every result repeats: exposed does not mean broken, and no action is needed today.
+
+## Sample public addresses
+
+These are well-known public examples. Checking them connects nothing to the visitor's wallet.
+
+- Fresh: `0x000000000000000000000000000000000000dEaD` — a burn address that receives and does not send. Expected kind `fresh` when its nonce is 0 and it has no code.
+- Exposed: `vitalik.eth` (resolves to `0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045`). A very active wallet. Expected kind `exposed-eoa`. It currently also carries an EIP-7702 delegation on both chains; that must still be classified as `exposed-eoa`, not `contract`.
+- Contract: `0x849D52316331967b6fF1198e5E32A0eB168D039d` — the Gnosis DAO treasury, a Safe. Expected kind `contract`.
+
+## URL interface
+
+`/?address=<address-or-ens>` populates the checker and runs this algorithm immediately. Example: `/?address=vitalik.eth`.
+
+The result panel includes a collapsed-by-default "Machine-readable JSON" disclosure. The JSON object has:
+
+- `tool`: "Quantum leap"
+- `input`: the string that was checked
+- `ensName`: the ENS name, or null
+- `resolvedAddress`: checksummed `0x` address
+- `verdict`: `fresh`, `exposed-eoa`, `contract`, or `unknown`
+- `verdictLabel`: a short plain-language label
+- `chains`: one entry per chain with `chain`, `chainId`, `ok`, `nonce`, `hasCode`, `isDelegatedEoa`, `kind`, `error`
+- `checkedAt`: ISO timestamp
+- `safetyReminder`: the exposed-does-not-mean-broken reminder
+
+Stable hooks for a browser-driving agent: `data-agent-role` values `address-input`, `check-submit`, `sample-check` (with `data-sample-id` of `fresh`, `exposed`, or `safe`), `check-result` (with `data-verdict`), and `machine-json`. The result region is also an `aria-live="polite"` container.
+
+## Five paths
+
+All five guides are ready to read now. None of them connects a wallet or moves funds.
+
+1. **Do it myself** (`/paths/do-it-myself/`) — ready to read now. A short read-only checklist for someone comfortable acting alone. Steps: check the address on this site, write down wallets and networks, keep recovery words offline and private, watch official updates from the wallet, the network, and this site, and when a real quantum-safe option exists move only in the wallet's own app, never through a link someone sends. Nobody legitimate will DM an "upgrade" or ask for recovery words. Technical names (ECDSA, FIPS 203/204/205, Base's Q1 2027 and H1 2027 targets, and the Hegotá schedule) sit in a collapsed "For the curious" note. Base's targets are from its 4 December 2026 post, not a promise that a wallet can move that day. On 17 December 2026, Ethereum core developers scheduled Hegotá's post-quantum changes. A final spec freeze is targeted for 29 December 2026. The Ethereum Foundation is targeting Q1 2027 for Hegotá, with no confirmed mainnet date yet. A visible note says Ethereum is planning an upgrade called Hegotá, aimed at early 2027, with details still being finalized, and that it is not live yet. The goal is that a person can keep the exact same wallet address and everything in it, and switch to a stronger quantum-resistant lock in one single step, instead of moving everything to a new wallet. In that one step the old lock is turned off for good, and if anything goes wrong the step cancels cleanly so the person cannot get locked out. Nobody needs to do anything today: plan to upgrade in the wallet app when it is ready, before old locks become weak. The technical names for that planned switch sit in the collapsed "For the curious" note.
+2. **Walk me through it** (`/paths/walk-me-through/`) — ready to read now. Seven short steps: what is changing, how to find an address without sharing a seed phrase, the read-only check, what each result means, calm habits now, what happens later, and a close that points at the live bring-someone and do-it-myself paths. Progress stays in localStorage on this device. No tracking, no wallet connection, no seed phrase.
+3. **Not yet — habits for the wait** (`/paths/keep-me-safe/`) — ready to read now. Guidance, not a migration:
+   - Prefer an address that has not sent yet when you can. Receiving does not reveal the key. A send on another network, or a signature, can. Exposed does not mean broken.
+   - Do not reuse one key everywhere. A fresh address for a new purpose stays quiet until you use it.
+   - A Safe or a passkey is not a quantum shield. A passkey can stop you typing a seed phrase into a fake site. Neither uses a post-quantum signature. See `/faq/#passkeys`. Safe Labs said on 23 December 2026 that it plans to add post-quantum protection to existing Safe accounts in 2027, starting with an optional post-quantum co-signer. The address, owners, and signing devices stay the same. Nobody needs to move assets today.
+   - If you are creating a contract account, deploy it before you send funds. That is a long-term precaution, not an emergency. See `/faq/#deploy-first`.
+   - Treat urgency as a scam signal.
+   - News shows up on this page and in the public repository. The page says we may add alerts later. There is no email box, and nothing is stored.
+4. **Bring someone I trust** (`/paths/bring-someone/`) — ready to read now. Sit with a family member or friend. Copy the page link yourself (clipboard only, no tracking) and read a short printable list together. Safety rules for both people: the helper never needs recovery words or a private key, you stay in control, do it on your own device, and stop if anything feels rushed. It does not move funds.
+5. **I run an organization** (`/paths/organizations/`) — ready to read now. A planning list for a nonprofit, a DAO, a small business, or a team that shares funds. Steps: list wallets and who can move funds, prefer a shared account (a multisig is one kind), rehearse on a calm day, assign who watches for updates, and write a migration plan for when post-quantum options exist. Safe contracts v1.5.0 is named as one current example of a shared account, not the only choice and not a post-quantum account. Safe Labs said on 23 December 2026 that it plans to add post-quantum protection to existing Safe accounts in 2027, starting with an optional post-quantum co-signer. The address stays the same, and nobody needs to move assets today. The page also notes that, under Hegotá's EIP-8151, once an account retires its old key, signature checks that rely only on ecRecover, such as ERC-2612 and ERC-3009, can stop working for that account, so app, wallet, and payment teams should plan to support EIP-1271 as well. A further note, for app, wallet, and payment teams, says Ethereum is planning a Hegotá upgrade, aimed at early 2027 and not live yet, so an ordinary wallet can keep the same address and switch in one step. It then names EIP-8141 frame transactions, EIP-7851 turning ECDSA off, a shared Keystore, and default account 0x8141, plus EIP-8565 (VOUCH) for legacy ecRecover-only contracts alongside EIP-8151 and ERC-1271. The spec-freeze target is 29 December 2026. It does not move funds or ask for keys.
+
+Base and Safe dates are targets, not commitments. Confirm anything important on base.org and safe.global.
+
+## What to do if something already went wrong
+
+Full page: `/help/`, in every locale. This is for a person who may be panicking now. It is not about the quantum migration, which is still not urgent. Six collapsed sections, native `details`/`summary`, so they work with no JavaScript. Anchors: `#recovery-words`, `#someone-asking`, `#scammed`, `#lost-device`, `#signed`, `#wrong-address`.
+
+If recovery words or a private key were typed or shared, the first step is to move funds to a new wallet from a device the person trusts, and to treat the old wallet as unsafe. If someone asks for those words, or to verify or sync a wallet, stop: nobody legitimate asks, and real support does not message first. A payment cannot be reversed. Do not pay a recovery service. United States reports go to https://reportfraud.ftc.gov/ and https://www.ic3.gov/. Elsewhere, local police. A lost device can be restored from recovery words. An unsure signature may be an approval; cancel it from Ethereum's own guide at https://ethereum.org/guides/how-to-revoke-token-access/, opened by the reader, not from a link in a message. A wrong address or network usually cannot be undone. The page never asks for a seed phrase or a private key, and it never holds funds. Read aloud speaks the lead and each situation title. An open section's steps are spoken too.
+
+## Check before you click or sign
+
+Full page: `/check-link/`, in every locale. A beginner pastes a web address, the text of a DM, email, or text, or a wallet signing request. The check runs entirely in the browser. It makes no network request, stores nothing, and has no backend. It never says a link or a signature is okay. Message results are "Warning signs found" or "No common warning signs found, but stay careful." A signing explanation uses "High risk," "Caution," or "Take a moment." The page also repeats the habit of opening sites from a bookmark or by typing the address, and of not signing while someone is rushing you, plus a link to `/help/`.
+
+If the paste looks like 12 or 24 recovery words, or like a 64-character hex private key, the page refuses it, clears the box, and points at `/help/#recovery-words`. In the signing box, a 64-hex key written without `0x` is refused the same way. A lone `0x` plus 64 hex characters is explained as a raw hash, because that is the shape of an `eth_sign` request. The warning says signing a raw hash can authorize almost anything, and that a private key must never be pasted.
+
+Link signs: not https; punycode (`xn--`) or mixed alphabets; a look-alike of coinbase.com, metamask.io, ethereum.org, base.org, uniswap.org, phantom.com, ledger.com, trezor.io, binance.com, kraken.com, or this site (extra words, a swapped or missing letter, or the wrong ending); an IP address; a shortened link; a very long name in front of the site; pushy words such as claim, airdrop, verify, sync, validate, recovery, wallet-connect, giveaway, or bonus. The real domains above are not flagged as look-alikes.
+
+Message signs: a request for recovery words or a private key; verify, sync, validate, or connect a wallet; a rush or a threat; a prize, airdrop, or doubled money; support writing first; a surprise post-quantum migration or "upgrade your wallet now"; a copied voice, or an urgent family or boss request; a request to sign in order to claim an airdrop or a refund; a request to move funds to another wallet; an app install or a screen share. Links inside the message get the link checks.
+
+The signing reader decodes ERC-20 `approve` and `increaseAllowance`, ERC-721 and ERC-1155 `setApprovalForAll`, `transfer`, `transferFrom`, EIP-2612 `permit`, and EIP-712 typed data such as Permit, Permit2, and Seaport `OrderComponents`. It flags an unlimited amount, a revoke back to zero, collection-wide NFT access, a far or missing deadline, and an unknown 4-byte selector. Example buttons are marked as examples. With JavaScript off, the red-flag list and the signing notes stay on the page. Read aloud can read the list.
+
+## Field guide
+
+Full page: `/field-guide/`, in every locale. Five areas: AI and money; Bitcoin, Ether, Solana, and other major networks; brokerage accounts and tokenized stocks; currency exchange, stablecoins, and payments across borders; memecoins and fast-moving community tokens. Each area has notes for regular people and payments, for traders, and for businesses. The page links to `/check-link/`, `/verify/`, `/help/`, and `/guardrails/`. It never asks for a seed phrase or a private key, and it works with JavaScript off.
+
+## AI spending limits
+
+Full page: `/guardrails/`, in every locale. A practice guide and simulator for an imaginary AI assistant. A visitor can set example limits and try made-up payment requests. The page says whether a request would be allowed, held for a person, delayed, or stopped. Rules: daily spending cap, allowed recipient addresses, waiting period, approval by a person above a limit, and an instant off switch. A seed phrase or a private key is refused and cleared. Nothing is sent or stored. The page does not control a real wallet, assistant, or payment. With JavaScript off, the guide and the open-source blueprint stay on the page.
+
+## Is this really them?
+
+Full page: `/verify/`, in every locale. A visitor pastes the exact message and the `0x` signature a person or organization published, and may also paste a public address from an official website. The page uses `recoverMessageAddress` in the browser. Nothing pasted is sent. A matching signature means that wallet signed those exact words. It does not prove real-world identity. If the official address does not match, the page shows both addresses and says the message may have changed or a different wallet signed. With no official address, the page shows the recovered address and asks the visitor to compare it with an official site. A signature must be `0x` plus 130 hex characters. A seed phrase or a 64-hex private key is refused and cleared. A 130-hex signature is not treated as a private key. Smart-contract wallets and multisigs (EIP-1271) are checked differently, on the network. Example buttons use a precomputed sample from a public test address. The private key is not in the page. With JavaScript off, the guide stays on the page.
+
+## Questions and answers
+
+Full page: `/qa/`, also at `/en/qa/`, `/es/qa/`, `/zh/qa/`, `/hi/qa/`, `/ar/qa/`, `/pt/qa/`, `/fr/qa/`, and `/ja/qa/`. "Ask the community" opens the hosted Discourse forum at https://quantum-safe-switch.discourse.group in a new tab, in that language's category. The forum is linked, never embedded. Help stays in public posts, and real helpers never message you first. The page also points to `/faq/` and `/paths/walk-me-through/`. House rules: be kind; real helpers never message first and never ask for recovery words, a seed phrase, or a private key; never share recovery words; help only in public posts; do not click links from strangers or connect a wallet or send money; exposed does not mean broken; report anything that feels off. Official helpers have a visible badge and a public listing on this site, and they only reply in public. Anyone who claims to be a helper and is not on that list, or who sends a private message, is not an official helper.
+
+## Passkeys, CREATE2, and hardware wallets
+
+Full page: `/faq/`. Exposed does not mean broken. None of this is an emergency, a product recommendation, or financial or legal advice.
+
+### Passkey smart wallets are quantum-vulnerable too
+
+A passkey (WebAuthn) usually signs with ES256: ECDSA on NIST curve P-256, also called secp256r1. That is an elliptic curve. A large future quantum computer running Shor's algorithm is expected to threaten elliptic curves, including both P-256 and Ethereum's secp256k1. NIST's post-quantum project exists for that reason (https://csrc.nist.gov/projects/post-quantum-cryptography). P-256 is specified in FIPS 186-5 (https://csrc.nist.gov/pubs/fips/186-5/final). WebAuthn algorithm identifiers: https://www.w3.org/TR/webauthn-2/#sctn-alg-identifier.
+
+A smart wallet is not automatically quantum-safe. Coinbase's published smart wallet can take a passkey owner stored as a 64-byte secp256r1 public key and verifies a WebAuthn signature; an Ethereum-address owner on the same wallet is checked with secp256k1. Source: https://github.com/coinbase/smart-wallet. RIP-7212 is a secp256r1 precompile that makes those signatures cheaper to verify on chains that adopt it (https://github.com/ethereum/RIPs/blob/master/RIPS/rip-7212.md). It does not make them post-quantum. Once that account is deployed, the passkey public key is in contract storage, so it is visible. Visible does not mean broken.
+
+The upside: a plain EOA cannot change its signature scheme without a new address. Many smart wallets can change signers, modules, or (if the contract is upgradeable) verification rules without moving funds. Safe documents owner changes at https://docs.safe.global. Coinbase's wallet is written as an upgradeable contract; who may approve an upgrade is defined by that contract, and post-quantum signers are not available to switch on today. An immutable contract cannot change its rules.
+
+### Deploy before you fund
+
+CREATE2 (EIP-1014, https://eips.ethereum.org/EIPS/eip-1014) predicts a contract address before deployment. Funding that counterfactual address means sending to code that is not onchain yet. Ethereum addresses are 20 bytes (160 bits). A collision is two different init codes that deploy to the same address.
+
+Vitalik Buterin, Ethereum Research, 26 November 2021 (https://ethresear.ch/t/what-would-break-if-we-lose-address-collision-resistance/11356): a contract already onchain is not the collision case he flagged; a not-yet-created multisig is, because a participant could search for different code that deploys to the same address and takes the funds. His simple mitigation: deploy before the address receives funds. He also wrote that a classical collision on today's addresses is on the order of 2^80 tries, not a casual search.
+
+December 2026: on Ethereum Research (https://ethresear.ch/t/sha3-384-vs-shake256-384-and-40b-vs-48b-for-100-year-ethereum-state-trees-sponge-cliffs-evm-spill-and-benchmarks/26397) he wrote that keeping 20-byte addresses means either lengthening them or explicitly accepting weaker collision resistance. That choice is not made. Quantum search does not break hashes the way Shor's algorithm breaks elliptic curves; it can make collision search cheaper (a quadratic speedup). Researchers on that thread describe the quantum collision cost of a 160-bit address as much lower than the classical 2^80 bound. Treat this as a long-term precaution. The habit: deploy the smart wallet or multisig before sending meaningful funds, then confirm code is present. The quick check's `eth_getCode` says whether code exists. It does not prove the code is the wallet you expect.
+
+### Hardware wallets
+
+A hardware wallet (examples: Ledger, Trezor) holds keys and signs so malware on a computer has a harder time stealing the key. The signatures are still elliptic-curve signatures. An address whose public key is exposed onchain is exposed whatever device holds the private key. Exposed does not mean broken.
+
+Migration, when networks support it, will likely mean a firmware or app update plus a new account type. That is a plan, not a finished migration.
+
+Trezor, about the Safe 7, says the device uses SLH-DSA-128 (NIST FIPS 205) to verify firmware in the boardloader and ML-DSA-44 (NIST FIPS 204) for a device certificate. Trezor's own guide says a quantum-ready device does not protect assets from quantum computers at this time, because blockchains have not upgraded, and that support for every future standard is not guaranteed: https://trezor.io/guides/trezor-devices/trezor-fundamentals/what-does-quantum-ready-mean and https://trezor.io/guides/trezor-devices/trezor-safe-7/going-quantum-our-choices-for-trezor-safe-7-s-quantum-readiness. This is a description, not a recommendation.
+
+Ledger, December 2026 (https://www.ledger.com/blog-preparing-post-quantum-cryptography): current devices have no post-quantum accelerator in the secure element; ML-KEM and ML-DSA are experimental SDK building blocks; Ledger Atom is a 2027 target for hardware support. Those dates are the vendor's targets. They do not mean coins held on a Ledger are quantum-safe today.
+
+Check vendor claims only on the vendor's own site. Never type a seed phrase into a website. Fake "quantum upgrade" firmware, apps, and emails are scams. A hardware wallet can be one signer on a smart wallet; the device does not make that signer's exposed key quantum-safe.
+
+## How a real migration works
+
+A real migration:
+
+- Never asks for a seed phrase or private key, for any reason, on any screen.
+- Is announced publicly, months ahead, on official sites the person visits themselves (bookmarks, not search ads or links in messages).
+- Does not use a deadline, a countdown, a DM, or a surprise "support" agent.
+- Is open source and independently audited, and can be practiced on a testnet.
+- Leaves the person in control: they sign ordinary transactions in their own wallet. Nobody else holds the funds mid-flight.
+- Starts by creating and verifying the new account, not by parking funds somewhere else.
+
+Fake "migrate now" red flags (any one is enough):
+
+- Manufactured urgency ("48 hours or your funds are lost").
+- The message came to you (DM, email, text, popup, social reply).
+- It asks for a seed phrase or private key.
+- A support agent DMs first, or asks for remote-control software.
+- A blind signature, or an unlimited token approval "to migrate".
+- A bonus, airdrop, or giveaway for migrating quickly.
+- A QR code to "sync" the wallet.
+
+Official sources to trust:
+
+- Base: https://base.org
+- Ethereum Foundation: https://ethereum.org and https://blog.ethereum.org and the roadmap at https://ethereum.org/en/roadmap/
+- Safe: https://safe.global
+- NIST post-quantum standards: FIPS 203 (ML-KEM) https://csrc.nist.gov/pubs/fips/203/final , FIPS 204 (ML-DSA) https://csrc.nist.gov/pubs/fips/204/final , FIPS 205 (SLH-DSA) https://csrc.nist.gov/pubs/fips/205/final
+
+## What this project is not
+
+Not financial, investment, legal, tax, or security advice. No token, no fees, no data sales. Software is provided "as is" under the MIT license. The repository is private to its owner on Origin until they share it; the in-site source link points at that repository.

@@ -17,6 +17,7 @@ const danger = (text: string): TextBlock => ({
 const curious = (text: string): TextBlock => ({ kind: "curious", text });
 const copyLink: TextBlock = { kind: "copy" };
 const printList: TextBlock = { kind: "print" };
+const signup: TextBlock = { kind: "signup" };
 
 export const en = {
   meta: {
@@ -61,6 +62,8 @@ export const en = {
     help: "Get help",
     link: "Check a link",
     verify: "Is this really them?",
+    guardrails: "AI spending limits",
+    field: "Field guide",
     faq: "FAQ",
     qa: "Questions & answers",
     about: "About",
@@ -320,6 +323,8 @@ export const en = {
       "Paste a link, a message, or a wallet signing request. The check stays on your device. It cannot promise that something is okay to open or sign.",
     title: "Check before you click or sign.",
     lead: "Paste a link, a message, or what your wallet is asking you to sign. The check stays on this device. Nothing is sent anywhere, and nothing is stored. A quiet result is not a promise.",
+    fieldNote:
+      "If the message is about stocks, a currency payment, or a memecoin, the [field guide](/field-guide/) has a short note for [stocks](/field-guide/#stocks), [currency payments](/field-guide/#fx), and [memecoins](/field-guide/#memes). The same page covers AI tools, major networks, and business payments.",
     messageTitle: "A link or a message.",
     label: "Link or message",
     steps: [
@@ -627,7 +632,7 @@ export const en = {
       },
       {
         title: "What to do now.",
-        body: "Nothing urgent. Keep using wallets you already trust. Ignore messages that demand a seed phrase. The [habits for the wait](/paths/keep-me-safe/) page lists what you can do while you wait.",
+        body: "Nothing urgent. Keep using wallets you already trust. Ignore messages that demand a seed phrase. The [habits for the wait](/paths/keep-me-safe/) page lists what you can do while you wait. If you use an AI tool, trade, or send business payments, the [field guide](/field-guide/) has a short note for that.",
       },
       {
         title: "What to do later.",
@@ -680,7 +685,15 @@ export const en = {
       },
     },
     statusLive: "Available now.",
+    statusSoon: "Maybe later.",
     statusGuide: "Available now.",
+  },
+  notify: {
+    title: "A note about updates.",
+    body: "When there is news, it will be on this page and in the public repository.",
+    alerts: "We may add alerts later.",
+    repo: "Open the repository.",
+    note: "This page never asks for a wallet, a seed phrase, or a private key.",
   },
   safety: {
     metaTitle: "Safety guide",
@@ -688,6 +701,11 @@ export const en = {
       "How to tell a real migration from a fake one, and why this site will never ask for a seed phrase.",
     title: "Safety guide.",
     lead: "The most common trick is urgency. **A real change does not need your seed phrase, and it does not happen because a stranger is in a hurry.**",
+    companionTitle: "More safety notes.",
+    fieldLink: "Broader money & crypto safety",
+    fieldBody: "Plain notes for AI tools, major networks, stocks, currency payments, and memecoins. **The field guide never asks for your recovery words or your private key.**",
+    guardrailsLink: "AI spending limits",
+    guardrailsBody: "Practice daily caps, allowed addresses, a waiting period, approval by a person, and an off switch. **The practice page does not control a real wallet or payment.**",
     sections: [
       {
         id: "never",
@@ -710,6 +728,7 @@ export const en = {
             "A stranger who wants to “do it for you” in a call.",
           ]),
           p("**Close the tab. Open the official site from a bookmark or by typing it.** [Base](https://base.org), [Ethereum](https://ethereum.org), and [Safe](https://safe.global) are the homes to start from."),
+          p("If you use an AI tool, trade stocks, currency, or memecoins, or send business payments, the [field guide](/field-guide/) has plain notes for each."),
         ],
       },
       {
@@ -738,6 +757,327 @@ export const en = {
       },
     ],
   } satisfies { sections: { id?: string; title: string; blocks: TextBlock[] }[] } & Record<string, unknown>,
+  guardrails: {
+    metaTitle: "AI spending limits",
+    metaDescription:
+      "Practice daily caps, allowed addresses, waiting periods, approval by a person, and an off switch. This page does not control a real wallet, assistant, or payment.",
+    title: "AI spending limits.",
+    lead: "An AI assistant can be asked to pay, or tricked into paying. Simple limits can stop a bad request before money moves. **This page is a practice tool and a guide. It does not control a real wallet, an AI assistant, or a payment.**",
+    practiceNote:
+      "**Nothing you type here leaves this device. Never paste a seed phrase or a private key.** The amounts and addresses below are made-up examples.",
+    practiceTitle: "Try the practice limits.",
+    steps: [
+      "Fill in the example limits, or type your own practice numbers. **Never paste a seed phrase or a private key.**",
+      "Try an example payment from the imaginary assistant, or type a practice amount and address.",
+      "Read whether the practice request would be allowed, held for a person, delayed, or stopped.",
+    ],
+    limitsTitle: "Example limits.",
+    offLabel: "Instant off switch is on.",
+    dailyLabel: "Daily spending cap.",
+    dailyPlaceholder: "Example: 50",
+    spentLabel: "Already spent today.",
+    spentPlaceholder: "Example: 10",
+    allowedLabel: "Allowed recipient addresses.",
+    allowedPlaceholder: "Example: one made-up address on each line.",
+    delayLabel: "Waiting period, in minutes.",
+    delayPlaceholder: "Example: 30. Use 0 for no wait.",
+    approveLabel: "Ask a person above this amount.",
+    approvePlaceholder: "Example: 20",
+    requestTitle: "Example payment request.",
+    amountLabel: "Amount.",
+    amountPlaceholder: "Example: 8",
+    recipientLabel: "Recipient address.",
+    recipientPlaceholder: "Example: a made-up 0x address.",
+    button: "Check this practice request",
+    clearButton: "Clear",
+    exampleNote: "Example only. These amounts and addresses are made up. Tap Clear to start again.",
+    examplesLabel: "Try an example",
+    exampleMark: "Example",
+    exampleLimits: "Fill in the example limits",
+    exampleSmall: "Small payment, with a wait",
+    exampleHeld: "Amount that needs a person",
+    exampleUnknown: "Address that is not on the list",
+    exampleDaily: "Payment over the daily cap",
+    exampleOff: "Off switch is on",
+    exampleOpen: "Small payment, with no wait",
+    empty: "Fill in the example limits and the practice payment first.",
+    invalidAmount: "Type the amount as a number greater than zero, such as 8.",
+    invalidCap: "Type the daily cap as a number, such as 50.",
+    invalidSpent: "Type what was already spent today as a number, such as 10.",
+    invalidDelay: "Type the waiting period as a number of minutes, such as 30. Use 0 for no wait.",
+    invalidApprove: "Type the approval amount as a number, such as 20.",
+    invalidRecipient: "A practice address starts with 0x and then has 40 letters and numbers.",
+    invalidAllowed: "Each allowed address should start with 0x and then have 40 letters and numbers.",
+    unitNote: "Use made-up practice coins. These numbers are not real money.",
+    allowedTitle: "This practice request would be allowed.",
+    allowedBody:
+      "The amount is within the example limits, the address is on the example list, and the waiting period is zero. This page does not send anything.",
+    heldTitle: "This practice request would be held for a person.",
+    heldBody:
+      "The amount is above the example limit where a person must approve. The payment would wait for that person. This page does not send anything.",
+    delayedTitle: "This practice request would wait.",
+    delayedBody:
+      "The example waiting period is {minutes} minutes. A person can still stop the payment during the wait. This page does not send anything.",
+    stoppedOffTitle: "This practice request would be stopped.",
+    stoppedOffBody:
+      "The off switch is on, so every example payment is stopped. This page does not control a real assistant.",
+    stoppedRecipientTitle: "This practice request would be stopped.",
+    stoppedRecipientBody:
+      "That address is not on the example list of allowed addresses. The payment is stopped. This page does not send anything.",
+    stoppedDailyTitle: "This practice request would be stopped.",
+    stoppedDailyBody:
+      "This amount, plus what was already spent today, is more than the daily cap. The payment is stopped. This page does not send anything.",
+    secretTitle: "Stop. That looks like recovery words or a private key.",
+    secretBody:
+      "**Never paste your recovery words (your seed phrase) or your private key anywhere, including this page.** That field has been cleared, and it was not checked. Nothing was sent. If you already shared them, use a device you trust.",
+    secretLink: "What to do if you shared your recovery words.",
+    noscript:
+      "The practice simulator needs JavaScript turned on. It stays on this device. Nothing is sent. The guide and the blueprint below still explain the limits, and they work without JavaScript.",
+    guideTitle: "Five limits, in plain words.",
+    guide: [
+      {
+        title: "Daily spending cap.",
+        body: "A daily cap is the most an assistant may spend in one day. In the example, the cap is 50 practice coins and 10 have already been spent. A request for 45 would pass the cap, so it is stopped. **A cap does not make a payment wise. It only limits how much can leave in a day.**",
+      },
+      {
+        title: "Allowed recipient addresses.",
+        body: "An allowed list is the short set of addresses the assistant may pay. The examples use made-up addresses, such as 0x1111111111111111111111111111111111111111 for a practice shop. An address that is not on the list is stopped, even if the amount is small. **Check a new address with the person or the bill, not with the assistant.**",
+      },
+      {
+        title: "Waiting period.",
+        body: "A waiting period holds a payment for a set time, such as 30 minutes, before it can go out. The wait gives a person time to notice a strange request and stop it. A wait of 0 means there is no delay in this practice.",
+      },
+      {
+        title: "Approval by a person.",
+        body: "Above a set amount, a person must approve the payment. In the example, that amount is 20 practice coins. A request for 25 is held. The assistant does not decide alone. **Two people are better still when the payment is large or unusual.**",
+      },
+      {
+        title: "Instant off switch.",
+        body: "An off switch stops every payment from the assistant at once. Use it if a request looks wrong, if the assistant was given a bad instruction, or if you simply want spending to pause. Turning it back on should be a calm, separate step.",
+      },
+      {
+        title: "What this practice does not do.",
+        body: "This page does not connect a wallet, talk to an AI assistant, or move money. It only shows what these example rules would do with made-up numbers. A real wallet or assistant would need its own controls. **Never give an assistant your recovery words or your private key.**",
+      },
+    ],
+    blueprintTitle: "Open-source blueprint.",
+    blueprintLead:
+      "These ideas are free to copy. A wallet, an assistant, or a small team can adopt the same limits. This site is open source, and the practice page is only a teaching sketch.",
+    blueprint: [
+      {
+        title: "Keep the rules easy to read.",
+        body: "Write the daily cap, the allowed addresses, the waiting period, the approval amount, and the off switch where a person can see them. Use plain labels. Show a practice mode before any real payment is possible.",
+      },
+      {
+        title: "Check the rules in a steady order.",
+        body: "Refuse a seed phrase or a private key first. If the off switch is on, stop. If the address is not allowed, stop. If the day would pass the cap, stop. If the amount is above the approval limit, hold it for a person. If a waiting period is set, delay. Only then allow the request.",
+      },
+      {
+        title: "Leave a person in charge.",
+        body: "An assistant can suggest a payment. A person should still be able to approve a larger amount, cancel a waiting payment, and turn the off switch on. **The assistant should never be able to raise its own limits.**",
+      },
+      {
+        title: "Say what the tool does not do.",
+        body: "A guardrail sketch is not a wallet, and it is not a promise that money cannot be lost. Publish the rules, keep secrets off the page, and tell people that practice numbers are examples.",
+      },
+    ],
+    closing:
+      "If you want habits for AI messages, copied voices, and links, read the AI notes in the [field guide](/field-guide/#ai). This practice page still does not control a real payment.",
+  },
+  fieldGuide: {
+    metaTitle: "Field guide",
+    metaDescription:
+      "Plain steps for AI tools, major networks, stocks, currency payments, and memecoins. Written for everyday payments, traders, and businesses.",
+    title: "Field guide.",
+    lead: "Five areas, and three roles inside each one. Pick the line that sounds like you. **This page never asks for your recovery words (your seed phrase) or your private key.**",
+    areasLabel: "Five areas.",
+    rolesLabel: "Three roles.",
+    allRoles: "All roles",
+    audiences: [
+      { id: "people", title: "Regular people and payments" },
+      { id: "traders", title: "Traders" },
+      { id: "business", title: "Businesses" },
+    ],
+    areas: [
+      {
+        id: "ai",
+        title: "AI and money.",
+        short: "AI.",
+        lead: "An AI tool can write a message, copy a voice, or open a link. **Never share your recovery words (your seed phrase), your private key, or a login with an AI tool or a bot.** If an assistant can send a payment, practice daily limits, allowed addresses, a waiting period, approval by a person, and an off switch on [AI spending limits](/guardrails/).",
+        audiences: [
+          {
+            id: "people",
+            tips: [
+              "**Never paste recovery words, a private key, or a login into a chat with an AI.** A real helper does not need them.",
+              "A familiar voice or face on a call can be copied. **Hang up and call back on a number you already know.**",
+              "Treat a link from an AI chat like a link from a stranger. Check it on [Check a link](/check-link/) before you open it or sign.",
+              "If a message claims to be from a person or a charity, check the signature on [Is this really them?](/verify/). A match shows which wallet signed. It does not prove who owns that wallet.",
+            ],
+          },
+          {
+            id: "traders",
+            tips: [
+              "**Never give an AI agent an unlimited approval or unlimited spending.** Keep each approval small, and cancel ones you do not use.",
+              "A fake “AI auto-trading” offer often asks you to connect a wallet or send funds first. **Do not connect a wallet, and do not send.**",
+              "A bot that messages you first is not your trading desk. Open the app you already use.",
+              "Before you sign, paste the request into [Check a link](/check-link/) and read what it would allow.",
+            ],
+          },
+          {
+            id: "business",
+            tips: [
+              "**Two people should approve any payment an AI tool suggests.** One person, or one bot, should not move the treasury alone.",
+              "Keep operating wallets apart from reserves. An assistant may see the operating wallet. It should not hold the reserve keys.",
+              "A cloned voice can sound like a manager. **Hang up and confirm the payment on a channel the team already uses.**",
+              "If an invoice or a wallet address arrives by email or chat, **check it on a channel you already trust before anyone pays.**",
+            ],
+          },
+        ],
+      },
+      {
+        id: "majors",
+        title: "Bitcoin, Ether, Solana, and other major networks.",
+        short: "Majors.",
+        lead: "Large networks use public addresses. The secret that controls an address stays with you. **A real upgrade is announced ahead of time. It does not arrive as an urgent message.**",
+        audiences: [
+          {
+            id: "people",
+            tips: [
+              "A phone wallet is handy for small payments. **Keep savings on a hardware wallet, or in a wallet you do not use for daily clicks.**",
+              "A look-alike address can match the first and last characters of one you know. **Compare the whole address, and send a small test amount first.**",
+              "Address poisoning leaves a similar address in your history. Copy the address from the person or the bill, not from an old transaction.",
+              "If someone rushes a “quantum migration” or a “validator upgrade,” stop. Read the [safety guide](/safety/).",
+            ],
+          },
+          {
+            id: "traders",
+            tips: [
+              "**Keep approvals minimal.** Approve only the amount you mean to use, then cancel the rest.",
+              "Use a separate wallet for trading. Do not keep long-term holdings in the wallet that signs every day.",
+              "A new token or pool can copy a famous name. Check the contract on the network’s own explorer, opened from a bookmark.",
+              "Impersonator bots show up in trading chats. **Nobody real needs your recovery words (your seed phrase) or your private key.**",
+            ],
+          },
+          {
+            id: "business",
+            tips: [
+              "**Use a multisig, or approval from two people, before reserves move.**",
+              "Keep the operating wallet small. Move out of reserves only what the week needs.",
+              "Confirm a new vendor address by calling a number you already have, not by replying to the message that brought the address.",
+              "A surprise note to upgrade the treasury now is a reason to pause, not to sign.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "stocks",
+        title: "Brokerage accounts and tokenized stocks.",
+        short: "Stocks.",
+        lead: "A brokerage account and a token that claims to be a stock are different things. **Never share a 2FA code, recovery words, or a private key with someone who offers to help you buy.**",
+        audiences: [
+          {
+            id: "people",
+            tips: [
+              "Fake pre-IPO offers and “tokenized stock” messages often arrive in a chat. **If you cannot find the issuer on the regulator’s own site, do not buy.**",
+              "Open your brokerage from your own bookmark. Do not use a link in a text or an email.",
+              "A SIM swap can steal the phone number that receives your codes. Ask your carrier for a port lock, and use an authenticator app when the broker offers one.",
+              "If money already went to a fake offer, start at [What to do if…](/help/). **Do not pay a second person who says they can get it back.**",
+            ],
+          },
+          {
+            id: "traders",
+            tips: [
+              "A token with a stock’s name is not the share itself unless the issuer says so on its official site.",
+              "**Check the issuer and the regulator before you trade a tokenized stock.** A screenshot of a chart is not proof.",
+              "Keep the trading wallet apart from the account that holds long-term savings.",
+              "Do not sign a wallet prompt just because a ticker looks familiar. Read it on [Check a link](/check-link/) first.",
+            ],
+          },
+          {
+            id: "business",
+            tips: [
+              "Company brokerage accounts need named people, not a shared password.",
+              "**Require two approvals before a large purchase or a withdrawal.**",
+              "Phishing aimed at finance staff often looks like a broker or a regulator. Call the number on the official site.",
+              "Do not let anyone paste a 2FA code into a chat, including a chat with an AI tool.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "fx",
+        title: "Currency exchange, stablecoins, and payments across borders.",
+        short: "FX.",
+        lead: "A stablecoin payment and a bank wire can both go to the wrong place. **Copy a stablecoin contract address from the issuer’s official site, and match the network before you send.**",
+        audiences: [
+          {
+            id: "people",
+            tips: [
+              "Some networks need a memo or a tag. **If the official instructions ask for a memo, include it.** A missing memo can lose the payment.",
+              "Check the fee and the official rail before you wire or convert. A stranger’s better rate in a chat is not a bank.",
+              "Romance and investment chats that move to crypto are a common trap. **Do not send money to someone you have not met, to unlock a profit.**",
+              "An offer of currency arbitrage with a promised profit is a reason to stop. Walk away, and do not send a deposit.",
+            ],
+          },
+          {
+            id: "traders",
+            tips: [
+              "Confirm the stablecoin contract and the chain. The same ticker on another network can be a different token.",
+              "Send a small test amount before a large conversion.",
+              "A bot that promises a locked currency profit and asks you to connect a wallet is not an exchange.",
+              "**Never approve a contract you have not checked.** Read the prompt on [Check a link](/check-link/).",
+            ],
+          },
+          {
+            id: "business",
+            tips: [
+              "Write the approved stablecoin, network, and memo in the payment procedure. Staff should not take those details from an email alone.",
+              "**A second person checks the address and the network before a cross-border payment leaves.**",
+              "Keep operating funds apart from reserves, including stablecoin balances.",
+              "If a vendor changes bank or wallet details, confirm on a phone number you already had.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "memes",
+        title: "Memecoins and fast-moving community tokens.",
+        short: "Memes.",
+        lead: "A funny name can hide a contract that will not let you sell. **Never sign a blind approve or setApprovalForAll prompt for a claim, an airdrop, or a new token.**",
+        audiences: [
+          {
+            id: "people",
+            tips: [
+              "A look-alike ticker can copy a popular coin. **Check the contract address, not just the name.**",
+              "An airdrop or claim link can drain a wallet. Do not connect a wallet that holds your savings.",
+              "**Keep a small separate play wallet, apart from the wallet that holds your main savings.**",
+              "If a site asks for recovery words to claim a prize, leave. See [What to do if…](/help/).",
+            ],
+          },
+          {
+            id: "traders",
+            tips: [
+              "A honeypot lets you buy and then blocks the sale. Try a tiny buy and a tiny sell before a larger trade.",
+              "Impersonator bots post fake contracts under a launch announcement. Open the project’s official site yourself.",
+              "Keep approvals short. Cancel an approval when the trade is done.",
+              "**Do not keep meme trades in the same wallet as rent, payroll, or savings.**",
+            ],
+          },
+          {
+            id: "business",
+            tips: [
+              "Do not chase a memecoin with the operating wallet or the reserve wallet.",
+              "If staff trade personally, that belongs in their own wallet, not the treasury.",
+              "Two people review any new token the business is asked to accept as payment.",
+              "Treat a claim link sent to the team as phishing until someone checks it on [Check a link](/check-link/).",
+            ],
+          },
+        ],
+      },
+    ],
+    closing:
+      "This guide cannot promise how a coin, a stock, or a payment will turn out. It can help you slow down. **We will never ask for your recovery words (your seed phrase) or your private key, and we never hold your funds.** If something already went wrong, start at [What to do if…](/help/).",
+  },
   faq: {} as ArticleContent,
   about: {} as ArticleContent,
   keep: {} as ArticleContent,
@@ -753,7 +1093,7 @@ export const en = {
     title: "Is this really them?",
     lead: "A signature can show that one wallet signed these exact words. It cannot, by itself, prove that the wallet belongs to the person or charity you have in mind.",
     fieldNote:
-      "A business checking a vendor or treasury note, a trader reading a project announcement, or anyone checking a charity message can use this page.",
+      "A business checking a vendor or treasury note, a trader reading a project announcement, or anyone checking a charity message can use this page. For everyday habits across AI, major networks, stocks, currency payments, and memecoins, read the [field guide](/field-guide/).",
     steps: [
       "Copy the exact message and the 0x... signature code the person or organization published. **Never paste a seed phrase or private key.**",
       "Optionally paste the public 0x... address **from their official website, not from the same DM or post.**",
@@ -1001,7 +1341,7 @@ en.keep = {
     {
       title: "5. Treat urgency as a scam signal.",
       blocks: [
-        p("Nobody legitimate needs your seed phrase to “quantum-proof” a wallet. If a message rushes you, stop and read the [safety guide](/safety/)."),
+        p("Nobody legitimate needs your seed phrase to “quantum-proof” a wallet. If a message rushes you, stop and read the [safety guide](/safety/). If you trade stocks, currency, or memecoins, or you send payments for a business, the [field guide](/field-guide/) has plain notes for that."),
       ],
     },
     {
@@ -1009,6 +1349,7 @@ en.keep = {
       blocks: [
         p("This site does not email you and does not track you. Check back here, or watch the public repository."),
         p("Ethereum is planning an upgrade called Hegotá, aimed at early 2027 and not live yet, so you can keep your exact same wallet address and everything in it, and switch to a quantum-resistant lock in one single step instead of moving everything out. You do not need to do anything today: plan to switch in your wallet app once it is ready, before old locks become weak."),
+        signup,
       ],
     },
   ],
@@ -1071,7 +1412,7 @@ en.soon.doItMyself = {
           "A link in a chat, an email, or a text.",
           "**Someone who wants to screen-share or control your device.**",
         ]),
-        p("Close it. Open your wallet the way you usually do. The [safety guide](/safety/) says more."),
+        p("Close it. Open your wallet the way you usually do. The [safety guide](/safety/) says more. The [field guide](/field-guide/) covers AI tools, stocks, currency payments, and memecoins."),
       ],
     },
   ],
@@ -1141,6 +1482,7 @@ en.soon.bring = {
           "The helper does not install software for you from a message.",
           "**The helper does not ask you to screen-share your wallet.**",
           "If a third person messages either of you to “finish the upgrade,” ignore them.",
+          "If either of you uses an AI tool or trades, read the [field guide](/field-guide/) together. It never asks for recovery words.",
         ]),
       ],
     },
@@ -1221,7 +1563,7 @@ en.soon.org = {
           "For app, wallet, and payment teams: under Hegotá’s EIP-8151, once an account retires its old key, signature checks that rely only on ecRecover can stop working for that account. That includes older token permit and payment signatures such as ERC-2612 and ERC-3009. **Plan to support contract signature checks, called EIP-1271, as well.**",
           "For app, wallet, and payment teams: Ethereum is planning a Hegotá upgrade, aimed at early 2027 and not live yet, so an ordinary wallet can keep the same address and switch in one step. The plan uses frame transactions from EIP-8141, turns the old ECDSA key off with EIP-7851, and stores the new key in a shared Keystore. The default account is 0x8141. For older contracts that check signatures only with ecRecover, the plan adds EIP-8565, called VOUCH, alongside EIP-8151 and ERC-1271. The spec-freeze target is 29 December 2026.",
         ]),
-        p("Read the [safety guide](/safety/) and the [FAQ on passkeys](/faq/#passkeys) before the team signs anything new."),
+        p("Read the [safety guide](/safety/) and the [FAQ on passkeys](/faq/#passkeys) before the team signs anything new. For business payments, vendor notes, and treasury habits, read the [field guide](/field-guide/)."),
       ],
     },
   ],

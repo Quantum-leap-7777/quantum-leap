@@ -4,13 +4,14 @@ import { RichText } from "@/i18n/RichText";
 import { getMessages } from "@/i18n/messages";
 import type { Locale } from "@/i18n/locales";
 import { pathForLocale } from "@/i18n/locales";
-import { checkerCopy, pathCardCopy, walkClientPayload } from "@/i18n/slices";
+import { checkerCopy, notifyCopy, pathCardCopy, walkClientPayload } from "@/i18n/slices";
 import { CaptionedIntro } from "@/components/CaptionedIntro";
 import { AddressChecker } from "@/components/AddressChecker";
 import { AskCommunityButton } from "@/components/AskCommunityButton";
 import { PUBLIC_HELPERS } from "@/data/helpers";
 import { forumCategoryUrl, forumProfileUrl } from "@/lib/forum";
 import { MiniGuide } from "@/components/MiniGuide";
+import { NotifySignup } from "@/components/NotifySignup";
 import { PathCards } from "@/components/PathCards";
 import { Walkthrough } from "@/components/Walkthrough";
 import Link from "next/link";
@@ -131,7 +132,28 @@ export function FaqPage({ locale }: { locale: Locale }) {
 }
 
 export function SafetyPage({ locale }: { locale: Locale }) {
-  return <ArticleView article={getMessages(locale).safety} locale={locale} />;
+  const messages = getMessages(locale);
+  const safety = messages.safety;
+  return (
+    <>
+      <ArticleView article={safety} locale={locale} />
+      <section className="section airy-panel" aria-labelledby="safety-companion">
+        <h2 id="safety-companion">{safety.companionTitle}</h2>
+        <p>
+          <RichText locale={locale} text={safety.fieldBody} />
+        </p>
+        <p className="center">
+          <Link href={pathForLocale("/field-guide/", locale)}>{safety.fieldLink}</Link>
+        </p>
+        <p>
+          <RichText locale={locale} text={safety.guardrailsBody} />
+        </p>
+        <p className="center">
+          <Link href={pathForLocale("/guardrails/", locale)}>{safety.guardrailsLink}</Link>
+        </p>
+      </section>
+    </>
+  );
 }
 
 export function AboutPage({ locale }: { locale: Locale }) {
@@ -159,7 +181,13 @@ export function LicensePage({
 
 export function KeepPage({ locale }: { locale: Locale }) {
   const messages = getMessages(locale);
-  return <ArticleView article={messages.keep} locale={locale} />;
+  return (
+    <ArticleView
+      article={messages.keep}
+      locale={locale}
+      signup={<NotifySignup {...notifyCopy(messages)} />}
+    />
+  );
 }
 
 export function WalkPage({ locale }: { locale: Locale }) {

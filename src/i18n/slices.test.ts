@@ -22,6 +22,8 @@ describe("each page carries only the strings it renders", () => {
     expect(payload).not.toContain("Seven short steps.");
     expect(payload).not.toContain("Do not pay anyone who says they can get it back.");
     expect(payload).not.toContain("Five areas, and three roles inside each one.");
+    expect(payload).not.toContain(en.safety.fieldBody);
+    expect(payload).not.toContain(en.guardrails.lead);
   });
 
   it("gives the shell the safety promise and not the checker article", () => {
