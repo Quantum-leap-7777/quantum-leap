@@ -109,6 +109,16 @@ export function HomePage({ locale }: { locale: Locale }) {
       </section>
       <aside className="home-closing">
         <p>{m.home.closing}</p>
+        <p className="home-closing-tag-row">
+          <a
+            className="home-closing-tag"
+            href="https://jesse.xyz/writing/builders/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {m.home.builders}
+          </a>
+        </p>
       </aside>
     </>
   );

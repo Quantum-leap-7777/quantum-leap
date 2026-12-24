@@ -65,6 +65,7 @@
   "home.scamTitle": "Si alguien te mete prisa.",
   "home.scamBody": "**Una mejora real no necesita tu frase de recuperación, y no ocurre en una ventana de chat.** Lee la [guía de seguridad](/safety/) antes de abrir un enlace que alguien te envió.",
   "home.closing": "Los cambios grandes se sienten mucho más pequeños cuando los hacemos juntos. Si solo estás mirando, aprendiendo un paso, ayudando a un amigo o construyendo algo útil para el futuro, aquí hay un lugar para ti. Ve a tu ritmo: estamos aquí mismo, en el estanque, contigo, y te acompañamos.",
+  "home.builders": "¿Construyendo el futuro?",
   "checker.title": "Comprobación rápida.",
   "checker.intro": "Pega una dirección pública (empieza por 0x) o un nombre como name.eth. Esos nombres se llaman ENS. Solo leemos información pública. **Nunca pedimos una frase de recuperación (seed phrase) ni una clave privada (private key).**",
   "checker.label": "Dirección o un nombre como name.eth",

@@ -65,6 +65,7 @@
   "home.scamTitle": "如果有人催你。",
   "home.scamBody": "**真正的升级不需要你的助记词，也不会在聊天窗口里完成。**别人发来链接时，先读 [安全指南](/safety/)，再决定点不点。",
   "home.closing": "大的变化，一起面对就会小很多。无论你只是先看看，正在学一步，在帮朋友，还是在为以后做一件有用的事，这里都有你的位置。按自己的速度来。我们就在这片池塘里陪着你。",
+  "home.builders": "正在建设未来吗？",
   "checker.title": "快速查看。",
   "checker.intro": "贴上一个公开地址（以 0x 开头），或一个像 name.eth 这样的名字。这类名字叫 ENS。我们只读取公开信息。**我们从不向你要助记词（seed phrase）或私钥（private key）。**",
   "checker.label": "地址，或像 name.eth 这样的名字",

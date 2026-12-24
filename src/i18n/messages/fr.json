@@ -65,6 +65,7 @@
   "home.scamTitle": "Si quelqu'un vous presse.",
   "home.scamBody": "**Une vraie mise à jour n'a pas besoin de votre phrase secrète de récupération. Elle ne se fait pas dans une fenêtre de discussion.** Lisez le [guide de sécurité](/safety/) avant d'ouvrir un lien que quelqu'un vous a envoyé.",
   "home.closing": "Les grands changements paraissent beaucoup plus petits quand on les traverse ensemble. Que vous jetiez seulement un œil, que vous appreniez une étape, que vous aidiez un ami ou que vous construisiez quelque chose d'utile pour l'avenir, il y a une place pour vous ici. Allez à votre rythme : nous sommes ici, dans l'étang, avec vous, et nous restons à vos côtés.",
+  "home.builders": "Vous construisez l'avenir ?",
   "checker.title": "Vérification rapide.",
   "checker.intro": "Collez une adresse publique (elle commence par 0x) ou un nom comme name.eth. Ces noms s'appellent ENS. Nous ne lisons que des informations publiques. **Nous ne demandons jamais une phrase secrète de récupération (seed phrase) ni une clé privée (private key).**",
   "checker.label": "Adresse ou un nom comme name.eth",

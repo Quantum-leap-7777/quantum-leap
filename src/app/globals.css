@@ -3362,6 +3362,7 @@ button.button.button-quiet,
   .help-closing,
   .field-closing,
   .home-closing,
+  .home-closing-tag,
   .scam-empty {
     background: #fff;
     box-shadow: none;
@@ -3398,6 +3399,7 @@ button.button.button-quiet,
   .help-closing,
   .field-closing,
   .home-closing,
+  .home-closing-tag,
   .scam-empty {
     background: Canvas;
     border-color: CanvasText;
@@ -3657,6 +3659,42 @@ html.intro-open .welcome-intro:not(.is-ready):not(:has(.welcome-slide:target)) .
   color: #12142c;
   font-size: 1.05rem;
   line-height: 1.65;
+}
+
+.home-closing-tag-row {
+  margin: 1rem 0 0;
+  text-align: start;
+}
+
+.home-closing-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  min-height: 48px;
+  max-width: 100%;
+  padding: 0.55rem 1.1rem;
+  border-radius: var(--button-radius);
+  border: 1px solid var(--frost-inner-line);
+  background: var(--frost-inner);
+  color: var(--accent-ink);
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+.home-closing-tag:hover {
+  background: var(--frost-inner-hover);
+  border-color: rgba(255, 255, 255, 0.86);
+  color: #0e3158;
+}
+
+.home-closing-tag:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .hero {

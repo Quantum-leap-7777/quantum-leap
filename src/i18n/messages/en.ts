@@ -226,6 +226,7 @@ export const en = {
       "**A real upgrade does not need your seed phrase, and it does not happen in a chat window.** Read the [safety guide](/safety/) before you click a link someone sent you.",
     closing:
       "Big changes feel a lot smaller when we take them together. Whether you're just peeking in, learning one step, helping a friend, or building something useful for the future, there's a place for you here. Go at your own speed — we're right here in the pond with you, and we've got your back.",
+    builders: "Building the future?",
   },
   video: {
     title: "A short welcome video.",
