@@ -19,9 +19,6 @@ const routes = JSON.parse(
 );
 
 const robots = `# Quantum-Safe Switch — static site, no tracking, no accounts.
-# Agent index: /llms.txt
-# Full context for agents: /llms-full.txt
-# Machine-readable check spec: /agent-spec.json and /.well-known/agent.json
 # Absolute URLs below use NEXT_PUBLIC_SITE_URL. When that variable is unset,
 # the placeholder host ${DEFAULT_SITE_URL} is used (see .env.example).
 

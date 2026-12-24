@@ -12,7 +12,7 @@ const H3_BLOCKS = [
   "faq.sections[3].blocks[5].text",
 ];
 
-const EXTRA_KEYS = ["brand.name", "walk.yours", "paths.statusSoon"];
+const EXTRA_KEYS = ["brand.name", "walk.yours"];
 
 export function isHeadingKey(key) {
   if (EXTRA_KEYS.includes(key) || H3_BLOCKS.includes(key)) return true;

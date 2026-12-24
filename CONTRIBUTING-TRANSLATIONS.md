@@ -29,7 +29,7 @@ English in `src/i18n/messages/en.ts` is the source of truth. Every other languag
    - `dir` (`ltr`, or `rtl` for languages that read right to left)
    - `status: "machine-draft"`
 5. Add the same language to `src/i18n/messages/index.ts`.
-6. Add it to the language list in `scripts/generate-static-meta.mjs`, `public/llms.txt`, and `public/agent-spec.json`. Copy `agent-spec.json` over `public/.well-known/agent.json` so the two files stay the same.
+6. Add it to the language list in `scripts/generate-static-meta.mjs`.
 7. Run `npm test`. It checks that your file has the same lines as English, and that the text is not empty.
 
 ## What to leave as-is

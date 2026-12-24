@@ -59,7 +59,6 @@ export interface AgentChainJson {
 
 export interface AgentCheckJson {
   tool: "Quantum-Safe Switch";
-  spec: "/agent-spec.json";
   input: string;
   ensName: string | null;
   resolvedAddress: `0x${string}`;
@@ -77,7 +76,6 @@ export function resultToAgentJson(
 ): AgentCheckJson {
   return {
     tool: "Quantum-Safe Switch",
-    spec: "/agent-spec.json",
     input: options.input,
     ensName: options.ensName ?? null,
     resolvedAddress: result.address,

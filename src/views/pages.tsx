@@ -4,14 +4,13 @@ import { RichText } from "@/i18n/RichText";
 import { getMessages } from "@/i18n/messages";
 import type { Locale } from "@/i18n/locales";
 import { pathForLocale } from "@/i18n/locales";
-import { checkerCopy, notifyCopy, pathCardCopy, walkClientPayload } from "@/i18n/slices";
+import { checkerCopy, pathCardCopy, walkClientPayload } from "@/i18n/slices";
 import { CaptionedIntro } from "@/components/CaptionedIntro";
 import { AddressChecker } from "@/components/AddressChecker";
 import { AskCommunityButton } from "@/components/AskCommunityButton";
 import { PUBLIC_HELPERS } from "@/data/helpers";
 import { forumCategoryUrl, forumProfileUrl } from "@/lib/forum";
 import { MiniGuide } from "@/components/MiniGuide";
-import { NotifySignup } from "@/components/NotifySignup";
 import { PathCards } from "@/components/PathCards";
 import { Walkthrough } from "@/components/Walkthrough";
 import Link from "next/link";
@@ -49,20 +48,9 @@ export function HomePage({ locale }: { locale: Locale }) {
           </Link>
         </p>
       </section>
-      <section className="section" aria-labelledby="field-heading">
-        <div className="callout neutral">
-          <h3 id="field-heading">{m.home.fieldTitle}</h3>
-          <p>
-            <RichText locale={locale} text={m.home.fieldBody} />
-          </p>
-          <p className="center">
-            <Link href={pathForLocale("/field-guide/", locale)}>{m.home.fieldLink}</Link>
-          </p>
-          <p className="center">
-            <Link href={pathForLocale("/verify/", locale)}>{m.home.verifyLink}</Link>
-          </p>
-        </div>
-      </section>
+      <p className="center">
+        <Link href={pathForLocale("/verify/", locale)}>{m.home.verifyLink}</Link>
+      </p>
       <section className="section strip airy-panel" aria-labelledby="strip-heading">
         <h2 id="strip-heading" className="center">
           {m.home.stripTitle}
@@ -171,13 +159,7 @@ export function LicensePage({
 
 export function KeepPage({ locale }: { locale: Locale }) {
   const messages = getMessages(locale);
-  return (
-    <ArticleView
-      article={messages.keep}
-      locale={locale}
-      signup={<NotifySignup {...notifyCopy(messages)} />}
-    />
-  );
+  return <ArticleView article={messages.keep} locale={locale} />;
 }
 
 export function WalkPage({ locale }: { locale: Locale }) {

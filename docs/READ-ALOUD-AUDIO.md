@@ -9,7 +9,7 @@ When a clip is ready, add one line per language and page:
 ```json
 {
   "en/home": "/audio/en/home.mp3",
-  "es/field-guide": "/audio/es/field-guide.mp3"
+  "es/verify": "/audio/es/verify.mp3"
 }
 ```
 
@@ -19,8 +19,8 @@ Route keys:
 
 - `home` for `/`
 - `paths`, `paths-do-it-myself`, `paths-walk-me-through`, `paths-keep-me-safe`, `paths-bring-someone`, `paths-organizations`
-- `safety`, `field-guide`, `help`, `check-link`, `verify`, `faq`, `qa`, `about`, `working-group`, `license`
+- `safety`, `help`, `check-link`, `verify`, `faq`, `qa`, `about`, `working-group`, `license`
 
-`node scripts/generate-read-aloud-audio.mjs` prints those keys. After `npm run build`, `node scripts/generate-read-aloud-audio.mjs --extract` writes a rough page dump under `tmp/read-aloud-text/`. `node scripts/generate-en-read-aloud.mjs` records the English clips, and `node scripts/generate-locale-read-aloud.mjs` records the other seven languages, with the same spoken rules as the reader: the safety line on Home, the closing reminder on each page, and no raw URLs. The visible safety banner stays on the page either way. A walk-through page plays its recorded clip. A narrowed field-guide role still uses the device voice, because that view no longer matches the full-page clip.
+`node scripts/generate-read-aloud-audio.mjs` prints those keys. After `npm run build`, `node scripts/generate-read-aloud-audio.mjs --extract` writes a rough page dump under `tmp/read-aloud-text/`. `node scripts/generate-en-read-aloud.mjs` records the English clips, and `node scripts/generate-locale-read-aloud.mjs` records the other seven languages, with the same spoken rules as the reader: the safety line on Home, the closing reminder on each page, and no raw URLs. The visible safety banner stays on the page either way. A walk-through page plays its recorded clip.
 
 If the page has no recorded clip, or the file fails to load, the page uses the device voice.

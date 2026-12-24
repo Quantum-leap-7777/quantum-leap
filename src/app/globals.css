@@ -1401,46 +1401,6 @@ strong {
   color: var(--accent-dark);
 }
 
-/* ---------- Notify signup (placeholder) ---------- */
-
-.notify-card {
-  margin-top: 1.5rem;
-}
-
-.notify-form {
-  display: flex;
-  gap: var(--gap);
-  flex-wrap: wrap;
-  margin-top: 0.75rem;
-}
-
-.notify-input {
-  flex: 1 1 16rem;
-  font-size: 1rem;
-  padding: 0.75rem 0.9rem;
-  border: 1.5px solid var(--line);
-  border-radius: var(--button-radius);
-  background: var(--card);
-  color: var(--ink);
-  min-height: 48px;
-  font-family: var(--font);
-}
-
-.notify-note {
-  font-size: 0.88rem;
-  color: var(--muted);
-  margin-top: 0.6rem;
-}
-
-.notify-confirmation {
-  margin-top: 0.8rem;
-  background: var(--accent-soft);
-  border: 1px solid var(--accent-line);
-  border-radius: var(--radius);
-  padding: 0.7rem 1rem;
-  font-size: 0.95rem;
-}
-
 /* ---------- 30-second strip ---------- */
 
 .strip {
@@ -1697,9 +1657,7 @@ strong {
   .eyebrow,
   .read-aloud-note,
   .walk-count,
-  .help-jump-label,
-  .field-jump-label,
-  .field-role-name {
+  .help-jump-label {
     color: #12142c;
     text-shadow: none;
   }
@@ -1800,155 +1758,6 @@ strong {
 
 .help-jumps a:hover {
   background: var(--card);
-}
-
-.field-jumps {
-  margin: 0 0 1.25rem;
-}
-
-.field-jump-label,
-.field-role-name {
-  margin: 0 0 0.7rem;
-  font-family: var(--mono);
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  line-height: 1.45;
-  color: var(--accent-dark);
-}
-
-.field-jumps ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.field-jumps a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  min-width: 48px;
-  padding: 0.35rem 0.8rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--surface);
-  color: var(--ink);
-  text-decoration: none;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.field-jumps a:hover {
-  background: var(--card);
-}
-
-.field-role-filter {
-  border: 0;
-  margin: 0 0 1rem;
-  padding: 0;
-  min-inline-size: 0;
-}
-
-.field-role-filter legend {
-  padding: 0;
-  margin: 0 0 0.45rem;
-}
-
-.field-role-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.field-role-choice {
-  display: contents;
-}
-
-.field-role-filter input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-.field-role-filter label {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  min-width: 48px;
-  padding: 0.35rem 0.8rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--surface);
-  color: var(--ink);
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.field-role-filter label:hover {
-  background: var(--card);
-}
-
-.field-role-filter input:checked + label {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--on-accent);
-}
-
-.field-role-filter input:focus-visible + label {
-  outline: 3px solid var(--focus);
-  outline-offset: 3px;
-}
-
-.field-guide:has(#field-role-people:checked) .field-audience:not(.field-audience-people),
-.field-guide:has(#field-role-traders:checked) .field-audience:not(.field-audience-traders),
-.field-guide:has(#field-role-business:checked) .field-audience:not(.field-audience-business) {
-  display: none;
-}
-
-.field-area,
-.field-audience {
-  scroll-margin-top: 5.5rem;
-}
-
-.field-area {
-  margin-top: 1.1rem;
-}
-
-.field-audience {
-  margin-top: 0.9rem;
-  padding: 0.85rem 0.95rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
-}
-
-.field-audience h3 {
-  margin-bottom: 0.35rem;
-}
-
-.field-audience ul {
-  margin: 0;
-  padding-inline-start: 1.2rem;
-}
-
-.field-audience li {
-  margin: 0.45rem 0;
-}
-
-.field-closing {
-  margin-top: 1.25rem;
 }
 
 .help-item,
@@ -2061,51 +1870,6 @@ textarea.checker-input {
 
 .verify-check .button {
   align-self: flex-start;
-}
-
-.guardrails-check {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 0.75rem;
-  margin: 1rem 0 0.5rem;
-}
-
-.guardrails-check label {
-  font-weight: 700;
-}
-
-.guardrails-check textarea.checker-input,
-.guardrails-check input.checker-input {
-  flex: 0 0 auto;
-  width: 100%;
-  min-height: 48px;
-  border-radius: var(--radius);
-  padding: 0.9rem 1rem;
-  line-height: 1.5;
-}
-
-.guardrails-check textarea.checker-input {
-  min-height: 6.5rem;
-  font-family: var(--mono);
-  resize: vertical;
-  overflow-wrap: anywhere;
-}
-
-.guardrails-check .button {
-  align-self: flex-start;
-}
-
-.guardrails-off {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  min-height: 48px;
-}
-
-.guardrails-off input {
-  width: 1.25rem;
-  height: 1.25rem;
 }
 
 .unit-note {
@@ -2690,12 +2454,6 @@ html:not(.js) .walk-nav {
   align-items: center;
 }
 
-.notify-soon {
-  margin: 0.8rem 0;
-  font-weight: 600;
-  color: var(--accent-dark);
-}
-
 .lang-menu a[aria-selected="true"],
 .lang-menu a.is-active {
   background: var(--accent-soft);
@@ -2755,9 +2513,7 @@ html:not(.js) .walk-nav {
   h2,
   h3,
   a,
-  .help-jump-label,
-  .field-jump-label,
-  .field-role-name {
+  .help-jump-label {
     color: CanvasText;
     text-shadow: none;
   }
@@ -2890,12 +2646,8 @@ h3 {
   .checker-error,
   .reassurance,
   .soon-banner,
-  .notify-input,
-  .notify-confirmation,
-  .notify-card,
   .qa-helpers,
   .license-text,
-  .field-audience,
   .help-reassurance,
   .example-note,
   .machine-json,
@@ -2914,8 +2666,6 @@ h3 {
 .member-list a,
 .member-list .member-plain,
 .help-jumps a,
-.field-jumps a,
-.field-role-filter label,
 .qa-promises li {
   color: var(--ink);
   text-shadow: none;
@@ -2940,7 +2690,6 @@ h3 {
   .machine-json,
   .walk-branch,
   .license-text,
-  .notify-card,
   .soon-banner,
   .sample-note,
   .help-reassurance,
@@ -2948,9 +2697,6 @@ h3 {
   .airy-panel,
   .hero,
   .content-section,
-  .field-area,
-  .field-jumps,
-  .field-role-filter,
   .help-jumps,
   .walk-step,
   .walk-progress,
@@ -2958,7 +2704,6 @@ h3 {
   .welcome-slide,
   .read-aloud,
   .help-closing,
-  .field-closing,
   .home-closing,
   .scam-empty
 ) :is(h1, h2, h3, p, li, summary, label, span, legend) {
@@ -2984,21 +2729,16 @@ h3 {
   .machine-json,
   .walk-branch,
   .license-text,
-  .notify-card,
   .help-jumps,
-  .field-jumps,
   .member-list,
   .airy-panel,
   .hero,
   .content-section,
-  .field-area,
-  .field-role-filter,
   .walk-step,
   .caption-video,
   .welcome-slide,
   .read-aloud,
   .help-closing,
-  .field-closing
 ) a {
   color: var(--accent-ink);
 }
@@ -3049,9 +2789,7 @@ h3 {
   color: #12142c;
 }
 
-.help-jump-label,
-.field-jump-label,
-.field-role-name {
+.help-jump-label {
   color: #12142c;
 }
 
@@ -3127,14 +2865,12 @@ button.button.button-quiet,
 .callout,
 .qa-promises li,
 .qa-helpers,
-.notify-confirmation,
 .reassurance,
 .sample-note,
 .checker-noscript,
 .checker-error,
 .result,
 .license-text,
-.field-audience,
 .help-reassurance,
 .walk-branch,
 .machine-json,
@@ -3153,7 +2889,6 @@ button.button.button-quiet,
 .callout:not(.good):not(.warn):not(.danger),
 .qa-promises li,
 .license-text,
-.field-audience,
 .walk-branch,
 .nav-more-panel,
 .lang-menu,
@@ -3192,9 +2927,6 @@ button.button.button-quiet,
 .qa-promises li,
 .qa-helper-list li,
 .qa-helper-badge span,
-.field-jumps a,
-.field-role-filter label,
-.field-audience,
 .member-list a,
 .member-list .member-plain,
 .walk-branch,
@@ -3206,19 +2938,10 @@ button.button.button-quiet,
 }
 
 .help-jumps a:hover,
-.field-jumps a:hover,
-.field-role-filter label:hover,
 .member-list a:hover,
 .sample-chip:hover {
   background: var(--frost-inner-hover);
   border-color: rgba(255, 255, 255, 0.86);
-}
-
-.field-role-filter input:checked + label,
-.field-role-filter input:checked + label:hover {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--on-accent);
 }
 
 .walk-branch.is-yours {
@@ -3259,19 +2982,8 @@ button.button.button-quiet,
   backdrop-filter: blur(16px);
 }
 
-.help-jumps,
-.field-jumps,
-.field-role-filter {
+.help-jumps {
   margin-bottom: 1.6rem;
-}
-
-.field-area {
-  margin-top: 1.7rem;
-}
-
-.field-audience {
-  margin-top: 1.1rem;
-  padding: 1.05rem 1.15rem;
 }
 
 .card-grid {
@@ -3290,23 +3002,15 @@ button.button.button-quiet,
 
 :lang(ar) .eyebrow,
 :lang(ar) .help-jump-label,
-:lang(ar) .field-jump-label,
-:lang(ar) .field-role-name,
 :lang(ar) .walk-count,
 :lang(hi) .eyebrow,
 :lang(hi) .help-jump-label,
-:lang(hi) .field-jump-label,
-:lang(hi) .field-role-name,
 :lang(hi) .walk-count,
 :lang(zh) .eyebrow,
 :lang(zh) .help-jump-label,
-:lang(zh) .field-jump-label,
-:lang(zh) .field-role-name,
 :lang(zh) .walk-count,
 :lang(ja) .eyebrow,
 :lang(ja) .help-jump-label,
-:lang(ja) .field-jump-label,
-:lang(ja) .field-role-name,
 :lang(ja) .walk-count {
   font-family: var(--font);
   letter-spacing: 0.04em;
@@ -3342,7 +3046,6 @@ button.button.button-quiet,
   .callout,
   .explainer,
   .help-jumps a,
-  .field-audience,
   .walk-branch,
   .nav-more-panel,
   .lang-menu,
@@ -3350,9 +3053,6 @@ button.button.button-quiet,
   .airy-panel,
   .hero,
   .content-section,
-  .field-area,
-  .field-jumps,
-  .field-role-filter,
   .help-jumps,
   .walk-step,
   .walk-progress,
@@ -3360,7 +3060,6 @@ button.button.button-quiet,
   .welcome-slide,
   .read-aloud,
   .help-closing,
-  .field-closing,
   .home-closing,
   .home-closing-tag,
   .scam-empty {
@@ -3381,15 +3080,10 @@ button.button.button-quiet,
   .callout,
   .explainer,
   .help-jumps a,
-  .field-jumps a,
-  .field-audience,
   .walk-branch,
   .airy-panel,
   .hero,
   .content-section,
-  .field-area,
-  .field-jumps,
-  .field-role-filter,
   .help-jumps,
   .walk-step,
   .walk-progress,
@@ -3397,7 +3091,6 @@ button.button.button-quiet,
   .welcome-slide,
   .read-aloud,
   .help-closing,
-  .field-closing,
   .home-closing,
   .home-closing-tag,
   .scam-empty {
@@ -3522,8 +3215,6 @@ html.intro-open .welcome-intro:not(.is-ready):not(:has(.welcome-slide:target)) .
   .member-list,
   .walk-progress ol,
   .help-jumps ul,
-  .field-jumps ul,
-  .field-role-pills,
   .scam-check,
   .scam-actions,
   .verify-check,
@@ -3548,16 +3239,13 @@ html.intro-open .welcome-intro:not(.is-ready):not(:has(.welcome-slide:target)) .
   .read-aloud-stop,
   .read-aloud-speed,
   .help-jumps a,
-  .field-jumps a,
-  .field-role-filter label,
   .checker-secret a,
   .scam-check .button,
   .verify-check .button,
   .hero p > a:only-child,
   .section p > a:only-child,
   .page p > a:only-child,
-  .callout p > a:only-child,
-  .notify-card p > a:only-child {
+  .callout p > a:only-child {
     min-width: 48px;
     min-height: 48px;
   }
@@ -3590,8 +3278,7 @@ html.intro-open .welcome-intro:not(.is-ready):not(:has(.welcome-slide:target)) .
   .hero p > a:only-child,
   .section p > a:only-child,
   .page p > a:only-child,
-  .callout p > a:only-child,
-  .notify-card p > a:only-child {
+  .callout p > a:only-child {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -3610,8 +3297,6 @@ html.intro-open .welcome-intro:not(.is-ready):not(:has(.welcome-slide:target)) .
 .airy-panel,
 .hero,
 .content-section,
-.field-area,
-.field-jumps,
 .help-jumps,
 .walk-step,
 .walk-progress,
@@ -3619,7 +3304,6 @@ html.intro-open .welcome-intro:not(.is-ready):not(:has(.welcome-slide:target)) .
 .welcome-slide,
 .read-aloud,
 .help-closing,
-.field-closing,
 .home-closing {
   background: var(--frost);
   border: 1px solid var(--frost-line);
@@ -3633,8 +3317,6 @@ html.intro-open .welcome-intro:not(.is-ready):not(:has(.welcome-slide:target)) .
 .airy-panel,
 .hero,
 .content-section,
-.field-area,
-.field-jumps,
 .help-jumps,
 .walk-step,
 .walk-progress,
@@ -3644,8 +3326,7 @@ html.intro-open .welcome-intro:not(.is-ready):not(:has(.welcome-slide:target)) .
   padding: 1.25rem 1.15rem 1.35rem;
 }
 
-.help-closing,
-.field-closing {
+.help-closing {
   padding: 0.95rem 1.1rem;
 }
 
@@ -3717,17 +3398,8 @@ html.intro-open .welcome-intro:not(.is-ready):not(:has(.welcome-slide:target)) .
   margin: 1.15rem 0;
 }
 
-.field-area {
-  margin-top: 1.15rem;
-}
-
-.field-jumps,
 .help-jumps {
   margin-bottom: 1.15rem;
-}
-
-.airy-panel .field-role-filter {
-  margin: 0;
 }
 
 .walk-progress {
@@ -3777,8 +3449,6 @@ html.intro-open .welcome-intro:not(.is-ready):not(:has(.welcome-slide:target)) .
   .airy-panel,
   .hero,
   .content-section,
-  .field-area,
-  .field-jumps,
   .help-jumps,
   .walk-step,
   .walk-progress,

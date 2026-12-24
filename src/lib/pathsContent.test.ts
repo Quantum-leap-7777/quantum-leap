@@ -265,16 +265,13 @@ describe("one story about the five paths", () => {
       "notify.placeholder",
       "notify.button",
       "notify.confirmation",
+      "notify.alerts",
     ];
     for (const locale of LOCALES) {
       const messages = MESSAGES[locale];
       const blob = JSON.stringify(messages);
       expect(messages.paths).not.toHaveProperty("coming");
-      expect(messages.notify).not.toHaveProperty("emailLabel");
-      expect(messages.notify).not.toHaveProperty("placeholder");
-      expect(messages.notify).not.toHaveProperty("button");
-      expect(messages.notify).not.toHaveProperty("confirmation");
-      expect(messages.notify.note).not.toMatch(/\bform\b|formulario|formulaire|फ़ॉर्म|نموذج|formulário|表单|フォーム/i);
+      expect(messages).not.toHaveProperty("notify");
       expect(messages.mini.steps[2].body).not.toMatch(/Q1 2027|mid-2027/);
       expect(messages.paths.statusGuide.length).toBeGreaterThan(3);
       for (const key of dropped) expect(blob).not.toContain(key);
@@ -297,13 +294,12 @@ describe("one story about the five paths", () => {
       expect(doc).not.toMatch(/Q1 2027|mid-2027/);
       expect(doc).not.toMatch(/still previews/i);
     }
-    expect(readme).toMatch(/We may add alerts later/);
+    expect(readme).not.toMatch(/We may add alerts later/);
     expect(readme).not.toMatch(/Alerts are coming soon/);
     expect(readme).not.toMatch(/\(migration wizard\)|still previews/);
-    expect(checklist).toMatch(/We may add alerts later/);
+    expect(checklist).not.toMatch(/We may add alerts later/);
     expect(checklist).not.toMatch(/Alerts are coming soon/);
-    expect(MESSAGES.en.notify.alerts).toBe("We may add alerts later.");
-    expect(MESSAGES.en.paths.statusSoon).toBe("Maybe later.");
+    expect(MESSAGES.en.paths).not.toHaveProperty("statusSoon");
     expect(checklist).not.toMatch(/these three are still/i);
   });
 });

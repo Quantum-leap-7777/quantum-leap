@@ -25,7 +25,7 @@ describe("pond valley background", () => {
     expect(css).toContain("background: #d5e6f3");
     expect(css).toContain("color: #12142c");
     expect(css).toContain("filter: blur(3px) saturate(0.82)");
-    expect(css).toContain(".help-jump-label,\n.field-jump-label,\n.field-role-name {\n  color: #12142c;\n}");
+    expect(css).toContain(".help-jump-label {\n  color: #12142c;\n}");
     expect(css).toContain(".callout {\n  border-radius: var(--radius);\n  padding: 1rem 1.25rem;\n  margin: 1.25rem 0;\n  border: 1px solid var(--line);\n  background: var(--surface);");
     expect(layout).toContain("<PondBackground />");
     expect(layout).not.toContain("bgPreviewBootScript");

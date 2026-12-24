@@ -18,9 +18,6 @@ export function ScamPage({ locale }: { locale: Locale }) {
         <p className="lead">
           <RichText locale={locale} text={scam.lead} />
         </p>
-        <p>
-          <RichText locale={locale} text={scam.fieldNote} />
-        </p>
       </div>
       <section className="airy-panel">
         <h2>{scam.messageTitle}</h2>

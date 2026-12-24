@@ -69,8 +69,8 @@ CARDS = [
         "title": "Stay calm and verify",
         "body": (
             'Nobody legitimate will message you to "upgrade" your wallet or ask '
-            'for your recovery words. Use the built-in "Check a link," "Verify a message," '
-            'and "Field guide" tools anytime. Everything stays on your device.'
+            'for your recovery words. Use the built-in "Check a link" and "Verify a message" '
+            'tools anytime. Everything stays on your device.'
         ),
         "cues": [14, 15, 16, 17, 18],
     },
@@ -258,14 +258,14 @@ CUES: list[dict[str, str]] = [
         "ja": "シードフレーズを求めることもありません。",
     },
     {
-        "en": 'Use "Check a link," "Verify a message,"\nand "Field guide" anytime.',
-        "es": "Usa «Revisar un enlace», «¿De verdad son ellos?»\ny «Guía de campo» cuando quieras.",
-        "zh": "你可以随时使用「检查链接」、「真的是他们吗？」\n和「实用指南」。",
-        "hi": '"लिंक जाँचें," "क्या यह सच में वे हैं?,"\nऔर "फ़ील्ड गाइड" कभी भी इस्तेमाल करें।',
-        "ar": "استخدم «افحص رابطاً»، و«هل هذا حقاً هم؟»،\nو«الدليل الميداني» متى شئت.",
-        "pt": "Use “Conferir um link,” “São mesmo eles?,”\ne “Guia de campo” quando quiser.",
-        "fr": "Utilisez «\u00a0Vérifier un lien\u00a0», «\u00a0Est-ce vraiment eux\u00a0?\u00a0»,\net «\u00a0Guide pratique\u00a0» quand vous voulez.",
-        "ja": "「リンクを確かめる」、「メッセージを確かめる」、\n「フィールドガイド」は、いつでも使えます。",
+        "en": 'Use "Check a link" and\n"Verify a message" anytime.',
+        "es": "Usa «Revisar un enlace» y\n«¿De verdad son ellos?» cuando quieras.",
+        "zh": "你可以随时使用「检查链接」\n和「真的是他们吗？」。",
+        "hi": '"लिंक जाँचें," और\n"क्या यह सच में वे हैं?" कभी भी इस्तेमाल करें।',
+        "ar": "استخدم «افحص رابطاً»\nو«هل هذا حقاً هم؟» متى شئت.",
+        "pt": "Use “Conferir um link” e\n“São mesmo eles?” quando quiser.",
+        "fr": "Utilisez «\u00a0Vérifier un lien\u00a0» et\n«\u00a0Est-ce vraiment eux\u00a0?\u00a0» quand vous voulez.",
+        "ja": "「リンクを確かめる」と\n「メッセージを確かめる」は、いつでも使えます。",
     },
     {
         "en": "Everything stays on your device.",
@@ -328,7 +328,7 @@ SPOKEN = [
     "Stay calm and verify.",
     'Nobody legitimate will message you to "upgrade" your wallet',
     "or ask for your recovery words.",
-    'Use the built-in "Check a link," "Verify a message," and "Field guide" tools anytime.',
+    'Use the built-in "Check a link" and "Verify a message" tools anytime.',
     "Everything stays on your device.",
     "Take your time.",
     "Never paste a seed phrase or private key anywhere.",

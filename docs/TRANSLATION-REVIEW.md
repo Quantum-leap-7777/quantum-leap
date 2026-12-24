@@ -459,7 +459,7 @@ The banner still says **我们永远不会向你要助记词（seed phrase）或
 Please also decide, without changing the safety meaning:
 
 - The unused example now says **一个谁也花不了的公开地址。还没有发送过交易。** Everyday readers should not need the technical idea of a burn address. The English meaning stays: a public burn address that has not sent a transaction.
-- The welcome captions now use the page names **检查链接**, **真的是他们吗？**, and **实用指南**, and the same slogan as the rest of the site.
+- The welcome captions now use the page names **检查链接** and **真的是他们吗？**, and the same slogan as the rest of the site.
 - Whether **花费方** is clear enough for the signature label that English calls Spender.
 
 ## Hindi review sheet
@@ -473,7 +473,7 @@ The banner still says **हम आपसे कभी आपका सीड फ
 Please also decide, without changing the safety meaning:
 
 - The unused example already says **एक सार्वजनिक पता, जिससे कोई लेन-देन नहीं भेजा गया।** Everyday readers should not need the technical idea of a burn address. The English meaning stays: a public burn address that has not sent a transaction.
-- The welcome captions now use the page names **लिंक जाँचें**, **क्या यह सच में वे हैं?**, and **फ़ील्ड गाइड**, and the same slogan as the rest of the site.
+- The welcome captions now use the page names **लिंक जाँचें** and **क्या यह सच में वे हैं?**, and the same slogan as the rest of the site.
 - The path cards now say **मैं खुद करूँ।**, matching the page title, and **मैं एक संगठन चलाता हूँ।**, the everyday way to say “I run an organization.” The second line uses a masculine verb. A native speaker should decide whether that first-person line should stay.
 - The walk-through card and the walk-through page heading now both say **मुझे समझाकर चलाएँ।**, matching the English pattern where both say “Walk me through it.”
 - Quoted phrases now use **“ ”**, the same curly quotes already used elsewhere in the Hindi pages, instead of French guillemets.
@@ -490,7 +490,7 @@ The banner still says **Nunca vamos pedir sua frase de recuperação (seed phras
 Please also decide, without changing the safety meaning:
 
 - The unused example now says **Um endereço público que ninguém pode gastar. Ele nunca enviou uma transação.** Everyday readers should not need the technical idea of a burn address. The English meaning stays: a public burn address that has not sent a transaction.
-- The welcome captions now use the page names **Conferir um link**, **São mesmo eles?**, and **Guia de campo**, and the same slogan as the rest of the site.
+- The welcome captions now use the page names **Conferir um link** and **São mesmo eles?**, and the same slogan as the rest of the site.
 - The walk-through card and the walk-through page heading both say **Me explique passo a passo.**, matching the English pattern where both say “Walk me through it.”
 - Quoted phrases now use **“ ”**, the same curly quotes already used elsewhere in the Portuguese pages.
 - Whether **Quem pode gastar** is clear enough for the signature label that English calls Spender.
@@ -506,7 +506,7 @@ The banner still says **Nous ne vous demanderons jamais votre phrase secrète de
 Please also decide, without changing the safety meaning:
 
 - The unused example now says **Une adresse publique que personne ne peut dépenser. Elle n'a envoyé aucune transaction.** Everyday readers should not need the technical idea of a burn address. The English meaning stays: a public burn address that has not sent a transaction.
-- The welcome captions now use the page names **Vérifier un lien**, **Est-ce vraiment eux ?**, and **Guide pratique**, and the same slogan as the rest of the site.
+- The welcome captions now use the page names **Vérifier un lien** and **Est-ce vraiment eux ?**, and the same slogan as the rest of the site.
 - The walk-through card and the walk-through page heading both say **Guidez-moi pas à pas.**, matching the English pattern where both say “Walk me through it.”
 - Quoted phrases use French guillemets with non-breaking spaces, **« … »**, and a non-breaking space sits before **?**, **!**, **:**, and **;**.
 - Whether **Dépenseur** is clear enough for the signature label that English calls Spender.

@@ -54,9 +54,9 @@ Do not put a date on these pages, and do not promise that a tool is coming. If a
 
 As of this checklist, `NEXT_PUBLIC_SITE_URL` is still unset. A build without it uses the placeholder `https://quantum-safe-switch.example`. Set it to the real address before you build for the public. No trailing slash. That address is written into `robots.txt`, `sitemap.xml`, and the page description for search tools. Do not launch while the placeholder is still in those files. See the Configuration section in the [README](../README.md).
 
-## 6. The alerts line does not promise a date
+## 6. There is no alerts signup
 
-Habits for the wait, and the last step of Walk me through it, say "We may add alerts later." There is no email box, and the unused email labels are not in the copy. Nothing is stored. Before launch, replace that line with a real signup that only asks for an email address, or leave the line and do not collect addresses. It must never ask for a wallet, a seed phrase, or a private key.
+Habits for the wait, and the last step of Walk me through it, do not offer an email box or an alerts placeholder. Nothing is stored. These pages must never ask for a wallet, a seed phrase, or a private key.
 
 ## 7. Set the security headers on the host
 

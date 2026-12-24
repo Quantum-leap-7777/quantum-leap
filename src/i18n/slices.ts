@@ -68,15 +68,6 @@ export function pathCardCopy(messages: Messages): PathCardCopy {
   };
 }
 
-export type NotifyCopy = {
-  notify: Messages["notify"];
-  statusSoon: string;
-};
-
-export function notifyCopy(messages: Messages): NotifyCopy {
-  return { notify: messages.notify, statusSoon: messages.paths.statusSoon };
-}
-
 /** What the home page hands to client components, plus the shared shell. */
 export function homeClientPayload(messages: Messages) {
   return {
@@ -91,7 +82,6 @@ export function walkClientPayload(messages: Messages) {
   return {
     walk: messages.walk,
     ...checkerCopy(messages),
-    ...notifyCopy(messages),
     statusLive: messages.paths.statusLive,
   };
 }

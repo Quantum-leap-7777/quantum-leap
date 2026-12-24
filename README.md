@@ -32,8 +32,8 @@ cryptography on **Base** and **Ethereum** — in plain language, with no panic.
   1. *Walk me through it* — **ready to use now.** A seven-step tour. The
      quick check is inside it. Progress stays on this device.
   2. *Not yet — habits for the wait* — **ready to use now.** Habits for
-     the wait. There is no email form. The page says “We may add alerts later.”
-     and points at this site and the public repository.
+     the wait. There is no email form. The page points at this site and the
+     public repository.
   3. *Do it myself* — **guide only for now.** A checklist you can read alone.
      It explains what will change and what to do meanwhile.
   4. *Bring someone I trust* — **guide only for now.** How to sit with
@@ -111,18 +111,13 @@ visible to visitors — never put a secret API key in them. `robots.txt` and
 `sitemap.xml` are rewritten from `src/lib/routes.json` by
 `scripts/generate-static-meta.mjs` before tests and before `next build`.
 
-## Agent accessibility
+## Crawlers and the quick check
 
-The site stays a pure static export. These files are for crawlers and AI
-agents; nothing about them adds a backend or tracking.
+The site stays a pure static export.
 
 | URL | What it is |
 | --- | --- |
-| `/llms.txt` | Short Markdown index: what the project is, safety invariants, every route, and the query interface |
-| `/llms-full.txt` | Full plain-Markdown context, including the exact JSON-RPC check algorithm |
-| `/agent-spec.json` | Machine-readable check spec (chains, RPC methods, EIP-7702 rule, verdict kinds, samples) |
-| `/.well-known/agent.json` | The same specification |
-| `/robots.txt` | `User-agent: *` / `Allow: /`, plus the sitemap and a pointer to `/llms.txt` |
+| `/robots.txt` | `User-agent: *` / `Allow: /`, plus the sitemap |
 | `/sitemap.xml` | Every static page |
 | `/?address=<addr-or-ens>` | Opens the quick check and runs it. Example: `/?address=vitalik.eth` |
 

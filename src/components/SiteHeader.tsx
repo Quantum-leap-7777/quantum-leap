@@ -26,8 +26,6 @@ export function SiteHeader() {
     { href: pathForLocale("/help/", locale), label: messages.nav.help, home: false },
     { href: pathForLocale("/check-link/", locale), label: messages.nav.link, home: false },
     { href: pathForLocale("/verify/", locale), label: messages.nav.verify, home: false },
-    { href: pathForLocale("/guardrails/", locale), label: messages.nav.guardrails, home: false },
-    { href: pathForLocale("/field-guide/", locale), label: messages.nav.field, home: false },
     { href: pathForLocale("/faq/", locale), label: messages.nav.faq, home: false },
     { href: pathForLocale("/qa/", locale), label: messages.nav.qa, home: false },
     { href: pathForLocale("/about/", locale), label: messages.nav.about, home: false },

@@ -29,16 +29,11 @@ describe("recorded read-aloud clips", () => {
   it("maps every public route, including the newer pages, in every locale", () => {
     expect(Object.keys(AUDIO_ROUTE_KEYS).sort()).toEqual([...ROUTES].sort());
     expect(audioPageFromPath("/")).toEqual({ locale: "en", routeKey: "home" });
-    expect(audioPageFromPath("/field-guide/")).toEqual({ locale: "en", routeKey: "field-guide" });
     expect(audioPageFromPath("/check-link/")).toEqual({ locale: "en", routeKey: "check-link" });
     expect(audioPageFromPath("/verify/")).toEqual({ locale: "en", routeKey: "verify" });
     expect(audioPageFromPath("/working-group/")).toEqual({ locale: "en", routeKey: "working-group" });
     for (const locale of LOCALES) {
       if (locale === "en") continue;
-      expect(audioPageFromPath(`/${locale}/field-guide/`)).toEqual({
-        locale,
-        routeKey: "field-guide",
-      });
       expect(audioPageFromPath(`/${locale}/verify/`)).toEqual({ locale, routeKey: "verify" });
     }
     expect(audioPageFromPath("/not-a-page/")).toBeNull();
@@ -99,12 +94,12 @@ describe("recorded read-aloud clips", () => {
     ).toEqual({ "en/home": "/audio/en/home.mp3" });
     expect(clipForPage({}, "en", "home")).toBeNull();
     expect(clipForPage({ "en/home": "/audio/en/home.mp3" }, "en", "home")).toBe("/audio/en/home.mp3");
-    expect(manifestKey("ar", "field-guide")).toBe("ar/field-guide");
+    expect(manifestKey("ar", "verify")).toBe("ar/verify");
   });
 
   it("uses the device voice until a clip is listed for this locale and page", () => {
     expect(playbackChoice(null, "/")).toEqual({ kind: "speech" });
-    expect(playbackChoice({}, "/field-guide/")).toEqual({ kind: "speech" });
+    expect(playbackChoice({}, "/help/")).toEqual({ kind: "speech" });
     expect(playbackChoice({ "en/home": "/audio/en/home.mp3" }, "/verify/")).toEqual({
       kind: "speech",
     });
@@ -112,9 +107,10 @@ describe("recorded read-aloud clips", () => {
       kind: "clip",
       src: "/audio/en/home.mp3",
     });
-    expect(
-      playbackChoice({ "ar/field-guide": "/audio/ar/field-guide.mp3" }, "/ar/field-guide/"),
-    ).toEqual({ kind: "clip", src: "/audio/ar/field-guide.mp3" });
+    expect(playbackChoice({ "ar/verify": "/audio/ar/verify.mp3" }, "/ar/verify/")).toEqual({
+      kind: "clip",
+      src: "/audio/ar/verify.mp3",
+    });
     expect(playbackChoice({ "es/verify": "/audio/es/verify.opus" }, "/es/verify/")).toEqual({
       kind: "clip",
       src: "/audio/es/verify.opus",
@@ -320,7 +316,7 @@ describe("recorded read-aloud clips", () => {
     expect(reader).toContain("clipUrlForPath");
     expect(reader).toContain("startClip");
     expect(reader).toContain("startReading()");
-    expect(reader).toContain("clipFitsCurrentView");
+    expect(reader).toContain("clipForCurrentView");
     expect(reader).toContain('audio.preload = "auto"');
     expect(reader).toContain("onError");
     expect(reader).not.toContain("fetchAudioManifest");

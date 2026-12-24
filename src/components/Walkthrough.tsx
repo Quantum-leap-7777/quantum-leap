@@ -2,10 +2,9 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AddressChecker } from "@/components/AddressChecker";
-import { NotifySignup } from "@/components/NotifySignup";
 import { RichText } from "@/i18n/RichText";
 import { useMessages } from "@/i18n/MessagesProvider";
-import type { CheckerCopy, NotifyCopy } from "@/i18n/slices";
+import type { CheckerCopy } from "@/i18n/slices";
 import type { Messages } from "@/i18n/messages/en";
 import type { AccountKind } from "@/lib/check";
 import {
@@ -42,8 +41,6 @@ export function Walkthrough({
   samples,
   ethHost,
   baseHost,
-  notify,
-  statusSoon,
 }: {
   walk: Messages["walk"];
   statusLive: string;
@@ -51,8 +48,6 @@ export function Walkthrough({
   samples: CheckerCopy["samples"];
   ethHost: string;
   baseHost: string;
-  notify: NotifyCopy["notify"];
-  statusSoon: string;
 }) {
   const [step, setStep] = useState(1);
   const [verdict, setVerdict] = useState<AccountKind | null>(null);
@@ -162,8 +157,6 @@ export function Walkthrough({
               samples={samples}
               ethHost={ethHost}
               baseHost={baseHost}
-              notify={notify}
-              statusSoon={statusSoon}
             />
           </section>
         );
@@ -203,8 +196,6 @@ function StepBody({
   samples,
   ethHost,
   baseHost,
-  notify,
-  statusSoon,
 }: {
   stepId: (typeof WALKTHROUGH_STEPS)[number]["id"];
   stepIndex: number;
@@ -217,8 +208,6 @@ function StepBody({
   samples: CheckerCopy["samples"];
   ethHost: string;
   baseHost: string;
-  notify: NotifyCopy["notify"];
-  statusSoon: string;
 }) {
   const { locale } = useMessages();
   const copy = walk.steps[stepIndex];
@@ -258,7 +247,6 @@ function StepBody({
             </section>
           ))
         : null}
-      {stepId === "done" ? <NotifySignup notify={notify} statusSoon={statusSoon} /> : null}
     </>
   );
 }
