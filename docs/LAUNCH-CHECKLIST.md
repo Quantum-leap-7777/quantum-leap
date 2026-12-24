@@ -6,17 +6,20 @@ The site stays read-only. It never asks for a seed phrase, recovery words, or a 
 
 ## 1. Set up the community forum
 
-The Questions & answers page (`/qa/`) is a placeholder. The "Ask the community" button does nothing yet, and it must stay that way until this step is done.
+The hosted Discourse forum is at `https://quantum-safe-switch.discourse.group`. The Questions & answers page (`/qa/`) links out to it. The forum is never embedded in this site.
 
-Use a hosted Discourse forum. Link out to it from this site. Do not embed the forum inside the page.
+Already done:
 
-- Turn off member-to-member private messages. Help stays in public posts, so everyone can check the advice.
-- Pin the seven community promises in every language we ship: English, Spanish, Simplified Chinese, Hindi, Arabic, Portuguese (Brazil), French, and Japanese. The English wording is in `src/i18n/messages/en.ts` under `qa.promises`.
-- Give real helpers a visible helper badge, and publish a helper list on this site. Helpers only reply in public.
-- Make a category for each language, so people can read in their own language.
+- Private messages and direct chats are restricted to staff only. Help stays in public posts, so everyone can check the advice.
+- The seven community promises are pinned in every language we ship: English, Spanish, Simplified Chinese, Hindi, Arabic, Portuguese (Brazil), French, and Japanese. The English wording is in `src/i18n/messages/en.ts` under `qa.promises`.
+- The Official Helper badge exists. The public helper list on `/qa/` starts with `@qss_admin`. Helpers only reply in public.
+- Each of the 8 languages has its own category, and `/qa/` opens that category in a new tab.
+- The forum is locked until launch: `login_required: true`, `invite_only: true`, and `allow_index_in_robots_txt: false`.
+
+Still to do, right before Go Live:
+
 - Recruit two or three volunteer moderators who live in different time zones, so someone is around when a report comes in.
-
-When that is ready, replace the "Community coming soon" label and the disabled Ask button with a real link to the forum. The button must not be a link before then. The test in `src/components/AskCommunityButton.test.ts` checks that it has no `href`.
+- Unlock the forum for visitors, as described in section 8.
 
 ## 2. Ask native speakers to review the translations
 
@@ -37,7 +40,7 @@ All five paths are on the site. None of them moves funds, and none of them asks 
 Ready to use now:
 
 - Walk me through it. A seven-step tour. The quick check is inside it. Progress stays on the device.
-- Not yet — keep me safe meanwhile. Habits you can follow while you wait.
+- Not yet — habits for the wait. Habits you can follow while you wait.
 
 Guide only for now. Each one explains what will change and what to do meanwhile. They are not a wizard, a co-signer setup, or a scanner:
 
@@ -53,7 +56,7 @@ As of this checklist, `NEXT_PUBLIC_SITE_URL` is still unset. A build without it 
 
 ## 6. The alerts line does not promise a date
 
-Keep me safe meanwhile, and the last step of Walk me through it, say "We may add alerts later." There is no email box, and the unused email labels are not in the copy. Nothing is stored. Before launch, replace that line with a real signup that only asks for an email address, or leave the line and do not collect addresses. It must never ask for a wallet, a seed phrase, or a private key.
+Habits for the wait, and the last step of Walk me through it, say "We may add alerts later." There is no email box, and the unused email labels are not in the copy. Nothing is stored. Before launch, replace that line with a real signup that only asks for an email address, or leave the line and do not collect addresses. It must never ask for a wallet, a seed phrase, or a private key.
 
 ## 7. Set the security headers on the host
 
@@ -78,7 +81,8 @@ This is the last step. Do it only after the steps above are done.
 
 - Run `npm test`, `npm run typecheck`, and `npm run build`.
 - Check the safety banner on a page in every language.
-- Open `/qa/` and confirm the Ask button is either a real forum link or still disabled with no `href`.
+- Open `/qa/` and confirm Ask the community opens that language's Discourse category in a new tab.
+- On Discourse, turn off `login_required` and `invite_only`, and turn on `allow_index_in_robots_txt`, when launching.
 - Confirm the host is sending the headers from the example, including the content security policy.
 - Deploy the static `out/` folder to the host.
 

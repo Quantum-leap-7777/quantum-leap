@@ -163,14 +163,14 @@ export const en = {
   qa: {
     metaTitle: "Questions & answers",
     metaDescription:
-      "A calm place for questions about the quantum-safe change. The community is not open yet. No question is too basic.",
+      "A calm place for questions about the quantum-safe change. The forum opens in a new tab. No question is too basic.",
     title: "Questions & answers.",
     welcome:
-      "This will be a place where people who have done this before, and people who are new, help each other through the quantum-safe change. No question is too basic.",
-    soon: "Community coming soon.",
+      "People who have done this before, and people who are new, can help each other through the quantum-safe change. No question is too basic.",
+    soon: "Opens in a new tab.",
     ask: "Ask the community",
     until:
-      "Until then, the [FAQ](/faq/) and [Walk me through it](/paths/walk-me-through/) can help.",
+      "The forum opens on quantum-safe-switch.discourse.group in a new tab. Help stays in public posts, and real helpers never message you first. The [FAQ](/faq/) and [Walk me through it](/paths/walk-me-through/) can help too.",
     promisesTitle: "Our community promises.",
     promisesLead:
       "These house rules stay pinned at the top. They are how we keep this place kind.",
@@ -185,8 +185,11 @@ export const en = {
     ],
     helpersTitle: "How you'll recognize a real helper.",
     helpersBody:
-      "Helpers will have a visible helper badge, and they will be listed on this site. They only reply in public.",
+      "Helpers have a visible Official Helper badge, and they are listed on this site. They only reply in public.",
     helperBadge: "Helper",
+    officialHelperBadge: "Official Helper",
+    helpersNote:
+      "Anyone who says they are a helper and is not on this list, or who sends a private message, is not an official helper.",
   },
   notFound: {
     title: "Page not found.",
@@ -1278,7 +1281,7 @@ en.about = {
           "A read-only quick check on Ethereum and Base. It cannot see every network or every signature.",
           "A page of habits for the wait, a safety guide, and this FAQ.",
           "A walk-through you can leave and come back to.",
-          "A questions and answers page. The community is not open yet.",
+          "A questions and answers page that links to the community forum.",
           "The same pages in eight languages. Every language except English is still a draft.",
         ]),
       ],

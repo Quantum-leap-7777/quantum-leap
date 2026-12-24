@@ -1,17 +1,17 @@
 import { createElement } from "react";
 
 /**
- * Placeholder until a community forum exists. It is a button, not a link:
- * no href, not clickable, and marked aria-disabled.
+ * Opens this language's Discourse category in a new tab.
+ * The forum is linked, never embedded.
  */
-export function AskCommunityButton({ label }: { label: string }) {
+export function AskCommunityButton({ label, href }: { label: string; href: string }) {
   return createElement(
-    "button",
+    "a",
     {
-      type: "button",
-      className: "button ask-placeholder",
-      disabled: true,
-      "aria-disabled": "true",
+      className: "button",
+      href,
+      target: "_blank",
+      rel: "noopener noreferrer",
     },
     label,
   );

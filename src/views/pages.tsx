@@ -8,6 +8,8 @@ import { checkerCopy, notifyCopy, pathCardCopy, walkClientPayload } from "@/i18n
 import { CaptionedIntro } from "@/components/CaptionedIntro";
 import { AddressChecker } from "@/components/AddressChecker";
 import { AskCommunityButton } from "@/components/AskCommunityButton";
+import { PUBLIC_HELPERS } from "@/data/helpers";
+import { forumCategoryUrl, forumProfileUrl } from "@/lib/forum";
 import { MiniGuide } from "@/components/MiniGuide";
 import { NotifySignup } from "@/components/NotifySignup";
 import { PathCards } from "@/components/PathCards";
@@ -183,7 +185,7 @@ export function QuestionsPage({ locale }: { locale: Locale }) {
         <h1>{copy.title}</h1>
         <p className="lead">{copy.welcome}</p>
         <div className="qa-ask">
-          <AskCommunityButton label={copy.ask} />
+          <AskCommunityButton label={copy.ask} href={forumCategoryUrl(locale)} />
           <p>
             <RichText locale={locale} text={copy.until} />
           </p>
@@ -208,6 +210,23 @@ export function QuestionsPage({ locale }: { locale: Locale }) {
           <span aria-hidden="true">{copy.helperBadge}</span>
         </p>
         <p>{copy.helpersBody}</p>
+        <ul className="qa-helper-list">
+          {PUBLIC_HELPERS.map((helper) => (
+            <li key={helper.username}>
+              <a
+                href={forumProfileUrl(helper.username)}
+                target="_blank"
+                rel="noopener noreferrer"
+                dir="ltr"
+              >
+                @{helper.username}
+              </a>
+              <span>{helper.name}</span>
+              <span className="qa-helper-official">{copy.officialHelperBadge}</span>
+            </li>
+          ))}
+        </ul>
+        <p>{copy.helpersNote}</p>
       </section>
     </article>
   );

@@ -61,7 +61,7 @@ cryptography on **Base** and **Ethereum** — in plain language, with no panic.
 
 A persistent banner on every page repeats the safety promise.
 
-- **Questions & answers** (`/qa/`) — a community page that is not open yet. The Ask button is disabled and has no link. House rules stay on the page.
+- **Questions & answers** (`/qa/`) — links out to the hosted Discourse forum, in the visitor's language. The forum is never embedded. House rules and the public helper list stay on the page.
 
 Before a public launch, follow [docs/LAUNCH-CHECKLIST.md](docs/LAUNCH-CHECKLIST.md). It covers the forum, translation review, the real site address, and deploy as the last step.
 
@@ -104,6 +104,7 @@ build time (see `.env.example`):
 | `NEXT_PUBLIC_ETH_RPC_URL` | `https://ethereum-rpc.publicnode.com` | Ethereum mainnet reads + ENS resolution |
 | `NEXT_PUBLIC_BASE_RPC_URL` | `https://mainnet.base.org` | Base mainnet reads |
 | `NEXT_PUBLIC_SITE_URL` | `https://quantum-safe-switch.example` | Absolute URL used in `robots.txt`, `sitemap.xml`, and JSON-LD. The default is a documented placeholder, not a real host — set this when you deploy. No trailing slash. |
+| `NEXT_PUBLIC_FORUM_URL` | `https://quantum-safe-switch.discourse.group` | Hosted Discourse forum linked from `/qa/`. Each language opens its own category. No trailing slash. |
 
 Because the site is static, these values are baked in at build time and
 visible to visitors — never put a secret API key in them. `robots.txt` and

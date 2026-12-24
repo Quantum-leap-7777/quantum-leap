@@ -894,16 +894,6 @@ strong {
   cursor: wait;
 }
 
-.button.ask-placeholder,
-.button.ask-placeholder:disabled,
-.button.ask-placeholder:hover {
-  background: var(--card);
-  color: var(--muted);
-  border: 1px dashed var(--line);
-  opacity: 1;
-  cursor: not-allowed;
-}
-
 .button.secondary {
   background: var(--surface);
   color: var(--accent-dark);
@@ -1316,6 +1306,41 @@ strong {
   padding: 0.2rem 0.75rem;
   font-weight: 700;
   font-size: 0.85rem;
+}
+
+.qa-helper-list {
+  list-style: none;
+  margin: 0.9rem 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.qa-helper-list li {
+  display: grid;
+  gap: 0.2rem;
+  background: var(--surface);
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius);
+  padding: 0.75rem 0.9rem;
+}
+
+.qa-helper-list a {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.qa-helper-official {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  border: 1px solid var(--accent-line);
+  border-radius: var(--button-radius);
+  padding: 0.15rem 0.65rem;
+  font-weight: 700;
+  font-size: 0.82rem;
 }
 
 /* ---------- Coming soon / timeline ---------- */
@@ -3030,7 +3055,6 @@ button.button:hover {
 button.button.secondary,
 a.button.secondary,
 button.button.button-quiet,
-button.button.ask-placeholder,
 .read-aloud-play,
 .read-aloud-stop,
 .read-aloud-speed {
