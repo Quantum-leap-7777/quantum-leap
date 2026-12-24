@@ -433,7 +433,7 @@ Please also decide, without changing the safety meaning:
 - The unused example now says **だれも動かせない、公開のアドレスです。ここから送金したことはありません。** Everyday readers should not need the technical word バーンアドレス. The English meaning stays: a public burn address that has not sent a transaction.
 - The working-group lines use the counter **団体**: **創設メンバー 33 団体**. The members are projects, and the lines read naturally with that counter.
 - Whether later lines that still say **言葉** for an ordinary message, not a recovery phrase, should stay.
-- The visitor notice. Chad asked to remove the Japanese line that said native speakers are reviewing the translation. The whole Japanese notice is off the pages, including the help link, because the link alone would not read as a notice. French still shows its own notice. Japanese stays a machine draft in the source file and in the locale status. This is not native-speaker sign-off.
+- The visitor notice. Chad asked to remove the Japanese line that said native speakers are reviewing the translation. The whole Japanese notice is off the pages, including the help link, because the link alone would not read as a notice. The French notice is off the pages too, the same way. Japanese stays a machine draft in the source file and in the locale status. This is not native-speaker sign-off.
 
 ## Spanish review sheet
 
@@ -494,3 +494,19 @@ Please also decide, without changing the safety meaning:
 - The walk-through card and the walk-through page heading both say **Me explique passo a passo.**, matching the English pattern where both say “Walk me through it.”
 - Quoted phrases now use **“ ”**, the same curly quotes already used elsewhere in the Portuguese pages.
 - Whether **Quem pode gastar** is clear enough for the signature label that English calls Spender.
+
+## French review sheet
+
+This sheet is for a future French native speaker. An automated pass prepared the French draft. That pass is **not** native-speaker sign-off. French stays marked `MACHINE-DRAFTED TRANSLATION. Needs review by a native speaker.` Do not treat French as reviewed. The other six non-English locales stay marked the same way. Automated review is not native-speaker sign-off for any of them.
+
+The visitor notice is off the French pages, including the help link, the same way it is off the other reviewed languages. All 8 locales now follow that same clean layout. The hidden review string keeps the help link and does not say that native speakers are reviewing the translation, and it does not call the page a machine draft. French stays a machine draft in the source file and in the locale status.
+
+The banner still says **Nous ne vous demanderons jamais votre phrase secrète de récupération (seed phrase) ni votre clé privée (private key), et nous ne détenons jamais vos fonds.** Recovery words stay **phrase secrète de récupération**, and the private key stays **clé privée**. The slogan stays **Visible ne veut pas dire en danger.** The network names stay **Base** and **Ethereum**. The site uses **vous**.
+
+Please also decide, without changing the safety meaning:
+
+- The unused example now says **Une adresse publique que personne ne peut dépenser. Elle n'a envoyé aucune transaction.** Everyday readers should not need the technical idea of a burn address. The English meaning stays: a public burn address that has not sent a transaction.
+- The welcome captions now use the page names **Vérifier un lien**, **Est-ce vraiment eux ?**, and **Guide pratique**, and the same slogan as the rest of the site.
+- The walk-through card and the walk-through page heading both say **Guidez-moi pas à pas.**, matching the English pattern where both say “Walk me through it.”
+- Quoted phrases use French guillemets with non-breaking spaces, **« … »**, and a non-breaking space sits before **?**, **!**, **:**, and **;**.
+- Whether **Dépenseur** is clear enough for the signature label that English calls Spender.

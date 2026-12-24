@@ -89,6 +89,11 @@ describe("message catalogs", () => {
         expect(messages.review).not.toContain("revisada");
         expect(messages.review).not.toContain("rascunho");
       }
+      if (locale === "fr") {
+        expect(messages.review).not.toContain("langue maternelle");
+        expect(messages.review).not.toContain("relue");
+        expect(messages.review).not.toContain("brouillon");
+      }
       expect(messages.banner.length).toBeGreaterThan(20);
     }
   });

@@ -358,6 +358,36 @@ html:lang(pt-BR) .walk-branch strong {
   }
 }
 
+/* At phone width the French banner can split "(seed phrase)" or "(private key)".
+   Keep each wallet label, with its English name, on one line. The wording
+   stays the same. Other languages keep their current banner wrapping. */
+html:lang(fr) .safety-banner .banner-keep,
+html:lang(fr) .keep-label {
+  white-space: nowrap;
+}
+
+/* At phone width the French slogan can leave "en danger." on its own line.
+   Keep the bold slogan together where that sentence is the strong text.
+   The words stay the same. Other languages keep their current wrapping. */
+html:lang(fr) .section-intro.center strong,
+html:lang(fr) .reassurance strong,
+html:lang(fr) .result-headline strong,
+html:lang(fr) .explainer strong,
+html:lang(fr) .walk-branch strong {
+  white-space: nowrap;
+}
+
+/* At 390px some French headings leave a short ending alone.
+   Balancing the lines keeps the same words and fills the lines more evenly.
+   Other languages and wider screens stay as they are. */
+@media (max-width: 400px) {
+  html:lang(fr) h1,
+  html:lang(fr) h2,
+  html:lang(fr) .explainer summary {
+    text-wrap: balance;
+  }
+}
+
 /* At phone width the Hindi slogan can leave "नहीं है।" on its own line.
    Keep the bold slogan together where that sentence is the strong text.
    The words stay the same. Other languages keep their current wrapping. */

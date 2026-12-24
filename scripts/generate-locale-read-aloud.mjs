@@ -74,9 +74,9 @@ const LOCALES = {
   fr: {
     voice: "fr-FR-DeniseNeural",
     address: "votre adresse",
-    curious: "Pour les curieux :",
+    curious: "Pour les curieux\u00a0:",
     reminder:
-      "Un rappel : nous ne vous demanderons jamais votre phrase secrète de récupération (seed phrase) ni votre clé privée (private key), et nous ne détenons jamais vos fonds.",
+      "Un rappel\u00a0: nous ne vous demanderons jamais votre phrase secrète de récupération\u00a0(seed phrase) ni votre clé privée\u00a0(private key), et nous ne détenons jamais vos fonds.",
   },
   ja: {
     voice: "ja-JP-NanamiNeural",

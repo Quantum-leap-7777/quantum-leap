@@ -67,7 +67,7 @@ const UI: Record<Locale, ReadAloudUi> = {
     siteVoice: "Denise (Voix du site)",
     tip: "Sur iPhone ou iPad, vous pouvez télécharger une voix plus claire, gratuitement. Dans Settings, ouvrez Accessibility, puis Read & Speak, puis Voices. Sur un iPhone plus ancien, ce menu s’appelle Spoken Content. Choisissez Enhanced ou Premium, puis rechargez cette page.",
     reminder:
-      "Un rappel : nous ne vous demanderons jamais votre phrase secrète de récupération (seed phrase) ni votre clé privée (private key), et nous ne détenons jamais vos fonds.",
+      "Un rappel\u00a0: nous ne vous demanderons jamais votre phrase secrète de récupération\u00a0(seed phrase) ni votre clé privée\u00a0(private key), et nous ne détenons jamais vos fonds.",
   },
   ja: {
     voice: "音声",

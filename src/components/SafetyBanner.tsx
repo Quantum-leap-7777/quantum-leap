@@ -2,7 +2,7 @@
 
 import { useMessages } from "@/i18n/MessagesProvider";
 
-/** Keep the wallet labels together in the Spanish, Chinese, Hindi, and Portuguese banners. The words stay the same. */
+/** Keep the wallet labels together in the Spanish, Chinese, Hindi, Portuguese, and French banners. The words stay the same. */
 function BannerPromise({ text, locale }: { text: string; locale: string }) {
   const labels =
     locale === "es"
@@ -32,7 +32,14 @@ function BannerPromise({ text, locale }: { text: string; locale: string }) {
                 "(seed phrase)",
                 "(private key)",
               ]
-            : [];
+            : locale === "fr"
+              ? [
+                  "phrase secrète de récupération\u00a0(seed phrase)",
+                  "clé privée\u00a0(private key)",
+                  "(seed phrase)",
+                  "(private key)",
+                ]
+              : [];
   if (labels.length === 0) return <strong>{text}</strong>;
   const pattern = new RegExp(`(${labels.map((label) => label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`);
   const parts = text.split(pattern);

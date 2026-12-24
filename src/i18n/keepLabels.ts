@@ -44,6 +44,13 @@ const KEEP_PATTERN = new RegExp(
 
 /** Keep short Chinese or Hindi phrases and the English wallet labels on one line. The words stay the same. */
 export function KeepLabels({ text, locale }: { text: string; locale: Locale }): ReactNode {
+  if (locale === "fr") {
+    return text.split(/(\(seed phrase\)|\(private key\))/).map((part, index) =>
+      part === "(seed phrase)" || part === "(private key)"
+        ? createElement("span", { key: index, className: "keep-label" }, part)
+        : part,
+    );
+  }
   if (locale !== "zh" && locale !== "hi") return text;
   return text.split(KEEP_PATTERN).map((part, index) =>
     KEEP_SET.has(part) ? createElement("span", { key: index, className: "keep-label" }, part) : part,

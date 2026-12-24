@@ -134,7 +134,7 @@ CUES: list[dict[str, str]] = [
         "hi": "दिखाई देना ख़तरे में होना नहीं है।",
         "ar": "الظهور لا يعني الخطر",
         "pt": "Visível não significa em perigo.",
-        "fr": "Visible ne veut pas dire en danger",
+        "fr": "Visible ne veut pas dire en danger.",
         "ja": "見えていても危険ではありません",
     },
     {
@@ -144,7 +144,7 @@ CUES: list[dict[str, str]] = [
         "hi": "अगर आपका पता “दिख रहा है” बताए,",
         "ar": "إذا ظهر عنوانك على أنه «ظاهر»،",
         "pt": "Se o seu endereço aparecer como “visível”,",
-        "fr": "Si votre adresse apparaît comme « exposée »,",
+        "fr": "Si votre adresse apparaît comme «\u00a0visible\u00a0»,",
         "ja": "アドレスが「見えている」と出ても、",
     },
     {
@@ -244,7 +244,7 @@ CUES: list[dict[str, str]] = [
         "hi": "कोई भी असली व्यक्ति आपको संदेश भेजकर\nवॉलेट “अपडेट” करने को नहीं कहेगा",
         "ar": "لن يراسلك أي شخص حقيقي\nلكي «ترقّي» محفظتك",
         "pt": "Ninguém de verdade vai mandar mensagem\npara você “atualizar” a carteira",
-        "fr": "Personne de légitime ne vous écrira\npour « mettre à jour » votre portefeuille",
+        "fr": "Personne de confiance ne vous écrira\npour «\u00a0mettre à jour\u00a0» votre portefeuille",
         "ja": "正当な相手がメッセージを送って、\nウォレットを「更新」しろとは言いません。",
     },
     {
@@ -264,7 +264,7 @@ CUES: list[dict[str, str]] = [
         "hi": '"लिंक जाँचें," "क्या यह सच में वे हैं?,"\nऔर "फ़ील्ड गाइड" कभी भी इस्तेमाल करें।',
         "ar": "استخدم «افحص رابطاً»، و«هل هذا حقاً هم؟»،\nو«الدليل الميداني» متى شئت.",
         "pt": "Use “Conferir um link,” “São mesmo eles?,”\ne “Guia de campo” quando quiser.",
-        "fr": 'Utilisez "Vérifier un lien," "vérifier un message,"\net "Guide pratique" quand vous voulez.',
+        "fr": "Utilisez «\u00a0Vérifier un lien\u00a0», «\u00a0Est-ce vraiment eux\u00a0?\u00a0»,\net «\u00a0Guide pratique\u00a0» quand vous voulez.",
         "ja": "「リンクを確かめる」、「メッセージを確かめる」、\n「フィールドガイド」は、いつでも使えます。",
     },
     {
