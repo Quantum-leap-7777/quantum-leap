@@ -2959,6 +2959,7 @@ h3 {
   .read-aloud,
   .help-closing,
   .field-closing,
+  .home-closing,
   .scam-empty
 ) :is(h1, h2, h3, p, li, summary, label, span, legend) {
   color: inherit;
@@ -3360,6 +3361,7 @@ button.button.button-quiet,
   .read-aloud,
   .help-closing,
   .field-closing,
+  .home-closing,
   .scam-empty {
     background: #fff;
     box-shadow: none;
@@ -3395,6 +3397,7 @@ button.button.button-quiet,
   .read-aloud,
   .help-closing,
   .field-closing,
+  .home-closing,
   .scam-empty {
     background: Canvas;
     border-color: CanvasText;
@@ -3614,7 +3617,8 @@ html.intro-open .welcome-intro:not(.is-ready):not(:has(.welcome-slide:target)) .
 .welcome-slide,
 .read-aloud,
 .help-closing,
-.field-closing {
+.field-closing,
+.home-closing {
   background: var(--frost);
   border: 1px solid var(--frost-line);
   border-radius: var(--bubble-radius);
@@ -3641,6 +3645,18 @@ html.intro-open .welcome-intro:not(.is-ready):not(:has(.welcome-slide:target)) .
 .help-closing,
 .field-closing {
   padding: 0.95rem 1.1rem;
+}
+
+.home-closing {
+  margin: 1.15rem 0 0;
+  padding: 1.35rem 1.25rem 1.45rem;
+}
+
+.home-closing p {
+  margin: 0;
+  color: #12142c;
+  font-size: 1.05rem;
+  line-height: 1.65;
 }
 
 .hero {
@@ -3732,6 +3748,10 @@ html.intro-open .welcome-intro:not(.is-ready):not(:has(.welcome-slide:target)) .
   .welcome-slide,
   .read-aloud {
     padding: 1.05rem 0.8rem 1.15rem;
+  }
+
+  .home-closing {
+    padding: 1.15rem 0.95rem 1.25rem;
   }
 
   .hero {

@@ -64,6 +64,7 @@
   "home.pathsLead": "Dois podem ser usados agora. Três são só guias por enquanto. Nenhum mexe com dinheiro.",
   "home.scamTitle": "Se alguém está te apressando.",
   "home.scamBody": "**Uma atualização de verdade não precisa da sua frase de recuperação. E não acontece numa janela de conversa.** Leia o [guia de segurança](/safety/) antes de clicar num link que alguém te mandou.",
+  "home.closing": "Mudanças grandes parecem bem menores quando a gente passa por elas juntos. Se você só está dando uma olhada, aprendendo um passo, ajudando um amigo ou construindo algo útil para o futuro, aqui tem um lugar para você. Vá no seu tempo: a gente está aqui no lago com você, e caminha junto.",
   "checker.title": "Verificação rápida.",
   "checker.intro": "Cole um endereço público (começa com 0x) ou um nome como name.eth. Esses nomes se chamam ENS. Só lemos informação pública. **Nunca pedimos uma frase de recuperação (seed phrase) nem uma chave privada (private key).**",
   "checker.label": "Endereço ou um nome como name.eth",

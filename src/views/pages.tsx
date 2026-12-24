@@ -107,6 +107,9 @@ export function HomePage({ locale }: { locale: Locale }) {
           </p>
         </div>
       </section>
+      <aside className="home-closing">
+        <p>{m.home.closing}</p>
+      </aside>
     </>
   );
 }
