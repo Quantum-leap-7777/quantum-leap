@@ -8,11 +8,11 @@ export function PondBackground() {
         loop
         playsInline
         preload="metadata"
-        poster="/video/pond-poster.jpg"
+        poster="/__cursor/assets/video/pond-poster.jpg"
         aria-hidden="true"
         tabIndex={-1}
       >
-        <source src="/video/pond-loop-bg.mp4" type="video/mp4" />
+        <source src="/__cursor/assets/video/pond-loop-bg.mp4" type="video/mp4" />
       </video>
     </div>
   );

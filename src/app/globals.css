@@ -2741,7 +2741,7 @@ html:not(.js) .walk-nav {
 
   .pond-bg {
     background-color: #d5e6f3;
-    background-image: url("/video/pond-poster.jpg");
+    background-image: url("/__cursor/assets/video/pond-poster.jpg");
     background-size: cover;
     background-position: center;
   }
@@ -2794,7 +2794,7 @@ html:not(.js) .walk-nav {
 
   .pond-bg {
     background-color: #d5e6f3;
-    background-image: url("/video/pond-poster.jpg");
+    background-image: url("/__cursor/assets/video/pond-poster.jpg");
     background-size: cover;
     background-position: center;
   }
@@ -2814,7 +2814,7 @@ html:not(.js) .walk-nav {
 @media (max-width: 700px) {
   .pond-bg {
     background-color: #d5e6f3;
-    background-image: url("/video/pond-poster-blur.jpg");
+    background-image: url("/__cursor/assets/video/pond-poster-blur.jpg");
     background-size: cover;
     background-position: center;
   }
@@ -2838,7 +2838,7 @@ html:not(.js) .walk-nav {
     position: absolute;
     inset: 0;
     z-index: 1;
-    background: url("/video/pond-poster.jpg") center / auto 74% no-repeat;
+    background: url("/__cursor/assets/video/pond-poster.jpg") center / auto 74% no-repeat;
     -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 16%, #000 84%, transparent 100%);
     mask-image: linear-gradient(to bottom, transparent 0%, #000 16%, #000 84%, transparent 100%);
   }

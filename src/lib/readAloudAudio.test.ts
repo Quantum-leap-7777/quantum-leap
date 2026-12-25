@@ -42,18 +42,18 @@ describe("recorded read-aloud clips", () => {
       expect(audioPageFromPath(`/${locale}/verify/`)).toEqual({ locale, routeKey: "verify" });
     }
     expect(audioPageFromPath("/not-a-page/")).toBeNull();
-    expect(clipUrlForPath("/")).toBe("/audio/en/home.mp3");
-    expect(clipUrlForPath("/paths/walk-me-through/")).toBe("/audio/en/paths-walk-me-through.mp3");
+    expect(clipUrlForPath("/")).toBe("/__cursor/assets/audio/en/home.mp3");
+    expect(clipUrlForPath("/paths/walk-me-through/")).toBe("/__cursor/assets/audio/en/paths-walk-me-through.mp3");
     for (const locale of LOCALES) {
       expect(clipUrlForPath(locale === "en" ? "/paths/walk-me-through/" : `/${locale}/paths/walk-me-through/`)).toBe(
-        `/audio/${locale}/paths-walk-me-through.mp3`,
+        `/__cursor/assets/audio/${locale}/paths-walk-me-through.mp3`,
       );
     }
     expect(clipUrlForPath("/not-a-page/")).toBeNull();
-    expect(introClipUrl("en", 2)).toBe("/audio/en/intro-2.mp3");
-    expect(introClipUrl("ar", 5)).toBe("/audio/ar/intro-5.mp3");
+    expect(introClipUrl("en", 2)).toBe("/__cursor/assets/audio/en/intro-2.mp3");
+    expect(introClipUrl("ar", 5)).toBe("/__cursor/assets/audio/ar/intro-5.mp3");
     expect(introClipUrl("en", 0)).toBeNull();
-    expect(miniClipUrl("es", 3)).toBe("/audio/es/mini-3.mp3");
+    expect(miniClipUrl("es", 3)).toBe("/__cursor/assets/audio/es/mini-3.mp3");
     expect(miniClipUrl("en", 4)).toBeNull();
     for (const locale of LOCALES) {
       expect(walkCueStart(locale, 1)).toBe(0);
@@ -77,13 +77,13 @@ describe("recorded read-aloud clips", () => {
 
   it("lists a clip for every page in every locale and ignores a path that is not a local clip", () => {
     const shipped = JSON.parse(
-      readFileSync(new URL("../../public/audio/manifest.json", import.meta.url), "utf8"),
+      readFileSync(new URL("../../public/__cursor/assets/audio/manifest.json", import.meta.url), "utf8"),
     );
     const parsed = parseAudioManifest(shipped);
     expect(parsed).toEqual(shipped);
     for (const locale of LOCALES) {
       for (const routeKey of Object.values(AUDIO_ROUTE_KEYS)) {
-        const src = `/audio/${locale}/${routeKey}.mp3`;
+        const src = `/__cursor/assets/audio/${locale}/${routeKey}.mp3`;
         expect(parsed[`${locale}/${routeKey}`]).toBe(src);
         const file = readFileSync(new URL(`../../public${src}`, import.meta.url));
         expect(file.byteLength).toBeGreaterThan(1000);
@@ -92,32 +92,32 @@ describe("recorded read-aloud clips", () => {
     expect(Object.keys(parsed)).toHaveLength(LOCALES.length * Object.keys(AUDIO_ROUTE_KEYS).length);
     expect(
       parseAudioManifest({
-        "en/home": "/audio/en/home.mp3",
+        "en/home": "/__cursor/assets/audio/en/home.mp3",
         "es/verify": "https://example.com/verify.mp3",
-        "en/faq": "/audio/en/faq.exe",
+        "en/faq": "/__cursor/assets/audio/en/faq.exe",
       }),
-    ).toEqual({ "en/home": "/audio/en/home.mp3" });
+    ).toEqual({ "en/home": "/__cursor/assets/audio/en/home.mp3" });
     expect(clipForPage({}, "en", "home")).toBeNull();
-    expect(clipForPage({ "en/home": "/audio/en/home.mp3" }, "en", "home")).toBe("/audio/en/home.mp3");
+    expect(clipForPage({ "en/home": "/__cursor/assets/audio/en/home.mp3" }, "en", "home")).toBe("/__cursor/assets/audio/en/home.mp3");
     expect(manifestKey("ar", "field-guide")).toBe("ar/field-guide");
   });
 
   it("uses the device voice until a clip is listed for this locale and page", () => {
     expect(playbackChoice(null, "/")).toEqual({ kind: "speech" });
     expect(playbackChoice({}, "/field-guide/")).toEqual({ kind: "speech" });
-    expect(playbackChoice({ "en/home": "/audio/en/home.mp3" }, "/verify/")).toEqual({
+    expect(playbackChoice({ "en/home": "/__cursor/assets/audio/en/home.mp3" }, "/verify/")).toEqual({
       kind: "speech",
     });
-    expect(playbackChoice({ "en/home": "/audio/en/home.mp3" }, "/")).toEqual({
+    expect(playbackChoice({ "en/home": "/__cursor/assets/audio/en/home.mp3" }, "/")).toEqual({
       kind: "clip",
-      src: "/audio/en/home.mp3",
+      src: "/__cursor/assets/audio/en/home.mp3",
     });
     expect(
-      playbackChoice({ "ar/field-guide": "/audio/ar/field-guide.mp3" }, "/ar/field-guide/"),
-    ).toEqual({ kind: "clip", src: "/audio/ar/field-guide.mp3" });
-    expect(playbackChoice({ "es/verify": "/audio/es/verify.opus" }, "/es/verify/")).toEqual({
+      playbackChoice({ "ar/field-guide": "/__cursor/assets/audio/ar/field-guide.mp3" }, "/ar/field-guide/"),
+    ).toEqual({ kind: "clip", src: "/__cursor/assets/audio/ar/field-guide.mp3" });
+    expect(playbackChoice({ "es/verify": "/__cursor/assets/audio/es/verify.opus" }, "/es/verify/")).toEqual({
       kind: "clip",
-      src: "/audio/es/verify.opus",
+      src: "/__cursor/assets/audio/es/verify.opus",
     });
   });
 
@@ -127,11 +127,11 @@ describe("recorded read-aloud clips", () => {
       calls.push(url);
       return {
         ok: true,
-        json: async () => ({ "en/home": "/audio/en/home.mp3" }),
+        json: async () => ({ "en/home": "/__cursor/assets/audio/en/home.mp3" }),
       };
     });
     expect(calls).toEqual([AUDIO_MANIFEST_URL]);
-    expect(manifest).toEqual({ "en/home": "/audio/en/home.mp3" });
+    expect(manifest).toEqual({ "en/home": "/__cursor/assets/audio/en/home.mp3" });
     expect(await fetchAudioManifest(async () => ({ ok: false, json: async () => ({}) }))).toEqual({});
     expect(
       await fetchAudioManifest(async () => {
@@ -174,9 +174,9 @@ describe("recorded read-aloud clips", () => {
     const manifestFetch = Promise.resolve().then(() => {
       fetchFinished = true;
     });
-    const started = beginClipPlayback(audio, "/audio/en/paths-walk-me-through.mp3", 0.95);
+    const started = beginClipPlayback(audio, "/__cursor/assets/audio/en/paths-walk-me-through.mp3", 0.95);
     expect(audio.played).toBe(1);
-    expect(audio.src).toBe("/audio/en/paths-walk-me-through.mp3");
+    expect(audio.src).toBe("/__cursor/assets/audio/en/paths-walk-me-through.mp3");
     expect(audio.preload).toBe("auto");
     expect(audio.playbackRate).toBe(0.95);
     expect(fetchFinished).toBe(false);
@@ -208,7 +208,7 @@ describe("recorded read-aloud clips", () => {
 
   it("falls back when the clip cannot play", async () => {
     const audio = fakeAudio();
-    audio.src = "/audio/en/home.mp3";
+    audio.src = "/__cursor/assets/audio/en/home.mp3";
     audio.fail = true;
     let fellBack = 0;
     const session = createClipSession({
@@ -230,21 +230,21 @@ describe("recorded read-aloud clips", () => {
   it("playing on page 1 and opening page 2 starts page 2 on the same audio element", async () => {
     const audio = fakeAudio();
     const phases: string[] = [];
-    audio.src = "/audio/en/home.mp3";
+    audio.src = "/__cursor/assets/audio/en/home.mp3";
     await audio.play();
     audio.currentTime = 4;
     expect(routeClipAction("playing")).toBe("restart");
     const action = applyRecordedRouteChange({
       audio,
       phase: "playing",
-      nextSrc: "/audio/en/help.mp3",
+      nextSrc: "/__cursor/assets/audio/en/help.mp3",
       rate: 0.95,
       onPhase: (phase) => phases.push(phase),
     });
     await Promise.resolve();
     expect(action).toBe("restart");
     expect(audio.paused).toBe(false);
-    expect(audio.src).toBe("/audio/en/help.mp3");
+    expect(audio.src).toBe("/__cursor/assets/audio/en/help.mp3");
     expect(audio.currentTime).toBe(0);
     expect(audio.playbackRate).toBe(0.95);
     expect(phases).toEqual(["idle", "playing"]);
@@ -257,25 +257,25 @@ describe("recorded read-aloud clips", () => {
   it("pausing on page 1 and opening page 2 makes Play start page 2 from the beginning", async () => {
     const audio = fakeAudio();
     const phases: string[] = [];
-    audio.src = "/audio/en/home.mp3";
+    audio.src = "/__cursor/assets/audio/en/home.mp3";
     await audio.play();
     audio.pause();
     audio.currentTime = 3;
     const action = applyRecordedRouteChange({
       audio,
       phase: "paused",
-      nextSrc: "/audio/en/help.mp3",
+      nextSrc: "/__cursor/assets/audio/en/help.mp3",
       rate: 0.95,
       onPhase: (phase) => phases.push(phase),
     });
     expect(action).toBe("reset");
     expect(audio.paused).toBe(true);
     expect(audio.currentTime).toBe(0);
-    expect(audio.src).toBe("/audio/en/home.mp3");
+    expect(audio.src).toBe("/__cursor/assets/audio/en/home.mp3");
     expect(audio.onerror).toBeNull();
     expect(phases).toEqual(["idle"]);
-    await swapClipAudio(audio, "/audio/en/help.mp3", 0.95, 0);
-    expect(audio.src).toBe("/audio/en/help.mp3");
+    await swapClipAudio(audio, "/__cursor/assets/audio/en/help.mp3", 0.95, 0);
+    expect(audio.src).toBe("/__cursor/assets/audio/en/help.mp3");
     expect(audio.src).not.toContain("home.mp3");
     expect(audio.currentTime).toBe(0);
     expect(audio.paused).toBe(false);
@@ -285,13 +285,13 @@ describe("recorded read-aloud clips", () => {
     const audio = fakeAudio();
     const phases: string[] = [];
     let spoke = 0;
-    audio.src = "/audio/en/home.mp3";
+    audio.src = "/__cursor/assets/audio/en/home.mp3";
     await audio.play();
     audio.deny = true;
     applyRecordedRouteChange({
       audio,
       phase: "playing",
-      nextSrc: "/audio/fr/faq.mp3",
+      nextSrc: "/__cursor/assets/audio/fr/faq.mp3",
       rate: 1,
       onPhase: (phase) => phases.push(phase),
     });
@@ -299,14 +299,14 @@ describe("recorded read-aloud clips", () => {
     await Promise.resolve();
     expect(spoke).toBe(0);
     expect(phases.at(-1)).toBe("idle");
-    expect(audio.src).toBe("/audio/fr/faq.mp3");
+    expect(audio.src).toBe("/__cursor/assets/audio/fr/faq.mp3");
     expect(audio.currentTime).toBe(0);
     audio.deny = false;
-    await swapClipAudio(audio, "/audio/fr/faq.mp3", 1, 0);
+    await swapClipAudio(audio, "/__cursor/assets/audio/fr/faq.mp3", 1, 0);
     expect(audio.paused).toBe(false);
-    expect(audio.src).toBe("/audio/fr/faq.mp3");
+    expect(audio.src).toBe("/__cursor/assets/audio/fr/faq.mp3");
     haltClipAudio(audio);
-    expect(audio.src).toBe("/audio/fr/faq.mp3");
+    expect(audio.src).toBe("/__cursor/assets/audio/fr/faq.mp3");
     expect(audio.paused).toBe(true);
     expect(audio.currentTime).toBe(0);
     expect(audio.onerror).toBeNull();
@@ -343,7 +343,7 @@ describe("recorded read-aloud clips", () => {
       reader.indexOf("  const controls = readerControlState"),
     );
     expect(effects).not.toContain("fetchAudioManifest");
-    expect(effects).not.toContain("/audio/");
+    expect(effects).not.toContain("/__cursor/assets/audio/");
     expect(effects).not.toContain(".mp3");
   });
 });

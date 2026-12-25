@@ -6,8 +6,8 @@
  *   node scripts/generate-read-aloud-audio.mjs
  *   node scripts/generate-read-aloud-audio.mjs --extract
  *
- * Then put clips in public/audio/<locale>/<routeKey>.mp3 and add
- * "<locale>/<routeKey>": "/audio/<locale>/<routeKey>.mp3" to public/audio/manifest.json.
+ * Then put clips in public/__cursor/assets/audio/<locale>/<routeKey>.mp3 and add
+ * "<locale>/<routeKey>": "/__cursor/assets/audio/<locale>/<routeKey>.mp3" to public/__cursor/assets/audio/manifest.json.
  */
 import { mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -35,10 +35,10 @@ const ROUTES = {
 
 const LOCALES = ["en", "es", "zh", "hi", "ar", "pt", "fr", "ja"];
 
-console.log("Manifest keys are <locale>/<routeKey>. Clip files go in public/audio/<locale>/.");
+console.log("Manifest keys are <locale>/<routeKey>. Clip files go in public/__cursor/assets/audio/<locale>/.");
 for (const locale of LOCALES) {
   for (const [route, key] of Object.entries(ROUTES)) {
-    console.log(`${locale}/${key}\t${route}\t/audio/${locale}/${key}.mp3`);
+    console.log(`${locale}/${key}\t${route}\t/__cursor/assets/audio/${locale}/${key}.mp3`);
   }
 }
 

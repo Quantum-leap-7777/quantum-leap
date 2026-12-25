@@ -189,7 +189,7 @@ for (const [locale, copy] of Object.entries(LOCALES)) {
 }
 
 await mapPool(jobs, CONCURRENCY, async (job) => {
-  const audioDir = path.join(ROOT, "public/audio", job.locale);
+  const audioDir = path.join(ROOT, "public/__cursor/assets/audio", job.locale);
   mkdirSync(audioDir, { recursive: true });
   const raw = path.join(ROOT, "tmp", `${job.locale}-${job.routeKey}.raw.mp3`);
   const dest = path.join(audioDir, `${job.routeKey}.mp3`);
@@ -234,9 +234,9 @@ await mapPool(jobs, CONCURRENCY, async (job) => {
   console.log(`wrote ${job.locale}/${job.routeKey}`);
 });
 
-const manifest = JSON.parse(readFileSync(path.join(ROOT, "public/audio/manifest.json"), "utf8"));
+const manifest = JSON.parse(readFileSync(path.join(ROOT, "public/__cursor/assets/audio/manifest.json"), "utf8"));
 for (const job of jobs) {
-  manifest[`${job.locale}/${job.routeKey}`] = `/audio/${job.locale}/${job.routeKey}.mp3`;
+  manifest[`${job.locale}/${job.routeKey}`] = `/__cursor/assets/audio/${job.locale}/${job.routeKey}.mp3`;
 }
 const ordered = {};
 for (const locale of ["en", "es", "zh", "hi", "ar", "pt", "fr", "ja"]) {
@@ -246,7 +246,7 @@ for (const locale of ["en", "es", "zh", "hi", "ar", "pt", "fr", "ja"]) {
     ordered[key] = manifest[key];
   }
 }
-writeFileSync(path.join(ROOT, "public/audio/manifest.json"), `${JSON.stringify(ordered, null, 2)}\n`);
+writeFileSync(path.join(ROOT, "public/__cursor/assets/audio/manifest.json"), `${JSON.stringify(ordered, null, 2)}\n`);
 console.log(`Wrote ${jobs.length} clips for ${Object.keys(LOCALES).length} locales.`);
 
 function run(command, args) {

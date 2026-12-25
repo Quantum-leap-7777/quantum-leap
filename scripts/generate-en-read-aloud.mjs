@@ -76,7 +76,7 @@ await context.addInitScript(() => {
 });
 const page = await context.newPage();
 
-const audioDir = path.join(ROOT, "public/audio/en");
+const audioDir = path.join(ROOT, "public/__cursor/assets/audio/en");
 const textDir = path.join(ROOT, "tmp/read-aloud-text");
 mkdirSync(audioDir, { recursive: true });
 mkdirSync(textDir, { recursive: true });
@@ -141,10 +141,10 @@ for (const route of ROUTES) {
     { stdio: "inherit" },
   );
   if (encoded.status !== 0) process.exit(encoded.status ?? 1);
-  manifest[`en/${routeKey}`] = `/audio/en/${routeKey}.mp3`;
+  manifest[`en/${routeKey}`] = `/__cursor/assets/audio/en/${routeKey}.mp3`;
   console.log(`wrote ${routeKey} (${spoken.length} chars)`);
 }
 
 await browser.close();
-writeFileSync(path.join(ROOT, "public/audio/manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`);
+writeFileSync(path.join(ROOT, "public/__cursor/assets/audio/manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`);
 console.log(`Wrote ${Object.keys(manifest).length} English clips with ${VOICE}.`);

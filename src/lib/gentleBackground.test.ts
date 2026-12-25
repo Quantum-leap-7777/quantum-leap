@@ -7,8 +7,8 @@ const pond = readFileSync(new URL("../components/PondBackground.tsx", import.met
 
 describe("pond valley background", () => {
   it("plays one fixed, muted, looping video with a poster", () => {
-    expect(pond).toContain('poster="/video/pond-poster.jpg"');
-    expect(pond).toContain('src="/video/pond-loop-bg.mp4"');
+    expect(pond).toContain('poster="/__cursor/assets/video/pond-poster.jpg"');
+    expect(pond).toContain('src="/__cursor/assets/video/pond-loop-bg.mp4"');
     expect(pond).toContain("autoPlay");
     expect(pond).toContain("muted");
     expect(pond).toContain("loop");
@@ -37,9 +37,9 @@ describe("pond valley background", () => {
     const reduced = css.slice(css.indexOf("@media (prefers-reduced-motion: reduce)"));
     expect(reduced).toContain(".pond-bg video");
     expect(reduced).toContain("display: none");
-    expect(reduced).toContain('url("/video/pond-poster.jpg")');
+    expect(reduced).toContain('url("/__cursor/assets/video/pond-poster.jpg")');
     const baseBg = css.indexOf(".pond-bg {\n  position: fixed");
-    const posterRule = css.lastIndexOf('url("/video/pond-poster.jpg")');
+    const posterRule = css.lastIndexOf('url("/__cursor/assets/video/pond-poster.jpg")');
     expect(posterRule).toBeGreaterThan(baseBg);
     const forced = css.slice(css.indexOf("@media (forced-colors: active)"));
     expect(forced).toContain(".pond-bg");

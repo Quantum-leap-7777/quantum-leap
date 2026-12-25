@@ -20,7 +20,7 @@ describe("airy bubble layout", () => {
     expect(css).toContain("--radius: 18px");
     expect(css).toMatch(/textarea\.checker-input\s*\{[^}]*border-radius:\s*var\(--radius\)/);
     expect(css).toContain(".help-jump-label,\n.field-jump-label,\n.field-role-name {\n  color: #12142c;\n}");
-    expect(css).toContain('url("/video/pond-poster.jpg")');
+    expect(css).toContain('url("/__cursor/assets/video/pond-poster.jpg")');
     expect(css).toContain(".pond-bg");
   });
 

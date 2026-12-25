@@ -1,19 +1,19 @@
 # Recorded read-aloud clips
 
-The reader chooses `/audio/<locale>/<routeKey>.mp3` from the current page when someone taps **Read this to me**, and starts that clip in the same tap. The first page load does not fetch any audio file. `public/audio/manifest.json` still lists every clip.
+The reader chooses `/__cursor/assets/audio/<locale>/<routeKey>.mp3` from the current page when someone taps **Read this to me**, and starts that clip in the same tap. The first page load does not fetch any audio file. `public/__cursor/assets/audio/manifest.json` still lists every clip.
 
-Clips for all eight languages live in `public/audio/<locale>/`. English uses `en-US-AvaMultilingualNeural`. The other voices are `es-MX-DaliaNeural`, `zh-CN-XiaoxiaoNeural`, `hi-IN-SwaraNeural`, `ar-SA-ZariyahNeural`, `pt-BR-FranciscaNeural`, `fr-FR-DeniseNeural`, and `ja-JP-NanamiNeural`, all at rate `-4%`.
+Clips for all eight languages live in `public/__cursor/assets/audio/<locale>/`. English uses `en-US-AvaMultilingualNeural`. The other voices are `es-MX-DaliaNeural`, `zh-CN-XiaoxiaoNeural`, `hi-IN-SwaraNeural`, `ar-SA-ZariyahNeural`, `pt-BR-FranciscaNeural`, `fr-FR-DeniseNeural`, and `ja-JP-NanamiNeural`, all at rate `-4%`.
 
 When a clip is ready, add one line per language and page:
 
 ```json
 {
-  "en/home": "/audio/en/home.mp3",
-  "es/verify": "/audio/es/verify.mp3"
+  "en/home": "/__cursor/assets/audio/en/home.mp3",
+  "es/verify": "/__cursor/assets/audio/es/verify.mp3"
 }
 ```
 
-Put the file at `public/audio/<locale>/<routeKey>.mp3`. Opus, Ogg, and M4A also work if the path ends in `.opus`, `.ogg`, or `.m4a`.
+Put the file at `public/__cursor/assets/audio/<locale>/<routeKey>.mp3`. Opus, Ogg, and M4A also work if the path ends in `.opus`, `.ogg`, or `.m4a`.
 
 Route keys:
 

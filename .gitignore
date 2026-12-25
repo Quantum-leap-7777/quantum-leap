@@ -11,6 +11,9 @@
 # generated from BudouX at build time
 /public/ja-phrases.js
 
+# Grok Build app storage: large audio and video, uploaded outside the 50 MB pack
+/public/__cursor/assets/
+
 # production
 /build
 

@@ -18,15 +18,15 @@ export function CaptionedIntro({ locale }: { locale: Locale }) {
         controls
         playsInline
         preload="none"
-        poster="/video/intro-poster.png"
+        poster="/__cursor/assets/video/intro-poster.png"
         aria-label={copy.label}
       >
-        <source src="/video/intro-en.mp4" type="video/mp4" />
+        <source src="/__cursor/assets/video/intro-en.mp4" type="video/mp4" />
         {LOCALES.map((code) => (
           <track
             key={code}
             kind="captions"
-            src={`/video/intro-${code}.vtt`}
+            src={`/__cursor/assets/video/intro-${code}.vtt`}
             srcLang={LOCALE_META[code].htmlLang}
             label={LOCALE_META[code].nativeName}
             default={code === locale}

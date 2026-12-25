@@ -102,7 +102,7 @@ async function record(locale, name, text, subtitles) {
   const textFile = path.join(textDir, `${locale}-${name}.txt`);
   writeFileSync(textFile, `${text}\n`);
   const raw = path.join(ROOT, "tmp", `${locale}-${name}.raw.mp3`);
-  const destDir = path.join(ROOT, "public/audio", locale);
+  const destDir = path.join(ROOT, "public/__cursor/assets/audio", locale);
   mkdirSync(destDir, { recursive: true });
   const dest = path.join(destDir, `${name}.mp3`);
   const args = ["-m", "edge_tts", "--voice", VOICES[locale], `--rate=${RATE}`, "--file", textFile, "--write-media", raw];

@@ -6,7 +6,10 @@ import type { Playback } from "./readAloud";
  * asks to listen. An empty manifest means every page uses the device voice.
  */
 
-export const AUDIO_MANIFEST_URL = "/audio/manifest.json";
+/** Published apps serve large media from Grok Build storage at this prefix. */
+export const APP_ASSETS_URL = "/__cursor/assets";
+export const AUDIO_BASE_URL = `${APP_ASSETS_URL}/audio`;
+export const AUDIO_MANIFEST_URL = `${AUDIO_BASE_URL}/manifest.json`;
 
 /** Stable keys for each public route. English and the other locales share the key. */
 export const AUDIO_ROUTE_KEYS: Record<string, string> = {
@@ -40,19 +43,19 @@ export function manifestKey(locale: Locale, routeKey: string): string {
 export function clipUrlForPath(pathname: string): string | null {
   const page = audioPageFromPath(pathname);
   if (!page) return null;
-  return `/audio/${page.locale}/${page.routeKey}.mp3`;
+  return `${AUDIO_BASE_URL}/${page.locale}/${page.routeKey}.mp3`;
 }
 
 /** Welcome slides are their own clips. The home clip is the page behind the intro. */
 export function introClipUrl(locale: string, slide: number): string | null {
   if (!isLocale(locale) || !Number.isInteger(slide) || slide < 1 || slide > 5) return null;
-  return `/audio/${locale}/intro-${slide}.mp3`;
+  return `${AUDIO_BASE_URL}/${locale}/intro-${slide}.mp3`;
 }
 
 /** Home mini-guide steps are their own clips. The home clip does not include the tour. */
 export function miniClipUrl(locale: string, step: number): string | null {
   if (!isLocale(locale) || !Number.isInteger(step) || step < 1 || step > 3) return null;
-  return `/audio/${locale}/mini-${step}.mp3`;
+  return `${AUDIO_BASE_URL}/${locale}/mini-${step}.mp3`;
 }
 
 /** Turn a Next pathname into the locale and the route key used by the manifest. */
@@ -79,7 +82,7 @@ export function parseAudioManifest(value: unknown): AudioManifest {
   const manifest: AudioManifest = {};
   for (const [key, path] of Object.entries(value as Record<string, unknown>)) {
     if (typeof path !== "string") continue;
-    if (!/^\/audio\/[a-z]{2}\/[a-z0-9-]+\.(mp3|ogg|opus|m4a)$/.test(path)) continue;
+    if (!/^\/__cursor\/assets\/audio\/[a-z]{2}\/[a-z0-9-]+\.(mp3|ogg|opus|m4a)$/.test(path)) continue;
     manifest[key] = path;
   }
   return manifest;

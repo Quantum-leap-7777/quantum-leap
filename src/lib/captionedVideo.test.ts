@@ -6,7 +6,7 @@ import { getMessages } from "../i18n/messages";
 const STAMP = /^(\d{2}):(\d{2}):(\d{2})\.(\d{3})$/;
 
 function publicFile(name: string): URL {
-  return new URL(`../../public/video/${name}`, import.meta.url);
+  return new URL(`../../public/__cursor/assets/video/${name}`, import.meta.url);
 }
 
 function seconds(stamp: string): number {
@@ -72,8 +72,8 @@ describe("captioned welcome video", () => {
     const player = readFileSync(new URL("../components/CaptionedIntro.tsx", import.meta.url), "utf8");
     expect(player).toContain('preload="none"');
     expect(player).toContain("playsInline");
-    expect(player).toContain('poster="/video/intro-poster.png"');
-    expect(player).toContain('src="/video/intro-en.mp4"');
+    expect(player).toContain('poster="/__cursor/assets/video/intro-poster.png"');
+    expect(player).toContain('src="/__cursor/assets/video/intro-en.mp4"');
     expect(player).toContain('kind="captions"');
     expect(player).toContain("LOCALES.map");
     expect(player).toContain("default={code === locale}");
