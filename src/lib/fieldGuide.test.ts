@@ -80,7 +80,8 @@ describe("ecosystem field guide", () => {
           ...AUDIENCE_IDS,
         ]);
         for (const audience of area.audiences) {
-          expect(audience.tips.length, `${locale} ${area.id} ${audience.id}`).toBe(4);
+          const expectedTips = area.id === "fx" && audience.id === "people" ? 5 : 4;
+          expect(audience.tips.length, `${locale} ${area.id} ${audience.id}`).toBe(expectedTips);
           for (const tip of audience.tips) {
             expect(tip.length, `${locale} ${area.id}`).toBeGreaterThan(12);
           }
@@ -119,6 +120,15 @@ describe("ecosystem field guide", () => {
       expect(guide.lead, locale).toContain("**");
     }
     const english = getMessages("en").fieldGuide;
+    expect(english.areas[3].audiences[0].tips[0]).toContain("USDC");
+    expect(english.areas[3].audiences[0].tips[0]).toContain(
+      "**Check both the network and the official issuer address before you send or receive a payment.**",
+    );
+    for (const locale of LOCALES) {
+      const tip = getMessages(locale).fieldGuide.areas[3].audiences[0].tips[0];
+      expect(tip, locale).toContain("USDC");
+      expect(tip, locale).toContain("**");
+    }
     expect(english.lead).toContain("**This page never asks for your recovery words (your seed phrase) or your private key.**");
     expect(english.areas[0].lead).toContain("**Never share your recovery words (your seed phrase), your private key, or a login with an AI tool or a bot.**");
     expect(english.areas[4].lead).toContain("**Never sign a blind approve or setApprovalForAll prompt");

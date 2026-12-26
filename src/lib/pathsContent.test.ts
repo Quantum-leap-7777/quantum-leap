@@ -173,6 +173,7 @@ describe("the five open path guides", () => {
       expect(note, locale).toContain("ecRecover");
       expect(note, locale).toContain("ERC-2612");
       expect(note, locale).toContain("ERC-3009");
+      expect(note, locale).toContain("USDC");
       expect(note, locale).toContain("EIP-1271");
       expect(note, locale).toContain("**");
       const planned = watch.kind === "ul" ? watch.items[4] : "";

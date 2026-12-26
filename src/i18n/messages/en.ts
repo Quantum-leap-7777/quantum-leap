@@ -1013,6 +1013,7 @@ export const en = {
           {
             id: "people",
             tips: [
+              "Dollar stablecoins like USDC exist on several networks, including Base and Ethereum. **Check both the network and the official issuer address before you send or receive a payment.**",
               "Some networks need a memo or a tag. **If the official instructions ask for a memo, include it.** A missing memo can lose the payment.",
               "Check the fee and the official rail before you wire or convert. A stranger’s better rate in a chat is not a bank.",
               "Romance and investment chats that move to crypto are a common trap. **Do not send money to someone you have not met, to unlock a profit.**",
@@ -1560,7 +1561,7 @@ en.soon.org = {
           "A vendor who says the team must migrate this week.",
           "Anyone who asks a signer for recovery words “to set up the new account.”",
           "A claim that a smarter wallet is already quantum-safe. Today’s smart accounts still use today’s math.",
-          "For app, wallet, and payment teams: under Hegotá’s EIP-8151, once an account retires its old key, signature checks that rely only on ecRecover can stop working for that account. That includes older token permit and payment signatures such as ERC-2612 and ERC-3009. **Plan to support contract signature checks, called EIP-1271, as well.**",
+          "For app, wallet, and payment teams: under Hegotá’s EIP-8151, once an account retires its old key, signature checks that rely only on ecRecover can stop working for that account. That includes older token permit and payment signatures such as ERC-2612 and ERC-3009 (such as USDC). **Plan to support contract signature checks, called EIP-1271, as well.**",
           "For app, wallet, and payment teams: Ethereum is planning a Hegotá upgrade, aimed at early 2027 and not live yet, so an ordinary wallet can keep the same address and switch in one step. The plan uses frame transactions from EIP-8141, turns the old ECDSA key off with EIP-7851, and stores the new key in a shared Keystore. The default account is 0x8141. For older contracts that check signatures only with ecRecover, the plan adds EIP-8565, called VOUCH, alongside EIP-8151 and ERC-1271. The spec-freeze target is 29 December 2026.",
         ]),
         p("Read the [safety guide](/safety/) and the [FAQ on passkeys](/faq/#passkeys) before the team signs anything new. For business payments, vendor notes, and treasury habits, read the [field guide](/field-guide/)."),

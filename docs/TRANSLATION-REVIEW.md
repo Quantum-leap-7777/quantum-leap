@@ -5,6 +5,8 @@ Every non-English locale is still **machine-drafted, pending native review** (`s
 
 The Safe post-quantum note added on the FAQ, the habits page, and the organizations page is also a machine draft in every non-English locale. It says Safe Labs announced a 2027 plan on 23 December 2026, that the address, owners, and signing devices stay the same, and that nobody needs to move assets today. It does not say a Safe is protected now. Native reviewers should check that note with the rest of each draft.
 
+The USDC payment notes added on the Field guide and the organizations page are also machine drafts in every non-English locale. The Field guide tip says dollar stablecoins such as USDC exist on several networks, including Base and Ethereum, and asks the reader to check both the network and the official issuer address before sending or receiving a payment. The organizations note names USDC as an example next to ERC-2612 and ERC-3009. Neither line promises that a payment is safe. Native reviewers should check those two strings with the rest of each draft.
+
 The project name is now **Quantum leap** in every locale. It stays in that Latin spelling, the same way the old name did. The live forum address `quantum-safe-switch.discourse.group` is unchanged. The technical phrase “quantum-safe” still describes post-quantum accounts, not the project name.
 
 **Method:** Key-parity dump of all 448 live strings; line-by-line review of the safety banner, welcome slides, five paths, results, read-aloud labels, and the no-voice note; spot-check of FAQ / About / Keep me safe. Wallet-UI terms were checked against what MetaMask, Trust Wallet, Binance, and Apple actually show in each language.
