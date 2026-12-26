@@ -68,6 +68,7 @@ export const en = {
     qa: "Questions & answers",
     about: "About",
     working: "Who's working on this",
+    tobyworld: "Tobyworld",
     more: "More",
     menu: "Menu",
   },
@@ -159,6 +160,48 @@ export const en = {
     safety:
       'Being listed here is not an endorsement. No project in this group will ever send you a direct message (a DM), or ask for your recovery words (seed phrase) or private key, for a "migration."',
     listLabel: "Founding members.",
+  },
+  tobyworld: {
+    metaTitle: "Tobyworld",
+    metaDescription:
+      "Official Tobyworld reference information and links. This page is read-only. Quantum leap never connects a wallet or handles trades.",
+    title: "Tobyworld.",
+    lead: "This page lists official Tobyworld reference information and links.",
+    readOnly:
+      "This page is read-only. **Quantum leap never connects a wallet or handles trades.** For Pond AMM trading, follow the official Pond link below.",
+    tokenTitle: "$TOBY overview.",
+    tokenLead: "$TOBY is the frog of Base.",
+    contractLabel: "Verified contract address.",
+    contractSpoken: "The verified contract address is shown on this page.",
+    copy: "Copy",
+    copied: "Copied.",
+    copyFailed: "Could not copy. Try again.",
+    contractNote:
+      "**Always check the contract address and the network** before you trust a token.",
+    tokenomicsTitle: "Tokenomics.",
+    tokenomicsLead: "The total supply is 420,000,000,000,000 $TOBY.",
+    allocation: [
+      "Airdrop: 70 percent, sent to 1.42 million onchain addresses.",
+      "Liquidity pool: 20 percent. The LP tokens were burned. [See the Basescan proof.](https://basescan.org/tx/0xbf757edbef9d49d710930cfb07d99d77067bee0f6d06f69d1dc7c47899b438f3)",
+      "Reserve: 10 percent.",
+    ],
+    ecosystemTitle: "Ecosystem and Pond.",
+    ecosystemLead:
+      "The Tobyworld ecosystem includes $TOBY, $TABOSHI, $PATIENCE, and Lore Land Deeds.",
+    deeds:
+      "Lore Land Deeds have a canonical supply of 2,869. That supply is 1,369 from the community forge, which is closed, 1,000 in the treasury, and 500 held as the Pond AMM lifetime reserve.",
+    linksTitle: "Verified official links.",
+    linksLead:
+      "Each link opens in a new tab. Check the address bar before you continue. **Nobody from Quantum leap will ask for your seed phrase or private key.**",
+    linkTobyworld: "Tobyworld.",
+    linkPond: "Pond AMM.",
+    linkFaucet: "Faucet.",
+    linkDeeds: "Lore Land Deeds on OpenSea.",
+    linkTobyisms: "Tobyisms.",
+    linkToadvault: "Toadvault.",
+    linkMerch: "Toad Merch.",
+    linkX: "X, @Tobyonbase.",
+    linkTelegram: "Telegram, Toad Gang.",
   },
   qa: {
     metaTitle: "Questions & answers",

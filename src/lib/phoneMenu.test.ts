@@ -24,6 +24,7 @@ describe("phone menu", () => {
       "/qa/",
       "/about/",
       "/working-group/",
+      "/tobyworld/",
     ]);
     expect(phoneNavLinks("es").map((item) => item.href)).toEqual([
       "/es/",
@@ -38,6 +39,7 @@ describe("phone menu", () => {
       "/es/qa/",
       "/es/about/",
       "/es/working-group/",
+      "/es/tobyworld/",
     ]);
     expect(PHONE_NAV.map((item) => item.id)).toEqual([
       "check",
@@ -52,6 +54,7 @@ describe("phone menu", () => {
       "qa",
       "about",
       "working",
+      "tobyworld",
     ]);
   });
 

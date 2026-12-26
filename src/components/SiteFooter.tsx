@@ -23,6 +23,7 @@ export function SiteFooter() {
     { href: pathForLocale("/qa/", locale), label: messages.nav.qa },
     { href: pathForLocale("/about/", locale), label: messages.nav.about },
     { href: pathForLocale("/working-group/", locale), label: messages.nav.working },
+    { href: pathForLocale("/tobyworld/", locale), label: messages.nav.tobyworld },
   ];
 
   return (

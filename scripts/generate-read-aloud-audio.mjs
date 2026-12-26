@@ -30,6 +30,7 @@ const ROUTES = {
   "/qa/": "qa",
   "/about/": "about",
   "/working-group/": "working-group",
+  "/tobyworld/": "tobyworld",
   "/license/": "license",
 };
 

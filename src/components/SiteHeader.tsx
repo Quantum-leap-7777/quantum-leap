@@ -32,6 +32,7 @@ export function SiteHeader() {
     { href: pathForLocale("/qa/", locale), label: messages.nav.qa, home: false },
     { href: pathForLocale("/about/", locale), label: messages.nav.about, home: false },
     { href: pathForLocale("/working-group/", locale), label: messages.nav.working, home: false },
+    { href: pathForLocale("/tobyworld/", locale), label: messages.nav.tobyworld, home: false },
   ];
 
   function isCurrent(item: { href: string; home: boolean }) {

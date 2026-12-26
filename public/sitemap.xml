@@ -205,6 +205,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://quantum-leap.example/working-group/" />
   </url>
   <url>
+    <loc>https://quantum-leap.example/tobyworld/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quantum-leap.example/tobyworld/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://quantum-leap.example/es/tobyworld/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://quantum-leap.example/zh/tobyworld/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://quantum-leap.example/hi/tobyworld/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://quantum-leap.example/ar/tobyworld/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://quantum-leap.example/pt/tobyworld/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://quantum-leap.example/fr/tobyworld/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://quantum-leap.example/ja/tobyworld/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quantum-leap.example/tobyworld/" />
+  </url>
+  <url>
     <loc>https://quantum-leap.example/license/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://quantum-leap.example/license/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://quantum-leap.example/es/license/" />

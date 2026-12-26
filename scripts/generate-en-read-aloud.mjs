@@ -34,8 +34,13 @@ const ROUTE_KEYS = {
   "/qa/": "qa",
   "/about/": "about",
   "/working-group/": "working-group",
+  "/tobyworld/": "tobyworld",
   "/license/": "license",
 };
+const ONLY = (process.env.READ_ALOUD_ONLY || "")
+  .split(",")
+  .map((item) => item.trim())
+  .filter(Boolean);
 
 const VOICE = process.env.READ_ALOUD_VOICE || "en-US-AvaMultilingualNeural";
 const RATE = process.env.READ_ALOUD_RATE || "-4%";
@@ -81,11 +86,15 @@ const textDir = path.join(ROOT, "tmp/read-aloud-text");
 mkdirSync(audioDir, { recursive: true });
 mkdirSync(textDir, { recursive: true });
 
-const manifest = {};
+const manifestPath = path.join(ROOT, "public/__cursor/assets/audio/manifest.json");
+const manifest = ONLY.length
+  ? JSON.parse(readFileSync(manifestPath, "utf8"))
+  : {};
 for (const route of ROUTES) {
   const routeKey = ROUTE_KEYS[route];
   if (!routeKey) throw new Error(`No route key for ${route}`);
-  await page.goto(`${BASE}${route}`, { waitUntil: "networkidle" });
+  if (ONLY.length && !ONLY.includes(routeKey) && !ONLY.includes(route)) continue;
+  await page.goto(`${BASE}${route}`, { waitUntil: process.env.READ_ALOUD_WAIT || "networkidle" });
   await page.evaluate(() => {
     document.querySelectorAll(".walk-step").forEach((step) => {
       step.hidden = false;
@@ -146,5 +155,5 @@ for (const route of ROUTES) {
 }
 
 await browser.close();
-writeFileSync(path.join(ROOT, "public/__cursor/assets/audio/manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`);
-console.log(`Wrote ${Object.keys(manifest).length} English clips with ${VOICE}.`);
+writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
+console.log(`Wrote English clips with ${VOICE}. Manifest now has ${Object.keys(manifest).length} entries.`);

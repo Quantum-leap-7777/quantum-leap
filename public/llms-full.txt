@@ -212,6 +212,10 @@ Official sources to trust:
 - Safe: https://safe.global
 - NIST post-quantum standards: FIPS 203 (ML-KEM) https://csrc.nist.gov/pubs/fips/203/final , FIPS 204 (ML-DSA) https://csrc.nist.gov/pubs/fips/204/final , FIPS 205 (SLH-DSA) https://csrc.nist.gov/pubs/fips/205/final
 
+## Tobyworld reference
+
+Full page: `/tobyworld/`, in every locale. It lists official Tobyworld reference information and links: `$TOBY`, the frog of Base, with contract `0xb8D98a102b0079B69FFbc760C8d857A31653e56e`; a total supply of 420,000,000,000,000 `$TOBY` (70% airdrop to 1.42 million onchain addresses, 20% liquidity pool with LP burned, 10% reserve); `$TABOSHI`, `$PATIENCE`, and Lore Land Deeds (canonical supply 2,869). Official links include Tobyworld, Pond AMM, the faucet, Lore Land Deeds on OpenSea, Tobyisms, Toadvault, Toad Merch, X `@Tobyonbase`, and Telegram Toad Gang. The page is read-only. Quantum leap never connects a wallet or handles trades. Visitors should always check the contract address and the network. Nothing on the page promises that a token, a link, or a trade is safe.
+
 ## What this project is not
 
 Not financial, investment, legal, tax, or security advice. No token, no fees, no data sales. Software is provided "as is" under the MIT license. The repository is private to its owner on Origin until they share it; the in-site source link points at that repository.

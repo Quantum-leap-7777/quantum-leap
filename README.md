@@ -69,6 +69,10 @@ cryptography on **Base** and **Ethereum** — in plain language, with no panic.
   sources (Base, Ethereum Foundation, Safe, NIST FIPS 203/204/205), and a
   disclaimer that nothing here is financial or legal advice.
 
+- **Tobyworld** (`/tobyworld/`) — official Tobyworld reference information
+  and links, including the `$TOBY` contract on Base. Read-only. It never
+  connects a wallet or handles trades.
+
 A persistent banner on every page repeats the safety promise.
 
 - **Questions & answers** (`/qa/`) — links out to the hosted Discourse forum, in the visitor's language. The forum is never embedded. House rules and the public helper list stay on the page.

@@ -22,6 +22,9 @@ describe("spoken pronunciation", () => {
     expect(spoken).toContain("S L H D S A 128");
     expect(spoken).not.toContain("Hegotá");
     expect(spoken).not.toContain("EIP-7702");
+    expect(prepareSpoken("$TOBY and $TABOSHI on Pond AMM. LP burned.", "en")).toBe(
+      "Toby and Taboshi on Pond A M M. L P burned.",
+    );
 
     const visible = JSON.stringify(MESSAGES.en);
     expect(visible).toContain("Hegotá");

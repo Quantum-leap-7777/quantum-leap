@@ -33,8 +33,13 @@ const ROUTE_KEYS = {
   "/qa/": "qa",
   "/about/": "about",
   "/working-group/": "working-group",
+  "/tobyworld/": "tobyworld",
   "/license/": "license",
 };
+const ONLY = (process.env.READ_ALOUD_ONLY || "")
+  .split(",")
+  .map((item) => item.trim())
+  .filter(Boolean);
 
 const LOCALES = {
   es: {
@@ -123,8 +128,9 @@ for (const [locale, copy] of Object.entries(LOCALES)) {
   for (const route of ROUTES) {
     const routeKey = ROUTE_KEYS[route];
     if (!routeKey) throw new Error(`No route key for ${route}`);
+    if (ONLY.length && !ONLY.includes(routeKey) && !ONLY.includes(route)) continue;
     const url = `${BASE}/${locale}${route === "/" ? "/" : route}`;
-    await page.goto(url, { waitUntil: "networkidle" });
+    await page.goto(url, { waitUntil: process.env.READ_ALOUD_WAIT || "networkidle" });
     await page.evaluate(() => {
       document.querySelectorAll(".walk-step").forEach((step) => {
         step.hidden = false;
@@ -178,7 +184,7 @@ await browser.close();
 for (const [locale, copy] of Object.entries(LOCALES)) {
   const home = jobs.find((job) => job.locale === locale && job.home);
   const banner = JSON.parse(readFileSync(path.join(ROOT, `src/i18n/messages/${locale}.json`), "utf8")).banner;
-  if (!home.spoken.startsWith(banner.slice(0, 12))) {
+  if (home && !home.spoken.startsWith(banner.slice(0, 12))) {
     throw new Error(`${locale} home does not open with the safety line`);
   }
   for (const job of jobs.filter((item) => item.locale === locale && !item.home)) {

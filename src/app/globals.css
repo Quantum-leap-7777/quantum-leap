@@ -1182,6 +1182,49 @@ strong {
   color: var(--accent-dark);
 }
 
+.contract-address {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--frost-inner-line);
+  border-radius: 18px;
+  background: var(--frost-inner);
+}
+
+.contract-copy {
+  margin: 0.75rem 0 0.35rem;
+}
+
+.official-links {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.official-links a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding-block: 0.65rem;
+  padding-inline: 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.official-links a:hover {
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+}
+
 .license-text {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -2916,6 +2959,7 @@ h3 {
 
 .member-list a,
 .member-list .member-plain,
+.official-links a,
 .help-jumps a,
 .field-jumps a,
 .field-role-filter label,
@@ -3163,6 +3207,7 @@ button.button.button-quiet,
 .help-jumps a,
 .member-list a,
 .member-list .member-plain,
+.official-links a,
 .read-aloud-stop,
 .read-aloud-speed,
 .pill {
@@ -3523,6 +3568,7 @@ html.intro-open .welcome-intro:not(.is-ready):not(:has(.welcome-slide:target)) .
   .lang-menu [role="listbox"],
   .site-footer ul,
   .member-list,
+  .official-links,
   .walk-progress ol,
   .help-jumps ul,
   .field-jumps ul,
@@ -3544,6 +3590,8 @@ html.intro-open .welcome-intro:not(.is-ready):not(:has(.welcome-slide:target)) .
   .walk-step-jump,
   .site-footer ul a,
   .member-list a,
+  .official-links a,
+  .contract-copy .button,
   .skip-link,
   .welcome-skip,
   .welcome-back,

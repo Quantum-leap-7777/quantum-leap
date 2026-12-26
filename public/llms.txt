@@ -32,6 +32,7 @@ Quantum leap never asks for a seed phrase or private key, and it never holds fun
 - [Questions & answers](/qa/): community page. Ask the community opens the hosted Discourse forum at https://quantum-safe-switch.discourse.group in a new tab, in the visitor's language. The forum is not embedded. House rules stay on the page: be kind, helpers never message first or ask for a seed phrase, never share recovery words, help only in public, do not click stranger links, exposed does not mean broken, report anything that feels off. Official helpers are listed on the page.
 - [About](/about/): free, open source (MIT), nonprofit, official sources, disclaimer.
 - [Who's working on this](/working-group/): the 33 founding members of the Base Post-Quantum Working Group, each linked to that project's own site. A name on the list is not an endorsement. No project will direct-message you or ask for a seed phrase or private key for a migration. Read-only.
+- [Tobyworld](/tobyworld/): official Tobyworld reference information and links, including the $TOBY contract on Base, tokenomics, ecosystem notes, and verified official sites. Read-only. Quantum leap never connects a wallet or handles trades. Always check the contract address and the network.
 - [MIT license](/license/): the license text for this site's code. The legal words stay in English. The link does not open a login page.
 
 ## Query interface
