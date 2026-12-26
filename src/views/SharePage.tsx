@@ -2,7 +2,7 @@ import { RichText } from "@/i18n/RichText";
 import { getMessages } from "@/i18n/messages";
 import type { Locale } from "@/i18n/locales";
 import { ShareInviteBuilder } from "@/components/ShareInviteBuilder";
-import { forumBaseUrl } from "@/lib/forum";
+import { forumCategoryUrl } from "@/lib/forum";
 
 export function SharePage({ locale }: { locale: Locale }) {
   const copy = getMessages(locale).share;
@@ -48,7 +48,7 @@ export function SharePage({ locale }: { locale: Locale }) {
             <RichText locale={locale} text={copy.helpers} />
           </p>
           <p>
-            <a href={forumBaseUrl()} target="_blank" rel="noopener noreferrer">
+            <a href={forumCategoryUrl(locale)} target="_blank" rel="noopener noreferrer">
               {copy.helpersLink}
             </a>
           </p>

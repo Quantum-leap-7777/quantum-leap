@@ -17,9 +17,13 @@ describe("share invite page", () => {
     expect(page).toContain("ShareInviteBuilder");
     expect(page).toContain("airy-panel");
     expect(page).toContain("share-nested");
-    expect(page).toContain("forumBaseUrl");
+    expect(page).toContain("forumCategoryUrl");
+    expect(page).not.toContain("forumBaseUrl");
     expect(page).not.toContain("dangerouslySetInnerHTML");
     expect(builder).toContain("buildFromInviteUrl");
+    expect(builder).toContain("FROM_NAME_MAX");
+    expect(builder).toContain("maxLength={FROM_NAME_MAX}");
+    expect(builder).not.toContain("maxLength={48}");
     expect(builder).toContain("window.location.origin");
     expect(builder).not.toContain("dangerouslySetInnerHTML");
     expect(builder).not.toContain("localStorage");

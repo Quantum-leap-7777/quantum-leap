@@ -41,6 +41,7 @@ function parseHash(hash){
   try{decoded=decodeURIComponent(trimmed.slice(5));}catch(e){return null;}
   return sanitize(decoded);
 }
+var dismissed=false;
 function hide(){
   var old=document.getElementById("from-welcome");
   if(old&&old.parentNode) old.parentNode.removeChild(old);
@@ -61,15 +62,37 @@ function show(){
   close.type="button";
   close.className="from-welcome-close";
   close.textContent=text.close;
-  close.addEventListener("click",hide);
+  close.addEventListener("click",function(){
+    dismissed=true;
+    hide();
+  });
   note.appendChild(line);
   note.appendChild(close);
   var banner=document.querySelector(".safety-banner");
   if(banner&&banner.parentNode) banner.parentNode.insertBefore(note,banner.nextSibling);
   else document.body.insertBefore(note,document.body.firstChild);
 }
-if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",show);
-else show();
-window.addEventListener("hashchange",show);
+function restore(){
+  if(dismissed) return;
+  if(!parseHash(location.hash||"")) return;
+  if(!document.getElementById("from-welcome")) show();
+}
+function watch(){
+  if(!document.body||window.__fromInviteWatch) return;
+  window.__fromInviteWatch=1;
+  new MutationObserver(restore).observe(document.body,{childList:true,subtree:true});
+}
+function boot(){
+  show();
+  watch();
+  restore();
+}
+if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",boot);
+else boot();
+window.addEventListener("hashchange",function(){
+  dismissed=false;
+  show();
+});
+window.addEventListener("load",restore);
 })();`;
 }

@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { phraseHtmlText, stampJaPhrases } from "../../scripts/stamp-ja-phrases.mjs";
 
@@ -86,5 +87,13 @@ describe("Japanese phrase breaks", () => {
     expect(chip).toContain("コレクション");
     expect(chip).not.toContain("コレク<wbr>ション");
     expect(chip.replaceAll("<wbr>", "")).toBe("例: NFTコレクションへの許可");
+  });
+
+  it("waits for React hydration before rewriting Japanese text nodes", () => {
+    const client = readFileSync(new URL("../../scripts/ja-phrases-client.js", import.meta.url), "utf8");
+    expect(client).toContain("reactHydrated");
+    expect(client).toContain("__reactFiber$");
+    expect(client).toContain("afterHydration(start)");
+    expect(client).not.toContain('window.addEventListener("load", start)');
   });
 });

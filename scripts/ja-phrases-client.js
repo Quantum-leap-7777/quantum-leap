@@ -113,6 +113,32 @@ function start() {
   });
 }
 
-// Wait until load so the first pass does not rewrite text that React is still hydrating.
-if (document.readyState === "complete") start();
-else window.addEventListener("load", start);
+function reactHydrated() {
+  const probe = document.querySelector("h1") || document.body;
+  if (!probe) return false;
+  return Object.keys(probe).some(
+    (key) => key.startsWith("__reactFiber$") || key.startsWith("__reactProps$"),
+  );
+}
+
+function afterHydration(cb) {
+  const run = () => {
+    if (reactHydrated()) {
+      // Hydration can still be finishing after the first fiber appears.
+      const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 0));
+      idle(() => cb());
+      return;
+    }
+    requestAnimationFrame(run);
+  };
+  run();
+}
+
+// `load` can fire before React 19 finishes hydrating, especially on a slow CPU.
+// Phrase markup splits text nodes, so applying it early causes React error #418
+// and a client redraw that wipes nodes inserted outside React, including #from=.
+function boot() {
+  afterHydration(start);
+}
+if (document.readyState === "complete") boot();
+else window.addEventListener("load", boot);

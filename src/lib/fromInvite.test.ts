@@ -62,6 +62,8 @@ describe("invite name sanitizer", () => {
   it("keeps the welcome banner off the home client graph and renders names as text", () => {
     const boot = fromInviteBootScript();
     expect(boot).toContain("textContent");
+    expect(boot).toContain("MutationObserver");
+    expect(boot).toContain("restore");
     expect(boot).not.toContain("innerHTML");
     expect(boot).not.toContain("dangerouslySetInnerHTML");
     expect(boot).not.toContain("localStorage");

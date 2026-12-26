@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { pathForLocale, type Locale } from "@/i18n/locales";
 import { attemptCopy, copyButtonLabel, type CopyState } from "@/lib/copyText";
-import { buildFromInviteUrl, sanitizeFromName } from "@/lib/fromInvite";
+import { FROM_NAME_MAX, buildFromInviteUrl, sanitizeFromName } from "@/lib/fromInvite";
 
 export type ShareInviteCopy = {
   nameLabel: string;
@@ -62,7 +62,7 @@ export function ShareInviteBuilder({
           className="share-name-input"
           type="text"
           value={name}
-          maxLength={48}
+          maxLength={FROM_NAME_MAX}
           autoComplete="nickname"
           placeholder={copy.nameExample}
           aria-describedby="share-name-example"
