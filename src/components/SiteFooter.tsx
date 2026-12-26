@@ -6,7 +6,7 @@ import { RichText } from "@/i18n/RichText";
 import { useMessages } from "@/i18n/MessagesProvider";
 import { pathForLocale } from "@/i18n/locales";
 
-const REPO_URL = "https://origin.cursor.com/git/chad-karl/quantum-leap";
+const REPO_URL = "https://github.com/Quantum-leap-7777/quantum-leap";
 
 export function SiteFooter() {
   const { locale, messages } = useMessages();
