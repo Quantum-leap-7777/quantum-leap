@@ -48,7 +48,7 @@ export const en = {
     curiousLead: "For the curious:",
   },
   review:
-    "This translation is being reviewed by native speakers. [Help improve it](https://origin.cursor.com/git/chad-karl/quantum-leap).",
+    "This translation is being reviewed by native speakers. [Help improve it](https://github.com/Quantum-leap-7777/quantum-leap).",
   reviewRegion: "Translation note",
   brand: {
     name: "Quantum leap",

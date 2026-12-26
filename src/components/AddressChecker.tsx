@@ -6,8 +6,9 @@ import { KeepLabels } from "@/i18n/keepLabels";
 import { RichText } from "@/i18n/RichText";
 import { useMessages } from "@/i18n/MessagesProvider";
 import type { CheckerCopy } from "@/i18n/slices";
-import { pathForLocale } from "@/i18n/locales";
+import { dirFor, pathForLocale } from "@/i18n/locales";
 import { getAddressFromQuery, resultToAgentJson } from "@/lib/agent";
+import { ensArrowForDir } from "@/lib/ensArrow";
 import {
   CHAIN_LABELS,
   checkAddress,
@@ -406,7 +407,7 @@ function ResultPanel({
       </div>
       <div className="result-body">
         <p className="result-address">
-          {ensName ? `${ensName} → ` : ""}
+          {ensName ? `${ensName} ${ensArrowForDir(dirFor(locale))} ` : ""}
           {result.address}
         </p>
 
