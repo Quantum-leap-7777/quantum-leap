@@ -41,6 +41,11 @@ describe("pages that work without JavaScript", () => {
       const href = pathForLocale("/", code);
       expect(href === "/" || href === `/${code}/`, code).toBe(true);
     }
+    for (const code of LOCALES) {
+      const href = pathForLocale("/_not-found/", code);
+      expect(href === "/" || href === `/${code}/`, code).toBe(true);
+      expect(href).not.toContain("_not-found");
+    }
   });
 
   it("renders every walkthrough step in the HTML and shows one step after JavaScript", () => {

@@ -58,6 +58,16 @@ describe("language picker and default locale", () => {
     expect(pathForLocale("/es/faq/#passkeys", "ja")).toBe("/ja/faq/#passkeys");
     expect(pathForLocale("/", "hi")).toBe("/hi/");
     expect(pathForLocale("/ar/", "en")).toBe("/");
+    expect(pathForLocale("/_not-found/", "en")).toBe("/");
+    expect(pathForLocale("/_not-found/", "es")).toBe("/es/");
+    expect(pathForLocale("/_not-found/", "zh")).toBe("/zh/");
+    expect(pathForLocale("/_not-found/", "hi")).toBe("/hi/");
+    expect(pathForLocale("/_not-found/", "ar")).toBe("/ar/");
+    expect(pathForLocale("/_not-found/", "pt")).toBe("/pt/");
+    expect(pathForLocale("/_not-found/", "fr")).toBe("/fr/");
+    expect(pathForLocale("/_not-found/", "ja")).toBe("/ja/");
+    expect(pathForLocale("/es/_not-found/", "ja")).toBe("/ja/");
+    expect(pathForLocale("/faq/", "es")).toBe("/es/faq/");
     expect(isHomePath("/es/")).toBe(true);
     expect(isHomePath("/es/faq/")).toBe(false);
     expect(htmlLang("zh")).toBe("zh-Hans");

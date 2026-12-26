@@ -4,6 +4,7 @@ import { PondBackground } from "@/components/PondBackground";
 import { localeBootScript } from "@/i18n/locales";
 import { introBootScript } from "@/lib/welcomeIntro";
 import { fromInviteBootScript } from "@/lib/fromInviteBoot";
+import { staleAssetBootScript } from "@/lib/staleAssetError";
 import { SITE_URL } from "@/lib/site";
 
 const jsonLd = {
@@ -63,6 +64,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: localeBootScript() }} />
         <script dangerouslySetInnerHTML={{ __html: introBootScript() }} />
         <script dangerouslySetInnerHTML={{ __html: fromInviteBootScript() }} />
+        <script dangerouslySetInnerHTML={{ __html: staleAssetBootScript() }} />
       </head>
       <body>
         <script

@@ -145,6 +145,8 @@ export function stripLocale(pathname: string): string {
 
 /** Build a URL for a locale. English uses the unprefixed path. */
 export function pathForLocale(pathname: string, locale: Locale): string {
+  // Static 404 HTML is rendered at `/_not-found/`, which is not a real page.
+  if (pathname.includes("_not-found")) return locale === "en" ? "/" : `/${locale}/`;
   const bare = stripLocale(pathname.split("?")[0] || "/");
   if (locale === "en") return bare;
   if (bare === "/") return `/${locale}/`;
