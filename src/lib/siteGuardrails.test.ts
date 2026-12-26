@@ -23,6 +23,8 @@ const FORBIDDEN_PACKAGES = [
   "@web3modal/wagmi",
   "web3modal",
   "web3",
+  "@coinbase/wallet-sdk",
+  "@next/third-parties",
   "posthog-js",
   "posthog",
   "mixpanel",
@@ -49,6 +51,9 @@ const FORBIDDEN_PREFIXES = [
   "@web3modal/",
   "@rainbow-me/",
   "@ethersproject/",
+  "@privy-io/",
+  "@reown/",
+  "@amplitude/",
   "@segment/",
   "@sentry/",
   "posthog-",
@@ -62,22 +67,28 @@ const SITE_COPY_ROOTS = [
   "src/components",
   "src/i18n/messages",
   "src/app",
-  "src/lib/tobyworld.ts",
+  "src/lib",
+  "src/data",
+  "public/.well-known",
   "public/llms.txt",
   "public/llms-full.txt",
   "public/agent-spec.json",
 ];
 
-function packageNames(pkg: Record<string, unknown>): string[] {
+function packageEntries(pkg: Record<string, unknown>): Array<[string, string]> {
   const bags = [
     pkg.dependencies,
     pkg.devDependencies,
     pkg.optionalDependencies,
     pkg.peerDependencies,
+    pkg.overrides,
   ];
-  return bags.flatMap((bag) =>
-    bag && typeof bag === "object" ? Object.keys(bag as Record<string, string>) : [],
-  );
+  return bags.flatMap((bag) => {
+    if (!bag || typeof bag !== "object") return [];
+    return Object.entries(bag as Record<string, unknown>).flatMap(([name, spec]) =>
+      typeof spec === "string" ? [[name, spec] as [string, string]] : [],
+    );
+  });
 }
 
 function isForbiddenPackage(name: string): boolean {
@@ -88,12 +99,33 @@ function isForbiddenPackage(name: string): boolean {
   );
 }
 
+/** Resolve `npm:wagmi@2` or `npm:@privy-io/react-auth@1` to the target package name. */
+function packageNameFromNpmAlias(spec: string): string | null {
+  if (!spec.startsWith("npm:")) return null;
+  const rest = spec.slice(4);
+  if (rest.startsWith("@")) {
+    const slash = rest.indexOf("/");
+    if (slash < 0) return rest;
+    const versionAt = rest.indexOf("@", slash);
+    return versionAt < 0 ? rest : rest.slice(0, versionAt);
+  }
+  const versionAt = rest.indexOf("@");
+  return versionAt < 0 ? rest : rest.slice(0, versionAt);
+}
+
+function isForbiddenEntry(name: string, spec: string): boolean {
+  if (isForbiddenPackage(name)) return true;
+  const aliased = packageNameFromNpmAlias(spec);
+  return aliased !== null && isForbiddenPackage(aliased);
+}
+
 function walkFiles(target: string): string[] {
   const absolute = path.join(ROOT, target);
   const stats = statSync(absolute);
   if (stats.isFile()) return [absolute];
   const out: string[] = [];
   for (const entry of readdirSync(absolute)) {
+    if (entry.endsWith(".test.ts") || entry.endsWith(".test.tsx")) continue;
     out.push(...walkFiles(path.join(target, entry)));
   }
   return out;
@@ -105,14 +137,22 @@ describe("static guardrail and privacy checks", () => {
       string,
       unknown
     >;
-    const names = packageNames(pkg);
-    const blocked = names.filter(isForbiddenPackage);
+    const entries = packageEntries(pkg);
+    const blocked = entries.filter(([name, spec]) => isForbiddenEntry(name, spec));
     expect(blocked).toEqual([]);
-    expect(names).toContain("viem");
+    expect(entries.map(([name]) => name)).toContain("viem");
     expect(isForbiddenPackage("wagmi")).toBe(true);
     expect(isForbiddenPackage("@walletconnect/sign-client")).toBe(true);
     expect(isForbiddenPackage("posthog-js")).toBe(true);
+    expect(isForbiddenPackage("@privy-io/react-auth")).toBe(true);
+    expect(isForbiddenPackage("@coinbase/wallet-sdk")).toBe(true);
+    expect(isForbiddenPackage("@reown/appkit")).toBe(true);
+    expect(isForbiddenPackage("@amplitude/analytics-browser")).toBe(true);
+    expect(isForbiddenPackage("@next/third-parties")).toBe(true);
     expect(isForbiddenPackage("viem")).toBe(false);
+    expect(isForbiddenEntry("safe-rpc", "npm:wagmi@2.14.0")).toBe(true);
+    expect(isForbiddenEntry("metrics", "npm:@amplitude/analytics-browser@2.0.0")).toBe(true);
+    expect(isForbiddenEntry("safe-rpc", "npm:viem@2.38.0")).toBe(false);
   });
 
   it("keeps all 8 locales key-complete against English", () => {
@@ -122,7 +162,7 @@ describe("static guardrail and privacy checks", () => {
     }
   });
 
-  it("keeps Tobyworld contract addresses out of site copy and components", () => {
+  it("keeps Tobyworld contract addresses out of site copy, lib, data, and public metadata", () => {
     const hits: string[] = [];
     for (const root of SITE_COPY_ROOTS) {
       for (const file of walkFiles(root)) {

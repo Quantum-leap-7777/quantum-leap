@@ -1,41 +1,20 @@
 /**
  * Fail verify when Next.js is not 15.5.29 or Home (`/`) First Load JS exceeds 116 kB.
  * Reads the captured `npm run build` log written by scripts/verify.mjs.
+ * Uses the same parser as src/lib/firstLoadJs.test.ts.
  */
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+  HOME_FIRST_LOAD_JS_LIMIT_KB,
+  REQUIRED_NEXT_VERSION,
+  parseHomeFirstLoadJs,
+} from "./first-load-js.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const require = createRequire(import.meta.url);
-
-const HOME_FIRST_LOAD_JS_LIMIT_KB = 116;
-const REQUIRED_NEXT_VERSION = "15.5.29";
-const HOME_ROUTE_LINE = /[○●]\s+\/\s{2,}/;
-const SIZE_TOKEN = /(\d+(?:\.\d+)?)\s*(B|kB)\b/g;
-
-function sizeToKilobytes(value, unit) {
-  if (unit === "B") return value / 1024;
-  if (unit === "kB") return value;
-  throw new Error(`Unsupported Next.js size unit: ${unit}`);
-}
-
-function parseHomeFirstLoadJs(buildOutput) {
-  const line = buildOutput.split(/\r?\n/).find((entry) => HOME_ROUTE_LINE.test(entry));
-  if (!line) {
-    throw new Error("Could not find Home (`/`) First Load JS in the Next.js build output.");
-  }
-  const sizes = [...line.matchAll(SIZE_TOKEN)];
-  const firstLoad = sizes.at(-1);
-  if (!firstLoad) {
-    throw new Error(`Could not parse Home (/) First Load JS from: ${line}`);
-  }
-  return {
-    raw: `${firstLoad[1]} ${firstLoad[2]}`,
-    kilobytes: sizeToKilobytes(Number(firstLoad[1]), firstLoad[2]),
-  };
-}
 
 const nextVersion = require(join(ROOT, "node_modules/next/package.json")).version;
 if (nextVersion !== REQUIRED_NEXT_VERSION) {
@@ -56,7 +35,14 @@ if (lockedNext !== REQUIRED_NEXT_VERSION) {
 
 const logPath = process.argv[2] || join(ROOT, ".next/verify-build.log");
 const buildOutput = readFileSync(logPath, "utf8");
-const home = parseHomeFirstLoadJs(buildOutput);
+
+let home;
+try {
+  home = parseHomeFirstLoadJs(buildOutput);
+} catch (error) {
+  console.error(error instanceof Error ? error.message : error);
+  process.exit(1);
+}
 
 if (home.kilobytes > HOME_FIRST_LOAD_JS_LIMIT_KB) {
   console.error(

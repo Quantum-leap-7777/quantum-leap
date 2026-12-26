@@ -26,16 +26,20 @@ import {
   type AudioLike,
 } from "./readAloudAudio";
 
+const AUDIO_DIR = fileURLToPath(
+  new URL("../../public/__cursor/assets/audio", import.meta.url),
+);
 const AUDIO_MANIFEST_FILE = fileURLToPath(
   new URL("../../public/__cursor/assets/audio/manifest.json", import.meta.url),
 );
 
 /**
  * Gitignored clip binaries are absent on a fresh git checkout.
- * When the shipped manifest is present, keep the full file check.
+ * When the shipped audio folder is present, keep the full file check,
+ * including a missing manifest.json.
  */
-function shippedAudioManifestPresent(): boolean {
-  return existsSync(AUDIO_MANIFEST_FILE);
+function shippedAudioPresent(): boolean {
+  return existsSync(AUDIO_DIR);
 }
 
 describe("recorded read-aloud clips", () => {
@@ -80,7 +84,7 @@ describe("recorded read-aloud clips", () => {
         const at = walkCueStart(locale, step);
         expect(at).toBeGreaterThan(walkCueStart(locale, step - 1) ?? 0);
       }
-      if (!shippedAudioManifestPresent()) continue;
+      if (!shippedAudioPresent()) continue;
       for (let slide = 1; slide <= 5; slide += 1) {
         const file = readFileSync(new URL(`../../public${introClipUrl(locale, slide)}`, import.meta.url));
         expect(file.byteLength).toBeGreaterThan(1000);
@@ -93,7 +97,7 @@ describe("recorded read-aloud clips", () => {
   });
 
   it("lists a clip for every page in every locale and ignores a path that is not a local clip", () => {
-    if (shippedAudioManifestPresent()) {
+    if (shippedAudioPresent()) {
       const shipped = JSON.parse(readFileSync(AUDIO_MANIFEST_FILE, "utf8"));
       const parsed = parseAudioManifest(shipped);
       expect(parsed).toEqual(shipped);
