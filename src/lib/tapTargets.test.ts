@@ -20,7 +20,6 @@ describe("phone tap targets", () => {
       ".site-footer ul a",
       ".member-list a",
       ".official-links a",
-      ".contract-copy .button",
       ".skip-link",
       ".welcome-skip",
       ".help-jumps a",

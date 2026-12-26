@@ -171,13 +171,8 @@ export const en = {
       "This page is read-only. **Quantum leap never connects a wallet or handles trades.** For Pond AMM trading, follow the official Pond link below.",
     tokenTitle: "$TOBY overview.",
     tokenLead: "$TOBY is the frog of Base.",
-    contractLabel: "Verified contract address.",
-    contractSpoken: "The verified contract address is shown on this page.",
-    copy: "Copy",
-    copied: "Copied.",
-    copyFailed: "Could not copy. Try again.",
     contractNote:
-      "**Always check the contract address and the network** before you trust a token.",
+      "**Verify any contract address directly on the official Tobyworld site.**",
     tokenomicsTitle: "Tokenomics.",
     tokenomicsLead: "The total supply is 420,000,000,000,000 $TOBY.",
     allocation: [

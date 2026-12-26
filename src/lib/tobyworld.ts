@@ -1,6 +1,4 @@
-/** Official Tobyworld reference addresses and links. The page only lists them. */
-
-export const TOBY_CONTRACT = "0xb8D98a102b0079B69FFbc760C8d857A31653e56e";
+/** Official Tobyworld reference links. The page only lists them. */
 
 export const TOBY_LP_PROOF =
   "https://basescan.org/tx/0xbf757edbef9d49d710930cfb07d99d77067bee0f6d06f69d1dc7c47899b438f3";

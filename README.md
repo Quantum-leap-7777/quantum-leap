@@ -70,8 +70,9 @@ cryptography on **Base** and **Ethereum** — in plain language, with no panic.
   disclaimer that nothing here is financial or legal advice.
 
 - **Tobyworld** (`/tobyworld/`) — official Tobyworld reference information
-  and links, including the `$TOBY` contract on Base. Read-only. It never
-  connects a wallet or handles trades.
+  and links. Read-only. It never connects a wallet or handles trades.
+  Visitors should verify any contract address directly on the official
+  Tobyworld site.
 
 A persistent banner on every page repeats the safety promise.
 
