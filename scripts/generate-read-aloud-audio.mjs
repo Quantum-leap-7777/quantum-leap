@@ -28,6 +28,7 @@ const ROUTES = {
   "/guardrails/": "guardrails",
   "/faq/": "faq",
   "/qa/": "qa",
+  "/share/": "share",
   "/about/": "about",
   "/working-group/": "working-group",
   "/tobyworld/": "tobyworld",

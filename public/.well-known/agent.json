@@ -986,6 +986,50 @@
       ]
     },
     {
+      "id": "share",
+      "path": "/share/",
+      "title": "Share this guide",
+      "status": "live",
+      "hreflang": [
+        {
+          "hrefLang": "en",
+          "href": "/share/"
+        },
+        {
+          "hrefLang": "x-default",
+          "href": "/share/"
+        },
+        {
+          "hrefLang": "es",
+          "href": "/es/share/"
+        },
+        {
+          "hrefLang": "zh-Hans",
+          "href": "/zh/share/"
+        },
+        {
+          "hrefLang": "hi",
+          "href": "/hi/share/"
+        },
+        {
+          "hrefLang": "ar",
+          "href": "/ar/share/"
+        },
+        {
+          "hrefLang": "pt-BR",
+          "href": "/pt/share/"
+        },
+        {
+          "hrefLang": "fr",
+          "href": "/fr/share/"
+        },
+        {
+          "hrefLang": "ja",
+          "href": "/ja/share/"
+        }
+      ]
+    },
+    {
       "id": "license",
       "path": "/license/",
       "title": "MIT license",

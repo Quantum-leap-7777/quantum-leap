@@ -212,6 +212,10 @@ Official sources to trust:
 - Safe: https://safe.global
 - NIST post-quantum standards: FIPS 203 (ML-KEM) https://csrc.nist.gov/pubs/fips/203/final , FIPS 204 (ML-DSA) https://csrc.nist.gov/pubs/fips/204/final , FIPS 205 (SLH-DSA) https://csrc.nist.gov/pubs/fips/205/final
 
+## Share this guide
+
+Full page: `/share/`, in every locale. A visitor can add an optional first name or nickname, pick Home, Field guide, or Community, and copy a link that uses the current site address. The name is sanitized in the browser and placed only in the `#from=` fragment. The fragment is never sent to a server. The page sets no cookies, uses no localStorage, and makes no tracking request. A valid `#from=` name can show a short welcome note. Empty or unsafe fragments are ignored. Helpers who want a personal Discourse invite link, with invite badges and Official Helper recognition, can create one at https://quantum-safe-switch.discourse.group.
+
 ## Tobyworld reference
 
 Full page: `/tobyworld/`, in every locale. It lists official Tobyworld reference information and links: `$TOBY`, the frog of Base; a total supply of 420,000,000,000,000 `$TOBY` (70% airdrop to 1.42 million onchain addresses, 20% liquidity pool with LP burned, 10% reserve); `$TABOSHI`, `$PATIENCE`, and Lore Land Deeds (canonical supply 2,869). Official links include Tobyworld, Pond AMM, the faucet, Lore Land Deeds on OpenSea, Tobyisms, Toadvault, Toad Merch, X `@Tobyonbase`, and Telegram Toad Gang. The page is read-only. Quantum leap never connects a wallet or handles trades. The page does not display a Tobyworld asset contract address. Visitors should verify any contract address directly on the official Tobyworld site. Nothing on the page promises that a token, a link, or a trade is safe.

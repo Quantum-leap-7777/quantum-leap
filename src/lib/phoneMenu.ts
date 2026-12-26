@@ -12,6 +12,7 @@ export const PHONE_NAV = [
   { id: "field", path: "/field-guide/", home: false },
   { id: "faq", path: "/faq/", home: false },
   { id: "qa", path: "/qa/", home: false },
+  { id: "share", path: "/share/", home: false },
   { id: "about", path: "/about/", home: false },
   { id: "working", path: "/working-group/", home: false },
   { id: "tobyworld", path: "/tobyworld/", home: false },

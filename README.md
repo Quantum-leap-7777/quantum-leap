@@ -78,6 +78,8 @@ A persistent banner on every page repeats the safety promise.
 
 - **Questions & answers** (`/qa/`) — links out to the hosted Discourse forum, in the visitor's language. The forum is never embedded. House rules and the public helper list stay on the page.
 
+- **Share this guide** (`/share/`) — make a calm link you can send yourself. An optional first name stays in the `#from=` fragment, which never goes to a server. Helpers who want a personal forum invite can create one in the public Discourse community.
+
 Before a public launch, follow [docs/LAUNCH-CHECKLIST.md](docs/LAUNCH-CHECKLIST.md). It covers the forum, translation review, the real site address, and deploy as the last step.
 
 ## How the check works

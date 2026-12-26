@@ -21,6 +21,7 @@ export function SiteFooter() {
     { href: pathForLocale("/field-guide/", locale), label: messages.nav.field },
     { href: pathForLocale("/faq/", locale), label: messages.nav.faq },
     { href: pathForLocale("/qa/", locale), label: messages.nav.qa },
+    { href: pathForLocale("/share/", locale), label: messages.nav.share },
     { href: pathForLocale("/about/", locale), label: messages.nav.about },
     { href: pathForLocale("/working-group/", locale), label: messages.nav.working },
     { href: pathForLocale("/tobyworld/", locale), label: messages.nav.tobyworld },

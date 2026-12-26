@@ -181,6 +181,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://quantum-leap.example/qa/" />
   </url>
   <url>
+    <loc>https://quantum-leap.example/share/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quantum-leap.example/share/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://quantum-leap.example/es/share/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://quantum-leap.example/zh/share/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://quantum-leap.example/hi/share/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://quantum-leap.example/ar/share/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://quantum-leap.example/pt/share/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://quantum-leap.example/fr/share/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://quantum-leap.example/ja/share/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quantum-leap.example/share/" />
+  </url>
+  <url>
     <loc>https://quantum-leap.example/about/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://quantum-leap.example/about/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://quantum-leap.example/es/about/" />

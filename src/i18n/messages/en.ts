@@ -69,6 +69,7 @@ export const en = {
     about: "About",
     working: "Who's working on this",
     tobyworld: "Tobyworld",
+    share: "Share this guide",
     more: "More",
     menu: "Menu",
   },
@@ -228,6 +229,35 @@ export const en = {
     officialHelperBadge: "Official Helper",
     helpersNote:
       "Anyone who says they are a helper and is not on this list, or who sends a private message, is not an official helper.",
+  },
+  share: {
+    metaTitle: "Share this guide",
+    metaDescription:
+      "Make a calm link you can send yourself. An optional first name stays in the browser. Nothing is tracked.",
+    title: "Share this guide.",
+    lead: "Send this guide to someone you know. You can add a first name or nickname if you want. Copy the link and send it yourself, from your own message.",
+    buildTitle: "Make a link.",
+    nameLabel: "First name or nickname, if you want.",
+    nameExample: "For example, Alex.",
+    clear: "Clear",
+    pageLabel: "Which page to share.",
+    pageHome: "Home",
+    pageField: "Field guide",
+    pageCommunity: "Community",
+    copy: "Copy link",
+    copied: "Copied",
+    copyFailed: "Copy failed",
+    linkLabel: "Your link.",
+    privacyTitle: "What stays private.",
+    privacy:
+      "The #from= part stays in the browser. It is never sent to a server. This site sets no cookies and does not track you.",
+    helpersTitle: "A personal forum invite.",
+    helpers:
+      "Helpers who want their own personal forum invite link, with Discourse invite badges and Official Helper recognition, can create one inside the public Discourse community.",
+    helpersLink: "Open the community forum.",
+    welcome:
+      "Shared with you by {name}. Take your time — this guide is free, private, and read-only.",
+    welcomeClose: "Close",
   },
   notFound: {
     title: "Page not found.",

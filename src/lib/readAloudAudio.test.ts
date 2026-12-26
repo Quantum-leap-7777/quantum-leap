@@ -34,6 +34,8 @@ describe("recorded read-aloud clips", () => {
     expect(audioPageFromPath("/verify/")).toEqual({ locale: "en", routeKey: "verify" });
     expect(audioPageFromPath("/working-group/")).toEqual({ locale: "en", routeKey: "working-group" });
     expect(audioPageFromPath("/tobyworld/")).toEqual({ locale: "en", routeKey: "tobyworld" });
+    expect(audioPageFromPath("/share/")).toEqual({ locale: "en", routeKey: "share" });
+    expect(clipUrlForPath("/share/")).toBe("/__cursor/assets/audio/en/share.mp3");
     for (const locale of LOCALES) {
       if (locale === "en") continue;
       expect(audioPageFromPath(`/${locale}/field-guide/`)).toEqual({

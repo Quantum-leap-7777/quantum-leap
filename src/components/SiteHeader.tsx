@@ -30,6 +30,7 @@ export function SiteHeader() {
     { href: pathForLocale("/field-guide/", locale), label: messages.nav.field, home: false },
     { href: pathForLocale("/faq/", locale), label: messages.nav.faq, home: false },
     { href: pathForLocale("/qa/", locale), label: messages.nav.qa, home: false },
+    { href: pathForLocale("/share/", locale), label: messages.nav.share, home: false },
     { href: pathForLocale("/about/", locale), label: messages.nav.about, home: false },
     { href: pathForLocale("/working-group/", locale), label: messages.nav.working, home: false },
     { href: pathForLocale("/tobyworld/", locale), label: messages.nav.tobyworld, home: false },

@@ -3561,7 +3561,9 @@ html.intro-open .welcome-intro:not(.is-ready):not(:has(.welcome-slide:target)) .
   .scam-check,
   .scam-actions,
   .verify-check,
-  .sign-examples {
+  .sign-examples,
+  .share-name-row,
+  .from-welcome {
     gap: 0.5rem;
   }
 
@@ -3588,6 +3590,10 @@ html.intro-open .welcome-intro:not(.is-ready):not(:has(.welcome-slide:target)) .
   .checker-secret a,
   .scam-check .button,
   .verify-check .button,
+  .share-builder .button,
+  .share-name-input,
+  .share-page-select,
+  .from-welcome-close,
   .hero p > a:only-child,
   .section p > a:only-child,
   .page p > a:only-child,
@@ -3831,6 +3837,92 @@ html.intro-open .welcome-intro:not(.is-ready):not(:has(.welcome-slide:target)) .
   .hero {
     padding: 1.15rem 0.8rem 1.25rem;
   }
+}
+
+/* Share invite builder and the #from= welcome note. */
+.share-nested {
+  margin-top: 0.85rem;
+  padding: 1.05rem 1rem 1.15rem;
+  background: var(--frost-blue);
+  border: 1px solid var(--frost-line);
+  border-radius: var(--bubble-radius);
+}
+
+.share-label {
+  display: block;
+  margin: 0.85rem 0 0.25rem;
+  font-weight: 600;
+}
+
+.share-example,
+.share-link-label,
+.share-invalid {
+  margin: 0.2rem 0 0.55rem;
+  color: #123a66;
+}
+
+.share-name-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: stretch;
+}
+
+.share-name-input,
+.share-page-select {
+  flex: 1 1 14rem;
+  width: 100%;
+  min-height: 48px;
+  padding: 0.7rem 0.9rem;
+  border: 1.5px solid var(--frost-line);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.78);
+  color: #12142c;
+  font: inherit;
+}
+
+.share-page-select {
+  margin-bottom: 0.85rem;
+}
+
+.share-link {
+  margin: 0 0 0.85rem;
+  padding: 0.75rem 0.9rem;
+  overflow-wrap: anywhere;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--frost-line);
+  border-radius: 18px;
+}
+
+.from-welcome {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0.85rem 1.1rem;
+  background: var(--frost);
+  border-bottom: 1px solid var(--frost-line);
+  color: #12142c;
+}
+
+.from-welcome p {
+  margin: 0;
+  flex: 1 1 16rem;
+}
+
+.from-welcome-close {
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0.45rem 0.95rem;
+  border: 1.5px solid var(--accent);
+  border-radius: var(--button-radius);
+  background: #ffffff;
+  color: var(--accent-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
 }
 
 /* Dropdown panels stay solid white so the moving pond cannot show through the words. */
