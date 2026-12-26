@@ -4,7 +4,7 @@ import { PondBackground } from "@/components/PondBackground";
 import { localeBootScript } from "@/i18n/locales";
 import { introBootScript } from "@/lib/welcomeIntro";
 import { fromInviteBootScript } from "@/lib/fromInviteBoot";
-import { staleAssetBootScript } from "@/lib/staleAssetError";
+import { staleAssetBootScript } from "@/lib/staleAssetBoot";
 import { SITE_URL } from "@/lib/site";
 
 const jsonLd = {

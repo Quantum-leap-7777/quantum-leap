@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from "vitest";
+import { staleAssetBootScript } from "./staleAssetBoot";
 import {
   STALE_ASSET_RELOAD_KEY,
   isStaleAssetError,
   reloadOnceForStaleAsset,
-  staleAssetBootScript,
 } from "./staleAssetError";
 
 function memoryStorage(initial: Record<string, string> = {}) {
@@ -25,6 +25,9 @@ describe("stale asset error recovery", () => {
       true,
     );
     expect(isStaleAssetError({ name: "Error", message: "Loading chunk app/page failed." })).toBe(
+      true,
+    );
+    expect(isStaleAssetError({ name: "Error", message: "Loading CSS chunk 7 failed." })).toBe(
       true,
     );
     expect(
@@ -96,6 +99,7 @@ describe("stale asset error recovery", () => {
     expect(script).toContain("sessionStorage");
     expect(script).toContain("ChunkLoadError");
     expect(script).toContain("Loading chunk");
+    expect(script).toContain("Loading CSS chunk");
     expect(script).toContain("Failed to fetch dynamically imported module");
     expect(script).toContain("Importing a module script failed");
     expect(script).toContain("/_next/static/");

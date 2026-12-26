@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { WalkPage } from "@/views/pages";
+import { WalkPage } from "@/views/WalkPage";
 import { getMessages } from "@/i18n/messages";
 import { isLocale } from "@/i18n/locales";
 

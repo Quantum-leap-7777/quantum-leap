@@ -91,11 +91,12 @@ describe("captioned welcome video", () => {
     expect(player).toContain("<details");
     expect(player).toContain("copy.transcript");
     expect(player).toContain('data-read="skip"');
-    const walk = readFileSync(new URL("../views/pages.tsx", import.meta.url), "utf8");
+    const walk = readFileSync(new URL("../views/WalkPage.tsx", import.meta.url), "utf8");
+    const home = readFileSync(new URL("../views/pages.tsx", import.meta.url), "utf8");
     const help = readFileSync(new URL("../views/HelpPage.tsx", import.meta.url), "utf8");
     expect(walk).toContain("<CaptionedIntro locale={locale} />");
     expect(help).toContain("<CaptionedIntro locale={locale} />");
-    expect(walk).toContain("m.home.videoLink");
+    expect(home).toContain("m.home.videoLink");
     for (const locale of LOCALES) {
       const copy = getMessages(locale).video;
       expect(copy.transcript.length, locale).toBeGreaterThan(2);

@@ -1,7 +1,7 @@
 /**
  * After a new publish, a tab that still has the previous HTML can ask for
- * script files that are gone. Those failures look like chunk or module load
- * errors. Reload once, then show the calm card if the reload did not help.
+ * script or CSS files that are gone. Those failures look like chunk or module
+ * load errors. Reload once, then show the calm card if the reload did not help.
  */
 
 export const STALE_ASSET_RELOAD_KEY = "ql-stale-asset-reload";
@@ -9,6 +9,7 @@ export const STALE_ASSET_RELOAD_KEY = "ql-stale-asset-reload";
 const STALE_ASSET_MARKERS = [
   "ChunkLoadError",
   "Loading chunk",
+  "Loading CSS chunk",
   "Failed to fetch dynamically imported module",
   "Importing a module script failed",
 ] as const;
@@ -50,38 +51,4 @@ export function reloadOnceForStaleAsset(
   const reload = options?.reload ?? (() => window.location.reload());
   reload();
   return true;
-}
-
-/**
- * Runs before paint so a missing `/_next/static/` file after a publish can
- * reload once, even when the failure never reaches the React error card.
- */
-export function staleAssetBootScript(): string {
-  return `(function(){
-var KEY=${JSON.stringify(STALE_ASSET_RELOAD_KEY)};
-function stale(text){
-  text=String(text||"");
-  return text.indexOf("ChunkLoadError")!==-1||text.indexOf("Loading chunk")!==-1||text.indexOf("Failed to fetch dynamically imported module")!==-1||text.indexOf("Importing a module script failed")!==-1;
-}
-function maybeReload(text){
-  if(!stale(text))return;
-  try{
-    if(sessionStorage.getItem(KEY)==="1")return;
-    sessionStorage.setItem(KEY,"1");
-  }catch(e){return;}
-  location.reload();
-}
-window.addEventListener("error",function(e){
-  var t=e&&e.target;
-  if(t&&t.tagName==="SCRIPT"&&t.src&&String(t.src).indexOf("/_next/static/")!==-1){
-    maybeReload("Loading chunk");
-    return;
-  }
-  maybeReload((e&&e.message)||(e&&e.error&&((e.error.name||"")+" "+(e.error.message||"")))||"");
-},true);
-window.addEventListener("unhandledrejection",function(e){
-  var r=e&&e.reason;
-  maybeReload(r&&(((r.name||"")+" "+(r.message||r))||""));
-});
-})();`;
 }

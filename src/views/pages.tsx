@@ -4,8 +4,7 @@ import { RichText } from "@/i18n/RichText";
 import { getMessages } from "@/i18n/messages";
 import type { Locale } from "@/i18n/locales";
 import { pathForLocale } from "@/i18n/locales";
-import { checkerCopy, notifyCopy, pathCardCopy, walkClientPayload } from "@/i18n/slices";
-import { CaptionedIntro } from "@/components/CaptionedIntro";
+import { checkerCopy, notifyCopy, pathCardCopy } from "@/i18n/slices";
 import { AddressChecker } from "@/components/AddressChecker";
 import { AskCommunityButton } from "@/components/AskCommunityButton";
 import { PUBLIC_HELPERS } from "@/data/helpers";
@@ -13,7 +12,6 @@ import { forumCategoryUrl, forumProfileUrl } from "@/lib/forum";
 import { MiniGuide } from "@/components/MiniGuide";
 import { NotifySignup } from "@/components/NotifySignup";
 import { PathCards } from "@/components/PathCards";
-import { Walkthrough } from "@/components/Walkthrough";
 import Link from "next/link";
 
 export function HomePage({ locale }: { locale: Locale }) {
@@ -187,15 +185,6 @@ export function KeepPage({ locale }: { locale: Locale }) {
       locale={locale}
       signup={<NotifySignup {...notifyCopy(messages)} />}
     />
-  );
-}
-
-export function WalkPage({ locale }: { locale: Locale }) {
-  return (
-    <>
-      <CaptionedIntro locale={locale} />
-      <Walkthrough {...walkClientPayload(getMessages(locale))} />
-    </>
   );
 }
 

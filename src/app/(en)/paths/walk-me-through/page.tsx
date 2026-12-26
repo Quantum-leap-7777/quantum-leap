@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { WalkPage } from "@/views/pages";
+import { WalkPage } from "@/views/WalkPage";
 import { en } from "@/i18n/messages/en";
 
 export const metadata: Metadata = {
