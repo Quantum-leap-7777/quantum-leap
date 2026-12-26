@@ -2,7 +2,7 @@
 
 import type { NotifyCopy } from "@/i18n/slices";
 
-const REPO_URL = "https://origin.cursor.com/git/chad-karl/quantum-leap";
+const REPO_URL = "https://github.com/Quantum-leap-7777/quantum-leap";
 
 export function NotifySignup({ notify, statusSoon }: NotifyCopy) {
   const copy = notify;

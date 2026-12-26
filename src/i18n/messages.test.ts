@@ -71,7 +71,7 @@ describe("message catalogs", () => {
       );
       expect(identical, locale).toEqual([]);
       expect(messages.review).toContain(
-        "https://origin.cursor.com/git/chad-karl/quantum-leap",
+        "https://github.com/Quantum-leap-7777/quantum-leap",
       );
       if (locale === "ar") {
         expect(messages.review).not.toContain("ناطقون");

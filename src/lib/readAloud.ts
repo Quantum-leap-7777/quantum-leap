@@ -390,7 +390,7 @@ export function speakableText(text: string, addressPhrase: string): string {
     .replace(SHORT_HEX, addressPhrase)
     .replace(LONG_HEX, addressPhrase)
     .replace(EMOJI, " ")
-    .replace(/\s*→\s*/g, ", ")
+    .replace(/\s*[→←]\s*/g, ", ")
     .replace(/\s*[—–…]+\s*/g, ", ")
     .replace(/\*/g, " ")
     .replace(DECORATIVE, " ")

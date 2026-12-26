@@ -1,6 +1,6 @@
 # Recorded read-aloud clips
 
-The reader chooses `/__cursor/assets/audio/<locale>/<routeKey>.mp3` from the current page when someone taps **Read this to me**, and starts that clip in the same tap. The first page load does not fetch any audio file. `public/__cursor/assets/audio/manifest.json` still lists every clip.
+The reader chooses `/__cursor/assets/audio/<locale>/<routeKey>.mp3` from the current page when someone taps **Read this to me**, and starts that clip in the same tap. The first page load does not fetch any audio file. `public/__cursor/assets/audio/manifest.json` lists the page clips. The 64 welcome and mini-guide clips (`intro-1` through `intro-5` and `mini-1` through `mini-3`, in each of the eight locales) are loaded directly by `clipForCurrentView` and are intentionally left out of the manifest.
 
 Clips for all eight languages live in `public/__cursor/assets/audio/<locale>/`. English uses `en-US-AvaMultilingualNeural`. The other voices are `es-MX-DaliaNeural`, `zh-CN-XiaoxiaoNeural`, `hi-IN-SwaraNeural`, `ar-SA-ZariyahNeural`, `pt-BR-FranciscaNeural`, `fr-FR-DeniseNeural`, and `ja-JP-NanamiNeural`, all at rate `-4%`.
 
