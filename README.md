@@ -109,6 +109,7 @@ Other scripts:
 npm test           # unit tests for the check logic (mocked RPC, no network)
 npm run typecheck  # TypeScript
 npm run build      # static export to ./out — deployable to any static host
+npm run verify     # tests, typecheck, build, Home First Load JS, and Next.js pin
 ```
 
 ## Configuration
