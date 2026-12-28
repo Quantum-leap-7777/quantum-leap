@@ -41,3 +41,4 @@ if (build.status !== 0) {
 mkdirSync(join(ROOT, ".next"), { recursive: true });
 writeFileSync(BUILD_LOG, `${build.stdout ?? ""}${build.stderr ?? ""}`);
 run("node", ["scripts/check-build-guards.mjs", BUILD_LOG]);
+run("node", ["scripts/check-plain-metadata.mjs", "out"]);

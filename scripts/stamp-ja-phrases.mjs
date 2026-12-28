@@ -10,7 +10,9 @@ import { phrasePieces, pieceNeedsKeep } from "./ja-phrase-split.mjs";
 import { localeFromOutFile } from "./stamp-html-lang.mjs";
 
 const parser = loadDefaultJapaneseParser();
-const SKIP = new Set(["script", "style", "textarea", "code", "pre", "noscript", "svg"]);
+// Title is RCDATA: tags inside it show up as literal text in the browser tab.
+// Head metadata must stay plain text. Phrase breaks belong in visible body copy.
+const SKIP = new Set(["script", "style", "textarea", "code", "pre", "noscript", "svg", "title", "head"]);
 const JAPANESE = /[\u3040-\u30ff\u3400-\u9fff]/;
 
 function decode(text) {

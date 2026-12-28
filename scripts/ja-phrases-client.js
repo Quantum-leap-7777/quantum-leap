@@ -15,6 +15,8 @@ const SKIP = new Set([
   "PRE",
   "NOSCRIPT",
   "SVG",
+  "TITLE",
+  "HEAD",
 ]);
 const JAPANESE = /[\u3040-\u30ff\u3400-\u9fff（）()]/;
 

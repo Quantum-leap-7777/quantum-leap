@@ -45,6 +45,19 @@ describe("Japanese phrase breaks", () => {
     expect(withClassNameInScript.startsWith('<html class="ja-phrases" lang="ja">')).toBe(true);
   });
 
+  it("leaves document titles and head metadata as plain text", () => {
+    const html = stampJaPhrases(
+      '<html lang="ja"><head><title>この案内を共有する · Quantum leap</title><meta name="description" content="自分で送れる落ち着いたリンクを作ります。"/></head><body><h1>この案内を共有する</h1></body></html>',
+    );
+    expect(html).toContain("<title>この案内を共有する · Quantum leap</title>");
+    expect(html).not.toContain("<title>この<wbr>");
+    expect(html).not.toContain('<title>この案内を共有する<wbr>');
+    expect(html).toContain('<meta name="description" content="自分で送れる落ち着いたリンクを作ります。"/>');
+    expect(html).toContain("<h1>この<wbr>案内を<wbr>共有する</h1>");
+    const title = html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/)?.[1] ?? "";
+    expect(title).not.toMatch(/[<>]/);
+  });
+
   it("keeps English labels, のために, and a final 人。 together", () => {
     const banner = phraseHtmlText(
       "シードフレーズ（seed phrase）や秘密鍵（private key）の入力を求めることはありません。",
