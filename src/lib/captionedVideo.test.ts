@@ -116,5 +116,23 @@ describe("captioned welcome video", () => {
     }
     expect(getMessages("hi").video.cards[1]).toContain("दिखाई देना ख़तरे में होना नहीं है");
     expect(getMessages("ar").video.cards[1]).toContain("الظهور لا يعني الخطر");
+    for (const locale of LOCALES) {
+      expect(getMessages(locale).video.cards[2], locale).toContain("Bogotá");
+      expect(getMessages(locale).video.cards[2], locale).toContain("2027");
+      expect(getMessages(locale).video.cards[2], locale).not.toContain("Hegotá");
+    }
+  });
+
+  it("keeps the caption generator on the same Bogotá card as the transcript", () => {
+    const generator = readFileSync(
+      new URL("../../scripts/generate-captioned-video.py", import.meta.url),
+      "utf8",
+    );
+    expect(getMessages("en").video.cards[2]).toContain(
+      "Ethereum is planning an upgrade called Bogotá, aimed at around March or April 2027 and not live yet.",
+    );
+    expect(generator).toContain("Ethereum is planning an upgrade called Bogotá,");
+    expect(generator).toContain("aimed at around March or April 2027 and not live yet.");
+    expect(generator).not.toContain("Hegotá");
   });
 });

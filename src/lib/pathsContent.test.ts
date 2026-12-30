@@ -263,6 +263,63 @@ describe("the five open path guides", () => {
     expect(checklist).not.toMatch(/scope is due on December 17/i);
     expect(checklist).not.toMatch(/spec freeze is targeted for December 29/i);
   });
+
+  it("names Bogotá in the everyday upgrade notes in every locale", () => {
+    for (const locale of LOCALES) {
+      const messages = MESSAGES[locale];
+      const faq = messages.faq.sections[2].blocks[2];
+      const keep = messages.keep.sections[5].blocks[1];
+      const takeaway = messages.soon.doItMyself.sections[2].blocks[1];
+      expect(faq.kind, locale).toBe("p");
+      expect(keep.kind, locale).toBe("p");
+      expect(takeaway.kind, locale).toBe("p");
+      const everyday = [
+        messages.video.cards[2],
+        messages.walk.steps[5].body,
+        faq.kind === "p" ? faq.text : "",
+        keep.kind === "p" ? keep.text : "",
+        takeaway.kind === "p" ? takeaway.text : "",
+      ];
+      for (const text of everyday) {
+        expect(text, locale).toContain("Bogotá");
+        expect(text, locale).toContain("2027");
+        expect(text, locale).not.toContain("Hegotá");
+        expect(text, locale).not.toMatch(/Q1 2027|mid-2027|spring/i);
+        expect(text, locale).not.toMatch(/\bEIP-/);
+      }
+    }
+    expect(MESSAGES.en.video.cards[2]).toBe(
+      "What is planned next. Ethereum is planning an upgrade called Bogotá, aimed at around March or April 2027 and not live yet. The goal is to let you keep your exact same wallet address and switch to a stronger quantum-resistant lock in one single step.",
+    );
+    expect(MESSAGES.en.walk.steps[5].body).toContain(
+      "Ethereum is planning an upgrade called Bogotá, aimed at around March or April 2027, with details still being finalized, and it is not live yet.",
+    );
+    const faq = MESSAGES.en.faq.sections[2].blocks[2];
+    const keep = MESSAGES.en.keep.sections[5].blocks[1];
+    expect(faq.kind === "p" ? faq.text : "").toContain(
+      "Ethereum is planning an upgrade called Bogotá, aimed at around March or April 2027 and not live yet",
+    );
+    expect(keep.kind === "p" ? keep.text : "").toContain(
+      "Ethereum is planning an upgrade called Bogotá, aimed at around March or April 2027 and not live yet",
+    );
+  });
+
+  it("keeps the welcome-video generator and llms notes on the Bogotá wording", () => {
+    const generator = readFileSync(
+      new URL("../../scripts/generate-captioned-video.py", import.meta.url),
+      "utf8",
+    );
+    const full = readFileSync(new URL("../../public/llms-full.txt", import.meta.url), "utf8");
+    expect(generator).toContain("Ethereum is planning an upgrade called Bogotá,");
+    expect(generator).toContain("aimed at around March or April 2027 and not live yet.");
+    expect(generator).not.toContain("Hegotá");
+    expect(generator).not.toMatch(/Q1 2027|mid-2027/);
+    expect(full).toContain("Bogotá");
+    expect(full).toContain("welcome-video transcript");
+    expect(full).toContain("March or April 2027");
+    expect(full).toContain("split Hegotá");
+    expect(full).not.toMatch(/Hegotá upgrade|called Hegotá|upgrade called Hegotá/);
+  });
 });
 
 describe("one story about the five paths", () => {
