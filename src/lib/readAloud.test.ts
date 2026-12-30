@@ -178,10 +178,20 @@ describe("readable text", () => {
       el("p", {}, t("Checked 0x000000000000000000000000000000000000dEaD today.")),
       el("p", {}, t("vitalik.eth → 0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045")),
       el("p", {}, t("vitalik.eth ← 0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045")),
+      el(
+        "p",
+        {},
+        el("bdi", {}, t("vitalik.eth")),
+        t(" "),
+        el("span", {}, t("←")),
+        t(" "),
+        el("bdi", { dir: "ltr" }, t("0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045")),
+      ),
       el("p", {}, t("Short 0x849D…039d")),
     );
     expect(texts(collectPageReading(null, main, options))).toEqual([
       "Checked your address today.",
+      "vitalik.eth, your address.",
       "vitalik.eth, your address.",
       "vitalik.eth, your address.",
       "Short your address.",

@@ -1037,6 +1037,16 @@ strong {
   overflow-wrap: anywhere;
 }
 
+/* Keep the name, arrow, and address in page order when scripts mix. */
+.result-address bdi {
+  unicode-bidi: isolate;
+}
+
+.result-ens-address {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
 .chain-rows {
   display: grid;
   gap: 0.6rem;

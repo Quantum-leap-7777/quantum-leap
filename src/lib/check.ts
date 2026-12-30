@@ -144,8 +144,8 @@ export type ParsedInput =
   | { type: "empty" }
   | { type: "invalid"; reason: string };
 
-/** Loose ENS shape: at least one dot, a plausible TLD, no spaces. */
-const ENS_PATTERN = /^[a-z0-9()[\]_-]+(\.[a-z0-9()[\]_-]+)*\.[a-z]{2,}$/i;
+/** Loose ENS shape: at least one dot, a plausible TLD, no spaces. Letters may be Latin or another script. */
+const ENS_PATTERN = /^[\p{L}\p{N}()[\]_-]+(?:\.[\p{L}\p{N}()[\]_-]+)*\.[\p{L}]{2,}$/u;
 const ADDRESS_BODY = /^[0-9a-fA-F]{40}$/;
 
 export function parseInput(raw: string): ParsedInput {

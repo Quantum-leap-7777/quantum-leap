@@ -28,4 +28,15 @@ describe("ENS resolution arrow", () => {
     expect(checker).toContain("result-address");
     expect(checker).not.toContain('`${ensName} → `');
   });
+
+  it("isolates the ENS name and the address so RTL layout keeps the arrow pointing at the address", () => {
+    const checker = readFileSync(new URL("./AddressChecker.tsx", import.meta.url), "utf8");
+    expect(checker).toContain('className="result-address" dir={dirFor(locale)}');
+    expect(checker).toContain('className="result-ens-name"');
+    expect(checker).toContain('className="result-ens-arrow"');
+    expect(checker).toContain('className="result-ens-address" dir="ltr"');
+    expect(checker).toContain("<bdi");
+    expect(ensResolutionText("فيتاليك.eth", ADDRESS, "rtl")).toBe(`فيتاليك.eth ← ${ADDRESS}`);
+    expect(ensResolutionText("vitalik.شبكة", ADDRESS, "ltr")).toBe(`vitalik.شبكة → ${ADDRESS}`);
+  });
 });

@@ -225,6 +225,11 @@ describe("parseInput", () => {
     });
   });
 
+  it("accepts Arabic-script and mixed ENS names", () => {
+    expect(parseInput("فيتاليك.eth")).toEqual({ type: "ens", name: "فيتاليك.eth" });
+    expect(parseInput("Vitalik.شبكة")).toEqual({ type: "ens", name: "vitalik.شبكة" });
+  });
+
   it("rejects a malformed 0x string with a helpful reason", () => {
     const parsed = parseInput("0x1234");
     expect(parsed.type).toBe("invalid");

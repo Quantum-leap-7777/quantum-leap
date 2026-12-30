@@ -406,9 +406,18 @@ function ResultPanel({
         </div>
       </div>
       <div className="result-body">
-        <p className="result-address">
-          {ensName ? `${ensName} ${ensArrowForDir(dirFor(locale))} ` : ""}
-          {result.address}
+        <p className="result-address" dir={dirFor(locale)}>
+          {ensName ? (
+            <>
+              <bdi className="result-ens-name">{ensName}</bdi>{" "}
+              <span className="result-ens-arrow">{ensArrowForDir(dirFor(locale))}</span>{" "}
+              <bdi className="result-ens-address" dir="ltr">
+                {result.address}
+              </bdi>
+            </>
+          ) : (
+            result.address
+          )}
         </p>
 
         <Explainer
