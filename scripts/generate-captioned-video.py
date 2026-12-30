@@ -59,7 +59,7 @@ CARDS = [
     {
         "title": "What is planned next",
         "body": (
-            "Ethereum is planning an upgrade called Hegotá, aimed at early 2027 "
+            "Ethereum is planning an upgrade called Bogotá, aimed at around March or April 2027 "
             "and not live yet. The goal is to let you keep your exact same wallet "
             "address and switch to a stronger quantum-resistant lock in one single step."
         ),
@@ -188,24 +188,24 @@ CUES: list[dict[str, str]] = [
         "ja": "この先の予定",
     },
     {
-        "en": "Ethereum is planning an upgrade called Hegotá,",
-        "es": "Ethereum está preparando una actualización llamada Hegotá,",
-        "zh": "Ethereum 正在计划一次升级，名叫 Hegotá，",
-        "hi": "Ethereum एक अपडेट की योजना बना रहा है, जिसका नाम Hegotá है,",
-        "ar": "تخطط Ethereum لترقية اسمها Hegotá،",
-        "pt": "O Ethereum está planejando uma atualização chamada Hegotá,",
-        "fr": "Ethereum prépare une mise à jour appelée Hegotá,",
-        "ja": "Ethereum は Hegotá という更新を計画しています。",
+        "en": "Ethereum is planning an upgrade called Bogotá,",
+        "es": "Ethereum está preparando una actualización llamada Bogotá,",
+        "zh": "Ethereum 正在计划一次升级，名叫 Bogotá，",
+        "hi": "Ethereum एक अपडेट की योजना बना रहा है, जिसका नाम Bogotá है,",
+        "ar": "تخطط Ethereum لترقية اسمها Bogotá،",
+        "pt": "O Ethereum está planejando uma atualização chamada Bogotá,",
+        "fr": "Ethereum prépare une mise à jour appelée Bogotá,",
+        "ja": "Ethereum は Bogotá という更新を計画しています。",
     },
     {
-        "en": "aimed at early 2027 and not live yet.",
-        "es": "pensada para principios de 2027 y todavía no activa.",
-        "zh": "目标是 2027 年初，现在还没有上线。",
-        "hi": "लक्ष्य 2027 की शुरुआत है, और यह अभी चालू नहीं है।",
-        "ar": "وهدفها أوائل 2027، وهي غير مفعّلة بعد.",
-        "pt": "pensada para o começo de 2027 e ainda não ativa.",
-        "fr": "visée pour le début de 2027 et pas encore en service.",
-        "ja": "目標は 2027 年の初めごろで、まだ動いていません。",
+        "en": "aimed at around March or April 2027 and not live yet.",
+        "es": "pensada para alrededor de marzo o abril de 2027 y todavía no activa.",
+        "zh": "目标大约是 2027 年 3 月或 4 月，现在还没有上线。",
+        "hi": "लक्ष्य लगभग मार्च या अप्रैल 2027 है, और यह अभी चालू नहीं है।",
+        "ar": "وهدفها حوالي مارس أو أبريل 2027، وهي غير مفعّلة بعد.",
+        "pt": "pensada para por volta de março ou abril de 2027 e ainda não ativa.",
+        "fr": "visée vers mars ou avril 2027 et pas encore en service.",
+        "ja": "目標は 2027年3月または4月ごろで、まだ動いていません。",
     },
     {
         "en": "The goal is to let you keep\nyour exact same wallet address",
@@ -321,8 +321,8 @@ SPOKEN = [
     "Today's wallets still work normally,",
     "and you do not need to rush.",
     "What is planned next.",
-    "Ethereum is planning an upgrade called Hegotá,",
-    "aimed at early 2027 and not live yet.",
+    "Ethereum is planning an upgrade called Bogotá,",
+    "aimed at around March or April 2027 and not live yet.",
     "The goal is to let you keep your exact same wallet address",
     "and switch to a stronger quantum-resistant lock in one single step.",
     "Stay calm and verify.",

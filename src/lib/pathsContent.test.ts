@@ -130,17 +130,23 @@ describe("the five open path guides", () => {
     expect(closed).toContain("List the wallets");
     expect(closed).not.toContain("1.5.0");
     expect(closed).not.toContain("Hegotá");
+    expect(closed).not.toContain("Bogotá");
 
     const opened = collectPageReading(null, page(true), options)
       .map((segment) => segment.text)
       .join("\n");
     expect(opened).toContain("1.5.0");
     expect(opened).toContain("heh go tah");
+    expect(opened).toContain("boh go tah");
+    expect(opened).toContain("hee zee");
+    expect(opened).toContain("ee zar");
     expect(opened).not.toContain("Hegotá");
+    expect(opened).not.toContain("Bogotá");
     expect(curious && curious.kind === "curious" && curious.text).toContain("Hegotá");
+    expect(curious && curious.kind === "curious" && curious.text).toContain("Bogotá");
   });
 
-  it("uses the 17 December Hegotá schedule and the EIP-8151 note in every locale", () => {
+  it("uses the 29 December Hegotá split and the EIP-8151 note in every locale", () => {
     const stale = [
       "still setting its scope",
       "todavía estaba definiendo su alcance",
@@ -161,9 +167,19 @@ describe("the five open path guides", () => {
         expect(block.kind, locale).toBe("curious");
         const text = block.kind === "curious" ? block.text : "";
         expect(text, locale).toContain("Hegotá");
+        expect(text, locale).toContain("Bogotá");
+        expect(text, locale).toContain("Heze");
+        expect(text, locale).toContain("Izar");
+        expect(text, locale).toContain("EIP-8483");
+        expect(text, locale).toContain("EIP-8141");
         expect(text, locale).toContain("29");
         expect(text, locale).toContain("2026");
         expect(text, locale).toContain("2027");
+        expect(text, locale).toContain("https://pq.ethereum.org/faq");
+        expect(text, locale).toContain("https://pq.ethereum.org/updates");
+        expect(text, locale).toContain("https://forkcast.org/calls/acde/252/");
+        expect(text, locale).not.toContain("17 December 2026");
+        expect(text, locale).not.toContain("17 de diciembre de 2026");
         for (const phrase of stale) expect(text, locale).not.toContain(phrase);
       }
       const watch = messages.soon.org.sections[3].blocks[0];
@@ -177,21 +193,24 @@ describe("the five open path guides", () => {
       expect(note, locale).toContain("EIP-1271");
       expect(note, locale).toContain("**");
       const planned = watch.kind === "ul" ? watch.items[4] : "";
+      expect(planned, locale).toContain("Bogotá");
       expect(planned, locale).toContain("EIP-8141");
       expect(planned, locale).toContain("EIP-7851");
+      expect(planned, locale).toContain("EIP-8151");
+      expect(planned, locale).toContain("EIP-8571");
       expect(planned, locale).toContain("0x8141");
       expect(planned, locale).toContain("EIP-8565");
       expect(planned, locale).toContain("VOUCH");
-      expect(planned, locale).toContain("EIP-8151");
       expect(planned, locale).toContain("ERC-1271");
-      expect(planned, locale).toContain("29");
-      expect(planned, locale).toContain("2026");
+      expect(planned, locale).toContain("2027");
+      expect(planned, locale).not.toContain("Hegotá");
       expect(planned.toLowerCase(), locale).not.toMatch(/\bsafe\b/);
       const takeaway = messages.soon.doItMyself.sections[2].blocks[1];
       expect(takeaway.kind, locale).toBe("p");
       const takeawayText = takeaway.kind === "p" ? takeaway.text : "";
-      expect(takeawayText, locale).toContain("Hegotá");
+      expect(takeawayText, locale).toContain("Bogotá");
       expect(takeawayText, locale).toContain("2027");
+      expect(takeawayText, locale).not.toContain("Hegotá");
       for (const jargon of [
         "leanSPHINCS",
         "ECDSA",
@@ -229,7 +248,7 @@ describe("the five open path guides", () => {
     expect(MESSAGES.en.soon.doItMyself.sections[2].blocks[2]).toMatchObject({
       kind: "curious",
       text: expect.stringContaining(
-        "On 17 December 2026, Ethereum core developers scheduled Hegotá’s post-quantum changes. A final spec freeze is targeted for 29 December 2026. The Ethereum Foundation is targeting Q1 2027 for Hegotá, with no confirmed mainnet date yet.",
+        "On 29 December 2026, at [All Core Devs Execution #252](https://forkcast.org/calls/acde/252/), Ethereum core developers split Hegotá.",
       ),
     });
     const checklist = readFileSync(
@@ -237,9 +256,12 @@ describe("the five open path guides", () => {
       "utf8",
     );
     expect(checklist).toContain("ACDE #251");
+    expect(checklist).toContain("ACDE #252");
     expect(checklist).toContain("December 29, 2026");
-    expect(checklist).toMatch(/scope update is done/i);
+    expect(checklist).toContain("Bogotá");
+    expect(checklist).toMatch(/split Hegotá/i);
     expect(checklist).not.toMatch(/scope is due on December 17/i);
+    expect(checklist).not.toMatch(/spec freeze is targeted for December 29/i);
   });
 });
 

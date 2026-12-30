@@ -29,9 +29,9 @@ Start with Arabic and Japanese. On those two, read the safety banner and the che
 
 Traditional Chinese is not a language on the site yet. The language menu says it is planned. Browsers set to Traditional Chinese still get English.
 
-## 3. Ethereum's Hegotá scope update
+## 3. Ethereum's Hegotá split and Bogotá
 
-The December 17, 2026 ACDE #251 scope update is done. On that call, Ethereum core developers scheduled Hegotá's post-quantum changes. A final spec freeze is targeted for December 29, 2026. The Ethereum Foundation is targeting the first quarter of 2027 for Hegotá. There is still no confirmed mainnet date. If a date is still a target, say that it is a target. Do not guess a mainnet date. A December 21, 2026 research note describes a planned direction, not a live change: an existing wallet could keep the same address and switch to a post-quantum key in one transaction. Say that this is planned, and that it is not live today.
+The December 17, 2026 ACDE #251 scope update is historical. On December 29, 2026, ACDE #252 split Hegotá. Post-quantum validator key registration (EIP-8483) moves to Heze and a separate, still unnamed execution companion fork, ahead of Izar. Bogotá is a later fork that will carry Frame transactions (EIP-8141) and EIP-7851 and EIP-8151, which help retire old account keys. Ansgar Dietrichs said Bogotá still aims for the end of the first quarter or early in the second quarter of 2027. That is a target one core developer gave, not a confirmed schedule. The Ethereum Foundation's December 8, 2026 statement that Hegotá would reach mainnet in the first quarter of 2027 predates the split. Heze, Izar, and Bogotá have no confirmed mainnet dates. The default account design and the full Bogotá specification freeze are still open. Everyday notes may say Bogotá is aimed at around March or April 2027, with details still being finalized, and that it is not live yet. Do not guess a mainnet date. A December 21, 2026 research note describes a planned direction, not a live change: an existing wallet could keep the same address and switch to a post-quantum key in one transaction. Say that this is planned, and that it is not live today. VOUCH (EIP-8565) was chosen for devnet testing and is not scheduled for Bogotá. A shared Keystore (EIP-8571) has no fork assignment.
 
 ## 4. Keep the five paths honest
 

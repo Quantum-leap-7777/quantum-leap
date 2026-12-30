@@ -28,8 +28,12 @@ describe("spoken pronunciation", () => {
 
     const visible = JSON.stringify(MESSAGES.en);
     expect(visible).toContain("Hegotá");
+    expect(visible).toContain("Bogotá");
+    expect(visible).toContain("Heze");
+    expect(visible).toContain("Izar");
     expect(visible).toContain("EIP-7702");
     expect(visible).toContain("NIST");
+    expect(prepareSpoken("Bogotá, Heze, and Izar", "en")).toBe("boh go tah, hee zee, and ee zar");
   });
 
   it("says the small words and drops a stray script that the page language does not use", () => {
@@ -47,6 +51,9 @@ describe("spoken pronunciation", () => {
     for (const locale of LOCALES) {
       expect(prepareSpoken("Base", locale)).toContain("Base");
       expect(prepareSpoken("Hegotá", locale)).toBe("heh go tah");
+      expect(prepareSpoken("Bogotá", locale)).toBe("boh go tah");
+      expect(prepareSpoken("Heze", locale)).toBe("hee zee");
+      expect(prepareSpoken("Izar", locale)).toBe("ee zar");
     }
   });
 
