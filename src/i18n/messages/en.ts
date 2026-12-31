@@ -804,7 +804,7 @@ export const en = {
         title: "A smarter wallet is not a quantum shield.",
         blocks: [
           p("A passkey or a smarter wallet still uses today’s math. That does not, by itself, put the funds beyond a future quantum computer. Passkeys, smart wallets, and hardware devices can still help against today’s thefts."),
-          p("A passkey on Ethereum today uses the same family of signatures wallets already use (ECDSA on a P-256 curve, also called secp256r1, via WebAuthn ES256). RIP-7212 adds a precompile for that curve. It is not post-quantum."),
+          p("A passkey on Ethereum today uses the same family of signatures wallets already use (ECDSA on a P-256 curve, also called secp256r1, via WebAuthn ES256). RIP-7212 adds a precompile for that curve. It is not post-quantum. On 30 December 2026, NIST marked P-256 as deprecated for systems that follow its rules ([NIST timeline](https://csrc.nist.gov/projects/crypto-transitions/timelines)). A passkey wallet still works today."),
           p("A contract can change its rules only when it was built to allow that, and only when the current owners agree. Not every contract can. [Read the FAQ on passkeys](/faq/#passkeys)."),
           p("Deploying a contract before you send funds is a long-term precaution, not an emergency. [Read why](/faq/#deploy-first)."),
           p("A hardware wallet that mentions post-quantum math is describing the device, not your coins. The coins stay on today’s chains until those chains change. [Read the hardware notes](/faq/#hardware)."),
@@ -1241,7 +1241,7 @@ en.faq = {
       blocks: [
         p("No. They can be a good idea for other reasons. They do not switch your account to post-quantum signatures."),
         h3("What a passkey actually is."),
-        p("A passkey uses WebAuthn. On Ethereum, the signature algorithm in common use is ES256: ECDSA on the P-256 curve (also called secp256r1). NIST still lists ECDSA in FIPS 186-5. It is not one of the post-quantum standards (FIPS 203, 204, and 205)."),
+        p("Passkeys use WebAuthn, which usually signs with ES256: ECDSA on the P-256 curve (also called secp256r1). On 30 December 2026, NIST marked P-256 as deprecated and said systems that follow its rules should stop making new P-256 signatures after 31 December 2027 ([NIST timeline](https://csrc.nist.gov/projects/crypto-transitions/timelines)). P-256 is not one of the post-quantum standards (FIPS 203, 204, and 205). Your passkey wallet still works today, and you do not need to do anything right now. Watch for your wallet's own upgrade plans."),
         p("[RIP-7212](https://github.com/ethereum/RIPs/blob/master/RIPS/rip-7212.md) adds a precompile so the network can check secp256r1 signatures more cheaply. A cheaper check is not a new kind of signature."),
         h3("Smart wallets."),
         p("A smart wallet is a contract. Coinbase’s smart-wallet code treats passkey owners as 64-byte public keys, and Ethereum-address owners as ordinary secp256k1 keys. Either way, the signature family is the one quantum computers are expected to threaten. Upgradeability (UUPS or similar) means the owners can change the program later. It does not mean a post-quantum program is available today."),

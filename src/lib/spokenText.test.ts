@@ -34,6 +34,7 @@ describe("spoken pronunciation", () => {
     expect(visible).toContain("EIP-7702");
     expect(visible).toContain("NIST");
     expect(prepareSpoken("Bogotá, Heze, and Izar", "en")).toBe("boh go tah, hee zee, and ee zar");
+    expect(prepareSpoken("WebAuthn ES256 on P-256", "en")).toBe("web auth en E S 256 on P 256");
   });
 
   it("says the small words and drops a stray script that the page language does not use", () => {
