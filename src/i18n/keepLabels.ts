@@ -42,8 +42,7 @@ const KEEP_PATTERN = new RegExp(
   `(${KEEP_PHRASES.map((phrase) => phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`,
 );
 
-/** Keep short Chinese or Hindi phrases and the English wallet labels on one line. The words stay the same. */
-export function KeepLabels({ text, locale }: { text: string; locale: Locale }): ReactNode {
+function keepLocalePhrases(text: string, locale: Locale): ReactNode {
   if (locale === "fr") {
     return text.split(/(\(seed phrase\)|\(private key\))/).map((part, index) =>
       part === "(seed phrase)" || part === "(private key)"
@@ -55,4 +54,22 @@ export function KeepLabels({ text, locale }: { text: string; locale: Locale }): 
   return text.split(KEEP_PATTERN).map((part, index) =>
     KEEP_SET.has(part) ? createElement("span", { key: index, className: "keep-label" }, part) : part,
   );
+}
+
+/** Keep short Chinese or Hindi phrases and the English wallet labels on one line. The words stay the same. */
+export function KeepLabels({ text, locale }: { text: string; locale: Locale }): ReactNode {
+  if (!text.includes("P-256")) return keepLocalePhrases(text, locale);
+  return text.split(/(P-256)/g).flatMap((part, index) => {
+    if (!part) return [];
+    if (part === "P-256") {
+      return [
+        createElement(
+          "bdi",
+          { key: `p256-${index}`, dir: "ltr", className: "keep-label keep-token" },
+          part,
+        ),
+      ];
+    }
+    return [keepLocalePhrases(part, locale)];
+  });
 }

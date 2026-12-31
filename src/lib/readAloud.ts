@@ -650,7 +650,10 @@ function rawInline(node: ReadNode, curiousOk: boolean, options: CollectOptions):
     const keepClass = (attr(child, "class") ?? "").split(/\s+/);
     if (
       child.nodeType === ELEMENT &&
-      (keepClass.includes("ja-keep") || keepClass.includes("keep-label") || keepClass.includes("banner-keep"))
+      (keepClass.includes("ja-keep") ||
+        keepClass.includes("keep-label") ||
+        keepClass.includes("keep-token") ||
+        keepClass.includes("banner-keep"))
     ) {
       const kept = rawInline(child, curiousOk, options);
       if (parts.length > 0) parts[parts.length - 1] += kept;

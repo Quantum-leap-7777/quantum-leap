@@ -307,6 +307,13 @@ code {
   font-weight: 600;
 }
 
+/* Keep the curve name P-256 on one line in every language and at every width.
+   A hyphen is a wrap point, so "P-256" can otherwise split after "P-". */
+.keep-token {
+  white-space: nowrap;
+  unicode-bidi: isolate;
+}
+
 /* At phone width the Spanish banner can split "(seed phrase)" after seed.
    Keep that English label, and "(private key)", on one line. The wording
    stays the same. Other languages keep their current banner wrapping. */

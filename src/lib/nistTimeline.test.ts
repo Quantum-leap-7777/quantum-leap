@@ -1,6 +1,9 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import { KeepLabels } from "../i18n/keepLabels";
 import { LOCALES } from "../i18n/locales";
 import { MESSAGES } from "../i18n/messages";
 import { prepareSpoken } from "./spokenText";
@@ -43,6 +46,33 @@ describe("NIST P-256 timeline wording", () => {
       expect(faq, locale).toContain("secp256r1");
       expect(faq, locale).toContain("WebAuthn");
       expect(faq, locale).toContain("FIPS 203");
+    }
+    expect(blockText(MESSAGES.es.faq.sections[0].blocks[2])).toContain("desaconsejado");
+    expect(blockText(MESSAGES.es.faq.sections[0].blocks[2])).toContain("deberían");
+    expect(blockText(MESSAGES.es.safety.sections[2].blocks[1])).toContain("desaconsejado");
+    expect(blockText(MESSAGES.pt.faq.sections[0].blocks[2])).toContain("desaconselhada");
+    expect(blockText(MESSAGES.pt.faq.sections[0].blocks[2])).toContain("deveriam");
+    expect(blockText(MESSAGES.pt.safety.sections[2].blocks[1])).toContain("desaconselhada");
+    expect(blockText(MESSAGES.hi.faq.sections[0].blocks[2])).toContain("अनुशंसित नहीं");
+    expect(blockText(MESSAGES.hi.safety.sections[2].blocks[1])).toContain("अनुशंसित नहीं");
+    expect(blockText(MESSAGES.ar.faq.sections[0].blocks[2])).toContain("غير مستحسن");
+    expect(blockText(MESSAGES.ar.safety.sections[2].blocks[1])).toContain("غير مستحسن");
+    for (const locale of LOCALES) {
+      const blob = JSON.stringify(MESSAGES[locale]);
+      expect(blob, locale).not.toMatch(/obsoleto|obsoleta|अप्रचलित|مهملاً/);
+    }
+  });
+
+  it("keeps P-256 together in every locale", () => {
+    for (const locale of LOCALES) {
+      const html = renderToStaticMarkup(
+        createElement(KeepLabels, {
+          locale,
+          text: blockText(MESSAGES[locale].faq.sections[0].blocks[2]),
+        }),
+      );
+      expect(html, locale).toContain('<bdi dir="ltr" class="keep-label keep-token">P-256</bdi>');
+      expect(html, locale).not.toMatch(/P-<\/bdi>\s*256/);
     }
   });
 
